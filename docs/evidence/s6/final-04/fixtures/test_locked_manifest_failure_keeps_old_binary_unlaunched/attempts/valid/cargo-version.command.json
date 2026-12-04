@@ -1,0 +1,15 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "D:\\ccl\\tools\\cargo.ps1",
+    "--version",
+    "--verbose"
+  ],
+  "cwd": "D:\\ccl\\target\\s6\\final-04\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout_log": "cargo-version.stdout.log",
+  "stderr_log": "cargo-version.stderr.log"
+}

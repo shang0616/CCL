@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "D:\\ccl\\tools\\cargo.ps1",
+    "build",
+    "--locked",
+    "--bin",
+    "ccl",
+    "--message-format=json-render-diagnostics",
+    "--manifest-path",
+    "D:\\ccl\\target\\s6\\final-02\\fixtures\\test_first_incremental_edit_and_pinned_window_version space\\Cargo.toml"
+  ],
+  "cwd": "D:\\ccl\\target\\s6\\final-02\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout_log": "cargo-build.stdout.log",
+  "stderr_log": "cargo-build.stderr.log"
+}

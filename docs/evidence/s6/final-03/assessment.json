@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "failure": "One fixture Git init exited 128; the fixture had not persisted its captured stderr, so the original reason is unknown.",
+  "retained": "Original test source, unittest traceback, all Cargo inputs/logs/receipts and this failed batch remain unchanged.",
+  "reproductions": [
+    "git-init-reproduction/result.json",
+    "git-patch-env-reproduction/results.json"
+  ],
+  "reproduction_outcome": "All later diagnostic invocations exited 0; this does not establish the original cause or prove a transient issue fixed.",
+  "repair": "Persist every fixture Git command/stdout/stderr before asserting; add detailed unavailable-Git context to identity records. No retry, skip, threshold reduction or acceptance change."
+}

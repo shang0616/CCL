@@ -8,6 +8,7 @@ import time
 import tkinter as tk
 from tkinter import filedialog,messagebox,ttk
 import playground_model as model
+import entry_build
 
 ROOT=model.ROOT
 STEPS=[
@@ -21,8 +22,8 @@ STEPS=[
 
 
 class Playground:
-    def __init__(self,root):
-        self.root=root;self.current=None;self.dirty=False;self.busy=False;self.result=None;self.closed=False;self.mailbox=queue.Queue()
+    def __init__(self,root,compiler=model.COMPILER):
+        self.root=root;self.compiler=compiler;self.current=None;self.dirty=False;self.busy=False;self.result=None;self.closed=False;self.mailbox=queue.Queue()
         root.title('CCL · 打开、修改、运行');root.geometry('1080x760');root.minsize(820,620)
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x')
         ttk.Button(bar,text='打开文件',command=self.open_file).pack(side='left')
@@ -117,7 +118,7 @@ class Playground:
         self.run_button.configure(state='disabled');self.native_button.configure(state='disabled');self.editor.configure(state='disabled')
         self.status.set('正在本机编译并运行……' if mode=='native' else '正在解释运行……')
         def work():
-            try:answer=(model.run_buffer(source,original,mode=mode),None)
+            try:answer=(model.run_buffer(source,original,compiler=self.compiler,mode=mode),None)
             except Exception as e:answer=(None,str(e))
             self.mailbox.put(answer)
         threading.Thread(target=work,daemon=True).start()
@@ -143,10 +144,20 @@ class Playground:
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--smoke-test',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--smoke-test',action='store_true');parser.add_argument('--build-receipt',type=Path);args=parser.parse_args()
+    if not args.build_receipt and not args.smoke_test:
+        from launch_playground import main as launch
+        return launch([])
+    compiler=model.COMPILER
+    if args.build_receipt:
+        try:compiler,identity=entry_build.validate_receipt(args.build_receipt)
+        except entry_build.EntryError as error:
+            import sys
+            print(error.code+': '+str(error),file=sys.stderr);return 1
     root=tk.Tk()
     if args.smoke_test:root.withdraw()
-    app=Playground(root)
+    app=Playground(root,compiler)
+    if args.build_receipt:entry_build.write_json(args.build_receipt.parent/'window-ready.json',dict(compiler=str(compiler),sha256=identity['binary']['sha256'],identity_verified=True,gui_constructed=True))
     if args.smoke_test:
         root.update_idletasks();root.update()
         assert app.editor.get('1.0','end-1c').startswith('#!ccl locale=zh-CN')
@@ -178,4 +189,4 @@ def main():
     root.mainloop()
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,34 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "diagnostic": {
+      "code": "E_TYPE",
+      "message": "incompatible operands; no implicit conversions / 操作数类型不兼容，没有隐式转换",
+      "span": {
+        "end": 53,
+        "start": 50
+      },
+      "trace": []
+    },
+    "file": "D:\\ccl\\target\\s6\\final-01\\entry-review\\EntryContractTests\\type-zh-native\\buffer.cclng",
+    "status": "error"
+  },
+  "diagnostic": {
+    "code": "E_TYPE",
+    "message": "incompatible operands; no implicit conversions / 操作数类型不兼容，没有隐式转换",
+    "span": {
+      "end": 53,
+      "start": 50
+    },
+    "trace": []
+  },
+  "mode": "native",
+  "position": {
+    "line": 3,
+    "column": 8,
+    "tk_index": "3.7"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=zh-CN\n函数 主程序():\n    输出(真 + 1)\n",
+  "original": null
+}

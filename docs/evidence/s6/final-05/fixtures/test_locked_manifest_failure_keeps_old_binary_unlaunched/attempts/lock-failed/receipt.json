@@ -1,0 +1,143 @@
+{
+  "schema": "ccl.entry-build.v1",
+  "workspace": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+  "attempt": "lock-failed",
+  "status": "failed",
+  "stage": "cargo_build",
+  "source_before": {
+    "inventory_sha256": "240462116b2e850a4230844b2baaa4b65b075bd838213f7092460a1d4af1f213",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "df2c4a1851d2de095873381ebe0ed0f5405e8e83fde59b1a87f7b1a9f2e459d7",
+        "compiler/main.rs": "cd7c22726432834ec383368bb6ee22f039a6c12412b76acacfbfef79d21b94d9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "f4c2b751626d2e34de80e2e25f4993492f46b98cb3fb14bda4b5bfa801cdaf30",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "environment_sha256": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_TARGET_DIR": "f38448970ee7130f17bffcdb1c261edf7add45b8256eef295157c8163d6c4ead",
+    "CARGO_INCREMENTAL": null,
+    "RUSTUP_TOOLCHAIN": null,
+    "RUSTC": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "toolchain": {
+    "cargo-version": {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "cargo-version.stdout.log",
+      "stderr_log": "cargo-version.stderr.log"
+    },
+    "rustc-version": {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "rustc-version.stdout.log",
+      "stderr_log": "rustc-version.stderr.log"
+    },
+    "gcc_path": "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+    "gcc-version": {
+      "command": [
+        "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+        "--version"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "gcc-version.stdout.log",
+      "stderr_log": "gcc-version.stderr.log"
+    }
+  },
+  "build": {
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-File",
+      "D:\\ccl\\tools\\cargo.ps1",
+      "build",
+      "--locked",
+      "--bin",
+      "ccl",
+      "--message-format=json-render-diagnostics",
+      "--manifest-path",
+      "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space\\Cargo.toml"
+    ],
+    "cwd": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space",
+    "exit_code": 101,
+    "timed_out": false,
+    "stdout_log": "cargo-build.stdout.log",
+    "stderr_log": "cargo-build.stderr.log"
+  },
+  "source_after": {
+    "inventory_sha256": "240462116b2e850a4230844b2baaa4b65b075bd838213f7092460a1d4af1f213",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "df2c4a1851d2de095873381ebe0ed0f5405e8e83fde59b1a87f7b1a9f2e459d7",
+        "compiler/main.rs": "cd7c22726432834ec383368bb6ee22f039a6c12412b76acacfbfef79d21b94d9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "f4c2b751626d2e34de80e2e25f4993492f46b98cb3fb14bda4b5bfa801cdaf30",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "failure": {
+    "code": "E_ENTRY_BUILD",
+    "message": "CCL构建失败（退出状态 101），未启动窗口。请查看 D:\\ccl\\target\\s6\\final-05\\fixtures\\test_locked_manifest_failure_keeps_old_binary_unlaunched space\\target\\entry-build\\lock-failed\\cargo-build.stderr.log"
+  }
+}

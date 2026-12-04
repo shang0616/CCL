@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_entry_build.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 36178.5155,
+      "peak_working_set_bytes": 32755712,
+      "stdout_log": "docs/evidence/s6/final-01/build-fixtures.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/build-fixtures.stderr.log",
+      "passed": true,
+      "tests": 7
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 27265.3574,
+      "peak_working_set_bytes": 53600256,
+      "stdout_log": "docs/evidence/s6/final-01/entry-review.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/entry-review.stderr.log",
+      "passed": true,
+      "tests": 13
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_response.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 455.1308,
+      "peak_working_set_bytes": 33030144,
+      "stdout_log": "docs/evidence/s6/final-01/response-diagnostics.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/response-diagnostics.stderr.log",
+      "passed": true,
+      "tests": 1
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 990.5621,
+      "peak_working_set_bytes": 18886656,
+      "stdout_log": "docs/evidence/s6/final-01/existing-playground.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/existing-playground.stderr.log",
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_native.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 11642.9768,
+      "peak_working_set_bytes": 30048256,
+      "stdout_log": "docs/evidence/s6/final-01/existing-native-entry.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/existing-native-entry.stderr.log",
+      "passed": true,
+      "tests": 10
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_subset.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 263.7373,
+      "peak_working_set_bytes": 24297472,
+      "stdout_log": "docs/evidence/s6/final-01/existing-native-rejection.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/existing-native-rejection.stderr.log",
+      "passed": true,
+      "tests": 2
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\playground.ps1",
+        "--run-id",
+        "s6-final-01",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 9031.2461,
+      "peak_working_set_bytes": 79118336,
+      "stdout_log": "docs/evidence/s6/final-01/powershell-entry-hidden-smoke.stdout.log",
+      "stderr_log": "docs/evidence/s6/final-01/powershell-entry-hidden-smoke.stderr.log",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "all-published-historical-evidence-unchanged",
+      "passed": true,
+      "details": {
+        "files": 21843,
+        "changed": []
+      }
+    },
+    {
+      "name": "rust-core-examples-and-native-runtime-unchanged",
+      "passed": true,
+      "details": {
+        "files": 53,
+        "changed": [],
+        "rust_tests_rerun": false
+      }
+    },
+    {
+      "name": "native-lowerer-unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "eager-default",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "real-entry-pinned-binary-and-hidden-window",
+      "passed": true,
+      "details": {
+        "compiler": "D:\\ccl\\target\\entry-build\\s6-final-01\\bin\\ccl.exe",
+        "sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+        "cargo_fresh": true
+      }
+    },
+    {
+      "name": "tested-source-identity-current",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "source_manifest": {
+    "tools/entry_build.py": "81050ec0aad536e6545f8d6841823cfda663224faf1209ce4330cb262318366b",
+    "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+    "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+    "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+    "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+    "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+    "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4",
+    "tests/test_entry_build.py": "06782f2d6553d834780c4e539679b13586ea12e58eb35448049008122d479327",
+    "tests/test_playground_review.py": "0d7011db00851760926ab5d1706ab01f4228064642b86873db43da062dd05b3c",
+    "tests/test_playground_response.py": "63859cfd550d7fe7e2b63f1a3e50bae85cf962657758b250a3d680a21a540055",
+    "tests/test_playground.py": "52c5b9d63e80a3d28adc019f7cd97053dce7e397ee9247425c4ba3e90f27ed88",
+    "tests/test_playground_native.py": "39a6f13031fde3727f8651dec00c9060bf3be95f9093a33451df4427ac45e205",
+    "tests/test_native_subset.py": "67c536baf99e3593fd005043887c30c04651bfcd4ec69ed59658686f4044d03f",
+    "tools/verify_s6.py": "9873322255bce956ead5d7e2a84d1381e56143b90139215347c4305c55710e8d",
+    "tools/probe_support.py": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+    "tools/native_functions_probe.py": "5f55ddf977f22fb3949b2c857ef900620a74da0c118cab585f633bc67ae6496a",
+    "experiments/native-core/v2/emit_c.py": "80c095271a8b762100c65751949cf3c1a41b960e5fa63ffa578732eddac31e03",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "tests": 39,
+  "build_fixture_tests": 7,
+  "existing_entry_tests": 32,
+  "real_powershell_entry": true,
+  "hidden_gui_smoke": true,
+  "compiler_binary_sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+  "rust_tests_rerun": false,
+  "human_retests": 0,
+  "learnability_validated": false,
+  "performance_experiments": false,
+  "eager_default_changed": false,
+  "cold_candidate": "not adopted; evidence retained",
+  "d13_status": "Recommended; not Accepted"
+}

@@ -1,0 +1,49 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "kernel_ns": 5200,
+    "stats": {
+      "steps": 9,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 16,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0
+    },
+    "fault": {
+      "code": "E_BOUNDS",
+      "span": {
+        "start": 78,
+        "end": 82
+      },
+      "trace": [],
+      "message": "数组下标超出范围；第一项的下标是0。"
+    },
+    "resource_events_recorded": true,
+    "resource_events": [
+      "allocate:1:16",
+      "release:1"
+    ]
+  },
+  "diagnostic": {
+    "code": "E_BOUNDS",
+    "span": {
+      "start": 78,
+      "end": 82
+    },
+    "trace": [],
+    "message": "数组下标超出范围；第一项的下标是0。"
+  },
+  "mode": "native",
+  "position": {
+    "line": 4,
+    "column": 8,
+    "tk_index": "4.7"
+  },
+  "external_diagnostic": null,
+  "source": "﻿#!ccl locale=zh-CN\r\n函数 主程序():\r\n    令 𐐀 = [1, 2]\r\n    输出(𐐀[9])\r\n",
+  "original": null
+}

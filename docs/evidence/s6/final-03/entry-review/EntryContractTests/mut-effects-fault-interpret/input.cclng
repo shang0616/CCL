@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn change(mut data: Array<I64>):
+    set(mut data, 0, 10)
+    print(sum(data))
+    set(mut data, 9, 0)
+fn main():
+    var a = [1,2]
+    change(mut a)

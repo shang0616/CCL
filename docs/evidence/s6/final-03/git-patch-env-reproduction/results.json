@@ -1,0 +1,35 @@
+[
+  {
+    "name": "version",
+    "command": [
+      "git",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "name": "root-head",
+    "command": [
+      "git",
+      "-C",
+      "D:\\ccl",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "name": "fixture-init",
+    "command": [
+      "git",
+      "-C",
+      "D:\\ccl\\target\\s6\\final-03\\fixtures\\test_git_commit_and_dirty_source_are_recorded space",
+      "init",
+      "-q"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_git_commit_and_dirty_source_are_recorded space",
+    "add",
+    "Cargo.toml",
+    "Cargo.lock",
+    "rust-toolchain.toml",
+    "compiler"
+  ],
+  "cwd": "D:\\ccl\\target\\s6\\final-05\\fixtures\\test_git_commit_and_dirty_source_are_recorded space",
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout_log": "git-1.stdout.log",
+  "stderr_log": "git-1.stderr.log"
+}

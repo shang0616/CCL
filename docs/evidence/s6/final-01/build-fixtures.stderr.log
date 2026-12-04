@@ -1,0 +1,12 @@
+test_build_script_source_change_prevents_launch (test_entry_build.EntryBuildTests.test_build_script_source_change_prevents_launch) ... ok
+test_duplicate_batch_refuses_overwrite (test_entry_build.EntryBuildTests.test_duplicate_batch_refuses_overwrite) ... ok
+test_first_incremental_edit_and_pinned_window_version (test_entry_build.EntryBuildTests.test_first_incremental_edit_and_pinned_window_version) ... ok
+test_git_commit_and_dirty_source_are_recorded (test_entry_build.EntryBuildTests.test_git_commit_and_dirty_source_are_recorded) ... ok
+test_locked_manifest_failure_keeps_old_binary_unlaunched (test_entry_build.EntryBuildTests.test_locked_manifest_failure_keeps_old_binary_unlaunched) ... ok
+test_real_compile_failure_never_launches_existing_binary (test_entry_build.EntryBuildTests.test_real_compile_failure_never_launches_existing_binary) ... ok
+test_snapshot_identity_mismatch_is_rejected (test_entry_build.EntryBuildTests.test_snapshot_identity_mismatch_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 35.846s
+
+OK

@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn echo(n: I64) -> I64:
+    print(n)
+    return n
+fn combine(x: I64, y: I64) -> I64:
+    return x + y
+fn main():
+    print(combine(echo(1), echo(2)))

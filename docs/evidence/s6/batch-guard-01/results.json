@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/verify_s6.py",
+        "--run-id",
+        "final-05"
+      ],
+      "exit_code": 2,
+      "timed_out": false,
+      "wall_ms": 102.2575,
+      "peak_working_set_bytes": 21581824,
+      "stdout_log": "docs/evidence/s6/batch-guard-01/verifier.stdout.log",
+      "stderr_log": "docs/evidence/s6/batch-guard-01/verifier.stderr.log",
+      "expected_exit": 2,
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/launch_playground.py",
+        "--run-id",
+        "s6-final-05",
+        "--smoke-test"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 73.5308,
+      "peak_working_set_bytes": 17678336,
+      "stdout_log": "docs/evidence/s6/batch-guard-01/entry.stdout.log",
+      "stderr_log": "docs/evidence/s6/batch-guard-01/entry.stderr.log",
+      "expected_exit": 1,
+      "passed": true
+    }
+  ],
+  "existing_production_and_evidence_unchanged": true,
+  "production_files_checked": 18,
+  "evidence_files_checked": 784
+}

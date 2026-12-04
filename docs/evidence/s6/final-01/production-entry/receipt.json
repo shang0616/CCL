@@ -1,0 +1,168 @@
+{
+  "schema": "ccl.entry-build.v1",
+  "workspace": "D:\\ccl",
+  "attempt": "s6-final-01",
+  "status": "built",
+  "stage": "ready",
+  "source_before": {
+    "inventory_sha256": "33da7c4f3c3707e7287d04802e5319a11910c7f9a49e5dc533de032378cce968",
+    "files": {
+      "build": {
+        ".cargo/config.toml": "645f6d618464287e9165711e41f88ed10988a11f16ef1df3d7746be508cb059a",
+        "Cargo.lock": "8b3dff78675cd07448c921990c6a79a0266ee1dcf2219d904a774aedd2f5c98e",
+        "Cargo.toml": "b831248339bfe60117b68209b07ea48f2c0c7d5b0f1bdcb585860083d0dbeb1d",
+        "compiler/diagnostic.rs": "686762e4671180837aaa9c6ec23aa22c0cd19572f1bb8d501719506b96fe747e",
+        "compiler/files.rs": "888242e136b9e6b6b36321aa7753a79a00857514f59ebc471b47436b79095e74",
+        "compiler/ir.rs": "4d2ebf0d39bb2d4646c1d19adc1667f8a9d923a87c83c2c0fadafd6b79786277",
+        "compiler/lib.rs": "5a7e6b3a07efc43128ac2a0d84853703b79d68f6ab5033a71cd4d82c6f29af0a",
+        "compiler/main.rs": "ad47f5071e491b28c76d86c9cc043281abd41867e74bc86eb83c8141c7854f3d",
+        "compiler/semantic.rs": "af63af1c1c67787c6d88d751138a171a2660217c0cf3a82cb93da75cb434b294",
+        "compiler/syntax.rs": "a7bdc3fbf3c21b6ed6cacf62e0888ba8e04e01781567eb6e677e616a1b22d0e7",
+        "locales/registry.json": "3a179272bac3c68cf5e5a10a515b4ab08183c3f3529c78634948875fd59c1f6a",
+        "runtime/interpreter.rs": "dbc2c8cbaff5fae163649730b19c766b6e95a4d47b2689fa1128249325e187f5",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "81050ec0aad536e6545f8d6841823cfda663224faf1209ce4330cb262318366b",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": false,
+      "status_porcelain_z": ""
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "environment_sha256": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_TARGET_DIR": null,
+    "CARGO_INCREMENTAL": null,
+    "RUSTUP_TOOLCHAIN": null,
+    "RUSTC": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "toolchain": {
+    "cargo-version": {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "cargo-version.stdout.log",
+      "stderr_log": "cargo-version.stderr.log"
+    },
+    "rustc-version": {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "rustc-version.stdout.log",
+      "stderr_log": "rustc-version.stderr.log"
+    },
+    "gcc_path": "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+    "gcc-version": {
+      "command": [
+        "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+        "--version"
+      ],
+      "cwd": "D:\\ccl",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "gcc-version.stdout.log",
+      "stderr_log": "gcc-version.stderr.log"
+    }
+  },
+  "build": {
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-File",
+      "D:\\ccl\\tools\\cargo.ps1",
+      "build",
+      "--locked",
+      "--bin",
+      "ccl",
+      "--message-format=json-render-diagnostics",
+      "--manifest-path",
+      "D:\\ccl\\Cargo.toml"
+    ],
+    "cwd": "D:\\ccl",
+    "exit_code": 0,
+    "timed_out": false,
+    "stdout_log": "cargo-build.stdout.log",
+    "stderr_log": "cargo-build.stderr.log"
+  },
+  "source_after": {
+    "inventory_sha256": "33da7c4f3c3707e7287d04802e5319a11910c7f9a49e5dc533de032378cce968",
+    "files": {
+      "build": {
+        ".cargo/config.toml": "645f6d618464287e9165711e41f88ed10988a11f16ef1df3d7746be508cb059a",
+        "Cargo.lock": "8b3dff78675cd07448c921990c6a79a0266ee1dcf2219d904a774aedd2f5c98e",
+        "Cargo.toml": "b831248339bfe60117b68209b07ea48f2c0c7d5b0f1bdcb585860083d0dbeb1d",
+        "compiler/diagnostic.rs": "686762e4671180837aaa9c6ec23aa22c0cd19572f1bb8d501719506b96fe747e",
+        "compiler/files.rs": "888242e136b9e6b6b36321aa7753a79a00857514f59ebc471b47436b79095e74",
+        "compiler/ir.rs": "4d2ebf0d39bb2d4646c1d19adc1667f8a9d923a87c83c2c0fadafd6b79786277",
+        "compiler/lib.rs": "5a7e6b3a07efc43128ac2a0d84853703b79d68f6ab5033a71cd4d82c6f29af0a",
+        "compiler/main.rs": "ad47f5071e491b28c76d86c9cc043281abd41867e74bc86eb83c8141c7854f3d",
+        "compiler/semantic.rs": "af63af1c1c67787c6d88d751138a171a2660217c0cf3a82cb93da75cb434b294",
+        "compiler/syntax.rs": "a7bdc3fbf3c21b6ed6cacf62e0888ba8e04e01781567eb6e677e616a1b22d0e7",
+        "locales/registry.json": "3a179272bac3c68cf5e5a10a515b4ab08183c3f3529c78634948875fd59c1f6a",
+        "runtime/interpreter.rs": "dbc2c8cbaff5fae163649730b19c766b6e95a4d47b2689fa1128249325e187f5",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "81050ec0aad536e6545f8d6841823cfda663224faf1209ce4330cb262318366b",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": false,
+      "status_porcelain_z": ""
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "binary": {
+    "cargo_path": "D:\\ccl\\target\\debug\\ccl.exe",
+    "snapshot_path": "D:\\ccl\\target\\entry-build\\s6-final-01\\bin\\ccl.exe",
+    "sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+    "bytes": 23044139,
+    "cargo_fresh": true
+  }
+}

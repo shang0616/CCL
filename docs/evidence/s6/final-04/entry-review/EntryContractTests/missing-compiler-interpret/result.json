@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "diagnostic": {
+      "code": "E_COMPILER",
+      "message": "还没有构建CCL编译器；请从“启动CCL.cmd”打开。",
+      "span": null,
+      "trace": [],
+      "function": null
+    }
+  },
+  "diagnostic": {
+    "code": "E_COMPILER",
+    "message": "还没有构建CCL编译器；请从“启动CCL.cmd”打开。",
+    "span": null,
+    "trace": [],
+    "function": null
+  },
+  "mode": "interpret",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1)\n",
+  "original": null
+}

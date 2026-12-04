@@ -1,0 +1,44 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "stats": {
+      "steps": 3,
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "resource_events": []
+    },
+    "fault": {
+      "code": "E_DIV_ZERO",
+      "message": "integer division by zero / 整数除零",
+      "span": {
+        "start": 37,
+        "end": 38
+      },
+      "trace": []
+    }
+  },
+  "diagnostic": {
+    "code": "E_DIV_ZERO",
+    "message": "integer division by zero / 整数除零",
+    "span": {
+      "start": 37,
+      "end": 38
+    },
+    "trace": []
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 3,
+    "column": 11,
+    "tk_index": "3.10"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1 / 0)\n",
+  "original": "D:\\ccl\\examples\\start\\01-run.cclng"
+}

@@ -6,7 +6,7 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 当前正式入口是 **Rust 中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。另有支持有限普通用户函数的Core IR→C/GCC隔离实验，尚无完整本机/GPU后端或认知运行时。一次真实初学者辅助试点已记录困难及未完成题，普通使用窗口与研究记录器分开，易学性目标仍未复测。
 
-第一次使用可双击根目录 **启动CCL.cmd**，在同一窗口打开例子、编辑、显式选择“解释运行”或“本机运行（实验）”并定位错误。不支持本机子集时具体诊断，不自动切换路径。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
+第一次使用可双击根目录 **启动CCL.cmd**，每次先调用Cargo增量构建，成功后用本次校验过的编译器副本打开窗口；失败则停止并给出日志路径，不启动旧exe。在同一窗口打开例子、编辑、显式选择“解释运行”或“本机运行（实验）”并定位错误。不支持本机子集时具体诊断，不自动切换路径。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要已有GNU工具链及Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
 
 ## 构建与运行
 
@@ -29,12 +29,12 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 ```powershell
 .\tools\cargo.ps1 test --locked
 .\tools\cargo.ps1 test --release --locked
-python tools/verify_s5.py --run-id my-new-entry-review
+python tools/verify_s6.py --run-id my-new-entry-build
 python tools/traceability.py
 python tools/document_check.py
 ```
 
-当前入口回归使用verify_s5，需PATH中的GCC及已构建CCL；[S5结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。旧批次的记录器与源版本绑定，不将历史结果当当前输入已重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)，本轮不追加性能实验。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
+当前入口回归使用verify_s6，需已有项目GNU工具链、GCC及Python/Tk；[S6结果](docs/evidence/s6/final-05/results.json)、[S5历史结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。旧批次的记录器与源版本绑定，不将历史结果当当前输入已重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)，本轮不追加性能实验。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
 
 ## 从样例理解规则
 
@@ -51,7 +51,8 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 
 ## 评审与证据
 
-- [S5：S4入口评审与四类定向修复](docs/reports/s5-entry-review.md)、[实施表](docs/planning/s5-plan.md)：旧高亮、另存为旧结果、编译器故障适配及函数名显示已修复，32项相关测试及隐藏窗口通过。[S6建议](docs/planning/s6-plan.md)仅收敛到入口构建版本一致性，尚未实施。
+- [S6：Cargo入口构建与产物身份](docs/reports/s6-delivery.md)、[执行表v2](docs/planning/s6-plan-v2.md)：每次构建、失败停止、源码与二进制摘要、固定副本贯通窗口，40项相关测试及真实PowerShell/隐藏窗口通过。
+- [S5：S4入口评审与四类定向修复](docs/reports/s5-entry-review.md)、[实施表](docs/planning/s5-plan.md)：旧高亮、另存为旧结果、编译器故障适配及函数名显示已修复，32项相关测试及隐藏窗口通过；当时的[S6建议](docs/planning/s6-plan.md)保留历史身份，后续实施见S6交付。
 - [S4：S3收尾小修与已有能力统一入口](docs/reports/s4-delivery.md)、[有限实施表](docs/planning/s4-plan.md)：3项启动守卫与18项入口相关测试通过，无长基准重跑，cold未采纳，易学性无真人复测。
 
 - [S3：cold位置策略的汇编与采样分析](docs/reports/s3-span-analysis.md)、[后续范围](docs/planning/s3-plan.md)：真实store减少但本次测量未显示加速，共同检查/句柄仍为主要wall-PC落点；记录仪器影响与丢失样本，eager默认和全部检查不变，没有扩大LLVM/GPU。

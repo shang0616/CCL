@@ -1,0 +1,146 @@
+{
+  "schema": "ccl.entry-build.v1",
+  "workspace": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+  "attempt": "edited",
+  "status": "built",
+  "stage": "ready",
+  "source_before": {
+    "inventory_sha256": "7455825393f337a4dd7df7b09b95bc11c1fb800ee3fc869bbf31a29f6f1cdd48",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "d69d712cf4d26a87da849530ec2e07df54846afcc45e80c813ce91a64c09e669",
+        "compiler/main.rs": "ad26080f12b8ca1f80887425830508803fbdc0c89c695a9a8d3fac729f407ce9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "d8b57384a1c316ec03558dc3b7b55723c0ee64dbf2121def5094937a45c680e1",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "environment_sha256": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_TARGET_DIR": null,
+    "CARGO_INCREMENTAL": null,
+    "RUSTUP_TOOLCHAIN": null,
+    "RUSTC": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "toolchain": {
+    "cargo-version": {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "cargo-version.stdout.log",
+      "stderr_log": "cargo-version.stderr.log"
+    },
+    "rustc-version": {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "rustc-version.stdout.log",
+      "stderr_log": "rustc-version.stderr.log"
+    },
+    "gcc_path": "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+    "gcc-version": {
+      "command": [
+        "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+        "--version"
+      ],
+      "cwd": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "gcc-version.stdout.log",
+      "stderr_log": "gcc-version.stderr.log"
+    }
+  },
+  "build": {
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-File",
+      "D:\\ccl\\tools\\cargo.ps1",
+      "build",
+      "--locked",
+      "--bin",
+      "ccl",
+      "--message-format=json-render-diagnostics",
+      "--manifest-path",
+      "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space\\Cargo.toml"
+    ],
+    "cwd": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space",
+    "exit_code": 0,
+    "timed_out": false,
+    "stdout_log": "cargo-build.stdout.log",
+    "stderr_log": "cargo-build.stderr.log"
+  },
+  "source_after": {
+    "inventory_sha256": "7455825393f337a4dd7df7b09b95bc11c1fb800ee3fc869bbf31a29f6f1cdd48",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "d69d712cf4d26a87da849530ec2e07df54846afcc45e80c813ce91a64c09e669",
+        "compiler/main.rs": "ad26080f12b8ca1f80887425830508803fbdc0c89c695a9a8d3fac729f407ce9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "d8b57384a1c316ec03558dc3b7b55723c0ee64dbf2121def5094937a45c680e1",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "bcd4e7ed70876b881f4c9d2fb925c87b0c92e93c963887ef6394e0cf602e3d26",
+        "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "9c81124ec96e38911662d60248423aa74e84e5d85027d32f3515c3227758cf24",
+      "dirty": true,
+      "status_porcelain_z": " M tools/playground.ps1\u0000 M tools/playground.py\u0000 M 启动CCL.cmd\u0000?? tools/entry_build.py\u0000?? tools/launch_playground.py\u0000"
+    }
+  },
+  "binary": {
+    "cargo_path": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space\\target\\debug\\ccl.exe",
+    "snapshot_path": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_first_incremental_edit_and_pinned_window_version space\\target\\entry-build\\edited\\bin\\ccl.exe",
+    "sha256": "daad661c2a362c050bfdeae32f7799157141afa73bf2ed3f958efd9251bb11ff",
+    "bytes": 5077264,
+    "cargo_fresh": false
+  }
+}

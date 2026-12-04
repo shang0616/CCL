@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic harmless Git configuration, local read only. No credentials or user configuration values logged.",
+  "observations": [
+    {
+      "name": "inherited-native-environment",
+      "exit_code": 128,
+      "stderr": "error: missing config value GIT_CONFIG_VALUE_0\nfatal: unable to parse command-line config\n",
+      "python_mapping_has_empty_value": true
+    },
+    {
+      "name": "explicit-python-environment",
+      "exit_code": 0,
+      "stderr": "",
+      "python_mapping_has_empty_value": true
+    }
+  ],
+  "reproduced": true
+}

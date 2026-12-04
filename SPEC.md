@@ -19,6 +19,7 @@
 - [ADR0006：位置策略汇编/采样方法](docs/adr/0006-span-assembly-sampling-v1.md)只记录实验依据，不改变默认策略或语义；S3已按当前范围收尾，cold未采纳。
 - [ADR0007：已有能力的统一执行入口](docs/adr/0007-unified-execution-entry-v1.md)明确两条执行路径、能力拒绝和错误定位，不改变S0语义。
 - [ADR0007 v2：结果与诊断契约](docs/adr/0007-unified-execution-entry-v2.md)修复S4评审发现的旧高亮/另存为旧结果/编译器宿主故障适配/函数名显示；v1和历史证据保留。
+- [ADR0008：入口构建与产物身份](docs/adr/0008-entry-build-identity-v1.md)明确D11/D12的Cargo增量构建、失败拒绝、来源记录和窗口固定副本；不修改语言语义或D13接受状态。
 
 当前S0支持`.cclng`、文件/项目/CLI选择、类型分流及显式IR输出；历史`.ccl`作为已知兼容类型保留，只有该兼容入口仍无配置默认en。最小清单不是完整包管理，完整D13/编辑器/Unicode项目索引尚未验收。Cargo.toml/Cargo.lock继续属于Rust实现。
 

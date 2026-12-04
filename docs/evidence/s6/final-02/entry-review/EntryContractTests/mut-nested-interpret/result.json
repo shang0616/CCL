@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "payload": {
+    "output": [
+      "12",
+      "20",
+      "3"
+    ],
+    "stats": {
+      "steps": 41,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 24,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0,
+      "resource_events": [
+        "allocate:1:24",
+        "release:1"
+      ]
+    },
+    "fault": null
+  },
+  "diagnostic": null,
+  "mode": "interpret",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn inner(mut data: Array<I64>):\n    set(mut data, 0, 10)\nfn change(mut data: Array<I64>):\n    inner(mut data)\nfn main():\n    var a = [2,4,6]\n    print(sum(a))\n    change(mut a)\n    print(sum(a))\n    print(len(a))\n",
+  "original": null
+}

@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "diagnostic": {
+      "code": "E_COMPILER",
+      "message": "CCL前端没有返回可读结果（退出状态 2）。\nC:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file 'D:\\\\ccl\\\\emit-ir': [Errno 2] No such file or directory",
+      "span": null,
+      "trace": [],
+      "function": null
+    }
+  },
+  "diagnostic": {
+    "code": "E_COMPILER",
+    "message": "CCL前端没有返回可读结果（退出状态 2）。\nC:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file 'D:\\\\ccl\\\\emit-ir': [Errno 2] No such file or directory",
+    "span": null,
+    "trace": [],
+    "function": null
+  },
+  "mode": "native",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1)\n",
+  "original": null
+}

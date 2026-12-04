@@ -1,0 +1,17 @@
+{
+  "command": [
+    "powershell.exe",
+    "-NoProfile",
+    "-File",
+    "D:\\ccl\\tools\\cargo.ps1",
+    "generate-lockfile",
+    "--offline",
+    "--manifest-path",
+    "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_real_compile_failure_never_launches_existing_binary space\\Cargo.toml"
+  ],
+  "cwd": "D:\\ccl\\target\\s6\\development-01\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout_log": "generate-lockfile.stdout.log",
+  "stderr_log": "generate-lockfile.stderr.log"
+}
