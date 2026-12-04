@@ -1,0 +1,13 @@
+fn main():
+    print(sum(1..101))
+    var even = 0
+    for i in 1..101:
+        if i % 2 == 0:
+            even = even + i
+    print(even)
+    print(len(0..0))
+    print(len(3..1))
+    print(sum(-2..3))
+    print(len(9223372036854775807..9223372036854775807))
+    for edge in 9223372036854775806..9223372036854775807:
+        print(edge)

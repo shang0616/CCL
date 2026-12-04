@@ -1,0 +1,12 @@
+fn doubled(data: Array<I64>) -> Array<I64>:
+    var result = 0..len(data)
+    for i in 0..len(data):
+        set(mut result, i, data[i] * 2)
+    return take result
+
+fn main():
+    let data = [1, 2, 3]
+    let result = doubled(data)
+    print(result)
+    print(data)
+    print(sum(data))

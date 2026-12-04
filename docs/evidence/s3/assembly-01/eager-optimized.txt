@@ -1,0 +1,5762 @@
+
+;; Function print_i64 (print_i64, funcdef_no=7026, decl_uid=99728, cgraph_uid=7027, symbol_order=7026) (executed once)
+
+Removing basic block 7
+void print_i64 (struct Context * c, int64_t n)
+{
+  size_t n;
+  char line[32];
+  long long unsigned int _8;
+  long long unsigned int _9;
+  long long unsigned int _10;
+  long long unsigned int _11;
+  const char * _12;
+  char[65536] * _13;
+  void * _14;
+  long long unsigned int _15;
+  long long unsigned int _16;
+  long long unsigned int _17;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  snprintf (&line, 32, "%lld", n_2(D));
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_4(D)
+  # DEBUG line => &line
+  # DEBUG INLINE_ENTRY append_line
+  # DEBUG BEGIN_STMT
+  n_7 = strlen (&line);
+  # DEBUG n => n_7
+  # DEBUG BEGIN_STMT
+  _8 = n_7 + 1;
+  _9 = c_4(D)->output_limit;
+  _10 = c_4(D)->output_len;
+  _11 = _9 - _10;
+  if (_8 > _11)
+    goto <bb 3>; [51.12%]
+  else
+    goto <bb 5>; [48.88%]
+
+  <bb 3> [local count: 548896824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_4(D)
+  # DEBUG code => "E_OUTPUT"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _12 = c_4(D)->fault;
+  if (_12 == 0B)
+    goto <bb 4>; [30.00%]
+  else
+    goto <bb 6>; [70.00%]
+
+  <bb 4> [local count: 164669046]:
+  # DEBUG BEGIN_STMT
+  c_4(D)->fault = "E_OUTPUT";
+  goto <bb 6>; [100.00%]
+
+  <bb 5> [local count: 524845000]:
+  # DEBUG BEGIN_STMT
+  _13 = &c_4(D)->output;
+  _14 = _13 + _10;
+  memcpy (_14, &line, n_7);
+  # DEBUG BEGIN_STMT
+  _15 = c_4(D)->output_len;
+  _16 = n_7 + _15;
+  # DEBUG BEGIN_STMT
+  _17 = _16 + 1;
+  c_4(D)->output_len = _17;
+  c_4(D)->output[_16] = 10;
+
+  <bb 6> [local count: 1073741824]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG line => NULL
+  # DEBUG n => NULL
+  line ={v} {CLOBBER(eos)};
+  return;
+
+}
+
+
+
+;; Function now_ns (now_ns, funcdef_no=7003, decl_uid=99586, cgraph_uid=7004, symbol_order=7003) (executed once)
+
+double now_ns ()
+{
+  union LARGE_INTEGER f;
+  union LARGE_INTEGER n;
+  long long int _1;
+  double _2;
+  double _3;
+  long long int _4;
+  double _5;
+  double _9;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  QueryPerformanceCounter (&n);
+  # DEBUG BEGIN_STMT
+  QueryPerformanceFrequency (&f);
+  # DEBUG BEGIN_STMT
+  _1 = n.QuadPart;
+  _2 = (double) _1;
+  _3 = _2 * 1.0e+9;
+  _4 = f.QuadPart;
+  _5 = (double) _4;
+  _9 = _3 / _5;
+  n ={v} {CLOBBER(eos)};
+  f ={v} {CLOBBER(eos)};
+  return _9;
+
+}
+
+
+
+;; Function allocate_ref (allocate_ref, funcdef_no=7013, decl_uid=99648, cgraph_uid=7014, symbol_order=7013) (executed once)
+
+Removing basic block 24
+Removing basic block 25
+Removing basic block 26
+Removing basic block 27
+Removing basic block 28
+Removing basic block 29
+Removing basic block 30
+Removing basic block 31
+Removing basic block 32
+Removing basic block 33
+Removing basic block 34
+Removing basic block 35
+Removing basic block 36
+struct Ref allocate_ref (struct Context * c, uint64_t n)
+{
+  vector(2) long long unsigned int vect__11.91;
+  vector(2) long long unsigned int vect__10.90;
+  struct Buffer * b;
+  long long unsigned int _1;
+  long long unsigned int _2;
+  long long unsigned int _3;
+  long long unsigned int _4;
+  long long unsigned int _5;
+  long long unsigned int _6;
+  long long unsigned int _7;
+  long long unsigned int _8;
+  long long unsigned int _9;
+  long long unsigned int _14;
+  long long unsigned int _15;
+  int64_t * iftmp.9_25;
+  const char * _40;
+  const char * _41;
+  const char * _42;
+  const char * _43;
+  _Bool _44;
+  struct Buffer * _53;
+  long long unsigned int _62;
+  long long unsigned int _63;
+  unsigned char _69;
+
+  <bb 2> [local count: 1073741822]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG none$buffer => 0B
+  # DEBUG none$8 => 0
+  # DEBUG BEGIN_STMT
+  _1 = c_19(D)->attempts;
+  _2 = _1 + 1;
+  c_19(D)->attempts = _2;
+  # DEBUG BEGIN_STMT
+  if (n_21(D) > 2305843009213693951)
+    goto <bb 4>; [34.00%]
+  else
+    goto <bb 3>; [66.00%]
+
+  <bb 3> [local count: 708669599]:
+  _3 = n_21(D) * 8;
+  _4 = c_19(D)->quota;
+  _5 = c_19(D)->live_bytes;
+  _6 = _4 - _5;
+  if (_3 > _6)
+    goto <bb 4>; [34.00%]
+  else
+    goto <bb 8>; [66.00%]
+
+  <bb 4> [local count: 606019890]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_19(D)
+  # DEBUG code => "E_QUOTA"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _40 = c_19(D)->fault;
+  if (_40 == 0B)
+    goto <bb 6>; [30.00%]
+  else
+    goto <bb 5>; [70.00%]
+
+  <bb 5> [local count: 538951728]:
+  goto <bb 7>; [100.00%]
+
+  <bb 6> [local count: 181805965]:
+  # DEBUG BEGIN_STMT
+  c_19(D)->fault = "E_QUOTA";
+
+  <bb 7> [local count: 769931038]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG BEGIN_STMT
+  goto <bb 23>; [100.00%]
+
+  <bb 8> [local count: 467721933]:
+  # DEBUG BEGIN_STMT
+  _7 = c_19(D)->fail_allocation;
+  if (_2 == _7)
+    goto <bb 9>; [35.01%]
+  else
+    goto <bb 11>; [64.99%]
+
+  <bb 9> [local count: 163749450]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_19(D)
+  # DEBUG code => "E_ALLOC"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _41 = c_19(D)->fault;
+  if (_41 == 0B)
+    goto <bb 10>; [30.00%]
+  else
+    goto <bb 5>; [70.00%]
+
+  <bb 10> [local count: 49173344]:
+  # DEBUG BEGIN_STMT
+  c_19(D)->fault = "E_ALLOC";
+  goto <bb 7>; [100.00%]
+
+  <bb 11> [local count: 303972483]:
+  # DEBUG BEGIN_STMT
+  b_23 = malloc (24);
+  # DEBUG b => b_23
+  # DEBUG BEGIN_STMT
+  if (b_23 == 0B)
+    goto <bb 12>; [0.04%]
+  else
+    goto <bb 13>; [99.96%]
+
+  <bb 12> [local count: 121589]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_19(D)
+  # DEBUG code => "E_ALLOC"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _42 = c_19(D)->fault;
+  if (_42 == 0B)
+    goto <bb 10>; [30.00%]
+  else
+    goto <bb 5>; [70.00%]
+
+  <bb 13> [local count: 303850894]:
+  # DEBUG BEGIN_STMT
+  if (n_21(D) != 0)
+    goto <bb 15>; [33.00%]
+  else
+    goto <bb 14>; [67.00%]
+
+  <bb 14> [local count: 203580099]:
+  b_23->data = 0B;
+  # DEBUG BEGIN_STMT
+  goto <bb 17>; [100.00%]
+
+  <bb 15> [local count: 100270794]:
+  iftmp.9_25 = calloc (n_21(D), 8);
+  b_23->data = iftmp.9_25;
+  # DEBUG BEGIN_STMT
+  if (iftmp.9_25 == 0B)
+    goto <bb 16>; [0.04%]
+  else
+    goto <bb 17>; [99.96%]
+
+  <bb 16> [local count: 40108]:
+  # DEBUG BEGIN_STMT
+  free (b_23);
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_19(D)
+  # DEBUG code => "E_ALLOC"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _43 = c_19(D)->fault;
+  if (_43 == 0B)
+    goto <bb 10>; [30.00%]
+  else
+    goto <bb 5>; [70.00%]
+
+  <bb 17> [local count: 303810786]:
+  # DEBUG BEGIN_STMT
+  b_23->len = n_21(D);
+  # DEBUG BEGIN_STMT
+  _8 = c_19(D)->next_id;
+  _9 = _8 + 1;
+  c_19(D)->next_id = _9;
+  b_23->id = _9;
+  # DEBUG BEGIN_STMT
+  vect__10.90_60 = MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_19(D) + 25704B];
+  vect__11.91_61 = vect__10.90_60 + { 1, 1 };
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_19(D) + 25704B] = vect__11.91_61;
+  # DEBUG BEGIN_STMT
+  _14 = _3 + _5;
+  c_19(D)->live_bytes = _14;
+  # DEBUG BEGIN_STMT
+  _15 = c_19(D)->peak_bytes;
+  if (_14 > _15)
+    goto <bb 18>; [50.00%]
+  else
+    goto <bb 19>; [50.00%]
+
+  <bb 18> [local count: 151905393]:
+  # DEBUG BEGIN_STMT
+  c_19(D)->peak_bytes = _14;
+
+  <bb 19> [local count: 303810786]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_19(D)
+  # DEBUG allocation => 1
+  # DEBUG id => _9
+  # DEBUG bytes => _3
+  # DEBUG INLINE_ENTRY event
+  # DEBUG BEGIN_STMT
+  _44 = c_19(D)->record_events;
+  if (_44 != 0)
+    goto <bb 20>; [50.00%]
+  else
+    goto <bb 22>; [50.00%]
+
+  <bb 20> [local count: 151905393]:
+  # DEBUG c => c_19(D)
+  # DEBUG allocation => 1
+  # DEBUG id => _9
+  # DEBUG bytes => _3
+  # DEBUG INLINE_ENTRY event
+  _62 = c_19(D)->event_len;
+  if (_62 <= 1023)
+    goto <bb 21>; [50.00%]
+  else
+    goto <bb 22>; [50.00%]
+
+  <bb 21> [local count: 75952697]:
+  # DEBUG BEGIN_STMT
+  _63 = _62 + 1;
+  c_19(D)->event_len = _63;
+  c_19(D)->events[_62].allocation = 1;
+  c_19(D)->events[_62].id = _9;
+  c_19(D)->events[_62].bytes = _3;
+
+  <bb 22> [local count: 303810786]:
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG r$buffer => b_23
+  # DEBUG r$8 => 1
+  # DEBUG BEGIN_STMT
+
+  <bb 23> [local count: 1073741824]:
+  # _69 = PHI <0(7), 1(22)>
+  # _53 = PHI <0B(7), b_23(22)>
+  <retval>.buffer = _53;
+  MEM <unsigned char> [(struct  *)&<retval> + 8B] = _69;
+  # DEBUG none$buffer => NULL
+  # DEBUG none$8 => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG r$8 => NULL
+  return <retval>;
+
+}
+
+
+
+;; Function tick (tick, funcdef_no=7007, decl_uid=99608, cgraph_uid=7008, symbol_order=7007)
+
+Removing basic block 8
+_Bool tick (struct Context * c)
+{
+  long long unsigned int _1;
+  long long unsigned int _2;
+  long long unsigned int _4;
+  _Bool _5;
+  const char * _11;
+
+  <bb 2> [local count: 1073741822]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _1 = c_7(D)->steps;
+  _2 = c_7(D)->step_limit;
+  if (_1 >= _2)
+    goto <bb 3>; [34.00%]
+  else
+    goto <bb 6>; [66.00%]
+
+  <bb 3> [local count: 365072225]:
+  # DEBUG c => c_7(D)
+  # DEBUG INLINE_ENTRY tick
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_7(D)
+  # DEBUG code => "E_STEPS"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _11 = c_7(D)->fault;
+  if (_11 == 0B)
+    goto <bb 4>; [30.00%]
+  else
+    goto <bb 5>; [70.00%]
+
+  <bb 4> [local count: 109521666]:
+  # DEBUG BEGIN_STMT
+  c_7(D)->fault = "E_STEPS";
+
+  <bb 5> [local count: 255550559]:
+  goto <bb 7>; [100.00%]
+
+  <bb 6> [local count: 708669599]:
+  # DEBUG BEGIN_STMT
+  _4 = _1 + 1;
+  c_7(D)->steps = _4;
+  # DEBUG BEGIN_STMT
+
+  <bb 7> [local count: 1073741824]:
+  # _5 = PHI <0(5), 1(6)>
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  return _5;
+
+}
+
+
+
+;; Function get_i64.isra (get_i64.isra.0, funcdef_no=7038, decl_uid=100998, cgraph_uid=7106, symbol_order=7105)
+
+Removing basic block 9
+Removing basic block 10
+Removing basic block 11
+int64_t get_i64.isra (struct Context * c, struct Buffer * ISRA.98, int64_t index)
+{
+  long long unsigned int _3;
+  long long unsigned int index.12_4;
+  int64_t * _7;
+  long long unsigned int _9;
+  int64_t * _10;
+  long long int iftmp.13_11;
+  long long int iftmp.13_12;
+  const char * _18;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG r$buffer => ISRA.98_15(D)
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_5(D)
+  # DEBUG r$buffer => ISRA.98_15(D)
+  # DEBUG index => index_2(D)
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG BEGIN_STMT
+  if (index_2(D) < 0)
+    goto <bb 4>; [26.36%]
+  else
+    goto <bb 3>; [73.64%]
+
+  <bb 3> [local count: 790703480]:
+  _3 = ISRA.98_15(D)->len;
+  index.12_4 = (long long unsigned int) index_2(D);
+  if (_3 <= index.12_4)
+    goto <bb 4>; [34.00%]
+  else
+    goto <bb 7>; [66.00%]
+
+  <bb 4> [local count: 551877530]:
+  # DEBUG D#6 => index_2(D)
+  # DEBUG c => c_5(D)
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG D#5 => D#6
+  # DEBUG index => D#5
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_5(D)
+  # DEBUG code => "E_BOUNDS"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _18 = c_5(D)->fault;
+  if (_18 == 0B)
+    goto <bb 5>; [30.00%]
+  else
+    goto <bb 6>; [70.00%]
+
+  <bb 5> [local count: 165563257]:
+  # DEBUG BEGIN_STMT
+  c_5(D)->fault = "E_BOUNDS";
+
+  <bb 6> [local count: 386314273]:
+  goto <bb 8>; [100.00%]
+
+  <bb 7> [local count: 521864294]:
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  _7 = ISRA.98_15(D)->data;
+  _9 = index.12_4 * 8;
+  _10 = _7 + _9;
+  iftmp.13_11 = *_10;
+
+  <bb 8> [local count: 1073741824]:
+  # iftmp.13_12 = PHI <0(6), iftmp.13_11(7)>
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  return iftmp.13_12;
+
+}
+
+
+
+;; Function drop_ref (drop_ref, funcdef_no=7008, decl_uid=99612, cgraph_uid=7009, symbol_order=7008)
+
+Removing basic block 9
+Removing basic block 10
+Removing basic block 11
+Removing basic block 12
+void drop_ref (struct Context * c, struct Ref * r)
+{
+  vector(2) long long unsigned int vect__8.108;
+  vector(2) long long unsigned int vect__10.107;
+  vector(2) long long unsigned int vect__9.106;
+  _Bool _1;
+  struct Buffer * _2;
+  long long unsigned int _3;
+  vector(2) long long unsigned int _5;
+  long long unsigned int _6;
+  long long unsigned int _7;
+  long long unsigned int _11;
+  long long unsigned int _12;
+  int64_t * _13;
+  struct Buffer * _14;
+  _Bool _26;
+  long long unsigned int _29;
+  long long unsigned int _30;
+  vector(2) long long unsigned int _40;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _1 = r_17(D)->owns;
+  if (_1 != 0)
+    goto <bb 3>; [50.00%]
+  else
+    goto <bb 8>; [50.00%]
+
+  <bb 3> [local count: 536870912]:
+  _2 = r_17(D)->buffer;
+  if (_2 != 0B)
+    goto <bb 4>; [70.00%]
+  else
+    goto <bb 8>; [30.00%]
+
+  <bb 4> [local count: 375809640]:
+  # DEBUG BEGIN_STMT
+  # DEBUG D#8 => _2->id
+  # DEBUG c => c_18(D)
+  # DEBUG allocation => 0
+  # DEBUG id => D#8
+  # DEBUG bytes => 0
+  # DEBUG INLINE_ENTRY event
+  # DEBUG BEGIN_STMT
+  _26 = c_18(D)->record_events;
+  if (_26 != 0)
+    goto <bb 5>; [50.00%]
+  else
+    goto <bb 7>; [50.00%]
+
+  <bb 5> [local count: 187904820]:
+  # DEBUG c => c_18(D)
+  # DEBUG allocation => 0
+  # DEBUG id => D#8
+  # DEBUG bytes => 0
+  # DEBUG INLINE_ENTRY event
+  _29 = c_18(D)->event_len;
+  if (_29 <= 1023)
+    goto <bb 6>; [50.00%]
+  else
+    goto <bb 7>; [50.00%]
+
+  <bb 6> [local count: 93952410]:
+  _3 = _2->id;
+  # DEBUG BEGIN_STMT
+  _30 = _29 + 1;
+  c_18(D)->event_len = _30;
+  c_18(D)->events[_29].allocation = 0;
+  c_18(D)->events[_29].id = _3;
+  c_18(D)->events[_29].bytes = 0;
+
+  <bb 7> [local count: 375809640]:
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG BEGIN_STMT
+  vect__9.106_31 = MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_18(D) + 25712B];
+  _6 = _2->len;
+  _7 = _6 * 8;
+  _5 = {18446744073709551615, _7};
+  vect__8.108_39 = vect__9.106_31 - _5;
+  vect__10.107_38 = _5 + vect__9.106_31;
+  _40 = VEC_PERM_EXPR <vect__10.107_38, vect__8.108_39, { 0, 3 }>;
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_18(D) + 25712B] = _40;
+  # DEBUG BEGIN_STMT
+  _11 = c_18(D)->freed;
+  _12 = _11 + 1;
+  c_18(D)->freed = _12;
+  # DEBUG BEGIN_STMT
+  _13 = _2->data;
+  free (_13);
+  # DEBUG BEGIN_STMT
+  _14 = r_17(D)->buffer;
+  free (_14);
+
+  <bb 8> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  r_17(D)->buffer = 0B;
+  # DEBUG BEGIN_STMT
+  r_17(D)->owns = 0;
+  return;
+
+}
+
+
+
+;; Function clear_refs (clear_refs, funcdef_no=7009, decl_uid=99617, cgraph_uid=7010, symbol_order=7009) (executed once)
+
+Removing basic block 6
+Removing basic block 14
+Removing basic block 15
+Removing basic block 16
+Removing basic block 18
+Removing basic block 19
+void clear_refs (struct Context * c, struct Ref * * refs, size_t n)
+{
+  unsigned long long ivtmp.119;
+  size_t i;
+  uint64_t id;
+  size_t best;
+  struct Ref * _3;
+  _Bool _4;
+  struct Buffer * _5;
+  long long unsigned int _6;
+  long long unsigned int _7;
+  struct Ref * * _8;
+  struct Ref * _9;
+  struct Ref * _12;
+  unsigned long long _31;
+  unsigned long long _43;
+  void * _44;
+
+  <bb 2> [local count: 12992274]:
+
+  <bb 3> [local count: 118111598]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG best => n_22(D)
+  # DEBUG BEGIN_STMT
+  # DEBUG id => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG i => 0
+  # DEBUG id => 0
+  # DEBUG best => n_22(D)
+  # DEBUG BEGIN_STMT
+
+  <bb 4> [local count: 955630223]:
+  # best_35 = PHI <best_13(8), n_22(D)(3)>
+  # id_37 = PHI <id_15(8), 0(3)>
+  # i_38 = PHI <i_29(8), 0(3)>
+  # DEBUG i => i_38
+  # DEBUG id => id_37
+  # DEBUG best => best_35
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _3 = MEM[(struct Ref * *)refs_23(D) + i_38 * 8];
+  _4 = _3->owns;
+  if (_4 != 0)
+    goto <bb 5>; [50.00%]
+  else
+    goto <bb 8>; [50.00%]
+
+  <bb 5> [local count: 477815112]:
+  _5 = _3->buffer;
+  if (_5 != 0B)
+    goto <bb 6>; [70.00%]
+  else
+    goto <bb 8>; [30.00%]
+
+  <bb 6> [local count: 334470580]:
+  _6 = _5->id;
+  if (_6 > id_37)
+    goto <bb 8>; [50.00%]
+  else
+    goto <bb 7>; [50.00%]
+
+  <bb 7> [local count: 167235290]:
+
+  <bb 8> [local count: 955630226]:
+  # best_13 = PHI <best_35(4), i_38(6), best_35(5), best_35(7)>
+  # id_15 = PHI <id_37(4), _6(6), id_37(5), id_37(7)>
+  # DEBUG id => id_15
+  # DEBUG best => best_13
+  # DEBUG BEGIN_STMT
+  i_29 = i_38 + 1;
+  # DEBUG i => i_29
+  # DEBUG id => id_15
+  # DEBUG best => best_13
+  # DEBUG BEGIN_STMT
+  if (n_22(D) != i_29)
+    goto <bb 4>; [87.64%]
+  else
+    goto <bb 9>; [12.36%]
+
+  <bb 9> [local count: 118111600]:
+  # DEBUG BEGIN_STMT
+  if (best_13 == i_29)
+    goto <bb 11>; [11.00%]
+  else
+    goto <bb 10>; [89.00%]
+
+  <bb 10> [local count: 105119324]:
+  # DEBUG BEGIN_STMT
+  _7 = best_13 * 8;
+  _8 = refs_23(D) + _7;
+  _9 = *_8;
+  drop_ref (c_24(D), _9);
+  # DEBUG BEGIN_STMT
+  goto <bb 3>; [100.00%]
+
+  <bb 11> [local count: 12992276]:
+  ivtmp.119_45 = (unsigned long long) refs_23(D);
+  _43 = i_29 * 8;
+  _31 = _43 + ivtmp.119_45;
+
+  <bb 12> [local count: 105119324]:
+  # ivtmp.119_47 = PHI <ivtmp.119_46(12), ivtmp.119_45(11)>
+  # DEBUG BEGIN_STMT
+  _44 = (void *) ivtmp.119_47;
+  _12 = MEM[(struct Ref * *)_44];
+  _12->buffer = 0B;
+  # DEBUG BEGIN_STMT
+  _12->owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  ivtmp.119_46 = ivtmp.119_47 + 8;
+  if (_31 != ivtmp.119_46)
+    goto <bb 12>; [87.64%]
+  else
+    goto <bb 13>; [12.36%]
+
+  <bb 13> [local count: 12992276]:
+  return;
+
+}
+
+
+
+;; Function put_ref (put_ref, funcdef_no=7010, decl_uid=99637, cgraph_uid=7011, symbol_order=7010)
+
+Removing basic block 11
+Removing basic block 12
+Removing basic block 13
+Removing basic block 14
+void put_ref (struct Context * c, struct Ref * to, struct Ref value)
+{
+  vector(2) long long unsigned int vect__17.132;
+  vector(2) long long unsigned int vect__19.131;
+  vector(2) long long unsigned int vect__18.130;
+  const char * _1;
+  _Bool _9;
+  struct Buffer * _10;
+  long long unsigned int _11;
+  _Bool _12;
+  vector(2) long long unsigned int _14;
+  long long unsigned int _15;
+  long long unsigned int _16;
+  long long unsigned int _20;
+  long long unsigned int _21;
+  int64_t * _22;
+  long long unsigned int _24;
+  long long unsigned int _25;
+  vector(2) long long unsigned int _40;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _1 = c_4(D)->fault;
+  if (_1 != 0B)
+    goto <bb 3>; [54.59%]
+  else
+    goto <bb 9>; [45.41%]
+
+  <bb 3> [local count: 586155664]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => c_4(D)
+  # DEBUG r => &value
+  # DEBUG INLINE_ENTRY drop_ref
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _9 = value.owns;
+  if (_9 != 0)
+    goto <bb 4>; [50.00%]
+  else
+    goto <bb 10>; [50.00%]
+
+  <bb 4> [local count: 293077832]:
+  _10 = value.buffer;
+  if (_10 != 0B)
+    goto <bb 5>; [70.00%]
+  else
+    goto <bb 10>; [30.00%]
+
+  <bb 5> [local count: 205154483]:
+  # DEBUG BEGIN_STMT
+  # DEBUG D#9 => _10->id
+  # DEBUG c => c_4(D)
+  # DEBUG allocation => 0
+  # DEBUG id => D#9
+  # DEBUG bytes => 0
+  # DEBUG INLINE_ENTRY event
+  # DEBUG BEGIN_STMT
+  _12 = c_4(D)->record_events;
+  if (_12 != 0)
+    goto <bb 6>; [50.00%]
+  else
+    goto <bb 8>; [50.00%]
+
+  <bb 6> [local count: 102577242]:
+  # DEBUG c => c_4(D)
+  # DEBUG allocation => 0
+  # DEBUG id => D#9
+  # DEBUG bytes => 0
+  # DEBUG INLINE_ENTRY event
+  _24 = c_4(D)->event_len;
+  if (_24 <= 1023)
+    goto <bb 7>; [50.00%]
+  else
+    goto <bb 8>; [50.00%]
+
+  <bb 7> [local count: 51288621]:
+  _11 = _10->id;
+  # DEBUG BEGIN_STMT
+  _25 = _24 + 1;
+  c_4(D)->event_len = _25;
+  c_4(D)->events[_24].allocation = 0;
+  c_4(D)->events[_24].id = _11;
+  c_4(D)->events[_24].bytes = 0;
+
+  <bb 8> [local count: 205154483]:
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG c => NULL
+  # DEBUG allocation => NULL
+  # DEBUG id => NULL
+  # DEBUG bytes => NULL
+  # DEBUG BEGIN_STMT
+  vect__18.130_28 = MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_4(D) + 25712B];
+  _15 = _10->len;
+  _16 = _15 * 8;
+  _14 = {18446744073709551615, _16};
+  vect__17.132_8 = vect__18.130_28 - _14;
+  vect__19.131_23 = _14 + vect__18.130_28;
+  _40 = VEC_PERM_EXPR <vect__19.131_23, vect__17.132_8, { 0, 3 }>;
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)c_4(D) + 25712B] = _40;
+  # DEBUG BEGIN_STMT
+  _20 = c_4(D)->freed;
+  _21 = _20 + 1;
+  c_4(D)->freed = _21;
+  # DEBUG BEGIN_STMT
+  _22 = _10->data;
+  free (_22);
+  # DEBUG BEGIN_STMT
+  free (_10); [tail call]
+  goto <bb 10>; [100.00%]
+
+  <bb 9> [local count: 487586160]:
+  # DEBUG BEGIN_STMT
+  drop_ref (c_4(D), to_5(D));
+  # DEBUG BEGIN_STMT
+  *to_5(D) = value;
+
+  <bb 10> [local count: 1073741824]:
+  # DEBUG c => NULL
+  # DEBUG r => NULL
+  return;
+
+}
+
+
+
+;; Function main (main, funcdef_no=7032, decl_uid=100104, cgraph_uid=7033, symbol_order=7032) (executed once)
+
+Removing basic block 280
+Removing basic block 295
+Removing basic block 296
+Removing basic block 297
+Removing basic block 298
+Removing basic block 299
+Removing basic block 300
+Removing basic block 301
+Removing basic block 302
+Removing basic block 303
+Removing basic block 304
+Removing basic block 305
+Removing basic block 306
+Removing basic block 307
+Removing basic block 308
+Removing basic block 309
+Removing basic block 310
+Removing basic block 311
+Removing basic block 312
+Removing basic block 313
+Removing basic block 314
+Removing basic block 315
+Removing basic block 316
+Removing basic block 317
+Removing basic block 318
+Removing basic block 319
+Removing basic block 320
+Removing basic block 321
+Removing basic block 322
+Removing basic block 323
+Removing basic block 324
+Removing basic block 325
+Removing basic block 326
+Removing basic block 327
+Removing basic block 328
+Removing basic block 329
+Removing basic block 330
+Removing basic block 331
+Removing basic block 332
+Removing basic block 333
+Removing basic block 334
+Removing basic block 335
+Removing basic block 336
+Removing basic block 337
+Removing basic block 338
+Removing basic block 339
+Removing basic block 340
+Removing basic block 341
+Removing basic block 342
+Removing basic block 343
+Removing basic block 344
+Removing basic block 345
+Removing basic block 346
+Removing basic block 347
+Removing basic block 348
+Removing basic block 349
+Removing basic block 350
+Removing basic block 351
+Removing basic block 352
+Removing basic block 353
+Removing basic block 354
+Removing basic block 355
+Removing basic block 356
+Removing basic block 357
+Removing basic block 358
+Removing basic block 359
+Removing basic block 360
+Removing basic block 361
+Removing basic block 362
+Removing basic block 363
+Removing basic block 364
+Removing basic block 365
+Removing basic block 366
+Removing basic block 367
+Removing basic block 368
+Removing basic block 369
+Removing basic block 370
+Removing basic block 371
+Removing basic block 372
+Removing basic block 373
+Removing basic block 374
+Removing basic block 375
+Removing basic block 376
+Removing basic block 377
+Removing basic block 378
+Removing basic block 379
+Removing basic block 380
+Removing basic block 381
+Removing basic block 382
+Removing basic block 383
+Removing basic block 384
+Removing basic block 385
+Removing basic block 386
+Removing basic block 387
+Removing basic block 388
+Removing basic block 389
+Removing basic block 390
+Removing basic block 391
+Removing basic block 392
+Removing basic block 393
+Removing basic block 394
+Removing basic block 395
+Removing basic block 396
+Removing basic block 397
+Removing basic block 398
+Removing basic block 399
+Removing basic block 400
+Removing basic block 401
+Removing basic block 402
+Removing basic block 403
+Removing basic block 404
+Removing basic block 405
+Removing basic block 406
+Removing basic block 407
+Removing basic block 408
+Removing basic block 409
+Removing basic block 410
+Removing basic block 411
+Removing basic block 412
+Removing basic block 413
+Removing basic block 414
+Removing basic block 415
+Removing basic block 416
+Removing basic block 417
+Removing basic block 418
+Removing basic block 419
+Removing basic block 420
+Removing basic block 421
+Removing basic block 422
+Removing basic block 423
+Removing basic block 424
+Removing basic block 425
+Removing basic block 426
+Removing basic block 427
+Removing basic block 428
+Removing basic block 429
+Removing basic block 430
+Removing basic block 431
+Removing basic block 432
+Removing basic block 433
+Removing basic block 434
+Removing basic block 435
+Removing basic block 436
+Removing basic block 437
+Removing basic block 438
+Removing basic block 439
+Removing basic block 440
+Removing basic block 441
+Removing basic block 442
+Removing basic block 443
+Removing basic block 444
+Removing basic block 445
+Removing basic block 446
+Removing basic block 447
+Removing basic block 448
+Removing basic block 449
+Removing basic block 450
+Removing basic block 451
+Removing basic block 452
+Removing basic block 453
+Removing basic block 454
+Removing basic block 455
+Removing basic block 456
+Removing basic block 457
+Removing basic block 458
+Removing basic block 459
+Removing basic block 460
+Removing basic block 461
+Removing basic block 462
+Removing basic block 463
+Removing basic block 464
+Removing basic block 465
+Removing basic block 466
+Removing basic block 467
+Removing basic block 468
+Removing basic block 469
+Removing basic block 470
+Removing basic block 471
+Removing basic block 472
+Removing basic block 473
+Removing basic block 474
+Removing basic block 475
+Removing basic block 476
+Removing basic block 477
+Removing basic block 478
+Removing basic block 479
+Removing basic block 480
+Removing basic block 481
+Removing basic block 482
+Removing basic block 483
+Removing basic block 484
+Removing basic block 485
+Removing basic block 486
+Removing basic block 487
+Removing basic block 488
+Removing basic block 489
+Removing basic block 490
+Removing basic block 491
+Removing basic block 492
+Removing basic block 493
+Removing basic block 494
+Removing basic block 495
+Removing basic block 496
+Removing basic block 497
+Removing basic block 498
+Removing basic block 499
+Removing basic block 500
+Removing basic block 501
+Removing basic block 502
+Removing basic block 503
+Removing basic block 504
+Removing basic block 505
+Removing basic block 506
+Removing basic block 507
+Removing basic block 508
+Removing basic block 509
+Removing basic block 510
+Removing basic block 511
+Removing basic block 512
+Removing basic block 513
+Removing basic block 514
+Removing basic block 515
+Removing basic block 516
+Removing basic block 517
+Removing basic block 518
+Removing basic block 519
+Removing basic block 520
+Removing basic block 521
+Removing basic block 522
+Removing basic block 523
+Removing basic block 524
+Removing basic block 525
+Removing basic block 526
+Removing basic block 527
+Removing basic block 528
+Removing basic block 529
+Removing basic block 530
+Removing basic block 531
+Removing basic block 532
+Removing basic block 533
+Removing basic block 534
+Removing basic block 535
+Removing basic block 536
+Removing basic block 537
+Removing basic block 538
+Removing basic block 539
+Removing basic block 540
+Removing basic block 541
+Removing basic block 542
+Removing basic block 543
+Removing basic block 545
+Removing basic block 546
+int main (int argc, char * * argv)
+{
+  unsigned long long ivtmp.399;
+  unsigned int ivtmp.395;
+  unsigned long long ivtmp.347;
+  unsigned long long ivtmp.341;
+  struct Buffer * r$buffer;
+  _Bool comma;
+  size_t start;
+  size_t i;
+  size_t i;
+  size_t i;
+  unsigned char e;
+  long long unsigned int e$id;
+  long long unsigned int e$bytes;
+  size_t i;
+  struct Ref r;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101696;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101695;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101694;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101693;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101692;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101691;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101690;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101689;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101688;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101687;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101686;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101685;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101684;
+  struct 
+  {
+    struct Buffer * buffer;
+    _Bool owns;
+  } D.101683;
+  struct Ref r2;
+  struct Ref r3;
+  struct Ref r4;
+  struct Ref r6;
+  int64_t r7;
+  struct Ref r10;
+  int64_t r12;
+  struct Ref r17;
+  struct Ref r26;
+  struct Ref r29;
+  int64_t r30;
+  struct Ref r33;
+  int64_t r35;
+  struct Ref r41;
+  struct Ref r57;
+  int64_t r59;
+  struct Ref s0;
+  struct Ref s1;
+  int64_t s2;
+  struct Ref s4;
+  int64_t s5;
+  int64_t s6;
+  int64_t s8;
+  int64_t s9;
+  struct Ref * D.101682[3];
+  struct Ref * D.101681[14];
+  size_t i;
+  size_t i;
+  int64_t n;
+  unsigned char r$8;
+  unsigned char r$8;
+  struct Buffer * r$buffer;
+  int64_t n;
+  unsigned char r$8;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Buffer * from$buffer;
+  struct Context c;
+  char * end;
+  long long unsigned int n;
+  double elapsed;
+  double start;
+  struct Context c;
+  long long unsigned int _2;
+  double _3;
+  const char * _4;
+  _Bool _5;
+  int _6;
+  int _21;
+  const char * _24;
+  char * _32;
+  char * _34;
+  char _35;
+  char * end.0_36;
+  char _37;
+  char * _40;
+  int _41;
+  int _42;
+  int _43;
+  int _44;
+  int _45;
+  _Bool _46;
+  int _47;
+  const char * _51;
+  _Bool _52;
+  const char * _53;
+  _Bool _54;
+  const char * _55;
+  _Bool _56;
+  const char * _57;
+  _Bool _58;
+  struct Buffer * _59;
+  int64_t * _60;
+  int64_t * _63;
+  long long unsigned int _66;
+  const char * _67;
+  _Bool _68;
+  const char * _70;
+  _Bool _71;
+  const char * _73;
+  _Bool _74;
+  const char * _75;
+  _Bool _76;
+  const char * _79;
+  _Bool _80;
+  const char * _81;
+  _Bool _82;
+  const char * _84;
+  _Bool _85;
+  struct Buffer * _86;
+  long long unsigned int _87;
+  const char * _89;
+  _Bool _90;
+  const char * _91;
+  _Bool _92;
+  _Bool _93;
+  const char * _94;
+  _Bool _95;
+  const char * _96;
+  _Bool _97;
+  _Bool _99;
+  _Bool _100;
+  const char * _102;
+  _Bool _103;
+  const char * _104;
+  _Bool _105;
+  const char * _107;
+  _Bool _108;
+  const char * _109;
+  _Bool _110;
+  __complex__ long long int _111;
+  long long int _112;
+  long long int _113;
+  _Bool _116;
+  const char * _117;
+  _Bool _118;
+  __complex__ long long int _119;
+  long long int _120;
+  long long int _121;
+  _Bool _123;
+  const char * _124;
+  _Bool _125;
+  const char * _127;
+  _Bool _128;
+  const char * _129;
+  _Bool _130;
+  const char * _131;
+  _Bool _132;
+  const char * _133;
+  _Bool _134;
+  const char * _135;
+  _Bool _136;
+  const char * _137;
+  _Bool _138;
+  const char * _139;
+  _Bool _140;
+  const char * _141;
+  _Bool _142;
+  long long int _143;
+  const char * _147;
+  _Bool _148;
+  const char * _149;
+  _Bool _150;
+  const char * _151;
+  _Bool _152;
+  const char * _153;
+  _Bool _154;
+  const char * _155;
+  _Bool _156;
+  const char * _157;
+  _Bool _158;
+  struct Buffer * _159;
+  int64_t * _160;
+  char _162;
+  int64_t * _163;
+  long long unsigned int _166;
+  const char * _167;
+  _Bool _168;
+  const char * _170;
+  _Bool _171;
+  const char * _172;
+  _Bool _173;
+  const char * _174;
+  _Bool _175;
+  const char * _176;
+  _Bool _177;
+  const char * _179;
+  _Bool _180;
+  struct Buffer * _181;
+  long long unsigned int _182;
+  const char * _184;
+  _Bool _185;
+  const char * _186;
+  _Bool _187;
+  _Bool _188;
+  const char * _189;
+  _Bool _190;
+  const char * _191;
+  _Bool _192;
+  _Bool _194;
+  _Bool _195;
+  const char * _197;
+  _Bool _198;
+  const char * _199;
+  _Bool _200;
+  const char * _202;
+  _Bool _203;
+  const char * _204;
+  _Bool _205;
+  const char * _206;
+  _Bool _207;
+  const char * _208;
+  _Bool _209;
+  const char * _211;
+  _Bool _212;
+  const char * _213;
+  _Bool _214;
+  const char * _215;
+  _Bool _216;
+  _Bool _217;
+  _Bool _218;
+  const char * _219;
+  _Bool _220;
+  const char * _221;
+  _Bool _222;
+  const char * _223;
+  _Bool _224;
+  const char * _225;
+  _Bool _226;
+  const char * _227;
+  _Bool _228;
+  const char * _229;
+  _Bool _230;
+  const char * _232;
+  _Bool _233;
+  const char * _234;
+  _Bool _235;
+  const char * _236;
+  _Bool _237;
+  const char * _239;
+  _Bool _240;
+  const char * _241;
+  _Bool _242;
+  const char * _243;
+  _Bool _244;
+  const char * _245;
+  _Bool _246;
+  __complex__ long long int _247;
+  long long int _248;
+  long long int _249;
+  _Bool _251;
+  const char * _252;
+  _Bool _253;
+  _Bool _254;
+  const char * _255;
+  _Bool _256;
+  const char * _257;
+  _Bool _258;
+  const char * _259;
+  _Bool _260;
+  long long int _261;
+  _Bool _262;
+  _Bool _263;
+  const char * _265;
+  _Bool _266;
+  const char * _267;
+  _Bool _268;
+  _Bool _269;
+  const char * _270;
+  _Bool _271;
+  const char * _272;
+  _Bool _273;
+  _Bool _275;
+  _Bool _276;
+  const char * _277;
+  _Bool _278;
+  const char * _280;
+  _Bool _281;
+  const char * _282;
+  _Bool _283;
+  const char * _285;
+  _Bool _286;
+  __complex__ long long int _288;
+  long long int _289;
+  long long int _290;
+  _Bool _292;
+  const char * _293;
+  _Bool _294;
+  const char * _295;
+  _Bool _296;
+  const char * _297;
+  _Bool _298;
+  long long int _299;
+  _Bool _301;
+  const char * _303;
+  _Bool _304;
+  const char * _305;
+  _Bool _306;
+  const char * _307;
+  _Bool _308;
+  const char * _309;
+  _Bool _310;
+  const char * _311;
+  _Bool _312;
+  const char * _313;
+  _Bool _314;
+  const char * _315;
+  _Bool _316;
+  const char * _317;
+  _Bool _318;
+  const char * _319;
+  _Bool _320;
+  const char * _321;
+  long long unsigned int _323;
+  struct Buffer * _326;
+  struct Buffer * _327;
+  struct Buffer * _328;
+  struct Buffer * _329;
+  struct Buffer * _330;
+  struct Buffer * _331;
+  long long unsigned int _333;
+  const char * _334;
+  int64_t * _336;
+  int64_t * _339;
+  int64_t * _341;
+  int64_t * _342;
+  long long int _343;
+  long long unsigned int _344;
+  long long unsigned int _345;
+  long long unsigned int _347;
+  long long unsigned int _348;
+  long long unsigned int _349;
+  long long unsigned int _351;
+  _Bool _352;
+  long long unsigned int _357;
+  int64_t * _360;
+  long long unsigned int _361;
+  long long unsigned int _362;
+  int64_t * _363;
+  const char * _364;
+  long long int iftmp.10_372;
+  long long unsigned int _376;
+  long long unsigned int index.12_377;
+  int64_t * _379;
+  char _380;
+  long long unsigned int _381;
+  int64_t * _382;
+  const char * _383;
+  char _390;
+  struct FILE * _392;
+  long long unsigned int _394;
+  const void * _396;
+  long long unsigned int _399;
+  long long unsigned int _400;
+  long long unsigned int _401;
+  long long unsigned int _402;
+  long long unsigned int _403;
+  long long unsigned int _404;
+  long long unsigned int _405;
+  long long unsigned int _406;
+  long long unsigned int _407;
+  const char * _408;
+  long long unsigned int _409;
+  long long unsigned int _410;
+  const char * pretmp_411;
+  long long unsigned int _412;
+  long long unsigned int _413;
+  char * iftmp.15_414;
+  long long unsigned int _416;
+  _Bool _417;
+  char * iftmp.16_418;
+  const char * pretmp_419;
+  _Bool _424;
+  const char * pretmp_425;
+  long long unsigned int _428;
+  _Bool _432;
+  _Bool _434;
+  const char * pretmp_435;
+  _Bool _453;
+  _Bool _454;
+  long long unsigned int _456;
+  long long unsigned int _471;
+  long long unsigned int _524;
+  _Bool _663;
+  void * _889;
+  long long unsigned int _890;
+  unsigned int _892;
+  unsigned int _893;
+  unsigned int _895;
+  unsigned int _896;
+  int _899;
+  char * * _900;
+  long long unsigned int _911;
+  long long unsigned int _912;
+  long long unsigned int _913;
+  long long unsigned int _915;
+  long long unsigned int _918;
+  long long unsigned int _921;
+  void * _922;
+  _Bool _959;
+  long long unsigned int _995;
+  long long unsigned int _998;
+  long long unsigned int _1012;
+  long long unsigned int _1013;
+  long long unsigned int _1014;
+  void * _1036;
+  long long unsigned int _1039;
+  long long unsigned int _1040;
+  vector(2) long long unsigned int _1140;
+  long long unsigned int _1144;
+  long long unsigned int _1145;
+  vector(2) long long unsigned int _1146;
+  long long unsigned int _1147;
+  long long unsigned int _1148;
+  vector(2) long long unsigned int _1149;
+  long long unsigned int _1150;
+  long long unsigned int _1151;
+  vector(2) long long unsigned int _1152;
+  long long unsigned int _1153;
+  long long unsigned int _1154;
+  vector(2) long long unsigned int _1155;
+  long long unsigned int _1156;
+  long long unsigned int _1157;
+  vector(2) long long unsigned int _1158;
+  long long unsigned int _1159;
+  long long unsigned int _1160;
+  vector(2) long long unsigned int _1161;
+  long long unsigned int _1162;
+  long long unsigned int _1163;
+  vector(2) long long unsigned int _1164;
+
+  <bb 2> [local count: 1073741824]:
+  # DEBUG BEGIN_STMT
+  # DEBUG INLINE_ENTRY new_context
+  # DEBUG BEGIN_STMT
+  c = {};
+  # DEBUG c$depth_limit => 0
+  # DEBUG c$48 => 0
+  # DEBUG c$step_limit => 0
+  # DEBUG c$quota => 0
+  # DEBUG c$output_limit => 0
+  # DEBUG c$depth_limit => 0
+  # DEBUG c$48 => 0
+  # DEBUG c$step_limit => 0
+  # DEBUG c$quota => 0
+  # DEBUG c$output_limit => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG c$step_limit => 1000000
+  # DEBUG BEGIN_STMT
+  # DEBUG c$quota => 8000000
+  # DEBUG BEGIN_STMT
+  # DEBUG c$output_limit => 65536
+  # DEBUG BEGIN_STMT
+  # DEBUG c$depth_limit => 64
+  # DEBUG BEGIN_STMT
+  # DEBUG c$48 => 1
+  # DEBUG BEGIN_STMT
+  # DEBUG c$depth_limit => 64
+  # DEBUG c$48 => 1
+  # DEBUG c$step_limit => 1000000
+  # DEBUG c$quota => 8000000
+  # DEBUG c$output_limit => 65536
+  c.depth_limit = 64;
+  MEM <unsigned char> [(struct  *)&c + 48B] = 1;
+  c.step_limit = 1000000;
+  c.quota = 8000000;
+  c.output_limit = 65536;
+  c = c;
+  c ={v} {CLOBBER(eos)};
+  # DEBUG c$depth_limit => NULL
+  # DEBUG c$48 => NULL
+  # DEBUG c$step_limit => NULL
+  # DEBUG c$quota => NULL
+  # DEBUG c$output_limit => NULL
+  # DEBUG c$depth_limit => NULL
+  # DEBUG c$48 => NULL
+  # DEBUG c$step_limit => NULL
+  # DEBUG c$quota => NULL
+  # DEBUG c$output_limit => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG argc => argc_11(D)
+  # DEBUG argv => argv_12(D)
+  # DEBUG INLINE_ENTRY options
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG i => 1
+  # DEBUG BEGIN_STMT
+  if (argc_11(D) > 1)
+    goto <bb 3>; [98.00%]
+  else
+    goto <bb 21>; [2.00%]
+
+  <bb 3> [local count: 1052266984]:
+  _900 = argv_12(D) + 16;
+  ivtmp.399_903 = (unsigned long long) _900;
+  _896 = (unsigned int) argc_11(D);
+  _895 = _896 + 4294967294;
+  _893 = _895 & 4294967294;
+  _892 = _893 + 4;
+
+  <bb 4> [local count: 10753021739]:
+  # ivtmp.395_523 = PHI <ivtmp.395_908(19), 2(3)>
+  # ivtmp.399_907 = PHI <ivtmp.399_904(19), ivtmp.399_903(3)>
+  # DEBUG i => (int) (ivtmp.395_523 + 4294967295)
+  # DEBUG BEGIN_STMT
+  _899 = (int) ivtmp.395_523;
+  if (argc_11(D) == _899)
+    goto <bb 20>; [2.00%]
+  else
+    goto <bb 5>; [98.00%]
+
+  <bb 5> [local count: 10537961281]:
+  # DEBUG BEGIN_STMT
+  end = 0B;
+  # DEBUG BEGIN_STMT
+  _889 = (void *) ivtmp.399_907;
+  _32 = MEM[(char * *)_889];
+  n_33 = strtoull (_32, &end, 10);
+  # DEBUG n => n_33
+  # DEBUG BEGIN_STMT
+  _34 = MEM[(char * *)_889];
+  _35 = *_34;
+  if (_35 == 0)
+    goto <bb 20>; [2.00%]
+  else
+    goto <bb 6>; [98.00%]
+
+  <bb 6> [local count: 10327202013]:
+  end.0_36 = end;
+  _37 = *end.0_36;
+  _663 = _35 == 45;
+  _454 = _37 != 0;
+  _453 = _454 | _663;
+  if (_453 != 0)
+    goto <bb 20>; [3.96%]
+  else
+    goto <bb 7>; [96.04%]
+
+  <bb 7> [local count: 9918244755]:
+  # DEBUG BEGIN_STMT
+  _40 = MEM[(char * *)_889 + -8B];
+  _41 = strcmp (_40, "--steps");
+  if (_41 == 0)
+    goto <bb 8>; [50.00%]
+  else
+    goto <bb 9>; [50.00%]
+
+  <bb 8> [local count: 4959122377]:
+  # DEBUG BEGIN_STMT
+  c.step_limit = n_33;
+  goto <bb 19>; [100.00%]
+
+  <bb 9> [local count: 4959122377]:
+  # DEBUG BEGIN_STMT
+  _42 = strcmp (_40, "--quota-bytes");
+  if (_42 == 0)
+    goto <bb 10>; [50.00%]
+  else
+    goto <bb 11>; [50.00%]
+
+  <bb 10> [local count: 2479561194]:
+  # DEBUG BEGIN_STMT
+  c.quota = n_33;
+  goto <bb 19>; [100.00%]
+
+  <bb 11> [local count: 2479561194]:
+  # DEBUG BEGIN_STMT
+  _43 = strcmp (_40, "--fail-allocation");
+  if (_43 == 0)
+    goto <bb 12>; [50.00%]
+  else
+    goto <bb 13>; [50.00%]
+
+  <bb 12> [local count: 1239780597]:
+  # DEBUG BEGIN_STMT
+  c.fail_allocation = n_33;
+  goto <bb 19>; [100.00%]
+
+  <bb 13> [local count: 1239780597]:
+  # DEBUG BEGIN_STMT
+  _44 = strcmp (_40, "--depth");
+  if (_44 == 0)
+    goto <bb 14>; [50.00%]
+  else
+    goto <bb 15>; [50.00%]
+
+  <bb 14> [local count: 619890298]:
+  # DEBUG BEGIN_STMT
+  c.depth_limit = n_33;
+  goto <bb 19>; [100.00%]
+
+  <bb 15> [local count: 619890298]:
+  # DEBUG BEGIN_STMT
+  _45 = strcmp (_40, "--events");
+  _262 = n_33 <= 1;
+  _959 = _45 == 0;
+  _434 = _262 & _959;
+  if (_434 != 0)
+    goto <bb 16>; [20.50%]
+  else
+    goto <bb 17>; [79.50%]
+
+  <bb 16> [local count: 127077512]:
+  # DEBUG BEGIN_STMT
+  _46 = (_Bool) n_33;
+  c.record_events = _46;
+  goto <bb 19>; [100.00%]
+
+  <bb 17> [local count: 492812786]:
+  # DEBUG BEGIN_STMT
+  _47 = strcmp (_40, "--output-bytes");
+  _263 = n_33 <= 65536;
+  _301 = _47 == 0;
+  _352 = _263 & _301;
+  if (_352 != 0)
+    goto <bb 18>; [96.04%]
+  else
+    goto <bb 20>; [3.96%]
+
+  <bb 18> [local count: 473297396]:
+  # DEBUG BEGIN_STMT
+  c.output_limit = n_33;
+
+  <bb 19> [local count: 9898729375]:
+  end ={v} {CLOBBER(eos)};
+  # DEBUG BEGIN_STMT
+  # DEBUG i => (int) (ivtmp.395_523 + 1)
+  # DEBUG BEGIN_STMT
+  ivtmp.395_908 = ivtmp.395_523 + 2;
+  ivtmp.399_904 = ivtmp.399_907 + 16;
+  if (_892 != ivtmp.395_908)
+    goto <bb 4>; [98.00%]
+  else
+    goto <bb 21>; [2.00%]
+
+  <bb 20> [local count: 854292394]:
+  end ={v} {CLOBBER(eos)};
+  # DEBUG c => NULL
+  # DEBUG argc => NULL
+  # DEBUG argv => NULL
+  # DEBUG n => NULL
+  # DEBUG end => NULL
+  # DEBUG i => NULL
+  goto <bb 292>; [100.00%]
+
+  <bb 21> [local count: 686872648]:
+  # DEBUG c => NULL
+  # DEBUG argc => NULL
+  # DEBUG argv => NULL
+  # DEBUG n => NULL
+  # DEBUG end => NULL
+  # DEBUG i => NULL
+  # DEBUG BEGIN_STMT
+  fesetround (0);
+  # DEBUG BEGIN_STMT
+  start_16 = now_ns ();
+  # DEBUG start => start_16
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _2 = c.depth_limit;
+  if (_2 > 64)
+    goto <bb 22>; [67.00%]
+  else
+    goto <bb 24>; [33.00%]
+
+  <bb 22> [local count: 460204676]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_LIMIT_CONFIG"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _24 = c.fault;
+  if (_24 == 0B)
+    goto <bb 23>; [30.00%]
+  else
+    goto <bb 263>; [70.00%]
+
+  <bb 23> [local count: 138061401]:
+  # DEBUG BEGIN_STMT
+  c.fault = "E_LIMIT_CONFIG";
+  goto <bb 263>; [100.00%]
+
+  <bb 24> [local count: 226667973]:
+  _1144 = (long long unsigned int) &s4;
+  _1145 = (long long unsigned int) &s1;
+  # DEBUG BEGIN_STMT
+  # DEBUG D#10 => 0
+  # DEBUG D#11 => 0
+  # DEBUG D#12 => 0
+  # DEBUG c => &c
+  # DEBUG result => &unit
+  # DEBUG INLINE_ENTRY fn0
+  # DEBUG site_end => 0
+  # DEBUG site_start => 0
+  # DEBUG depth => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r0 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r1 => 0
+  # DEBUG BEGIN_STMT
+  r2.buffer = 0B;
+  r2.owns = 0;
+  # DEBUG BEGIN_STMT
+  r3.buffer = 0B;
+  r3.owns = 0;
+  # DEBUG BEGIN_STMT
+  r4.buffer = 0B;
+  r4.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r5 => 0
+  # DEBUG BEGIN_STMT
+  r6.buffer = 0B;
+  r6.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r7 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r9 => 0
+  # DEBUG BEGIN_STMT
+  r10.buffer = 0B;
+  r10.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r11 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r12 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r13 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r14 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r15 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r16 => 0
+  # DEBUG BEGIN_STMT
+  r17.buffer = 0B;
+  r17.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r18 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r19 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r20 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r21 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r22 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r23 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r24 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r25 => 0
+  # DEBUG BEGIN_STMT
+  r26.buffer = 0B;
+  r26.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r27 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r28 => 0
+  # DEBUG BEGIN_STMT
+  r29.buffer = 0B;
+  r29.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r30 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r31 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r32 => 0
+  # DEBUG BEGIN_STMT
+  r33.buffer = 0B;
+  r33.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r34 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r35 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r36 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r37 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r38 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r39 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r40 => 0
+  # DEBUG BEGIN_STMT
+  r41.buffer = 0B;
+  r41.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r42 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r43 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r44 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r45 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r46 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r47 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r48 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r49 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r50 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r51 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r52 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r53 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r54 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r55 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r56 => 0
+  # DEBUG BEGIN_STMT
+  r57.buffer = 0B;
+  r57.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG r58 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r59 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r60 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r61 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r62 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r63 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r64 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r65 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r66 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG r67 => 0
+  # DEBUG BEGIN_STMT
+  s0.buffer = 0B;
+  s0.owns = 0;
+  # DEBUG BEGIN_STMT
+  s1.buffer = 0B;
+  s1.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG s2 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG s3 => 0
+  # DEBUG BEGIN_STMT
+  s4.buffer = 0B;
+  s4.owns = 0;
+  # DEBUG BEGIN_STMT
+  # DEBUG s5 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG s6 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG s7 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG s8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG s9 => 0
+  # DEBUG BEGIN_STMT
+  if (_2 == 0)
+    goto <bb 25>; [67.00%]
+  else
+    goto <bb 27>; [33.00%]
+
+  <bb 25> [local count: 151867542]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_DEPTH"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _51 = c.fault;
+  if (_51 == 0B)
+    goto <bb 26>; [30.00%]
+  else
+    goto <bb 293>; [70.00%]
+
+  <bb 26> [local count: 45560262]:
+  # DEBUG BEGIN_STMT
+  c.fault = "E_DEPTH";
+  goto <bb 262>; [100.00%]
+
+  <bb 27> [local count: 74800431]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b0 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 42, 43 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _52 = tick (&c);
+  if (_52 != 0)
+    goto <bb 28>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 28> [local count: 49368284]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r0 => 0
+  # DEBUG BEGIN_STMT
+  _53 = c.fault;
+  if (_53 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 29>; [29.07%]
+
+  <bb 29> [local count: 14351360]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 45, 51 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _54 = tick (&c);
+  if (_54 != 0)
+    goto <bb 30>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 30> [local count: 9471898]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r1 => 100000
+  # DEBUG BEGIN_STMT
+  _55 = c.fault;
+  if (_55 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 31>; [29.07%]
+
+  <bb 31> [local count: 2753481]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 42, 43 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _56 = tick (&c);
+  if (_56 != 0)
+    goto <bb 32>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 32> [local count: 1345901]:
+  # DEBUG BEGIN_STMT
+  D.101696 = allocate_ref (&c, 100000); [return slot optimization]
+  put_ref (&c, &r2, D.101696);
+  # DEBUG BEGIN_STMT
+  _57 = c.fault;
+  if (_57 != 0B)
+    goto <bb 293>; [54.59%]
+  else
+    goto <bb 35>; [45.41%]
+
+  <bb 33> [local count: 5399012]:
+  # DEBUG BEGIN_STMT
+  _58 = tick (&c);
+  if (_58 != 0)
+    goto <bb 34>; [94.50%]
+  else
+    goto <bb 293>; [5.50%]
+
+  <bb 34> [local count: 5102066]:
+  # DEBUG BEGIN_STMT
+  _60 = _59->data;
+  _524 = i_61 * 8;
+  _63 = _60 + _524;
+  # DEBUG bits => i_61
+  # DEBUG INLINE_ENTRY from_i64_bits
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  n_64 = (int64_t) i_61;
+  # DEBUG n => n_64
+  # DEBUG BEGIN_STMT
+  # DEBUG bits => NULL
+  # DEBUG n => NULL
+  *_63 = n_64;
+  # DEBUG BEGIN_STMT
+  i_65 = i_61 + 1;
+  # DEBUG i => i_65
+
+  <bb 35> [local count: 5713240]:
+  # i_61 = PHI <0(32), i_65(34)>
+  # DEBUG i => i_61
+  # DEBUG BEGIN_STMT
+  _59 = r2.buffer;
+  _66 = _59->len;
+  if (i_61 < _66)
+    goto <bb 33>; [94.50%]
+  else
+    goto <bb 36>; [5.50%]
+
+  <bb 36> [local count: 314228]:
+  # DEBUG BEGIN_STMT
+  _67 = c.fault;
+  if (_67 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 37>; [29.07%]
+
+  <bb 37> [local count: 91346]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 31, 34 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _68 = tick (&c);
+  if (_68 != 0)
+    goto <bb 38>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 38> [local count: 44650]:
+  # DEBUG BEGIN_STMT
+  # DEBUG from => &r2
+  # DEBUG INLINE_ENTRY move_ref
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG r$buffer => _59
+  r$8_69 = MEM <unsigned char> [(struct Ref *)&r2 + 8B];
+  # DEBUG r$8 => r$8_69
+  # DEBUG BEGIN_STMT
+  r2.buffer = 0B;
+  # DEBUG BEGIN_STMT
+  r2.owns = 0;
+  # DEBUG BEGIN_STMT
+  D.101695.buffer = _59;
+  MEM <unsigned char> [(struct  *)&D.101695 + 8B] = r$8_69;
+  # DEBUG from => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG r$buffer => NULL
+  put_ref (&c, &s0, D.101695);
+  # DEBUG BEGIN_STMT
+  _70 = c.fault;
+  if (_70 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 39>; [29.07%]
+
+  <bb 39> [local count: 12980]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 75, 79 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _71 = tick (&c);
+  if (_71 != 0)
+    goto <bb 40>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 40> [local count: 6344]:
+  # DEBUG BEGIN_STMT
+  from$buffer_72 = s0.buffer;
+  # DEBUG from$buffer => from$buffer_72
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s0 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101694.buffer = from$buffer_72;
+  MEM <unsigned char> [(struct  *)&D.101694 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r3, D.101694);
+  # DEBUG BEGIN_STMT
+  _73 = c.fault;
+  if (_73 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 41>; [29.07%]
+
+  <bb 41> [local count: 1844]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 69, 74 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _74 = tick (&c);
+  if (_74 != 0)
+    goto <bb 42>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 42> [local count: 902]:
+  # DEBUG BEGIN_STMT
+  _326 = MEM[(struct Buffer * *)&r3];
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY clone_ref
+  # DEBUG original$buffer => _326
+  # DEBUG BEGIN_STMT
+  _333 = _326->len;
+  r = allocate_ref (&c, _333); [return slot optimization]
+  # DEBUG r$buffer => r.buffer
+  # DEBUG BEGIN_STMT
+  _334 = c.fault;
+  if (_334 != 0B)
+    goto <bb 44>; [54.59%]
+  else
+    goto <bb 43>; [45.41%]
+
+  <bb 43> [local count: 410]:
+  r$buffer_872 = r.buffer;
+  goto <bb 48>; [100.00%]
+
+  <bb 44> [local count: 902]:
+  # DEBUG BEGIN_STMT
+  D.101693 = r;
+  r ={v} {CLOBBER(eos)};
+  # DEBUG r$buffer => NULL
+  # DEBUG c => NULL
+  # DEBUG i => NULL
+  # DEBUG original$buffer => NULL
+  put_ref (&c, &r4, D.101693);
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r3);
+  # DEBUG BEGIN_STMT
+  _75 = c.fault;
+  if (_75 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 49>; [29.07%]
+
+  <bb 45> [local count: 3618]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY tick
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _348 = c.steps;
+  _349 = c.step_limit;
+  if (_348 >= _349)
+    goto <bb 46>; [34.00%]
+  else
+    goto <bb 47>; [66.00%]
+
+  <bb 46> [local count: 1230]:
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY tick
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_STEPS"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  c.fault = "E_STEPS";
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG c => NULL
+  goto <bb 44>; [100.00%]
+
+  <bb 47> [local count: 3419]:
+  # DEBUG BEGIN_STMT
+  _351 = _348 + 1;
+  c.steps = _351;
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG c => NULL
+  # DEBUG BEGIN_STMT
+  _336 = _326->data;
+  _911 = i_337 * 8;
+  _339 = _336 + _911;
+  _341 = r$buffer_872->data;
+  _342 = _341 + _911;
+  _343 = *_339;
+  *_342 = _343;
+  # DEBUG BEGIN_STMT
+  _344 = c.copied;
+  _345 = _344 + 1;
+  c.copied = _345;
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  i_346 = i_337 + 1;
+  # DEBUG i => i_346
+
+  <bb 48> [local count: 3829]:
+  # i_337 = PHI <0(43), i_346(47)>
+  # DEBUG i => i_337
+  # DEBUG BEGIN_STMT
+  _347 = _326->len;
+  if (i_337 < _347)
+    goto <bb 45>; [94.50%]
+  else
+    goto <bb 44>; [5.50%]
+
+  <bb 49> [local count: 262]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 56, 59 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _76 = tick (&c);
+  if (_76 != 0)
+    goto <bb 50>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 50> [local count: 128]:
+  # DEBUG BEGIN_STMT
+  # DEBUG from => &r4
+  # DEBUG INLINE_ENTRY move_ref
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  r$buffer_77 = r4.buffer;
+  # DEBUG r$buffer => r$buffer_77
+  r$8_78 = MEM <unsigned char> [(struct Ref *)&r4 + 8B];
+  # DEBUG r$8 => r$8_78
+  # DEBUG BEGIN_STMT
+  r4.buffer = 0B;
+  # DEBUG BEGIN_STMT
+  r4.owns = 0;
+  # DEBUG BEGIN_STMT
+  D.101692.buffer = r$buffer_77;
+  MEM <unsigned char> [(struct  *)&D.101692 + 8B] = r$8_78;
+  # DEBUG from => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG r$buffer => NULL
+  put_ref (&c, &s1, D.101692);
+  # DEBUG BEGIN_STMT
+  _79 = c.fault;
+  if (_79 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 51>; [29.07%]
+
+  <bb 51> [local count: 37]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 94, 95 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _80 = tick (&c);
+  if (_80 != 0)
+    goto <bb 52>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 52> [local count: 24]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r5 => 0
+  # DEBUG BEGIN_STMT
+  _81 = c.fault;
+  if (_81 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 53>; [29.07%]
+
+  <bb 53> [local count: 7]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 101, 107 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _82 = tick (&c);
+  if (_82 != 0)
+    goto <bb 54>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 54> [local count: 4]:
+  # DEBUG BEGIN_STMT
+  from$buffer_83 = s1.buffer;
+  # DEBUG from$buffer => from$buffer_83
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s1 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101691.buffer = from$buffer_83;
+  MEM <unsigned char> [(struct  *)&D.101691 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r6, D.101691);
+  # DEBUG BEGIN_STMT
+  _84 = c.fault;
+  if (_84 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 55>; [29.07%]
+
+  <bb 55> [local count: 1]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 97, 100 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _85 = tick (&c);
+  if (_85 != 0)
+    goto <bb 56>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 56> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _86 = r6.buffer;
+  _87 = _86->len;
+  r7_88 = (int64_t) _87;
+  # DEBUG r7 => r7_88
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r6);
+  # DEBUG BEGIN_STMT
+  _89 = c.fault;
+  if (_89 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 57>; [29.07%]
+
+  <bb 57> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 85, 88 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _90 = tick (&c);
+  if (_90 != 0)
+    goto <bb 58>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 58> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s2 => 0
+  # DEBUG BEGIN_STMT
+  _91 = c.fault;
+  if (_91 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 59>; [29.07%]
+
+  <bb 59> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _92 = tick (&c);
+  if (_92 != 0)
+    goto <bb 60>; [50.00%]
+  else
+    goto <bb 293>; [50.00%]
+
+  <bb 60> [local count: 0]:
+  # s2_98 = PHI <0(59), _143(112)>
+b1:
+  # DEBUG s2 => s2_98
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 85, 88 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _93 = tick (&c);
+  if (_93 != 0)
+    goto <bb 61>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 61> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r8 => s2_98
+  # DEBUG BEGIN_STMT
+  _94 = c.fault;
+  if (_94 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 62>; [98.00%]
+
+  <bb 62> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _95 = tick (&c);
+  if (_95 != 0)
+    goto <bb 63>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 63> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r9 => s2_98 < r7_88
+  # DEBUG BEGIN_STMT
+  _96 = c.fault;
+  if (_96 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 64>; [98.00%]
+
+  <bb 64> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _97 = tick (&c);
+  if (_97 != 0)
+    goto <bb 65>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 65> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  if (r7_88 > s2_98)
+    goto <bb 66>; [98.00%]
+  else
+    goto <bb 67>; [2.00%]
+
+  <bb 66> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b2 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 130, 136 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _99 = tick (&c);
+  if (_99 != 0)
+    goto <bb 68>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 67> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b3 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 85, 88 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _100 = tick (&c);
+  if (_100 != 0)
+    goto <bb 113>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 68> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_101 = s1.buffer;
+  # DEBUG from$buffer => from$buffer_101
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s1 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101690.buffer = from$buffer_101;
+  MEM <unsigned char> [(struct  *)&D.101690 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r10, D.101690);
+  # DEBUG BEGIN_STMT
+  _102 = c.fault;
+  if (_102 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 69>; [98.00%]
+
+  <bb 69> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 137, 138 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _103 = tick (&c);
+  if (_103 != 0)
+    goto <bb 70>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 70> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r11 => s2_98
+  # DEBUG BEGIN_STMT
+  _104 = c.fault;
+  if (_104 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 71>; [98.00%]
+
+  <bb 71> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 130, 136 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _105 = tick (&c);
+  if (_105 != 0)
+    goto <bb 72>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 72> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _327 = MEM[(struct Buffer * *)&r10];
+  r12_106 = get_i64.isra (&c, _327, s2_98);
+  # DEBUG r12 => r12_106
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r10);
+  # DEBUG BEGIN_STMT
+  _107 = c.fault;
+  if (_107 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 73>; [98.00%]
+
+  <bb 73> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 142, 143 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _108 = tick (&c);
+  if (_108 != 0)
+    goto <bb 74>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 74> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r13 => 2
+  # DEBUG BEGIN_STMT
+  _109 = c.fault;
+  if (_109 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 75>; [98.00%]
+
+  <bb 75> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 130, 136 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _110 = tick (&c);
+  if (_110 != 0)
+    goto <bb 76>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 76> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => r12_106
+  # DEBUG b => 2
+  # DEBUG INLINE_ENTRY mul_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _111 = .MUL_OVERFLOW (r12_106, 2);
+  _112 = REALPART_EXPR <_111>;
+  # DEBUG out => _112
+  _113 = IMAGPART_EXPR <_111>;
+  pretmp_425 = c.fault;
+  if (_113 != 0)
+    goto <bb 77>; [50.00%]
+  else
+    goto <bb 79>; [50.00%]
+
+  <bb 77> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_OVERFLOW"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  if (pretmp_425 == 0B)
+    goto <bb 78>; [30.00%]
+  else
+    goto <bb 294>; [70.00%]
+
+  <bb 78> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  c.fault = "E_OVERFLOW";
+  goto <bb 293>; [100.00%]
+
+  <bb 79> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r14 => _112
+  # DEBUG BEGIN_STMT
+  if (pretmp_425 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 80>; [98.00%]
+
+  <bb 80> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 146, 147 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _116 = tick (&c);
+  if (_116 != 0)
+    goto <bb 81>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 81> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r15 => 1
+  # DEBUG BEGIN_STMT
+  _117 = c.fault;
+  if (_117 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 82>; [98.00%]
+
+  <bb 82> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 130, 136 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _118 = tick (&c);
+  if (_118 != 0)
+    goto <bb 83>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 83> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => _112
+  # DEBUG b => 1
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _119 = .ADD_OVERFLOW (_112, 1);
+  _120 = REALPART_EXPR <_119>;
+  # DEBUG out => _120
+  _121 = IMAGPART_EXPR <_119>;
+  pretmp_435 = c.fault;
+  if (_121 != 0)
+    goto <bb 84>; [50.00%]
+  else
+    goto <bb 85>; [50.00%]
+
+  <bb 84> [local count: 0]:
+  # DEBUG D#3 => _112
+  # DEBUG D#4 => 1
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG D#1 => D#3
+  # DEBUG a => D#1
+  # DEBUG D#2 => D#4
+  # DEBUG b => D#2
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_OVERFLOW"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  if (pretmp_435 == 0B)
+    goto <bb 78>; [30.00%]
+  else
+    goto <bb 294>; [70.00%]
+
+  <bb 85> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r16 => _120
+  # DEBUG BEGIN_STMT
+  if (pretmp_435 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 86>; [98.00%]
+
+  <bb 86> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 118, 121 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _123 = tick (&c);
+  if (_123 != 0)
+    goto <bb 87>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 87> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s3 => _120
+  # DEBUG BEGIN_STMT
+  _124 = c.fault;
+  if (_124 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 88>; [98.00%]
+
+  <bb 88> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 160, 163 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _125 = tick (&c);
+  if (_125 != 0)
+    goto <bb 89>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 89> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_126 = s1.buffer;
+  # DEBUG from$buffer => from$buffer_126
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s1 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101689.buffer = from$buffer_126;
+  MEM <unsigned char> [(struct  *)&D.101689 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r17, D.101689);
+  # DEBUG BEGIN_STMT
+  _127 = c.fault;
+  if (_127 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 90>; [98.00%]
+
+  <bb 90> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 172, 173 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _128 = tick (&c);
+  if (_128 != 0)
+    goto <bb 91>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 91> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r18 => s2_98
+  # DEBUG BEGIN_STMT
+  _129 = c.fault;
+  if (_129 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 92>; [98.00%]
+
+  <bb 92> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 175, 180 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _130 = tick (&c);
+  if (_130 != 0)
+    goto <bb 93>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 93> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r19 => _120
+  # DEBUG BEGIN_STMT
+  _131 = c.fault;
+  if (_131 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 94>; [98.00%]
+
+  <bb 94> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 156, 159 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _132 = tick (&c);
+  if (_132 != 0)
+    goto <bb 95>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 95> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _328 = MEM[(struct Buffer * *)&r17];
+  # DEBUG c => &c
+  # DEBUG index => s2_98
+  # DEBUG value => _120
+  # DEBUG INLINE_ENTRY set_i64
+  # DEBUG r$buffer => _328
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG r$buffer => _328
+  # DEBUG index => s2_98
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG BEGIN_STMT
+  _357 = _328->len;
+  _912 = (long long unsigned int) s2_98;
+  if (_357 <= _912)
+    goto <bb 96>; [34.00%]
+  else
+    goto <bb 98>; [66.00%]
+
+  <bb 96> [local count: 0]:
+  # DEBUG D#6 => s2_98
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG D#5 => D#6
+  # DEBUG index => D#5
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_BOUNDS"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _364 = c.fault;
+  if (_364 == 0B)
+    goto <bb 97>; [30.00%]
+  else
+    goto <bb 99>; [70.00%]
+
+  <bb 97> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  c.fault = "E_BOUNDS";
+  goto <bb 99>; [100.00%]
+
+  <bb 98> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG BEGIN_STMT
+  _360 = _328->data;
+  _913 = _912 * 8;
+  _363 = _360 + _913;
+  *_363 = _120;
+
+  <bb 99> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG value => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r17);
+  # DEBUG BEGIN_STMT
+  _133 = c.fault;
+  if (_133 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 100>; [98.00%]
+
+  <bb 100> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 156, 159 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _134 = tick (&c);
+  if (_134 != 0)
+    goto <bb 101>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 101> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _135 = c.fault;
+  if (_135 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 102>; [98.00%]
+
+  <bb 102> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _136 = tick (&c);
+  if (_136 != 0)
+    goto <bb 103>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 103> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _137 = c.fault;
+  if (_137 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 104>; [98.00%]
+
+  <bb 104> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 85, 88 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _138 = tick (&c);
+  if (_138 != 0)
+    goto <bb 105>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 105> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r21 => s2_98
+  # DEBUG BEGIN_STMT
+  _139 = c.fault;
+  if (_139 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 106>; [98.00%]
+
+  <bb 106> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _140 = tick (&c);
+  if (_140 != 0)
+    goto <bb 107>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 107> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r22 => 1
+  # DEBUG BEGIN_STMT
+  _141 = c.fault;
+  if (_141 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 108>; [98.00%]
+
+  <bb 108> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _142 = tick (&c);
+  if (_142 != 0)
+    goto <bb 109>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 109> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => s2_98
+  # DEBUG b => 1
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _143 = s2_98 + 1;
+  # DEBUG out => _143
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r23 => _143
+  # DEBUG BEGIN_STMT
+  _147 = c.fault;
+  if (_147 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 110>; [98.00%]
+
+  <bb 110> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _148 = tick (&c);
+  if (_148 != 0)
+    goto <bb 111>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 111> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s2 => _143
+  # DEBUG BEGIN_STMT
+  _149 = c.fault;
+  if (_149 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 112>; [98.00%]
+
+  <bb 112> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _150 = tick (&c);
+  if (_150 != 0)
+    goto <bb 60>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 113> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _151 = c.fault;
+  if (_151 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 114>; [29.07%]
+
+  <bb 114> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 201, 202 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _152 = tick (&c);
+  if (_152 != 0)
+    goto <bb 115>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 115> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r24 => 0
+  # DEBUG BEGIN_STMT
+  _153 = c.fault;
+  if (_153 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 116>; [29.07%]
+
+  <bb 116> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 204, 210 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _154 = tick (&c);
+  if (_154 != 0)
+    goto <bb 117>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 117> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r25 => 100000
+  # DEBUG BEGIN_STMT
+  _155 = c.fault;
+  if (_155 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 118>; [29.07%]
+
+  <bb 118> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 201, 202 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _156 = tick (&c);
+  if (_156 != 0)
+    goto <bb 119>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 119> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  D.101688 = allocate_ref (&c, 100000); [return slot optimization]
+  put_ref (&c, &r26, D.101688);
+  # DEBUG BEGIN_STMT
+  _157 = c.fault;
+  if (_157 != 0B)
+    goto <bb 293>; [54.59%]
+  else
+    goto <bb 122>; [45.41%]
+
+  <bb 120> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _158 = tick (&c);
+  if (_158 != 0)
+    goto <bb 121>; [94.50%]
+  else
+    goto <bb 293>; [5.50%]
+
+  <bb 121> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _160 = _159->data;
+  _915 = i_161 * 8;
+  _163 = _160 + _915;
+  # DEBUG bits => i_161
+  # DEBUG INLINE_ENTRY from_i64_bits
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  n_164 = (int64_t) i_161;
+  # DEBUG n => n_164
+  # DEBUG BEGIN_STMT
+  # DEBUG bits => NULL
+  # DEBUG n => NULL
+  *_163 = n_164;
+  # DEBUG BEGIN_STMT
+  i_165 = i_161 + 1;
+  # DEBUG i => i_165
+
+  <bb 122> [local count: 0]:
+  # i_161 = PHI <0(119), i_165(121)>
+  # DEBUG i => i_161
+  # DEBUG BEGIN_STMT
+  _159 = r26.buffer;
+  _166 = _159->len;
+  if (i_161 < _166)
+    goto <bb 120>; [94.50%]
+  else
+    goto <bb 123>; [5.50%]
+
+  <bb 123> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _167 = c.fault;
+  if (_167 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 124>; [29.07%]
+
+  <bb 124> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 186, 189 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _168 = tick (&c);
+  if (_168 != 0)
+    goto <bb 125>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 125> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG from => &r26
+  # DEBUG INLINE_ENTRY move_ref
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG r$buffer => _159
+  r$8_169 = MEM <unsigned char> [(struct Ref *)&r26 + 8B];
+  # DEBUG r$8 => r$8_169
+  # DEBUG BEGIN_STMT
+  r26.buffer = 0B;
+  # DEBUG BEGIN_STMT
+  r26.owns = 0;
+  # DEBUG BEGIN_STMT
+  D.101687.buffer = _159;
+  MEM <unsigned char> [(struct  *)&D.101687 + 8B] = r$8_169;
+  # DEBUG from => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG r$buffer => NULL
+  put_ref (&c, &s4, D.101687);
+  # DEBUG BEGIN_STMT
+  _170 = c.fault;
+  if (_170 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 126>; [29.07%]
+
+  <bb 126> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 227, 228 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _171 = tick (&c);
+  if (_171 != 0)
+    goto <bb 127>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 127> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r27 => 0
+  # DEBUG BEGIN_STMT
+  _172 = c.fault;
+  if (_172 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 128>; [29.07%]
+
+  <bb 128> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 215, 218 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _173 = tick (&c);
+  if (_173 != 0)
+    goto <bb 129>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 129> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s5 => 0
+  # DEBUG BEGIN_STMT
+  _174 = c.fault;
+  if (_174 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 130>; [29.07%]
+
+  <bb 130> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 242, 243 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _175 = tick (&c);
+  if (_175 != 0)
+    goto <bb 131>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 131> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r28 => 0
+  # DEBUG BEGIN_STMT
+  _176 = c.fault;
+  if (_176 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 132>; [29.07%]
+
+  <bb 132> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 249, 255 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _177 = tick (&c);
+  if (_177 != 0)
+    goto <bb 133>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 133> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_178 = s1.buffer;
+  # DEBUG from$buffer => from$buffer_178
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s1 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101686.buffer = from$buffer_178;
+  MEM <unsigned char> [(struct  *)&D.101686 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r29, D.101686);
+  # DEBUG BEGIN_STMT
+  _179 = c.fault;
+  if (_179 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 134>; [29.07%]
+
+  <bb 134> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 245, 248 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _180 = tick (&c);
+  if (_180 != 0)
+    goto <bb 135>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 135> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _181 = r29.buffer;
+  _182 = _181->len;
+  r30_183 = (int64_t) _182;
+  # DEBUG r30 => r30_183
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r29);
+  # DEBUG BEGIN_STMT
+  _184 = c.fault;
+  if (_184 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 136>; [29.07%]
+
+  <bb 136> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 233, 236 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _185 = tick (&c);
+  if (_185 != 0)
+    goto <bb 137>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 137> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s6 => 0
+  # DEBUG BEGIN_STMT
+  _186 = c.fault;
+  if (_186 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 138>; [29.07%]
+
+  <bb 138> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _187 = tick (&c);
+  if (_187 != 0)
+    goto <bb 139>; [50.00%]
+  else
+    goto <bb 293>; [50.00%]
+
+  <bb 139> [local count: 0]:
+  # s5_238 = PHI <0(138), s5_325(215)>
+  # s6_193 = PHI <0(138), _261(215)>
+b4:
+  # DEBUG s6 => s6_193
+  # DEBUG s5 => s5_238
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 233, 236 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _188 = tick (&c);
+  if (_188 != 0)
+    goto <bb 140>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 140> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r31 => s6_193
+  # DEBUG BEGIN_STMT
+  _189 = c.fault;
+  if (_189 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 141>; [98.00%]
+
+  <bb 141> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _190 = tick (&c);
+  if (_190 != 0)
+    goto <bb 142>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 142> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r32 => s6_193 < r30_183
+  # DEBUG BEGIN_STMT
+  _191 = c.fault;
+  if (_191 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 143>; [98.00%]
+
+  <bb 143> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _192 = tick (&c);
+  if (_192 != 0)
+    goto <bb 144>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 144> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  if (r30_183 > s6_193)
+    goto <bb 145>; [98.00%]
+  else
+    goto <bb 146>; [2.00%]
+
+  <bb 145> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b5 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 278, 284 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _194 = tick (&c);
+  if (_194 != 0)
+    goto <bb 147>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 146> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b6 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 233, 236 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _195 = tick (&c);
+  if (_195 != 0)
+    goto <bb 168>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 147> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_196 = s1.buffer;
+  # DEBUG from$buffer => from$buffer_196
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s1 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101685.buffer = from$buffer_196;
+  MEM <unsigned char> [(struct  *)&D.101685 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r33, D.101685);
+  # DEBUG BEGIN_STMT
+  _197 = c.fault;
+  if (_197 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 148>; [98.00%]
+
+  <bb 148> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 285, 286 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _198 = tick (&c);
+  if (_198 != 0)
+    goto <bb 149>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 149> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r34 => s6_193
+  # DEBUG BEGIN_STMT
+  _199 = c.fault;
+  if (_199 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 150>; [98.00%]
+
+  <bb 150> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 278, 284 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _200 = tick (&c);
+  if (_200 != 0)
+    goto <bb 151>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 151> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _329 = MEM[(struct Buffer * *)&r33];
+  r35_201 = get_i64.isra (&c, _329, s6_193);
+  # DEBUG r35 => r35_201
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r33);
+  # DEBUG BEGIN_STMT
+  _202 = c.fault;
+  if (_202 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 152>; [98.00%]
+
+  <bb 152> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 266, 269 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _203 = tick (&c);
+  if (_203 != 0)
+    goto <bb 153>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 153> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s7 => r35_201
+  # DEBUG BEGIN_STMT
+  _204 = c.fault;
+  if (_204 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 154>; [98.00%]
+
+  <bb 154> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 299, 304 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _205 = tick (&c);
+  if (_205 != 0)
+    goto <bb 155>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 155> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r36 => r35_201
+  # DEBUG BEGIN_STMT
+  _206 = c.fault;
+  if (_206 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 156>; [98.00%]
+
+  <bb 156> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 307, 308 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _207 = tick (&c);
+  if (_207 != 0)
+    goto <bb 157>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 157> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r37 => 3
+  # DEBUG BEGIN_STMT
+  _208 = c.fault;
+  if (_208 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 158>; [98.00%]
+
+  <bb 158> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 299, 304 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _209 = tick (&c);
+  if (_209 != 0)
+    goto <bb 159>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 159> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG D#13 => 3
+  # DEBUG D#14 => 1
+  # DEBUG c => &c
+  # DEBUG a => r35_201
+  # DEBUG INLINE_ENTRY div_i64
+  # DEBUG remainder => 1
+  # DEBUG b => 3
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  iftmp.10_372 = r35_201 % 3;
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG remainder => NULL
+  # DEBUG r38 => iftmp.10_372
+  # DEBUG BEGIN_STMT
+  _211 = c.fault;
+  if (_211 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 160>; [98.00%]
+
+  <bb 160> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 312, 313 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _212 = tick (&c);
+  if (_212 != 0)
+    goto <bb 161>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 161> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r39 => 0
+  # DEBUG BEGIN_STMT
+  _213 = c.fault;
+  if (_213 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 162>; [98.00%]
+
+  <bb 162> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 299, 304 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _214 = tick (&c);
+  if (_214 != 0)
+    goto <bb 163>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 163> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r40 => iftmp.10_372 == 0
+  # DEBUG BEGIN_STMT
+  _215 = c.fault;
+  if (_215 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 164>; [98.00%]
+
+  <bb 164> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _216 = tick (&c);
+  if (_216 != 0)
+    goto <bb 165>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 165> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  if (iftmp.10_372 == 0)
+    goto <bb 166>; [50.00%]
+  else
+    goto <bb 167>; [50.00%]
+
+  <bb 166> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b7 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 331, 334 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _217 = tick (&c);
+  if (_217 != 0)
+    goto <bb 180>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 167> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b8 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _218 = tick (&c);
+  if (_218 != 0)
+    goto <bb 205>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 168> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _219 = c.fault;
+  if (_219 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 169>; [29.07%]
+
+  <bb 169> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 405, 406 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _220 = tick (&c);
+  if (_220 != 0)
+    goto <bb 170>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 170> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r51 => 0
+  # DEBUG BEGIN_STMT
+  _221 = c.fault;
+  if (_221 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 171>; [29.07%]
+
+  <bb 171> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 393, 396 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _222 = tick (&c);
+  if (_222 != 0)
+    goto <bb 172>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 172> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s8 => 0
+  # DEBUG BEGIN_STMT
+  _223 = c.fault;
+  if (_223 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 173>; [29.07%]
+
+  <bb 173> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 420, 421 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _224 = tick (&c);
+  if (_224 != 0)
+    goto <bb 174>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 174> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r52 => 0
+  # DEBUG BEGIN_STMT
+  _225 = c.fault;
+  if (_225 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 175>; [29.07%]
+
+  <bb 175> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 423, 428 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _226 = tick (&c);
+  if (_226 != 0)
+    goto <bb 176>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 176> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r53 => s5_238
+  # DEBUG BEGIN_STMT
+  _227 = c.fault;
+  if (_227 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 177>; [29.07%]
+
+  <bb 177> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 411, 414 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _228 = tick (&c);
+  if (_228 != 0)
+    goto <bb 178>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 178> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s9 => 0
+  # DEBUG BEGIN_STMT
+  _229 = c.fault;
+  if (_229 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 179>; [29.07%]
+
+  <bb 179> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _230 = tick (&c);
+  if (_230 != 0)
+    goto <bb 216>; [50.00%]
+  else
+    goto <bb 293>; [50.00%]
+
+  <bb 180> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_231 = s4.buffer;
+  # DEBUG from$buffer => from$buffer_231
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s4 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101684.buffer = from$buffer_231;
+  MEM <unsigned char> [(struct  *)&D.101684 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r41, D.101684);
+  # DEBUG BEGIN_STMT
+  _232 = c.fault;
+  if (_232 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 181>; [98.00%]
+
+  <bb 181> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 345, 350 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _233 = tick (&c);
+  if (_233 != 0)
+    goto <bb 182>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 182> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r42 => s5_238
+  # DEBUG BEGIN_STMT
+  _234 = c.fault;
+  if (_234 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 183>; [98.00%]
+
+  <bb 183> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 352, 357 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _235 = tick (&c);
+  if (_235 != 0)
+    goto <bb 184>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 184> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r43 => r35_201
+  # DEBUG BEGIN_STMT
+  _236 = c.fault;
+  if (_236 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 185>; [98.00%]
+
+  <bb 185> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 327, 330 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _237 = tick (&c);
+  if (_237 != 0)
+    goto <bb 186>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 186> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _330 = MEM[(struct Buffer * *)&r41];
+  # DEBUG c => &c
+  # DEBUG index => s5_238
+  # DEBUG value => r35_201
+  # DEBUG INLINE_ENTRY set_i64
+  # DEBUG r$buffer => _330
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG r$buffer => _330
+  # DEBUG index => s5_238
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG BEGIN_STMT
+  if (s5_238 < 0)
+    goto <bb 188>; [26.36%]
+  else
+    goto <bb 187>; [73.64%]
+
+  <bb 187> [local count: 0]:
+  _376 = _330->len;
+  index.12_377 = (long long unsigned int) s5_238;
+  if (_376 <= index.12_377)
+    goto <bb 188>; [34.00%]
+  else
+    goto <bb 190>; [66.00%]
+
+  <bb 188> [local count: 0]:
+  # DEBUG D#6 => s5_238
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY index_ok
+  # DEBUG D#5 => D#6
+  # DEBUG index => D#5
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_BOUNDS"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  _383 = c.fault;
+  if (_383 == 0B)
+    goto <bb 189>; [30.00%]
+  else
+    goto <bb 191>; [70.00%]
+
+  <bb 189> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  c.fault = "E_BOUNDS";
+  goto <bb 191>; [100.00%]
+
+  <bb 190> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG BEGIN_STMT
+  _379 = _330->data;
+  _381 = index.12_377 * 8;
+  _382 = _379 + _381;
+  *_382 = r35_201;
+
+  <bb 191> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG c => NULL
+  # DEBUG index => NULL
+  # DEBUG value => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r41);
+  # DEBUG BEGIN_STMT
+  _239 = c.fault;
+  if (_239 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 192>; [98.00%]
+
+  <bb 192> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 327, 330 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _240 = tick (&c);
+  if (_240 != 0)
+    goto <bb 193>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 193> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _241 = c.fault;
+  if (_241 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 194>; [98.00%]
+
+  <bb 194> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 379, 384 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _242 = tick (&c);
+  if (_242 != 0)
+    goto <bb 195>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 195> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r45 => s5_238
+  # DEBUG BEGIN_STMT
+  _243 = c.fault;
+  if (_243 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 196>; [98.00%]
+
+  <bb 196> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 387, 388 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _244 = tick (&c);
+  if (_244 != 0)
+    goto <bb 197>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 197> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r46 => 1
+  # DEBUG BEGIN_STMT
+  _245 = c.fault;
+  if (_245 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 198>; [98.00%]
+
+  <bb 198> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 379, 384 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _246 = tick (&c);
+  if (_246 != 0)
+    goto <bb 199>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 199> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => s5_238
+  # DEBUG b => 1
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _247 = .ADD_OVERFLOW (s5_238, 1);
+  _248 = REALPART_EXPR <_247>;
+  # DEBUG out => _248
+  _249 = IMAGPART_EXPR <_247>;
+  pretmp_419 = c.fault;
+  if (_249 != 0)
+    goto <bb 200>; [50.00%]
+  else
+    goto <bb 201>; [50.00%]
+
+  <bb 200> [local count: 0]:
+  # DEBUG D#3 => s5_238
+  # DEBUG D#4 => 1
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG D#1 => D#3
+  # DEBUG a => D#1
+  # DEBUG D#2 => D#4
+  # DEBUG b => D#2
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_OVERFLOW"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  if (pretmp_419 == 0B)
+    goto <bb 78>; [30.00%]
+  else
+    goto <bb 294>; [70.00%]
+
+  <bb 201> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r47 => _248
+  # DEBUG BEGIN_STMT
+  if (pretmp_419 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 202>; [98.00%]
+
+  <bb 202> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 371, 376 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _251 = tick (&c);
+  if (_251 != 0)
+    goto <bb 203>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 203> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s5 => _248
+  # DEBUG BEGIN_STMT
+  _252 = c.fault;
+  if (_252 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 204>; [98.00%]
+
+  <bb 204> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _253 = tick (&c);
+  if (_253 != 0)
+    goto <bb 205>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 205> [local count: 0]:
+  # s5_325 = PHI <_248(204), s5_238(167)>
+b9:
+  # DEBUG s5 => s5_325
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 296, 298 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _254 = tick (&c);
+  if (_254 != 0)
+    goto <bb 206>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 206> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _255 = c.fault;
+  if (_255 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 207>; [98.00%]
+
+  <bb 207> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 233, 236 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _256 = tick (&c);
+  if (_256 != 0)
+    goto <bb 208>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 208> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r48 => s6_193
+  # DEBUG BEGIN_STMT
+  _257 = c.fault;
+  if (_257 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 209>; [98.00%]
+
+  <bb 209> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _258 = tick (&c);
+  if (_258 != 0)
+    goto <bb 210>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 210> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r49 => 1
+  # DEBUG BEGIN_STMT
+  _259 = c.fault;
+  if (_259 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 211>; [98.00%]
+
+  <bb 211> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _260 = tick (&c);
+  if (_260 != 0)
+    goto <bb 212>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 212> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => s6_193
+  # DEBUG b => 1
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _261 = s6_193 + 1;
+  # DEBUG out => _261
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r50 => _261
+  # DEBUG BEGIN_STMT
+  _265 = c.fault;
+  if (_265 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 213>; [98.00%]
+
+  <bb 213> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _266 = tick (&c);
+  if (_266 != 0)
+    goto <bb 214>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 214> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s6 => _261
+  # DEBUG BEGIN_STMT
+  _267 = c.fault;
+  if (_267 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 215>; [98.00%]
+
+  <bb 215> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _268 = tick (&c);
+  if (_268 != 0)
+    goto <bb 139>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 216> [local count: 0]:
+  # s8_287 = PHI <0(179), _289(245)>
+  # s9_274 = PHI <0(179), _299(245)>
+b10:
+  # DEBUG s9 => s9_274
+  # DEBUG s8 => s8_287
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 411, 414 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _269 = tick (&c);
+  if (_269 != 0)
+    goto <bb 217>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 217> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r54 => s9_274
+  # DEBUG BEGIN_STMT
+  _270 = c.fault;
+  if (_270 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 218>; [98.00%]
+
+  <bb 218> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _271 = tick (&c);
+  if (_271 != 0)
+    goto <bb 219>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 219> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r55 => s5_238 > s9_274
+  # DEBUG BEGIN_STMT
+  _272 = c.fault;
+  if (_272 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 220>; [98.00%]
+
+  <bb 220> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _273 = tick (&c);
+  if (_273 != 0)
+    goto <bb 221>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 221> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  if (s5_238 > s9_274)
+    goto <bb 222>; [98.00%]
+  else
+    goto <bb 223>; [2.00%]
+
+  <bb 222> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b11 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 446, 451 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _275 = tick (&c);
+  if (_275 != 0)
+    goto <bb 224>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 223> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG b12 => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 411, 414 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _276 = tick (&c);
+  if (_276 != 0)
+    goto <bb 246>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 224> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r56 => s8_287
+  # DEBUG BEGIN_STMT
+  _277 = c.fault;
+  if (_277 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 225>; [98.00%]
+
+  <bb 225> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 454, 462 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _278 = tick (&c);
+  if (_278 != 0)
+    goto <bb 226>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 226> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  from$buffer_279 = s4.buffer;
+  # DEBUG from$buffer => from$buffer_279
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&s4 + 8B]
+  # DEBUG INLINE_ENTRY borrow_ref
+  # DEBUG from$8 => MEM <unsigned char> [(struct  *)&from + 8B]
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG from$8 => 0
+  D.101683.buffer = from$buffer_279;
+  MEM <unsigned char> [(struct  *)&D.101683 + 8B] = 0;
+  # DEBUG from$buffer => NULL
+  # DEBUG from$8 => NULL
+  put_ref (&c, &r57, D.101683);
+  # DEBUG BEGIN_STMT
+  _280 = c.fault;
+  if (_280 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 227>; [98.00%]
+
+  <bb 227> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 463, 464 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _281 = tick (&c);
+  if (_281 != 0)
+    goto <bb 228>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 228> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r58 => s9_274
+  # DEBUG BEGIN_STMT
+  _282 = c.fault;
+  if (_282 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 229>; [98.00%]
+
+  <bb 229> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 454, 462 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _283 = tick (&c);
+  if (_283 != 0)
+    goto <bb 230>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 230> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _331 = MEM[(struct Buffer * *)&r57];
+  r59_284 = get_i64.isra (&c, _331, s9_274);
+  # DEBUG r59 => r59_284
+  # DEBUG BEGIN_STMT
+  drop_ref (&c, &r57);
+  # DEBUG BEGIN_STMT
+  _285 = c.fault;
+  if (_285 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 231>; [98.00%]
+
+  <bb 231> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 446, 451 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _286 = tick (&c);
+  if (_286 != 0)
+    goto <bb 232>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 232> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => s8_287
+  # DEBUG b => r59_284
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _288 = .ADD_OVERFLOW (r59_284, s8_287);
+  _289 = REALPART_EXPR <_288>;
+  # DEBUG out => _289
+  _290 = IMAGPART_EXPR <_288>;
+  pretmp_411 = c.fault;
+  if (_290 != 0)
+    goto <bb 233>; [50.00%]
+  else
+    goto <bb 234>; [50.00%]
+
+  <bb 233> [local count: 0]:
+  # DEBUG D#3 => s8_287
+  # DEBUG D#4 => r59_284
+  # DEBUG c => &c
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG D#1 => D#3
+  # DEBUG a => D#1
+  # DEBUG D#2 => D#4
+  # DEBUG b => D#2
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG code => "E_OVERFLOW"
+  # DEBUG INLINE_ENTRY fail
+  # DEBUG BEGIN_STMT
+  if (pretmp_411 == 0B)
+    goto <bb 78>; [30.00%]
+  else
+    goto <bb 294>; [70.00%]
+
+  <bb 234> [local count: 0]:
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r60 => _289
+  # DEBUG BEGIN_STMT
+  if (pretmp_411 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 235>; [98.00%]
+
+  <bb 235> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 438, 443 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _292 = tick (&c);
+  if (_292 != 0)
+    goto <bb 236>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 236> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s8 => _289
+  # DEBUG BEGIN_STMT
+  _293 = c.fault;
+  if (_293 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 237>; [98.00%]
+
+  <bb 237> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 411, 414 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _294 = tick (&c);
+  if (_294 != 0)
+    goto <bb 238>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 238> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r61 => s9_274
+  # DEBUG BEGIN_STMT
+  _295 = c.fault;
+  if (_295 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 239>; [98.00%]
+
+  <bb 239> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _296 = tick (&c);
+  if (_296 != 0)
+    goto <bb 240>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 240> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r62 => 1
+  # DEBUG BEGIN_STMT
+  _297 = c.fault;
+  if (_297 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 241>; [98.00%]
+
+  <bb 241> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _298 = tick (&c);
+  if (_298 != 0)
+    goto <bb 242>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 242> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG a => s9_274
+  # DEBUG b => 1
+  # DEBUG INLINE_ENTRY add_i64
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _299 = s9_274 + 1;
+  # DEBUG out => _299
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r63 => _299
+  # DEBUG BEGIN_STMT
+  _303 = c.fault;
+  if (_303 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 243>; [98.00%]
+
+  <bb 243> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _304 = tick (&c);
+  if (_304 != 0)
+    goto <bb 244>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 244> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG s9 => _299
+  # DEBUG BEGIN_STMT
+  _305 = c.fault;
+  if (_305 != 0B)
+    goto <bb 293>; [2.00%]
+  else
+    goto <bb 245>; [98.00%]
+
+  <bb 245> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _306 = tick (&c);
+  if (_306 != 0)
+    goto <bb 216>; [98.00%]
+  else
+    goto <bb 293>; [2.00%]
+
+  <bb 246> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _307 = c.fault;
+  if (_307 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 247>; [29.07%]
+
+  <bb 247> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 476, 481 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _308 = tick (&c);
+  if (_308 != 0)
+    goto <bb 248>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 248> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r64 => s8_287
+  # DEBUG BEGIN_STMT
+  _309 = c.fault;
+  if (_309 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 249>; [29.07%]
+
+  <bb 249> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 470, 475 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _310 = tick (&c);
+  if (_310 != 0)
+    goto <bb 250>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 250> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  print_i64 (&c, s8_287);
+  # DEBUG BEGIN_STMT
+  _311 = c.fault;
+  if (_311 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 251>; [29.07%]
+
+  <bb 251> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 470, 475 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _312 = tick (&c);
+  if (_312 != 0)
+    goto <bb 252>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 252> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _313 = c.fault;
+  if (_313 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 253>; [29.07%]
+
+  <bb 253> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 493, 498 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _314 = tick (&c);
+  if (_314 != 0)
+    goto <bb 254>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 254> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG r66 => s5_238
+  # DEBUG BEGIN_STMT
+  _315 = c.fault;
+  if (_315 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 255>; [29.07%]
+
+  <bb 255> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 487, 492 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _316 = tick (&c);
+  if (_316 != 0)
+    goto <bb 256>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 256> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  print_i64 (&c, s5_238);
+  # DEBUG BEGIN_STMT
+  _317 = c.fault;
+  if (_317 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 257>; [29.07%]
+
+  <bb 257> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 487, 492 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _318 = tick (&c);
+  if (_318 != 0)
+    goto <bb 258>; [66.00%]
+  else
+    goto <bb 293>; [34.00%]
+
+  <bb 258> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _319 = c.fault;
+  if (_319 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 259>; [29.07%]
+
+  <bb 259> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _320 = tick (&c);
+  if (_320 != 0)
+    goto <bb 260>; [48.88%]
+  else
+    goto <bb 293>; [51.12%]
+
+  <bb 260> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  _1140 = {_1144, _1145};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101682] = _1140;
+  D.101682[2] = &s0;
+  clear_refs (&c, &D.101682, 3);
+  # DEBUG BEGIN_STMT
+  _321 = c.fault;
+  if (_321 != 0B)
+    goto <bb 293>; [70.93%]
+  else
+    goto <bb 261>; [29.07%]
+
+  <bb 261> [local count: 0]:
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  MEM <vector(2) long long unsigned int> [(long long unsigned int *)&c + 8B] = { 0, 0 };
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  tick (&c);
+  # DEBUG BEGIN_STMT
+  # DEBUG unit => 0
+  # DEBUG BEGIN_STMT
+
+  <bb 262> [local count: 226667973]:
+cleanup:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  _1163 = (long long unsigned int) &r2;
+  _1162 = (long long unsigned int) &r3;
+  _1164 = {_1163, _1162};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681] = _1164;
+  _1160 = (long long unsigned int) &r4;
+  _1159 = (long long unsigned int) &r6;
+  _1161 = {_1160, _1159};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 16B] = _1161;
+  _1157 = (long long unsigned int) &r10;
+  _1156 = (long long unsigned int) &r17;
+  _1158 = {_1157, _1156};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 32B] = _1158;
+  _1154 = (long long unsigned int) &r26;
+  _1153 = (long long unsigned int) &r29;
+  _1155 = {_1154, _1153};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 48B] = _1155;
+  _1151 = (long long unsigned int) &r33;
+  _1150 = (long long unsigned int) &r41;
+  _1152 = {_1151, _1150};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 64B] = _1152;
+  _1148 = (long long unsigned int) &r57;
+  _1147 = (long long unsigned int) &s0;
+  _1149 = {_1148, _1147};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 80B] = _1149;
+  _1146 = {_1145, _1144};
+  MEM <vector(2) long long unsigned int> [(struct Ref * *)&D.101681 + 96B] = _1146;
+  clear_refs (&c, &D.101681, 14);
+  # DEBUG BEGIN_STMT
+  r2 ={v} {CLOBBER(eos)};
+  r3 ={v} {CLOBBER(eos)};
+  r4 ={v} {CLOBBER(eos)};
+  r6 ={v} {CLOBBER(eos)};
+  r10 ={v} {CLOBBER(eos)};
+  r17 ={v} {CLOBBER(eos)};
+  r26 ={v} {CLOBBER(eos)};
+  r29 ={v} {CLOBBER(eos)};
+  r33 ={v} {CLOBBER(eos)};
+  r41 ={v} {CLOBBER(eos)};
+  r57 ={v} {CLOBBER(eos)};
+  s0 ={v} {CLOBBER(eos)};
+  s1 ={v} {CLOBBER(eos)};
+  s4 ={v} {CLOBBER(eos)};
+  D.101682 ={v} {CLOBBER(eos)};
+  D.101681 ={v} {CLOBBER(eos)};
+  # DEBUG c => NULL
+  # DEBUG result => NULL
+  # DEBUG site_end => NULL
+  # DEBUG site_start => NULL
+  # DEBUG depth => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG from$buffer => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG n => NULL
+  # DEBUG r$buffer => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG r$8 => NULL
+  # DEBUG n => NULL
+  # DEBUG i => NULL
+  # DEBUG i => NULL
+  # DEBUG s9 => NULL
+  # DEBUG s8 => NULL
+  # DEBUG s6 => NULL
+  # DEBUG s5 => NULL
+  # DEBUG s2 => NULL
+  # DEBUG r59 => NULL
+  # DEBUG r38 => NULL
+  # DEBUG r35 => NULL
+  # DEBUG r30 => NULL
+  # DEBUG r12 => NULL
+  # DEBUG r7 => NULL
+
+  <bb 263> [local count: 686872648]:
+  # DEBUG c => NULL
+  # DEBUG code => NULL
+  # DEBUG BEGIN_STMT
+  _3 = now_ns ();
+  elapsed_19 = _3 - start_16;
+  # DEBUG elapsed => elapsed_19
+  # DEBUG BEGIN_STMT
+  # DEBUG c => &c
+  # DEBUG elapsed => elapsed_19
+  # DEBUG INLINE_ENTRY emit_result
+  # DEBUG BEGIN_STMT
+  printf ("{\"output\":[");
+  # DEBUG BEGIN_STMT
+  # DEBUG comma => 0
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG i => 0
+  # DEBUG start => 0
+  # DEBUG comma => 0
+  # DEBUG BEGIN_STMT
+  _323 = c.output_len;
+  if (_323 != 0)
+    goto <bb 265>; [89.00%]
+  else
+    goto <bb 264>; [11.00%]
+
+  <bb 264> [local count: 686872648]:
+  # DEBUG BEGIN_STMT
+  _400 = c.copied;
+  _401 = c.freed;
+  _402 = c.peak_bytes;
+  _403 = c.live_bytes;
+  _404 = c.live_buffers;
+  _405 = c.allocations;
+  _406 = c.attempts;
+  _407 = c.steps;
+  printf ("],\"kernel_ns\":%.0f,\"stats\":{\"steps\":%llu,\"allocation_attempts\":%zu,\"allocations\":%zu,\"live_buffers\":%zu,\"live_bytes\":%zu,\"peak_bytes\":%zu,\"freed_buffers\":%zu,\"explicit_copy_elements\":%zu},\"fault\":", elapsed_19, _407, _406, _405, _404, _403, _402, _401, _400);
+  # DEBUG BEGIN_STMT
+  _408 = c.fault;
+  if (_408 != 0B)
+    goto <bb 273>; [70.00%]
+  else
+    goto <bb 278>; [30.00%]
+
+  <bb 265> [local count: 2887930787]:
+  # i_467 = PHI <_1014(272), 0(263)>
+  # comma_465 = PHI <comma_429(272), 0(263)>
+  # start_458 = PHI <start_430(272), 0(263)>
+  # DEBUG i => i_467
+  # DEBUG start => start_458
+  # DEBUG comma => comma_465
+  # DEBUG BEGIN_STMT
+  _390 = MEM[(char *)&c + 25768B + i_467 * 1];
+  _471 = i_467 + 1;
+  if (_390 == 10)
+    goto <bb 266>; [34.00%]
+  else
+    goto <bb 272>; [66.00%]
+
+  <bb 266> [local count: 981896481]:
+  # DEBUG BEGIN_STMT
+  if (comma_465 != 0)
+    goto <bb 267>; [1.01%]
+  else
+    goto <bb 268>; [98.99%]
+
+  <bb 267> [local count: 623542999]:
+  # start_1007 = PHI <start_458(266), _1013(269), _1013(271)>
+  # i_1010 = PHI <i_467(266), _1013(269), _918(271)>
+  # _1012 = PHI <_471(266), _918(269), _921(271)>
+  # DEBUG BEGIN_STMT
+  putchar (44);
+
+  <bb 268> [local count: 1889524246]:
+  # start_1008 = PHI <start_458(266), start_1007(267)>
+  # i_990 = PHI <i_467(266), i_1010(267)>
+  # _1013 = PHI <_471(266), _1012(267)>
+  # DEBUG BEGIN_STMT
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  putchar (34);
+  # DEBUG BEGIN_STMT
+  _392 = __acrt_iob_func (1);
+  _394 = i_990 - start_1008;
+  _396 = &c.output + start_1008;
+  fwrite (_396, 1, _394, _392);
+  # DEBUG BEGIN_STMT
+  putchar (34);
+  # DEBUG BEGIN_STMT
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  # DEBUG i => i_990 + 1
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  _890 = c.output_len;
+  if (_890 > _1013)
+    goto <bb 269>; [89.00%]
+  else
+    goto <bb 264>; [11.00%]
+
+  <bb 269> [local count: 1681676580]:
+  # DEBUG i => _1013
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  _162 = MEM[(char *)&c + 25768B + _1013 * 1];
+  _918 = _1013 + 1;
+  if (_162 == 10)
+    goto <bb 267>; [34.00%]
+  else
+    goto <bb 270>; [66.00%]
+
+  <bb 270> [local count: 1109906537]:
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  # DEBUG i => i_467 + 1
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  _362 = c.output_len;
+  if (_362 > _918)
+    goto <bb 271>; [89.00%]
+  else
+    goto <bb 264>; [11.00%]
+
+  <bb 271> [local count: 987816819]:
+  # DEBUG i => _918
+  # DEBUG start => _1013
+  # DEBUG comma => 1
+  # DEBUG BEGIN_STMT
+  _380 = MEM[(char *)&c + 25768B + _918 * 1];
+  _921 = _1013 + 2;
+  if (_380 == 10)
+    goto <bb 267>; [34.00%]
+  else
+    goto <bb 272>; [66.00%]
+
+  <bb 272> [local count: 2557993403]:
+  # comma_429 = PHI <comma_465(265), 1(271)>
+  # start_430 = PHI <start_458(265), _1013(271)>
+  # _1014 = PHI <_471(265), _921(271)>
+  # DEBUG start => start_430
+  # DEBUG comma => comma_429
+  # DEBUG BEGIN_STMT
+  # DEBUG i => i_467 + 1
+  # DEBUG start => start_430
+  # DEBUG comma => comma_429
+  # DEBUG BEGIN_STMT
+  _399 = c.output_len;
+  if (_399 > _1014)
+    goto <bb 265>; [89.00%]
+  else
+    goto <bb 264>; [11.00%]
+
+  <bb 273> [local count: 480810854]:
+  # DEBUG BEGIN_STMT
+  _409 = c.span_end;
+  _410 = c.span_start;
+  printf ("{\"code\":\"%s\",\"span\":{\"start\":%zu,\"end\":%zu},\"trace\":[", _408, _410, _409);
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG i => 0
+  # DEBUG BEGIN_STMT
+  _456 = c.trace_len;
+  if (_456 != 0)
+    goto <bb 275>; [89.00%]
+  else
+    goto <bb 274>; [11.00%]
+
+  <bb 274> [local count: 480810856]:
+  # DEBUG BEGIN_STMT
+  printf ("]}");
+  goto <bb 279>; [100.00%]
+
+  <bb 275> [local count: 427921660]:
+  ivtmp.347_919 = (unsigned long long) &MEM <struct Context> [(void *)&c + 56B];
+  # DEBUG i => 0
+  # DEBUG BEGIN_STMT
+  _412 = MEM[(long long unsigned int *)&c + 64B];
+  _413 = MEM[(long long unsigned int *)&c + 56B];
+
+  <bb 276> [local count: 3890196949]:
+  # iftmp.15_414 = PHI <","(277), ""(275)>
+  # _995 = PHI <_1039(277), _412(275)>
+  # _998 = PHI <_1040(277), _413(275)>
+  # i_989 = PHI <i_415(277), 0(275)>
+  # ivtmp.347_1016 = PHI <ivtmp.347_920(277), ivtmp.347_919(275)>
+  printf ("%s{\"start\":%zu,\"end\":%zu}", iftmp.15_414, _998, _995);
+  # DEBUG BEGIN_STMT
+  i_415 = i_989 + 1;
+  # DEBUG i => i_415
+  # DEBUG BEGIN_STMT
+  _416 = c.trace_len;
+  ivtmp.347_920 = ivtmp.347_1016 + 16;
+  if (i_415 < _416)
+    goto <bb 277>; [89.00%]
+  else
+    goto <bb 274>; [11.00%]
+
+  <bb 277> [local count: 3462275287]:
+  # DEBUG i => i_415
+  # DEBUG BEGIN_STMT
+  _1036 = (void *) ivtmp.347_920;
+  _1039 = MEM[(long long unsigned int *)_1036 + 8B];
+  _1040 = MEM[(long long unsigned int *)_1036];
+  goto <bb 276>; [100.00%]
+
+  <bb 278> [local count: 206061794]:
+  # DEBUG BEGIN_STMT
+  printf ("null");
+
+  <bb 279> [local count: 686872648]:
+  # DEBUG BEGIN_STMT
+  _417 = c.record_events;
+  if (_417 != 0)
+    goto <bb 280>; [50.00%]
+  else
+    goto <bb 281>; [50.00%]
+
+  <bb 280> [local count: 343436324]:
+
+  <bb 281> [local count: 686872648]:
+  # iftmp.16_418 = PHI <"true"(280), "false"(279)>
+  printf (",\"resource_events_recorded\":%s,\"resource_events\":[", iftmp.16_418);
+  # DEBUG BEGIN_STMT
+  # DEBUG BEGIN_STMT
+  # DEBUG i => 0
+  # DEBUG BEGIN_STMT
+  _361 = c.event_len;
+  if (_361 != 0)
+    goto <bb 283>; [89.00%]
+  else
+    goto <bb 282>; [11.00%]
+
+  <bb 282> [local count: 686872648]:
+  # DEBUG BEGIN_STMT
+  __builtin_putchar (93);
+  # DEBUG BEGIN_STMT
+  __builtin_puts (&"}"[0]);
+  # DEBUG c => NULL
+  # DEBUG elapsed => NULL
+  # DEBUG e$bytes => NULL
+  # DEBUG e$id => NULL
+  # DEBUG e => NULL
+  # DEBUG i => NULL
+  # DEBUG i => NULL
+  # DEBUG i => NULL
+  # DEBUG start => NULL
+  # DEBUG comma => NULL
+  # DEBUG BEGIN_STMT
+  _4 = c.fault;
+  _5 = _4 != 0B;
+  _21 = (int) _5;
+  goto <bb 292>; [100.00%]
+
+  <bb 283> [local count: 611316657]:
+  ivtmp.341_1045 = (unsigned long long) &MEM <struct Context> [(void *)&c + 1080B];
+  # DEBUG i => 0
+  # DEBUG BEGIN_STMT
+  e_421 = MEM <unsigned char> [(struct  *)&c + 1080B];
+  # DEBUG e => e_421
+  e$id_422 = MEM[(long long unsigned int *)&c + 1088B];
+  # DEBUG e$id => e$id_422
+  e$bytes_423 = MEM[(long long unsigned int *)&c + 1096B];
+  # DEBUG e$bytes => e$bytes_423
+  # DEBUG BEGIN_STMT
+  _424 = VIEW_CONVERT_EXPR<_Bool>(e_421);
+  if (_424 != 0)
+    goto <bb 288>; [50.00%]
+  else
+    goto <bb 285>; [50.00%]
+
+  <bb 284> [local count: 1389356047]:
+  printf ("%s\"%s:%llu", ",", "release", e$id_374);
+  # DEBUG BEGIN_STMT
+  goto <bb 290>; [100.00%]
+
+  <bb 285> [local count: 1389356047]:
+  printf ("%s\"%s:%llu", "", "release", e$id_422);
+  # DEBUG BEGIN_STMT
+
+  <bb 286> [local count: 3223306017]:
+  # i_1009 = PHI <0(285), i_993(289)>
+  # ivtmp.341_1005 = PHI <ivtmp.341_1045(285), ivtmp.341_1019(289)>
+  goto <bb 290>; [100.00%]
+
+  <bb 287> [local count: 1389356046]:
+  e$bytes_445 = MEM[(long long unsigned int *)_922 + 16B];
+  printf ("%s\"%s:%llu", ",", "allocate", e$id_374);
+  # DEBUG BEGIN_STMT
+  goto <bb 289>; [100.00%]
+
+  <bb 288> [local count: 1389356046]:
+  printf ("%s\"%s:%llu", "", "allocate", e$id_422);
+  # DEBUG BEGIN_STMT
+
+  <bb 289> [local count: 1833949970]:
+  # i_993 = PHI <i_427(287), 0(288)>
+  # e$bytes_1002 = PHI <e$bytes_445(287), e$bytes_423(288)>
+  # ivtmp.341_1019 = PHI <ivtmp.341_1046(287), ivtmp.341_1045(288)>
+  # DEBUG BEGIN_STMT
+  printf (":%zu", e$bytes_1002);
+  goto <bb 286>; [100.00%]
+
+  <bb 290> [local count: 5557424186]:
+  # i_994 = PHI <i_1009(286), i_427(284)>
+  # ivtmp.341_1020 = PHI <ivtmp.341_1005(286), ivtmp.341_1046(284)>
+  # DEBUG BEGIN_STMT
+  putchar (34);
+  # DEBUG e => NULL
+  # DEBUG e$id => NULL
+  # DEBUG e$bytes => NULL
+  # DEBUG BEGIN_STMT
+  i_427 = i_994 + 1;
+  # DEBUG i => i_427
+  # DEBUG BEGIN_STMT
+  _428 = c.event_len;
+  ivtmp.341_1046 = ivtmp.341_1020 + 24;
+  if (i_427 < _428)
+    goto <bb 291>; [89.00%]
+  else
+    goto <bb 282>; [11.00%]
+
+  <bb 291> [local count: 4946107529]:
+  # DEBUG i => i_427
+  # DEBUG BEGIN_STMT
+  _922 = (void *) ivtmp.341_1046;
+  e_468 = MEM <unsigned char> [(struct  *)_922];
+  # DEBUG e => e_468
+  e$id_374 = MEM[(long long unsigned int *)_922 + 8B];
+  # DEBUG e$id => e$id_374
+  # DEBUG e$bytes => MEM[(long long unsigned int *)_922 + 16B]
+  # DEBUG BEGIN_STMT
+  _432 = VIEW_CONVERT_EXPR<_Bool>(e_468);
+  if (_432 != 0)
+    goto <bb 287>; [50.00%]
+  else
+    goto <bb 284>; [50.00%]
+
+  <bb 292> [local count: 1073741824]:
+  # _6 = PHI <2(20), _21(282)>
+  c ={v} {CLOBBER(eos)};
+  # DEBUG unit => NULL
+  return _6;
+
+  <bb 293> [local count: 181107711]:
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG BEGIN_STMT
+  # DEBUG c => NULL
+  # DEBUG a => NULL
+  # DEBUG b => NULL
+  # DEBUG r16 => NULL
+  # DEBUG BEGIN_STMT
+  goto <bb 262>; [100.00%]
+
+  <bb 294> [local count: 0]:
+  goto <bb 293>; [100.00%]
+
+}
+
+

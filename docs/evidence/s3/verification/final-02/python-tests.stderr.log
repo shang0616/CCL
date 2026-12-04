@@ -1,0 +1,29 @@
+test_large_function_rejected_without_expanding_subset (test_native_subset.NativeSubsetTests.test_large_function_rejected_without_expanding_subset) ... ok
+test_unsupported_combinations_in_user_functions_are_explicit (test_native_subset.NativeSubsetTests.test_unsupported_combinations_in_user_functions_are_explicit) ... ok
+test_consumption_is_separate_and_repair_uses_readonly (test_playground.PlaygroundTests.test_consumption_is_separate_and_repair_uses_readonly) ... ok
+test_ir_cannot_be_opened_as_source (test_playground.PlaygroundTests.test_ir_cannot_be_opened_as_source) ... ok
+test_manifest_errors_do_not_highlight_unrelated_source (test_playground.PlaygroundTests.test_manifest_errors_do_not_highlight_unrelated_source) ... ok
+test_progressive_examples_really_run_without_deep_copy (test_playground.PlaygroundTests.test_progressive_examples_really_run_without_deep_copy) ... ok
+test_project_locale_is_retained_for_unsaved_buffer_and_no_file_change (test_playground.PlaygroundTests.test_project_locale_is_retained_for_unsaved_buffer_and_no_file_change) ... ok
+test_raw_utf8_offsets_bom_crlf_chinese_and_non_bmp (test_playground.PlaygroundTests.test_raw_utf8_offsets_bom_crlf_chinese_and_non_bmp) ... ok
+test_batch_refuses_overwrite_and_retains_failure_bytes (test_robustness_recorder.RecorderTests.test_batch_refuses_overwrite_and_retains_failure_bytes) ... ok
+test_deep_cases_have_separate_paths_and_assertions (test_robustness_recorder.RecorderTests.test_deep_cases_have_separate_paths_and_assertions) ... ok
+test_explicit_external_output_has_an_absolute_input_path (test_robustness_recorder.RecorderTests.test_explicit_external_output_has_an_absolute_input_path) ... ok
+test_run_id_cannot_escape (test_robustness_recorder.RecorderTests.test_run_id_cannot_escape) ... ok
+test_aslr_adjustment_and_external_addresses (test_span_analysis.AssemblyAnalysisTests.test_aslr_adjustment_and_external_addresses) ... ok
+test_batch_name_rejects_traversal_before_creation (test_span_analysis.AssemblyAnalysisTests.test_batch_name_rejects_traversal_before_creation) ... ok
+test_cfg_walk_is_iterative_for_large_inputs (test_span_analysis.AssemblyAnalysisTests.test_cfg_walk_is_iterative_for_large_inputs) ... ok
+test_real_bytes_windows_source_and_conditional_flow (test_span_analysis.AssemblyAnalysisTests.test_real_bytes_windows_source_and_conditional_flow) ... ok
+test_span_location_cannot_be_guessed_silently (test_span_analysis.AssemblyAnalysisTests.test_span_location_cannot_be_guessed_silently) ... ok
+test_budget_fault_and_cleanup_survive_sampling_and_batch_driver (test_span_analysis.ChildSupervisorTests.test_budget_fault_and_cleanup_survive_sampling_and_batch_driver) ... ok
+test_external_timeout_is_not_a_ccl_fault (test_span_analysis.ChildSupervisorTests.test_external_timeout_is_not_a_ccl_fault) ... ok
+test_refuses_existing_log_without_overwriting_failure (test_span_analysis.ChildSupervisorTests.test_refuses_existing_log_without_overwriting_failure) ... ok
+test_timer_only_control_never_suspends_target (test_span_analysis.ChildSupervisorTests.test_timer_only_control_never_suspends_target) ... ok
+test_original_false_positive (test_study_criteria.TaskCriteria.test_original_false_positive) ... ok
+test_unused_helper_does_not_satisfy_decomposition (test_study_criteria.TaskCriteria.test_unused_helper_does_not_satisfy_decomposition) ... ok
+test_user_function_called_twice (test_study_criteria.TaskCriteria.test_user_function_called_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.837s
+
+OK

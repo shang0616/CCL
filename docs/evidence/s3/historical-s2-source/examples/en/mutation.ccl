@@ -1,0 +1,10 @@
+fn increment(mut data: Array<I64>):
+    for i in 0..len(data):
+        let next_value = data[i] + 1
+        set(mut data, i, next_value)
+
+fn main():
+    var data = [1, 2, 3]
+    increment(mut data)
+    print(data)
+    print(sum(data))

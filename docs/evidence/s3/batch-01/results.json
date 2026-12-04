@@ -1,0 +1,264 @@
+{
+  "phase": "batch-driver",
+  "passed": true,
+  "errors": [],
+  "source_manifest": {
+    "tools/span_analysis.py": "8f6717bb2d6cbfbbeaf28a6ecdacff7353f404b1fa772e53f942e4d60be5ca12",
+    "experiments/span-analysis/v1/batch_driver.c": "b0b96c1c4a1e84895782c770e7f1773788d280219cda64c923494c4cc740345c"
+  },
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager.o",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-relinked.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 142.007,
+      "peak_working_set_bytes": 6033408,
+      "stdout_log": "docs/evidence/s3/batch-01/eager-relink.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/eager-relink.stderr.log"
+    },
+    {
+      "command": [
+        "objcopy",
+        "--redefine-sym",
+        "main=ccl_profile_entry",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager.o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-renamed.o"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 403.0016,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/s3/batch-01/eager-rename.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/eager-rename.stderr.log"
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-DCCL_PROFILE_REPEATS=64",
+        "D:\\ccl\\experiments\\span-analysis\\v1\\batch_driver.c",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-renamed.o",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-batch.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 310.2897,
+      "peak_working_set_bytes": 6094848,
+      "stdout_log": "docs/evidence/s3/batch-01/eager-batch-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/eager-batch-build.stderr.log"
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-batch.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "0"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 692.1389,
+      "peak_working_set_bytes": 7790592,
+      "stdout_log": "docs/evidence/s3/batch-01/eager-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/eager-run.stderr.log"
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "-l",
+        "-w",
+        "-Mintel",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\eager-batch.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 83.0763,
+      "peak_working_set_bytes": 7913472,
+      "stdout_log": "docs/evidence/s3/batch-01/eager-objdump.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/eager-objdump.stderr.log"
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold.o",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-relinked.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 205.0335,
+      "peak_working_set_bytes": 6021120,
+      "stdout_log": "docs/evidence/s3/batch-01/cold-relink.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/cold-relink.stderr.log"
+    },
+    {
+      "command": [
+        "objcopy",
+        "--redefine-sym",
+        "main=ccl_profile_entry",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold.o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-renamed.o"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 102.2885,
+      "peak_working_set_bytes": 6922240,
+      "stdout_log": "docs/evidence/s3/batch-01/cold-rename.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/cold-rename.stderr.log"
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-DCCL_PROFILE_REPEATS=64",
+        "D:\\ccl\\experiments\\span-analysis\\v1\\batch_driver.c",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-renamed.o",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-batch.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 346.339,
+      "peak_working_set_bytes": 6082560,
+      "stdout_log": "docs/evidence/s3/batch-01/cold-batch-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/cold-batch-build.stderr.log"
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-batch.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "0"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 733.3524,
+      "peak_working_set_bytes": 7782400,
+      "stdout_log": "docs/evidence/s3/batch-01/cold-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/cold-run.stderr.log"
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "-l",
+        "-w",
+        "-Mintel",
+        "D:\\ccl\\target\\span-analysis\\batch-01\\cold-batch.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 86.5415,
+      "peak_working_set_bytes": 7917568,
+      "stdout_log": "docs/evidence/s3/batch-01/cold-objdump.stdout.log",
+      "stderr_log": "docs/evidence/s3/batch-01/cold-objdump.stderr.log"
+    }
+  ],
+  "builds": [
+    {
+      "strategy": "eager",
+      "coff_text_identical": true,
+      "text_sections": {
+        ".text": {
+          "bytes": 1408,
+          "sha256": "243c362967f37fca12ed7c14577b81def2687a1b683413a50cac00e0be91e02f"
+        },
+        ".text.startup": {
+          "bytes": 11904,
+          "sha256": "f282dfd700161a0484ef619a1d78ce297380b3d45c91bce9a440062a011a36a5"
+        }
+      },
+      "original_object_sha256": "ef9d408c59b93500e157b8e4af2b371b04887d4effd5408c64d34060240cdc11",
+      "renamed_object_sha256": "a0245f939843817d99707eaeb3cbbe176f59c595d614251ef4b23850cad5665b",
+      "debug_text_identical": true,
+      "variants": {
+        "eager-debug": {
+          "executable": "target/span-analysis/batch-01/eager-batch.exe",
+          "executable_sha256": "e8039bf3a17c82c509074cc42bd65cd1415833f8226c6307a9dc936131b08fe3",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22744,
+            "text_sha256": "6d02c19050d3526657a2454186ca75637cfcd0702cfabcd9e6b564b0ddc9a1b3"
+          },
+          "compile_ms": 310.2897
+        }
+      }
+    },
+    {
+      "strategy": "cold",
+      "coff_text_identical": true,
+      "text_sections": {
+        ".text": {
+          "bytes": 1408,
+          "sha256": "243c362967f37fca12ed7c14577b81def2687a1b683413a50cac00e0be91e02f"
+        },
+        ".text.startup": {
+          "bytes": 11376,
+          "sha256": "3505e13496378cfbf253c4a8c5329d370378a879ed5a059cf3773dbf14732483"
+        }
+      },
+      "original_object_sha256": "70334e2e95226a5cebf364c0bc0e30ca925ffec84148b701197321eaf90a8ed8",
+      "renamed_object_sha256": "31671f8baf455d48faabcec920a70c581a51de14537d9fec420afe452bb2c7e4",
+      "debug_text_identical": true,
+      "variants": {
+        "cold-debug": {
+          "executable": "target/span-analysis/batch-01/cold-batch.exe",
+          "executable_sha256": "d45c9c3517d212b8bcfa0911aac2cb3726f704ff3b6b74a698af43db7b1a35d1",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22216,
+            "text_sha256": "fa51b268c6a2f0262d0bd9afb57541ba801a84f8bed5ee13ed708471d571ad64"
+          },
+          "compile_ms": 346.339
+        }
+      }
+    }
+  ],
+  "size": 100000,
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "original_build": "assembly-01",
+  "repeats": 64,
+  "entry_symbol": "ccl_profile_entry",
+  "manual_measurement_driver": true,
+  "manual_ir": false,
+  "checks_removed": false,
+  "scope": "COFF-symbol rename of original generated main plus host repetition; each invocation retains its complete Context/budget/cleanup; link relocations differ"
+}

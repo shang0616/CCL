@@ -1,0 +1,261 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-municode",
+      "D:\\ccl\\experiments\\span-analysis\\v1\\sample_child.c",
+      "-o",
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 1318.0738,
+    "peak_working_set_bytes": 5971968,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/build.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/build.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\0.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\0.child.stderr.log",
+      "0",
+      "371",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 267.1562,
+    "peak_working_set_bytes": 5636096,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/0-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/0-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\1.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\1.child.stderr.log",
+      "1",
+      "372",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 137.7682,
+    "peak_working_set_bytes": 5263360,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/1-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/1-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\2.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\2.child.stderr.log",
+      "0",
+      "373",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 231.3323,
+    "peak_working_set_bytes": 5251072,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/2-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/2-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\3.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\3.child.stderr.log",
+      "1",
+      "374",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 65.7278,
+    "peak_working_set_bytes": 5259264,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/3-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/3-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\4.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\4.child.stderr.log",
+      "0",
+      "375",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 76.4174,
+    "peak_working_set_bytes": 5251072,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/4-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/4-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\5.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\5.child.stderr.log",
+      "1",
+      "376",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 65.874,
+    "peak_working_set_bytes": 5263360,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/5-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/5-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\6.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\6.child.stderr.log",
+      "0",
+      "377",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 63.1889,
+    "peak_working_set_bytes": 5246976,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/6-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/6-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\7.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\7.child.stderr.log",
+      "1",
+      "378",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 64.83,
+    "peak_working_set_bytes": 5255168,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/7-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/7-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\8.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\8.child.stderr.log",
+      "0",
+      "379",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 59.257,
+    "peak_working_set_bytes": 5251072,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/8-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/8-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\9.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\9.child.stderr.log",
+      "1",
+      "380",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 112.9525,
+    "peak_working_set_bytes": 5259264,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/9-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/9-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\10.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\10.child.stderr.log",
+      "0",
+      "381",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 72.147,
+    "peak_working_set_bytes": 5246976,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/10-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/10-sampler.stderr.log"
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\span-analysis\\sampler-pilot-01\\sample-child.exe",
+      "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\11.child.stdout.log",
+      "D:\\ccl\\docs\\evidence\\s3\\sampler-pilot-01\\11.child.stderr.log",
+      "1",
+      "382",
+      "20000",
+      "5000",
+      "0",
+      "100000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 68.8263,
+    "peak_working_set_bytes": 5259264,
+    "stdout_log": "docs/evidence/s3/sampler-pilot-01/11-sampler.stdout.log",
+    "stderr_log": "docs/evidence/s3/sampler-pilot-01/11-sampler.stderr.log"
+  }
+]

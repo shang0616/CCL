@@ -2,7 +2,7 @@
   "spec_sha256": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9",
   "source_lines": 1460,
   "original_requirements": 704,
-  "requirements": 890,
+  "requirements": 891,
   "original_ids_preserved": true,
   "naming_spec_sha256": "AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478",
   "naming_spec_lines": 455,
@@ -11,7 +11,7 @@
   "prior_723_ids_preserved": true,
   "all_status_counts": {
     "尚未实现": 369,
-    "已实现": 84,
+    "已实现": 85,
     "部分实现": 246,
     "需要研究": 191
   },
@@ -20,7 +20,7 @@
     "未实现": 413,
     "已有一次辅助试点；普通入口已实现，易学性未复测": 1,
     "S0已运行验证；完整范围未完成": 159,
-    "单一MFR问题已实测；未验证性能竞争力": 1,
+    "cold位置策略单项汇编/采样与仪器校准完成；竞争力未验证": 1,
     "unsafe区域或优化前后等价尚未实现": 2,
     "S0单线程拥有权/借用已验证；并发数据竞争检查尚未实现": 1,
     "仅显式clone复制；Slice/View零拷贝视图尚未实现": 1,
@@ -45,6 +45,7 @@
     "普通入口实现/组件测试通过；真实体验未复测": 1,
     "阶段/实现边界/研究目标保留": 1,
     "本条有限工程范围已验证": 1,
+    "单项测量/分析/证据完成；受限采样不能唯一解释百分之几的差异": 1,
     "归属与实验要求已记录": 5,
     "本条S0文件入口已实现验证": 30,
     "相关单文件功能或治理已验证；本条完整范围尚缺": 15,
@@ -107,6 +108,9 @@
       "部分实现": 4,
       "已实现": 2
     },
+    "本轮单项性能分析流程；非完整因果/能力目标验证": {
+      "已实现": 1
+    },
     "本轮工程/治理要求": {
       "已实现": 13,
       "部分实现": 1
@@ -126,6 +130,7 @@
   },
   "prior_878_ids_preserved": true,
   "prior_884_ids_preserved": true,
+  "prior_890_ids_preserved": true,
   "research_experiment_rule": "实验完成不等于能力目标验证；失败不关闭目标",
   "human_participants": 1,
   "learnability_validated": false,
@@ -134,8 +139,8 @@
     "subset_phase",
     "full_phase"
   ],
-  "source_supplements": 186,
-  "current_engineering_batch": "S2; language remains S0",
+  "source_supplements": 187,
+  "current_engineering_batch": "S3; language remains S0; no product changes",
   "new_human_tests": 0,
   "performance_optimization_adopted": false
 }

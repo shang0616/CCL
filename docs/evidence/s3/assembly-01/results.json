@@ -1,0 +1,487 @@
+{
+  "phase": "prepare",
+  "baseline_commit": "f0cbb28ca706e7fb787eee8e62d3511ebc171d251130e3baeb05ca3980e99fb1",
+  "size": 100000,
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "source_manifest": {
+    "tools/span_analysis.py": "5a2a2c5ed723c9015ff550f551b622b03c8f5948b74e0c290d8bd1fa71b14bc5",
+    "tools/probe_support.py": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+    "tools/native_functions_probe.py": "5f55ddf977f22fb3949b2c857ef900620a74da0c118cab585f633bc67ae6496a",
+    "tools/mfr_workload.py": "3067e2761eee9b63a23b1924e6d1a49cfa3fdaca66c251d5bb736ad4ba3e5bee",
+    "experiments/native-core/v2/emit_c.py": "c808f4a1611105a4eddc34869ae6f7eec9b119e122faeed08b78d158f27e854d",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 150.2537,
+      "peak_working_set_bytes": 5443584,
+      "stdout_log": "docs/evidence/s3/assembly-01/gcc-version.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/gcc-version.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "objdump",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 50.9866,
+      "peak_working_set_bytes": 6778880,
+      "stdout_log": "docs/evidence/s3/assembly-01/objdump-version.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/objdump-version.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "addr2line",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 358.0803,
+      "peak_working_set_bytes": 7139328,
+      "stdout_log": "docs/evidence/s3/assembly-01/addr2line-version.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/addr2line-version.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\mfr.cclng"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.5075,
+      "peak_working_set_bytes": 5742592,
+      "stdout_log": "docs/evidence/s3/assembly-01/emit-ir.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/emit-ir.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\mfr.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 104.325,
+      "peak_working_set_bytes": 7929856,
+      "stdout_log": "docs/evidence/s3/assembly-01/interpreter.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/interpreter.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-plain.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1471.1901,
+      "peak_working_set_bytes": 6053888,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-plain-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-plain-build.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-plain.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 164.5882,
+      "peak_working_set_bytes": 7233536,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-plain-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-plain-run.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1555.9116,
+      "peak_working_set_bytes": 6041600,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-debug-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-debug-build.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 170.8524,
+      "peak_working_set_bytes": 7237632,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-debug-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-debug-run.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "-l",
+        "-w",
+        "-Mintel",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager-debug.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 73.3656,
+      "peak_working_set_bytes": 7913472,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-objdump.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-objdump.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-S",
+        "-fverbose-asm",
+        "-masm=intel",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager.c",
+        "-o",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager.s"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1320.6899,
+      "peak_working_set_bytes": 6037504,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-gcc-assembly.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-gcc-assembly.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-fdump-tree-optimized=D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager-optimized.txt",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "-c",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\eager.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\eager.o"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1539.8955,
+      "peak_working_set_bytes": 6107136,
+      "stdout_log": "docs/evidence/s3/assembly-01/eager-optimizer-dump.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/eager-optimizer-dump.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold-plain.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1246.6434,
+      "peak_working_set_bytes": 6074368,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-plain-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-plain-build.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold-plain.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 177.1864,
+      "peak_working_set_bytes": 7237632,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-plain-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-plain-run.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold-debug.exe",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 2797.2437,
+      "peak_working_set_bytes": 6090752,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-debug-build.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-debug-build.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold-debug.exe",
+        "--steps",
+        "100000000",
+        "--events",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 320.457,
+      "peak_working_set_bytes": 7237632,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-debug-run.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-debug-run.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "objdump",
+        "-d",
+        "-l",
+        "-w",
+        "-Mintel",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold-debug.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 116.0307,
+      "peak_working_set_bytes": 7921664,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-objdump.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-objdump.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-S",
+        "-fverbose-asm",
+        "-masm=intel",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold.c",
+        "-o",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold.s"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1251.484,
+      "peak_working_set_bytes": 6029312,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-gcc-assembly.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-gcc-assembly.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "-Wl,--stack,8388608",
+        "-g",
+        "-fdump-tree-optimized=D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold-optimized.txt",
+        "-I",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\inputs\\experiments\\native-core\\v2",
+        "-c",
+        "D:\\ccl\\docs\\evidence\\s3\\assembly-01\\cold.c",
+        "-o",
+        "D:\\ccl\\target\\span-analysis\\assembly-01\\cold.o"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1352.0767,
+      "peak_working_set_bytes": 6057984,
+      "stdout_log": "docs/evidence/s3/assembly-01/cold-optimizer-dump.stdout.log",
+      "stderr_log": "docs/evidence/s3/assembly-01/cold-optimizer-dump.stderr.log",
+      "passed": true
+    }
+  ],
+  "builds": [
+    {
+      "strategy": "eager",
+      "variants": {
+        "eager-plain": {
+          "executable": "target/span-analysis/assembly-01/eager-plain.exe",
+          "executable_sha256": "23b8a57aac9a29a62a4e74693a760cac64f25a3fde05c23a3c02442897c40d37",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22680,
+            "text_sha256": "5065dd2c4f0808f05cb8d6953d81afc42cf67a7815fb0720866a3da4e9c0b084"
+          },
+          "compile_ms": 1471.1901,
+          "checks": {
+            "output": true,
+            "exit_code": true,
+            "fault": true,
+            "stats": true,
+            "cleaned": true,
+            "cleanup_order": true
+          }
+        },
+        "eager-debug": {
+          "executable": "target/span-analysis/assembly-01/eager-debug.exe",
+          "executable_sha256": "d0140861c516d19e626ee98e7736a794eb970e1fe0041a2a61acd244431df428",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22680,
+            "text_sha256": "5065dd2c4f0808f05cb8d6953d81afc42cf67a7815fb0720866a3da4e9c0b084"
+          },
+          "compile_ms": 1555.9116,
+          "checks": {
+            "output": true,
+            "exit_code": true,
+            "fault": true,
+            "stats": true,
+            "cleaned": true,
+            "cleanup_order": true
+          }
+        }
+      },
+      "debug_text_identical": true,
+      "generated_c_sha256": "27b9b47396e16dc155388ddcb3d2bc0e36e19dae3fbe2f597baa2363b415d9dd"
+    },
+    {
+      "strategy": "cold",
+      "variants": {
+        "cold-plain": {
+          "executable": "target/span-analysis/assembly-01/cold-plain.exe",
+          "executable_sha256": "08be52fa38ba668d51f6be9f706445a16ced0a080bec6307203b6dfa8bb1a133",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22152,
+            "text_sha256": "14a70a9c30d11bd6dcec5e16bde43821e343fcd1ae6668a94eb7a46d39ac5785"
+          },
+          "compile_ms": 1246.6434,
+          "checks": {
+            "output": true,
+            "exit_code": true,
+            "fault": true,
+            "stats": true,
+            "cleaned": true,
+            "cleanup_order": true
+          }
+        },
+        "cold-debug": {
+          "executable": "target/span-analysis/assembly-01/cold-debug.exe",
+          "executable_sha256": "ccef5eb1dc68bf725f236f3ca2e882804f508a829fc06c9694f269106447d265",
+          "pe": {
+            "image_base": 5368709120,
+            "text_rva": 4096,
+            "text_virtual_bytes": 22152,
+            "text_sha256": "14a70a9c30d11bd6dcec5e16bde43821e343fcd1ae6668a94eb7a46d39ac5785"
+          },
+          "compile_ms": 2797.2437,
+          "checks": {
+            "output": true,
+            "exit_code": true,
+            "fault": true,
+            "stats": true,
+            "cleaned": true,
+            "cleanup_order": true
+          }
+        }
+      },
+      "debug_text_identical": true,
+      "generated_c_sha256": "23f4c6852e522c92602a9fa947176086ec5bdd974c6bbdfa3de84e1024d7ca9f"
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "compiler_and_runtime_changed": false,
+  "eager_default_changed": false,
+  "checks_removed": false,
+  "manual_ir": false,
+  "scope": "same automatic S0 map/filter/reduce; DWARF checked against non-DWARF .text; no new backend"
+}

@@ -1,0 +1,45 @@
+{
+  "records": [
+    {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-Command",
+        "Get-Command gcc,objdump,addr2line,wpr,xperf -ErrorAction SilentlyContinue | Select-Object Name,Source | ConvertTo-Json -Compress"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 564.3912,
+      "peak_working_set_bytes": 81629184,
+      "stdout_log": "docs/evidence/s3/discovery-01/tools.stdout.log",
+      "stderr_log": "docs/evidence/s3/discovery-01/tools.stderr.log"
+    },
+    {
+      "command": [
+        "wpr",
+        "-status"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 71.4092,
+      "peak_working_set_bytes": 9064448,
+      "stdout_log": "docs/evidence/s3/discovery-01/wpr-status.stdout.log",
+      "stderr_log": "docs/evidence/s3/discovery-01/wpr-status.stderr.log"
+    },
+    {
+      "command": [
+        "wpr",
+        "-start",
+        "CPU.light"
+      ],
+      "exit_code": 3310899217,
+      "timed_out": false,
+      "wall_ms": 85.8706,
+      "peak_working_set_bytes": 11730944,
+      "stdout_log": "docs/evidence/s3/discovery-01/wpr-cpu-attempt.stdout.log",
+      "stderr_log": "docs/evidence/s3/discovery-01/wpr-cpu-attempt.stderr.log"
+    }
+  ],
+  "old_evidence_files": 9136,
+  "old_requirement_ids": 890
+}

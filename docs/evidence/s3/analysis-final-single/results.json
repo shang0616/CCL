@@ -1,0 +1,1399 @@
+{
+  "phase": "analyze",
+  "passed": true,
+  "source_manifest": {
+    "tools/span_analysis.py": "e474e5c213770d56d7af69e31980bd8ef8065e35758290478134468df12347bc",
+    "tools/span_machine.py": "d3d3fa59cd6986eb8dcd1fbda7c1df9dcb1a5dea050d1cf018a395e5a65c0986"
+  },
+  "build_batch": "assembly-01",
+  "sample_batch": "sampling-01",
+  "source_input_sha256": {
+    "docs/evidence/s3/assembly-01/results.json": "5b39b5fd2cf97438a0ba3b4910baafde77d3c80c32dcd0f5b6071d74fbf5c778",
+    "docs/evidence/s3/assembly-01/eager-instructions.json": "1b0b7b8fdb34033b59b083dee48c189eeecd136578f1fe63a4a6f30039f89d99",
+    "docs/evidence/s3/assembly-01/cold-instructions.json": "c7f9cd31e7277df0fb65bbff924fbcad9428e4c09d5c3f0336f2d6da60475026",
+    "docs/evidence/s3/assembly-01/eager.s": "708f5170cc32b5fb4c9b967b610aff4781996f444ffb9ac4860da3cbf30b59ad",
+    "docs/evidence/s3/assembly-01/cold.s": "862a084381f67b19f206314259faef0f5c5968ffcfe310aeb4a5b13155ee675c"
+  },
+  "sampling_result_sha256": "2a839e9cbbc316601008f156260f0f033d4ec5999f847ff68b35363f8c3e5f06",
+  "static": {
+    "eager": {
+      "code_bytes": 11904,
+      "instruction_count": 2175,
+      "basic_blocks": 460,
+      "span_stack_offsets": {
+        "span_start": 456,
+        "span_end": 464
+      },
+      "span_store_sites": 92,
+      "span_store_addresses": [
+        5368725582,
+        5368726153,
+        5368726443,
+        5368726609,
+        5368726966,
+        5368727170,
+        5368727325,
+        5368727612,
+        5368727766,
+        5368727844,
+        5368727976,
+        5368728082,
+        5368728156,
+        5368728300,
+        5368728368,
+        5368728400,
+        5368728480,
+        5368728520,
+        5368728589,
+        5368728629,
+        5368728743,
+        5368728780,
+        5368728837,
+        5368728874,
+        5368728965,
+        5368729009,
+        5368729054,
+        5368729135,
+        5368729203,
+        5368729323,
+        5368730129,
+        5368730178,
+        5368730222,
+        5368730258,
+        5368730491,
+        5368730606,
+        5368730650,
+        5368730694,
+        5368730738,
+        5368730841,
+        5368730918,
+        5368730958,
+        5368731087,
+        5368731155,
+        5368731198,
+        5368731283,
+        5368731323,
+        5368731397,
+        5368731437,
+        5368731474,
+        5368731511,
+        5368731561,
+        5368731601,
+        5368731642,
+        5368731680,
+        5368731775,
+        5368731819,
+        5368731864,
+        5368731951,
+        5368731999,
+        5368732043,
+        5368732079,
+        5368732196,
+        5368732236,
+        5368732268,
+        5368732304,
+        5368732429,
+        5368733771,
+        5368733820,
+        5368733864,
+        5368733908,
+        5368733952,
+        5368733996,
+        5368734036,
+        5368734150,
+        5368734214,
+        5368734255,
+        5368734292,
+        5368734374,
+        5368734414,
+        5368734487,
+        5368734679,
+        5368734716,
+        5368734830,
+        5368735304,
+        5368735356,
+        5368735400,
+        5368735444,
+        5368735488,
+        5368735532,
+        5368735584,
+        5368735709
+      ],
+      "gcc_annotated_span_stores": 92,
+      "cyclic_regions": [
+        {
+          "block_addresses": [
+            5368724224,
+            5368724232,
+            5368724248,
+            5368724257,
+            5368724303,
+            5368724320,
+            5368724328,
+            5368724347,
+            5368724370,
+            5368725024,
+            5368725043,
+            5368725056,
+            5368725075,
+            5368725201,
+            5368725222,
+            5368725230,
+            5368725258,
+            5368725266,
+            5368726284
+          ],
+          "ir_blocks": [],
+          "instructions": 71,
+          "code_bytes": 332,
+          "conditional_branches": 14,
+          "span_store_sites": [],
+          "calls": {
+            "strtoull": 1,
+            "strcmp": 6
+          }
+        },
+        {
+          "block_addresses": [
+            5368726807,
+            5368726819,
+            5368726830
+          ],
+          "ir_blocks": [
+            "b0"
+          ],
+          "instructions": 10,
+          "code_bytes": 37,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "tick": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368727514,
+            5368727553,
+            5368727563
+          ],
+          "ir_blocks": [],
+          "instructions": 13,
+          "code_bytes": 67,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {}
+        },
+        {
+          "block_addresses": [
+            5368728297,
+            5368728321,
+            5368728336,
+            5368728349,
+            5368728364,
+            5368728389,
+            5368728400,
+            5368728422,
+            5368728480,
+            5368728505,
+            5368728520,
+            5368728542,
+            5368728589,
+            5368728614,
+            5368728629,
+            5368728651,
+            5368728734,
+            5368728743,
+            5368728765,
+            5368728780,
+            5368728802,
+            5368728828,
+            5368728837,
+            5368728859,
+            5368728874,
+            5368728896,
+            5368728954,
+            5368728986,
+            5368729001,
+            5368729030,
+            5368729045,
+            5368729076,
+            5368729094,
+            5368729109,
+            5368729135,
+            5368729160,
+            5368729175,
+            5368729188,
+            5368729203,
+            5368729224,
+            5368729239,
+            5368729252,
+            5368729267,
+            5368729280,
+            5368729299,
+            5368729308,
+            5368729319,
+            5368729664,
+            5368729679
+          ],
+          "ir_blocks": [
+            "b1",
+            "b2"
+          ],
+          "instructions": 177,
+          "code_bytes": 1018,
+          "conditional_branches": 47,
+          "span_store_sites": [
+            5368728300,
+            5368728368,
+            5368728400,
+            5368728480,
+            5368728520,
+            5368728589,
+            5368728629,
+            5368728743,
+            5368728780,
+            5368728837,
+            5368728874,
+            5368728965,
+            5368729009,
+            5368729054,
+            5368729135,
+            5368729203,
+            5368729323
+          ],
+          "calls": {
+            "tick": 22,
+            "put_ref": 2,
+            "get_i64.isra.0": 1,
+            "drop_ref": 2
+          }
+        },
+        {
+          "block_addresses": [
+            5368730342,
+            5368730356,
+            5368730372
+          ],
+          "ir_blocks": [
+            "b3"
+          ],
+          "instructions": 11,
+          "code_bytes": 43,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "tick": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368731084,
+            5368731108,
+            5368731123,
+            5368731136,
+            5368731151,
+            5368731176,
+            5368731198,
+            5368731220,
+            5368731283,
+            5368731308,
+            5368731323,
+            5368731345,
+            5368731397,
+            5368731422,
+            5368731437,
+            5368731459,
+            5368731474,
+            5368731496,
+            5368731511,
+            5368731533,
+            5368731561,
+            5368731586,
+            5368731601,
+            5368731623,
+            5368731638,
+            5368731663,
+            5368731672,
+            5368731701,
+            5368731764,
+            5368731796,
+            5368731811,
+            5368731840,
+            5368731855,
+            5368731886,
+            5368731903,
+            5368731913,
+            5368731920,
+            5368731951,
+            5368731976,
+            5368731991,
+            5368732020,
+            5368732035,
+            5368732064,
+            5368732079,
+            5368732100,
+            5368732179,
+            5368732188,
+            5368732217,
+            5368732232,
+            5368732257,
+            5368732289,
+            5368732304,
+            5368732325,
+            5368732340,
+            5368732353,
+            5368732368,
+            5368732381,
+            5368732405,
+            5368732414,
+            5368732425,
+            5368733025,
+            5368733040,
+            5368733235
+          ],
+          "ir_blocks": [
+            "b4",
+            "b5",
+            "b7",
+            "b8",
+            "b9"
+          ],
+          "instructions": 234,
+          "code_bytes": 1355,
+          "conditional_branches": 61,
+          "span_store_sites": [
+            5368731087,
+            5368731155,
+            5368731198,
+            5368731283,
+            5368731323,
+            5368731397,
+            5368731437,
+            5368731474,
+            5368731511,
+            5368731561,
+            5368731601,
+            5368731642,
+            5368731680,
+            5368731775,
+            5368731819,
+            5368731864,
+            5368731951,
+            5368731999,
+            5368732043,
+            5368732079,
+            5368732196,
+            5368732236,
+            5368732268,
+            5368732304,
+            5368732429
+          ],
+          "calls": {
+            "tick": 30,
+            "put_ref": 2,
+            "get_i64.isra.0": 1,
+            "drop_ref": 2
+          }
+        },
+        {
+          "block_addresses": [
+            5368734147,
+            5368734171,
+            5368734186,
+            5368734199,
+            5368734214,
+            5368734236,
+            5368734255,
+            5368734277,
+            5368734292,
+            5368734314,
+            5368734374,
+            5368734399,
+            5368734414,
+            5368734436,
+            5368734487,
+            5368734512,
+            5368734670,
+            5368734679,
+            5368734701,
+            5368734716,
+            5368734737,
+            5368734752,
+            5368734765,
+            5368734780,
+            5368734793,
+            5368734810,
+            5368734819,
+            5368734830
+          ],
+          "ir_blocks": [
+            "b10",
+            "b11"
+          ],
+          "instructions": 101,
+          "code_bytes": 575,
+          "conditional_branches": 28,
+          "span_store_sites": [
+            5368734150,
+            5368734214,
+            5368734255,
+            5368734292,
+            5368734374,
+            5368734414,
+            5368734487,
+            5368734679,
+            5368734716,
+            5368734830
+          ],
+          "calls": {
+            "tick": 14,
+            "put_ref": 1,
+            "get_i64.isra.0": 1,
+            "drop_ref": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724498,
+            5368724512,
+            5368724515,
+            5368725944,
+            5368725952,
+            5368725959,
+            5368726024,
+            5368726034,
+            5368726048,
+            5368726059,
+            5368726113,
+            5368726116,
+            5368726137,
+            5368726533
+          ],
+          "ir_blocks": [
+            "b0"
+          ],
+          "instructions": 46,
+          "code_bytes": 202,
+          "conditional_branches": 7,
+          "span_store_sites": [],
+          "calls": {
+            "putchar": 3,
+            "r13": 1,
+            "fwrite": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724752,
+            5368724762
+          ],
+          "ir_blocks": [],
+          "instructions": 9,
+          "code_bytes": 36,
+          "conditional_branches": 1,
+          "span_store_sites": [],
+          "calls": {
+            "printf": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724935,
+            5368724967,
+            5368724980,
+            5368725872
+          ],
+          "ir_blocks": [],
+          "instructions": 23,
+          "code_bytes": 115,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "putchar": 1,
+            "printf": 3
+          }
+        }
+      ],
+      "caveat": "Static sites/CFG regions, not dynamic counts or instruction time fractions; span matching is specific and cross-checked for this GCC build"
+    },
+    "cold": {
+      "code_bytes": 11376,
+      "instruction_count": 2045,
+      "basic_blocks": 462,
+      "span_stack_offsets": {
+        "span_start": 456,
+        "span_end": 464
+      },
+      "span_store_sites": 79,
+      "span_store_addresses": [
+        5368725562,
+        5368726309,
+        5368726580,
+        5368726677,
+        5368726998,
+        5368727213,
+        5368727348,
+        5368727683,
+        5368727895,
+        5368727949,
+        5368728081,
+        5368728219,
+        5368728261,
+        5368728564,
+        5368728670,
+        5368729014,
+        5368729202,
+        5368729290,
+        5368729318,
+        5368729355,
+        5368729531,
+        5368729599,
+        5368729737,
+        5368729793,
+        5368729849,
+        5368729905,
+        5368730001,
+        5368730077,
+        5368730276,
+        5368730428,
+        5368730449,
+        5368730510,
+        5368730706,
+        5368730727,
+        5368730833,
+        5368730854,
+        5368730875,
+        5368730973,
+        5368731014,
+        5368731353,
+        5368731506,
+        5368731777,
+        5368731943,
+        5368732174,
+        5368732396,
+        5368732462,
+        5368732528,
+        5368732619,
+        5368732685,
+        5368732743,
+        5368732901,
+        5368732967,
+        5368733008,
+        5368733149,
+        5368733240,
+        5368733306,
+        5368733372,
+        5368733463,
+        5368733993,
+        5368734056,
+        5368734217,
+        5368734351,
+        5368734518,
+        5368734609,
+        5368734655,
+        5368734755,
+        5368734787,
+        5368734815,
+        5368734917,
+        5368734939,
+        5368734970,
+        5368734991,
+        5368735153,
+        5368735189,
+        5368735210,
+        5368735231,
+        5368735252,
+        5368735273,
+        5368735294
+      ],
+      "gcc_annotated_span_stores": 79,
+      "cyclic_regions": [
+        {
+          "block_addresses": [
+            5368724208,
+            5368724216,
+            5368724232,
+            5368724241,
+            5368724287,
+            5368724304,
+            5368724312,
+            5368724331,
+            5368724354,
+            5368725008,
+            5368725027,
+            5368725040,
+            5368725059,
+            5368725176,
+            5368725197,
+            5368725205,
+            5368725228,
+            5368725241,
+            5368726244
+          ],
+          "ir_blocks": [],
+          "instructions": 71,
+          "code_bytes": 332,
+          "conditional_branches": 14,
+          "span_store_sites": [],
+          "calls": {
+            "strtoull": 1,
+            "strcmp": 6
+          }
+        },
+        {
+          "block_addresses": [
+            5368726777,
+            5368726789,
+            5368726800
+          ],
+          "ir_blocks": [
+            "b0"
+          ],
+          "instructions": 10,
+          "code_bytes": 37,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "tick": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368727552,
+            5368727591,
+            5368727601
+          ],
+          "ir_blocks": [],
+          "instructions": 13,
+          "code_bytes": 67,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {}
+        },
+        {
+          "block_addresses": [
+            5368728350,
+            5368728366,
+            5368728381,
+            5368728394,
+            5368728409,
+            5368728422,
+            5368728433,
+            5368728446,
+            5368728504,
+            5368728520,
+            5368728535,
+            5368728548,
+            5368728609,
+            5368728625,
+            5368728640,
+            5368728653,
+            5368728745,
+            5368728754,
+            5368728767,
+            5368728782,
+            5368728795,
+            5368728821,
+            5368728830,
+            5368728843,
+            5368728858,
+            5368728871,
+            5368728929,
+            5368728945,
+            5368728960,
+            5368728973,
+            5368728988,
+            5368729001,
+            5368729033,
+            5368729048,
+            5368729074,
+            5368729090,
+            5368729105,
+            5368729118,
+            5368729133,
+            5368729146,
+            5368729161,
+            5368729174,
+            5368729189,
+            5368729202,
+            5368729230,
+            5368729243,
+            5368729258,
+            5368729633,
+            5368729648
+          ],
+          "ir_blocks": [
+            "b1",
+            "b2"
+          ],
+          "instructions": 161,
+          "code_bytes": 892,
+          "conditional_branches": 47,
+          "span_store_sites": [
+            5368728564,
+            5368728670,
+            5368729014,
+            5368729202
+          ],
+          "calls": {
+            "tick": 22,
+            "put_ref": 2,
+            "get_i64.isra.0": 1,
+            "drop_ref": 2
+          }
+        },
+        {
+          "block_addresses": [
+            5368730330,
+            5368730344,
+            5368730360
+          ],
+          "ir_blocks": [
+            "b3"
+          ],
+          "instructions": 11,
+          "code_bytes": 43,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "tick": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368731123,
+            5368731139,
+            5368731154,
+            5368731167,
+            5368731182,
+            5368731195,
+            5368731217,
+            5368731230,
+            5368731293,
+            5368731309,
+            5368731324,
+            5368731337,
+            5368731398,
+            5368731414,
+            5368731429,
+            5368731442,
+            5368731457,
+            5368731470,
+            5368731485,
+            5368731498,
+            5368731535,
+            5368731551,
+            5368731566,
+            5368731579,
+            5368731594,
+            5368731607,
+            5368731616,
+            5368731629,
+            5368731692,
+            5368731708,
+            5368731723,
+            5368731736,
+            5368731751,
+            5368731764,
+            5368731795,
+            5368731805,
+            5368731812,
+            5368731843,
+            5368731859,
+            5368731874,
+            5368731887,
+            5368731902,
+            5368731915,
+            5368731930,
+            5368731943,
+            5368732006,
+            5368732015,
+            5368732028,
+            5368732043,
+            5368732059,
+            5368732072,
+            5368732087,
+            5368732100,
+            5368732115,
+            5368732128,
+            5368732143,
+            5368732156,
+            5368732185,
+            5368732194,
+            5368732205,
+            5368732782,
+            5368732797
+          ],
+          "ir_blocks": [
+            "b4",
+            "b5",
+            "b7",
+            "b9"
+          ],
+          "instructions": 200,
+          "code_bytes": 1096,
+          "conditional_branches": 60,
+          "span_store_sites": [
+            5368731353,
+            5368731506,
+            5368731777,
+            5368731943,
+            5368732174
+          ],
+          "calls": {
+            "tick": 29,
+            "put_ref": 2,
+            "get_i64.isra.0": 1,
+            "drop_ref": 2
+          }
+        },
+        {
+          "block_addresses": [
+            5368733742,
+            5368733758,
+            5368733773,
+            5368733786,
+            5368733801,
+            5368733814,
+            5368733833,
+            5368733846,
+            5368733861,
+            5368733874,
+            5368733936,
+            5368733952,
+            5368733967,
+            5368733980,
+            5368734040,
+            5368734056,
+            5368734230,
+            5368734239,
+            5368734252,
+            5368734267,
+            5368734280,
+            5368734295,
+            5368734308,
+            5368734323,
+            5368734336,
+            5368734362,
+            5368734371,
+            5368734382
+          ],
+          "ir_blocks": [
+            "b10",
+            "b11"
+          ],
+          "instructions": 94,
+          "code_bytes": 513,
+          "conditional_branches": 28,
+          "span_store_sites": [
+            5368733993,
+            5368734056,
+            5368734351
+          ],
+          "calls": {
+            "tick": 14,
+            "put_ref": 1,
+            "get_i64.isra.0": 1,
+            "drop_ref": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724482,
+            5368724496,
+            5368724499,
+            5368725912,
+            5368725920,
+            5368725927,
+            5368725992,
+            5368726002,
+            5368726016,
+            5368726027,
+            5368726081,
+            5368726084,
+            5368726105,
+            5368726517
+          ],
+          "ir_blocks": [
+            "b0"
+          ],
+          "instructions": 46,
+          "code_bytes": 202,
+          "conditional_branches": 7,
+          "span_store_sites": [],
+          "calls": {
+            "putchar": 3,
+            "r13": 1,
+            "fwrite": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724736,
+            5368724746
+          ],
+          "ir_blocks": [],
+          "instructions": 9,
+          "code_bytes": 36,
+          "conditional_branches": 1,
+          "span_store_sites": [],
+          "calls": {
+            "printf": 1
+          }
+        },
+        {
+          "block_addresses": [
+            5368724919,
+            5368724951,
+            5368724964,
+            5368725840
+          ],
+          "ir_blocks": [],
+          "instructions": 23,
+          "code_bytes": 115,
+          "conditional_branches": 2,
+          "span_store_sites": [],
+          "calls": {
+            "putchar": 1,
+            "printf": 3
+          }
+        }
+      ],
+      "caveat": "Static sites/CFG regions, not dynamic counts or instruction time fractions; span matching is specific and cross-checked for this GCC build"
+    }
+  },
+  "common_helpers": [
+    {
+      "function": "tick",
+      "eager_hash": "5be2b61c1881927c85380d44f10ba0324480465850aa6655ce78bc7463066ffe",
+      "cold_hash": "5be2b61c1881927c85380d44f10ba0324480465850aa6655ce78bc7463066ffe",
+      "identical": true,
+      "eager_code_bytes": 80,
+      "cold_code_bytes": 80
+    },
+    {
+      "function": "drop_ref",
+      "eager_hash": "a9bf0fc06ae60c5bd1ba323eb59d81598d6627aeada41714a94b200e9fb4d608",
+      "cold_hash": "a9bf0fc06ae60c5bd1ba323eb59d81598d6627aeada41714a94b200e9fb4d608",
+      "identical": true,
+      "eager_code_bytes": 208,
+      "cold_code_bytes": 208
+    },
+    {
+      "function": "put_ref",
+      "eager_hash": "18bd0840034dc35213d6ad050eff82764b22549a39b63ffd7ea38486da697016",
+      "cold_hash": "18bd0840034dc35213d6ad050eff82764b22549a39b63ffd7ea38486da697016",
+      "identical": true,
+      "eager_code_bytes": 256,
+      "cold_code_bytes": 256
+    },
+    {
+      "function": "get_i64.isra.0",
+      "eager_hash": "0f7c5c4255635e3b49b75a8ab8d656b7fa8ede57310caf1e60c578320966ede6",
+      "cold_hash": "0f7c5c4255635e3b49b75a8ab8d656b7fa8ede57310caf1e60c578320966ede6",
+      "identical": true,
+      "eager_code_bytes": 64,
+      "cold_code_bytes": 64
+    },
+    {
+      "function": "clear_refs",
+      "eager_hash": "0d21fd918d14cb1a8f7ff604f16a314ac36725363fda4614c7a41acf35cf6cf1",
+      "cold_hash": "0d21fd918d14cb1a8f7ff604f16a314ac36725363fda4614c7a41acf35cf6cf1",
+      "identical": true,
+      "eager_code_bytes": 176,
+      "cold_code_bytes": 176
+    },
+    {
+      "function": "allocate_ref",
+      "eager_hash": "19ae4483510e404ec8195ea218df7f0f0139c1cb8ab8af67d96bb59cdca9f698",
+      "cold_hash": "19ae4483510e404ec8195ea218df7f0f0139c1cb8ab8af67d96bb59cdca9f698",
+      "identical": true,
+      "eager_code_bytes": 400,
+      "cold_code_bytes": 400
+    },
+    {
+      "function": "print_i64",
+      "eager_hash": "db14deb6f001353dbee4aba978e79718418bdfe2e53db3d4cde56c351ba502cd",
+      "cold_hash": "db14deb6f001353dbee4aba978e79718418bdfe2e53db3d4cde56c351ba502cd",
+      "identical": true,
+      "eager_code_bytes": 144,
+      "cold_code_bytes": 144
+    }
+  ],
+  "pc_roles": {
+    "eager": {
+      "outside_target_text": 1363,
+      "tick_call_or_continuation": 88,
+      "other_generated_entry": 34,
+      "tick": 70,
+      "fault_guard": 44,
+      "drop_ref": 47,
+      "unmapped": 7,
+      "get_i64.isra.0": 15,
+      "___chkstk_ms": 5,
+      "put_ref": 26,
+      "span_store": 2
+    },
+    "cold": {
+      "outside_target_text": 1374,
+      "tick": 114,
+      "tick_call_or_continuation": 61,
+      "put_ref": 14,
+      "fault_guard": 50,
+      "other_generated_entry": 41,
+      "__dyn_tls_init": 1,
+      "restore_modified_sections": 1,
+      "___chkstk_ms": 6,
+      "get_i64.isra.0": 16,
+      "drop_ref": 47
+    }
+  },
+  "top_instructions": {
+    "eager": [
+      {
+        "mnemonic": "test",
+        "operands": "al,al",
+        "samples": 62
+      },
+      {
+        "mnemonic": "ret",
+        "operands": "",
+        "samples": 48
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rax,QWORD PTR [rcx+0x6438]",
+        "samples": 47
+      },
+      {
+        "mnemonic": "call",
+        "operands": "140001950 <tick>",
+        "samples": 26
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "QWORD PTR [rsp+0x1c0],0x0",
+        "samples": 21
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "rax,QWORD PTR [rcx+0x6440]",
+        "samples": 12
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rdi",
+        "samples": 9
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rbx",
+        "samples": 9
+      },
+      {
+        "mnemonic": "add",
+        "operands": "rax,0x1",
+        "samples": 7
+      },
+      {
+        "mnemonic": "je",
+        "operands": "140001c30 <put_ref+0xd0>",
+        "samples": 6
+      },
+      {
+        "mnemonic": "or",
+        "operands": "QWORD PTR [rcx],0x0",
+        "samples": 5
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "eax,0x1",
+        "samples": 5
+      },
+      {
+        "mnemonic": "pop",
+        "operands": "rbx",
+        "samples": 5
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rdi,QWORD PTR [r8+0x8]",
+        "samples": 5
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rdx,r13",
+        "samples": 5
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rcx,QWORD PTR [rdx]",
+        "samples": 4
+      },
+      {
+        "mnemonic": "call",
+        "operands": "1400019e0 <drop_ref>",
+        "samples": 4
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rcx,rdi",
+        "samples": 3
+      },
+      {
+        "mnemonic": "sub",
+        "operands": "rsp,0x20",
+        "samples": 3
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "rax,QWORD PTR [rbx+0x8]",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005f08 <main+0x2528>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "add",
+        "operands": "rdx,0x1",
+        "samples": 2
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "r8,QWORD PTR [rsp+0x80]",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140004f8c <main+0x15ac>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rcx,QWORD PTR [rbx]",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005f6c <main+0x258c>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005339 <main+0x1959>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rsi",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140004f3c <main+0x155c>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "idiv",
+        "operands": "rcx",
+        "samples": 1
+      }
+    ],
+    "cold": [
+      {
+        "mnemonic": "mov",
+        "operands": "rax,QWORD PTR [rcx+0x6438]",
+        "samples": 74
+      },
+      {
+        "mnemonic": "ret",
+        "operands": "",
+        "samples": 44
+      },
+      {
+        "mnemonic": "test",
+        "operands": "al,al",
+        "samples": 42
+      },
+      {
+        "mnemonic": "add",
+        "operands": "rax,0x1",
+        "samples": 21
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "QWORD PTR [rsp+0x1c0],0x0",
+        "samples": 18
+      },
+      {
+        "mnemonic": "call",
+        "operands": "140001950 <tick>",
+        "samples": 18
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "rax,QWORD PTR [rcx+0x6440]",
+        "samples": 14
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rdi",
+        "samples": 6
+      },
+      {
+        "mnemonic": "or",
+        "operands": "QWORD PTR [rcx],0x0",
+        "samples": 6
+      },
+      {
+        "mnemonic": "pop",
+        "operands": "rbx",
+        "samples": 6
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rbx",
+        "samples": 6
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "eax,0x1",
+        "samples": 5
+      },
+      {
+        "mnemonic": "test",
+        "operands": "r8,r8",
+        "samples": 4
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "r8,QWORD PTR [rdx]",
+        "samples": 4
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "rdx,r12",
+        "samples": 3
+      },
+      {
+        "mnemonic": "call",
+        "operands": "1400019a0 <get_i64.isra.0>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005ee2 <main+0x2502>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "14000505e <main+0x167e>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "add",
+        "operands": "rsi,0x1",
+        "samples": 3
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005ab7 <main+0x20d7>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "1400061d4 <main+0x27f4>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "je",
+        "operands": "140001c30 <put_ref+0xd0>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140004f2c <main+0x154c>",
+        "samples": 3
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "QWORD PTR [rbx],0x0",
+        "samples": 3
+      },
+      {
+        "mnemonic": "push",
+        "operands": "rbp",
+        "samples": 2
+      },
+      {
+        "mnemonic": "cmp",
+        "operands": "rsi,QWORD PTR [rax+0x8]",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140005da8 <main+0x23c8>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "mov",
+        "operands": "r8,rsi",
+        "samples": 2
+      },
+      {
+        "mnemonic": "jne",
+        "operands": "140004f90 <main+0x15b0>",
+        "samples": 2
+      },
+      {
+        "mnemonic": "cqo",
+        "operands": "",
+        "samples": 2
+      }
+    ]
+  },
+  "conclusions_scope": "Static sites/CFG and wall-PC samples only; no retired-instruction counts, cache/branch miss attribution, or precise cycle decomposition",
+  "paired_ratio_uncertainty": {
+    "cold/eager-sampling0": {
+      "trial_pairs": 40,
+      "median_paired_ratio": 1.0395358581032066,
+      "bootstrap_95_percentile": [
+        0.9977744641714867,
+        1.0643977957485855
+      ],
+      "resamples": 5000
+    },
+    "cold/eager-sampling1": {
+      "trial_pairs": 40,
+      "median_paired_ratio": 1.0258674750157957,
+      "bootstrap_95_percentile": [
+        1.0125519894122994,
+        1.065304852476289
+      ],
+      "resamples": 5000
+    },
+    "sampled/unsampled-eager": {
+      "trial_pairs": 40,
+      "median_paired_ratio": 0.9891690827691353,
+      "bootstrap_95_percentile": [
+        0.9636607658336793,
+        1.008058131034229
+      ],
+      "resamples": 5000
+    },
+    "sampled/unsampled-cold": {
+      "trial_pairs": 40,
+      "median_paired_ratio": 0.988060958474257,
+      "bootstrap_95_percentile": [
+        0.9787553439094141,
+        0.9975687145922221
+      ],
+      "resamples": 5000
+    }
+  },
+  "eager_default_changed": false,
+  "production_codegen_changed": false,
+  "checks_removed": false
+}

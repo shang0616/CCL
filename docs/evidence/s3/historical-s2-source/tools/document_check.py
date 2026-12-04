@@ -1,0 +1,175 @@
+"""Check source identity, preserved IDs, scoped evidence and review dependencies."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import re
+import naming_requirements
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/traceability"
+BASE = ROOT / "CCL_语言与编译器技术规范_v0.1.md"
+EXPECTED = "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9"
+checks = []
+
+
+def check(name, passed, details=""):
+    checks.append(dict(check=name, passed=bool(passed), details=details))
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest().upper()
+
+
+rows = list(csv.DictReader((OUT / "requirements.csv").open(encoding="utf-8-sig")))
+mapping = json.loads((OUT / "source-map.json").read_text(encoding="utf-8"))
+original = [r for r in rows if r["source_file"] == BASE.name]
+prior = json.loads((OUT / "history/initial-baseline.json").read_text(encoding="utf-8"))
+check("原始规范哈希不变", sha(BASE) == EXPECTED, sha(BASE))
+coverage = [n for u in mapping["units"] for n in range(u["start"], u["end"] + 1)]
+check("原规范1460行来源覆盖无重叠", coverage == list(range(1, 1461)))
+check("704旧ID及原文身份保留", len(original) == 704 and {r["id"] for r in original} == {r["id"] for r in prior["rows"]})
+old = {r["id"]: r for r in prior["rows"]}
+check("原文条款未改写", all(hashlib.sha256(r["requirement"].encode()).hexdigest() == old[r["id"]]["requirement_sha256"] for r in original))
+check("全部需求ID唯一", len({r["id"] for r in rows}) == len(rows), len(rows))
+source_errors = []
+for r in rows:
+    path = ROOT / r["source_file"]
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    expected = " ".join("\n".join(lines[int(r["source_start"])-1:int(r["source_end"])]).split())
+    if expected != r["requirement"] or sha(path) != r["source_sha256"]:
+        source_errors.append(r["id"])
+check("所有条款与各自来源及哈希一致", not source_errors, source_errors)
+source_ids = {u["requirement_id"] for u in mapping["units"] if u["classification"] == "tracked"}
+source_ids.update(u["requirement_id"] for u in mapping["supplements"])
+check("来源索引和矩阵ID一致", source_ids == {r["id"] for r in rows})
+fields = ["spec_phase", "subset_phase", "full_phase", "owner", "subset_status", "experiment_status", "goal_validation_status", "current_module", "test_ids", "evidence_paths"]
+missing = [r["id"]+":"+f for r in rows for f in fields if not r[f]]
+check("阶段责任和实验目标分栏齐全", not missing, missing)
+check("12目标与15研究问题保留", all(f"G-{n:02}" in {r["id"] for r in rows} for n in range(1, 13)) and all(any(r["task_ids"] == f"Q{n:02}" for r in rows) for n in range(1, 16)))
+check("长期目标未被原型或失败实验关闭", all(r["status"] != "已实现" and "未" in r["goal_validation_status"] for r in rows if r["id"].startswith("G-")))
+cognition = [r for r in original if r["section"].split(".")[0] in ("12", "13")]
+check("D09与P6持久认知状态不误计S0", all(r["decision_ids"] == "D09" and r["full_phase"] == "P6" and r["subset_status"] == "未实现" for r in cognition))
+proposal = (ROOT / "docs/design/technical-proposal.md").read_text(encoding="utf-8")
+catalog = (ROOT / "docs/planning/validation-catalog.md").read_text(encoding="utf-8")
+decisions = set(re.findall(r"^## (D\d+) ", proposal, re.M))
+validations = set(re.findall(r"\| (V-[A-Z]+) \|", catalog))
+reference_errors = []
+for r in rows:
+    if set(r["decision_ids"].split("/")) - decisions:
+        reference_errors.append(r["id"]+" decision")
+    if set(r["validation_ids"].split("/")) - validations:
+        reference_errors.append(r["id"]+" validation")
+    for name in r["evidence_paths"].split(";"):
+        name = name.strip()
+        if name != "无" and not (ROOT / name).is_file():
+            reference_errors.append(r["id"]+" evidence:"+name)
+check("设计验证与证据引用存在", not reference_errors, reference_errors)
+links, link_errors = 0, []
+for p in ROOT.rglob("*.md"):
+    if any(part in (".tools", "target", ".git") for part in p.parts) or p == BASE:
+        continue
+    text = p.read_text(encoding="utf-8-sig")
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        if "://" in target or target.startswith("#"):
+            continue
+        target = target.split("#")[0].strip("<>")
+        links += 1
+        if not (p.parent / target).exists():
+            link_errors.append(str(p.relative_to(ROOT))+":"+target)
+check("本地评审链接可解析", not link_errors, dict(links=links, errors=link_errors))
+summary = json.loads((OUT / "matrix-summary.json").read_text(encoding="utf-8"))
+check("矩阵统计与CSV一致", summary["requirements"] == len(rows) and all(sum(r["status"] == s for r in rows) == n for s,n in summary["all_status_counts"].items()))
+execution = json.loads((ROOT / "docs/evidence/s0/verification.json").read_text(encoding="utf-8"))
+check("真实命令与断言通过", execution["passed"] and all(r["passed"] for r in execution["records"]) and all(a["passed"] for a in execution["assertions"]), dict(commands=len(execution["records"]), assertions=len(execution["assertions"])))
+manifest = json.loads((ROOT / "docs/evidence/s0/source-manifest.json").read_text(encoding="utf-8"))
+historical_root=ROOT/"docs/evidence/s1/historical-s0-source"
+changed = [name for name,h in manifest.items() if not (historical_root/name).is_file() or sha(historical_root/name).lower() != h.lower()]
+check("历史S0测试代码字节与原哈希一致", not changed, changed)
+check("历史S0无人类试验记录保持原样", execution["human_participants"] == 0 and execution["learnability_validated"] is False)
+native = json.loads((ROOT / "docs/evidence/s0/native-probe.json").read_text())
+check("手工native不冒称完整编译链", native["result"]["manual_ir"] is True and native["semantic_configuration"]["ccl_native_codegen_implemented"] is False)
+bench = json.loads((ROOT / "docs/evidence/s0/benchmark.json").read_text(encoding="utf-8"))
+check("基准配置与样本完整", len(bench["records"]) == 9 and sum(len(r["samples_ms"]) for r in bench["records"]) == 180 and bench["overflow_checks"] and bench["bounds_checks"] and all(sha(ROOT/r["source"]).lower() == r["input_sha256"].lower() for r in bench["records"]))
+check("关联交付材料齐全", all((ROOT / p).is_file() for p in ["docs/traceability/requirements.csv", "docs/traceability/source-map.json", "docs/traceability/matrix-summary.json", "docs/planning/validation-catalog.md", "docs/planning/risks-and-research.md", "docs/audit/document-verification.json", "docs/spec/25-differentiation-v1.md"]))
+naming_path = ROOT / naming_requirements.NAME
+check("文件命名规范原文及哈希保留", sha(naming_path) == naming_requirements.HASH and len(naming_path.read_text(encoding="utf-8-sig").splitlines()) == 455)
+naming_index = mapping["naming_spec"]
+naming_coverage = [n for u in naming_index["units"] for n in range(u["start"],u["end"]+1)]
+check("文件命名规范455行来源完整覆盖", naming_coverage == list(range(1,456)) and {u["requirement_id"] for u in naming_index["units"] if u["classification"] == "tracked"} == {r["id"] for r in rows if r["id"].startswith("FN-")})
+prior_d13 = json.loads((ROOT/"docs/evidence/d13/prior-traceability-identity.json").read_text(encoding="utf-8"))
+unchanged = [r for r in rows if r["id"] in set(prior_d13["ids"])]
+clause_digest = hashlib.sha256(json.dumps(sorted((r["id"],r["source_start"],r["source_end"],r["requirement"]) for r in unchanged),ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+check("本轮前723条ID及条文身份保留", len(unchanged)==prior_d13["count"]==723 and clause_digest==prior_d13["canonical_clause_identity_sha256"])
+d13 = json.loads((ROOT/"docs/planning/d13-acceptance.json").read_text(encoding="utf-8"))
+check("D13保持推荐且不声明全球唯一", d13["accepted"] is False and d13["status"]=="Recommended baseline" and d13["globally_unique"] is None and summary["d13_accepted"] is False and all("not Accepted" in r["decision_status"] for r in rows if r["id"].startswith("FN-") or r["id"]=="USR-20261203-15"))
+gate_ids={g["id"] for g in d13["gates"]}
+check("D13十项接受门关联并保留未完成项", gate_ids=={f"P0-D13-{i:02}" for i in range(1,11)} and any(g["status"] in {"pending","partial"} for g in d13["gates"]) and all(f"FN-{g['source_line']:04}" in {r["id"] for r in rows} for g in d13["gates"]))
+policy=json.loads((ROOT/"docs/evidence/d13/policy-probe.json").read_text(encoding="utf-8"))
+policy_assertions=policy["candidate_policy_cases"]+policy["production_assertions"]
+check("D13候选验证不冒称生产集成", policy["harness_passed"] and all(c["passed"] for c in policy_assertions) and policy["assertion_count"]==len(policy_assertions) and all(o["observation_verified"] for o in policy["production_observations"]) and not policy["d13_ready_for_acceptance"] and not policy["compiler_source_changed"] and not policy["manifest_lock_integration_implemented"] and any(o["classification"]=="production-gap" for o in policy["production_observations"]) and sha(ROOT/"experiments/file-types/v1/policy_probe.py").lower()==policy["candidate_policy_sha256"].lower(),dict(candidate_cases=len(policy["candidate_policy_cases"]),production_assertions=len(policy["production_assertions"]),observations=len(policy["production_observations"]),gaps=sum(o["classification"]=="production-gap" for o in policy["production_observations"])))
+ecosystem=json.loads((ROOT/"docs/evidence/d13/ecosystem-snapshot.json").read_text(encoding="utf-8"))
+check("D13冲突记录保留检索边界", ecosystem["globally_unique"] is None and ecosystem["decision_status"]=="Recommended baseline; not Accepted" and "registry_snapshots" in ecosystem and "selected_marketplace_manifests" in ecosystem)
+prior_s1=json.loads((ROOT/"docs/evidence/s1/prior-traceability-identity.json").read_text(encoding="utf-8"))
+prior_rows=[r for r in rows if r["id"] in set(prior_s1["ids"])]
+identity=hashlib.sha256(json.dumps(sorted((r["id"],r["source_start"],r["source_end"],r["requirement"]) for r in prior_rows),ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+check("本轮前878条ID及条文身份保留",len(prior_rows)==prior_s1["count"]==878 and identity==prior_s1["canonical_clause_identity_sha256"])
+current=json.loads((ROOT/"docs/evidence/s1/verification.json").read_text(encoding="utf-8"))
+current_manifest=json.loads((ROOT/"docs/evidence/s1/source-manifest.json").read_text(encoding="utf-8"))
+s1_archive=ROOT/'docs/evidence/s2/historical-s1-source'
+current_changed=[name for name,h in current_manifest.items() if not (s1_archive/name).is_file() or sha(s1_archive/name).lower()!=h.lower()]
+check("历史S1交付代码快照与实际测试哈希一致",not current_changed and current["source_manifest"]==current_manifest,current_changed)
+check("历史S1 Debug Release及研究工具回归实际通过",current["passed"] and current["rust_integration_tests_per_configuration"]==65 and current["python_study_regressions"]==3 and all(r["passed"] for r in current["commands"]) and all(r["passed"] for r in current["assertions"]),dict(commands=len(current["commands"]),assertions=len(current["assertions"])))
+before=json.loads((ROOT/"docs/evidence/s1/robustness-before/results.json").read_text(encoding="utf-8"))
+after=[json.loads((ROOT/f"docs/evidence/s1/robustness-after-{config}/results.json").read_text(encoding="utf-8")) for config in ["debug","release"]]
+check("深度失败保留且两构建独立进程回归",before["crashes"]==4 and all(a["all_after_repair_expectations_pass"] and a["crashes"]==0 and len(a["records"])==17 and a["independent_processes"] for a in after))
+automatic=json.loads((ROOT/"docs/evidence/s1/native/differential-02/results.json").read_text(encoding="utf-8"))
+comparison=json.loads((ROOT/"docs/evidence/s1/native/benchmark-03/benchmark.json").read_text(encoding="utf-8"))
+cross=json.loads((ROOT/"docs/evidence/s1/native/benchmark-03/cross-semantics.json").read_text(encoding="utf-8"))
+check("自动native仅声明已验证子集且差分通过",automatic["automatic_core_ir_subset_codegen"] and not automatic["full_native_backend"] and not automatic["manual_ir"] and automatic["passed"] and len(automatic["records"])==18 and all(r["passed"] for r in automatic["records"]) and automatic["source_compiler_sha256"]==current["compiler_binary_sha256"]["release"])
+check("同任务数值与错误跨路径实跑通过",len(cross)==28 and all(r["passed"] for r in cross))
+check("native真实样本 配置与当前镜像一致",comparison["passed"] and len(comparison["records"])==36 and sum(len(r["samples"]) for r in comparison["records"])==720 and comparison["profiles_are_not_interchangeable"] and comparison["ranking_claim"] is None and comparison["compiler_binary_sha256"]==current["compiler_binary_sha256"]["release"] and all(sha(ROOT/p).lower()==h.lower() for p,h in comparison["experiment_source_sha256"].items()))
+failed=json.loads((ROOT/"docs/evidence/s1/native/benchmark-01/benchmark.json").read_text(encoding="utf-8"))
+check("失败本机实验未删除或冒充通过",failed["passed"] is False and bool(failed["errors"]) and (ROOT/"docs/evidence/s1/native/benchmark-01/failed-reference.cpp").is_file())
+ux=json.loads((ROOT/"docs/evidence/s1/learnability/results.json").read_text(encoding="utf-8"))
+check("真实用户试点不高估目标或T4误判",ux["human_participants"]==summary["human_participants"]==1 and ux["attempts"]==27 and ux["diagnostic_attempts"]==8 and ux["learnability_goal_validated"] is False and summary["learnability_validated"] is False and all(not r["task_requirement_met"] for r in ux["actual_tasks"] if r["task"] in {"T4","T7"}) and all(sha(ROOT/"docs/evidence/s1/learnability"/p).lower()==h.lower() for p,h in ux["frozen_study_code_sha256"].items()))
+representations=json.loads((ROOT/"docs/evidence/s1/hash-representation.json").read_text(encoding="utf-8"))
+hash_errors=[]
+for item in representations["records"]:
+    raw=(ROOT/item["path"]).read_bytes()
+    logical=raw.decode("utf-8").replace("\r\n","\n").encode("utf-8")
+    if hashlib.sha256(raw).hexdigest()!=item["raw_file_sha256"] or hashlib.sha256(logical).hexdigest()!=item["recorded_sha256"]:
+        hash_errors.append(item["path"])
+check("研究文本哈希与文件字节哈希明确绑定",not hash_errors and not representations["measurement_values_changed"],dict(records=len(representations["records"]),errors=hash_errors))
+history_integrity=json.loads((ROOT/"docs/evidence/s1/history-integrity.json").read_text(encoding="utf-8"))
+check("232份历史S0及D13证据字节保留",history_integrity["unchanged"] and history_integrity["historical_files_checked"]==232 and not history_integrity["changed"])
+logging_fix=json.loads((ROOT/"docs/evidence/s1/logging-representation.json").read_text(encoding="utf-8"))
+check("日志表示保留且新写入器字节检查通过",logging_fix["passed"] and logging_fix["old_logs_preserved"] and not logging_fix["measurement_values_changed"] and all(c["passed"] for c in logging_fix["byte_preservation_checks"]) and sha(ROOT/"tools/probe_support.py").lower()==logging_fix["current_writer_sha256"])
+prior_s2=json.loads((ROOT/'docs/evidence/s2/prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_s2['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('S2前884条ID及条文身份保留',len(prior_rows)==prior_s2['count']==884 and identity==prior_s2['canonical_clause_identity_sha256'])
+historical=json.loads((ROOT/'docs/evidence/s2/historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in historical['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部既有S0/D13/S1原始证据字节保留',not changed,dict(files=len(historical['files']),changed=changed))
+active=json.loads((ROOT/'docs/evidence/s2/verification/final-04/report.json').read_text('utf-8'))
+changed=[p for p,h in active['source_manifest'].items() if sha(ROOT/p).lower()!=h]
+check('当前S2代码与实测哈希及回归一致',active['passed'] and not changed and active['rust_integration_tests_per_configuration']==65 and active['python_tests']==15 and all(r['passed'] for r in active['commands']+active['assertions']),changed)
+robust=[json.loads((ROOT/f'docs/evidence/s2/robustness/final-04-{c}/results.json').read_text('utf-8')) for c in ['debug','release']]
+check('S2独立进程19例且三种IR路径不混称',all(r['all_after_repair_expectations_pass'] and r['crashes']==0 and len(r['records'])==19 and all(not x['timed_out'] for x in r['records']) and sum(x['generic_parser_probe'] for x in r['records'])==1 for r in robust))
+fn=json.loads((ROOT/'docs/evidence/s2/native/functions-final-01/results.json').read_text('utf-8'))
+check('有限普通函数及全部故障清理边界差分',fn['passed'] and not fn['full_native_backend'] and not fn['manual_ir'] and len(fn['records'])==42 and len(fn['budget_sweeps'])==329 and len(fn['failure_sweeps'])==65 and all(x['passed'] for x in fn['records']+fn['budget_sweeps']+fn['failure_sweeps']) and all(sha(ROOT/p).lower()==h for p,h in fn['experiment_source_sha256'].items()) and fn['compiler_binary_sha256']==active['compiler_binary_sha256']['release'])
+perf=json.loads((ROOT/'docs/evidence/s2/performance/span-ab-01/results.json').read_text('utf-8'))
+frozen_root=ROOT/'docs/evidence/s2/performance/span-ab-01/inputs'
+check('同一MFR实验原始样本及负收益保留',perf['passed'] and len(perf['records'])==8 and all(r['measured_samples']==20 and r['warmups']==5 and len(r['samples'])==25 for r in perf['records']) and all(sha(frozen_root/p).lower()==h for p,h in perf['source_sha256'].items()) and perf['ranking_claim'] is None and summary['performance_optimization_adopted'] is False)
+failed=json.loads((ROOT/'docs/evidence/s2/native/functions-eager-01/results.json').read_text('utf-8'))
+check('S2首批编译失败完整保留',not failed['passed'] and len(failed['records'])==42 and all(not x['passed'] for x in failed['records']) and (ROOT/'docs/evidence/s2/native/functions-eager-01/lowerer-emit_c.py').is_file())
+check('正常入口不冒称参与者复测或认知自改',active['new_participant_tests']==summary['new_human_tests']==0 and not active['learnability_validated'] and (ROOT/'tools/playground.py').is_file() and 'import learnability' not in (ROOT/'tools/playground.py').read_text('utf-8'))
+report = dict(client_date="2026-12-04", scope="原规范/需求/当前S2代码证据/文档结构核验；S0/S1快照独立核对，不代表全部语言或研究目标通过", passed=all(c["passed"] for c in checks), checks=checks)
+path=ROOT / "docs/audit/document-verification.json"
+archive=path.with_name("initial-document-verification.json")
+if not archive.exists():
+    archive.write_bytes(path.read_bytes())
+path.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+print(json.dumps({"passed":report["passed"], "checks":len(checks), "failures":[c for c in checks if not c["passed"]]},ensure_ascii=False,indent=2))
+raise SystemExit(0 if report["passed"] else 1)

@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "原规范/需求/当前S2代码证据/文档结构核验；S0/S1快照独立核对，不代表全部语言或研究目标通过",
+  "scope": "原规范/全部旧证据/当前S3单项性能分析核验；产品代码未改变，Rust结果按字节绑定沿用；不证明完整因果或语言目标通过",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 890
+      "details": 891
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 231,
+        "links": 254,
         "errors": []
       }
     },
@@ -229,7 +229,7 @@
       }
     },
     {
-      "check": "当前S2代码与实测哈希及回归一致",
+      "check": "历史S2代码快照与实测哈希及回归一致",
       "passed": true,
       "details": []
     },
@@ -255,6 +255,56 @@
     },
     {
       "check": "正常入口不冒称参与者复测或认知自改",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S3前890条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部9136份既有证据保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "S3实际测试及当前产品和分析代码哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "真实机器码与测量驱动边界核验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-batch-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-batch-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-lowrate-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-lowrate-01",
       "passed": true,
       "details": ""
     }
