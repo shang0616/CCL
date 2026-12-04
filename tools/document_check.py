@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import re
+import naming_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/traceability"
@@ -90,6 +91,24 @@ check("手工native不冒称完整编译链", native["result"]["manual_ir"] is T
 bench = json.loads((ROOT / "docs/evidence/s0/benchmark.json").read_text(encoding="utf-8"))
 check("基准配置与样本完整", len(bench["records"]) == 9 and sum(len(r["samples_ms"]) for r in bench["records"]) == 180 and bench["overflow_checks"] and bench["bounds_checks"] and all(sha(ROOT/r["source"]).lower() == r["input_sha256"].lower() for r in bench["records"]))
 check("关联交付材料齐全", all((ROOT / p).is_file() for p in ["docs/traceability/requirements.csv", "docs/traceability/source-map.json", "docs/traceability/matrix-summary.json", "docs/planning/validation-catalog.md", "docs/planning/risks-and-research.md", "docs/audit/document-verification.json", "docs/spec/25-differentiation-v1.md"]))
+naming_path = ROOT / naming_requirements.NAME
+check("文件命名规范原文及哈希保留", sha(naming_path) == naming_requirements.HASH and len(naming_path.read_text(encoding="utf-8-sig").splitlines()) == 455)
+naming_index = mapping["naming_spec"]
+naming_coverage = [n for u in naming_index["units"] for n in range(u["start"],u["end"]+1)]
+check("文件命名规范455行来源完整覆盖", naming_coverage == list(range(1,456)) and {u["requirement_id"] for u in naming_index["units"] if u["classification"] == "tracked"} == {r["id"] for r in rows if r["id"].startswith("FN-")})
+prior_d13 = json.loads((ROOT/"docs/evidence/d13/prior-traceability-identity.json").read_text(encoding="utf-8"))
+unchanged = [r for r in rows if r["id"] in set(prior_d13["ids"])]
+clause_digest = hashlib.sha256(json.dumps(sorted((r["id"],r["source_start"],r["source_end"],r["requirement"]) for r in unchanged),ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+check("本轮前723条ID及条文身份保留", len(unchanged)==prior_d13["count"]==723 and clause_digest==prior_d13["canonical_clause_identity_sha256"])
+d13 = json.loads((ROOT/"docs/planning/d13-acceptance.json").read_text(encoding="utf-8"))
+check("D13保持推荐且不声明全球唯一", d13["accepted"] is False and d13["status"]=="Recommended baseline" and d13["globally_unique"] is None and summary["d13_accepted"] is False and all("not Accepted" in r["decision_status"] for r in rows if r["id"].startswith("FN-") or r["id"]=="USR-20261203-15"))
+gate_ids={g["id"] for g in d13["gates"]}
+check("D13十项接受门关联并保留未完成项", gate_ids=={f"P0-D13-{i:02}" for i in range(1,11)} and any(g["status"]=="pending" for g in d13["gates"]) and all(f"FN-{g['source_line']:04}" in {r["id"] for r in rows} for g in d13["gates"]))
+policy=json.loads((ROOT/"docs/evidence/d13/policy-probe.json").read_text(encoding="utf-8"))
+policy_assertions=policy["candidate_policy_cases"]+policy["production_assertions"]
+check("D13候选验证不冒称生产集成", policy["harness_passed"] and all(c["passed"] for c in policy_assertions) and policy["assertion_count"]==len(policy_assertions) and all(o["observation_verified"] for o in policy["production_observations"]) and not policy["d13_ready_for_acceptance"] and not policy["compiler_source_changed"] and not policy["manifest_lock_integration_implemented"] and any(o["classification"]=="production-gap" for o in policy["production_observations"]) and sha(ROOT/"experiments/file-types/v1/policy_probe.py").lower()==policy["candidate_policy_sha256"].lower(),dict(candidate_cases=len(policy["candidate_policy_cases"]),production_assertions=len(policy["production_assertions"]),observations=len(policy["production_observations"]),gaps=sum(o["classification"]=="production-gap" for o in policy["production_observations"])))
+ecosystem=json.loads((ROOT/"docs/evidence/d13/ecosystem-snapshot.json").read_text(encoding="utf-8"))
+check("D13冲突记录保留检索边界", ecosystem["globally_unique"] is None and ecosystem["decision_status"]=="Recommended baseline; not Accepted" and "registry_snapshots" in ecosystem and "selected_marketplace_manifests" in ecosystem)
 report = dict(client_date="2026-12-03", scope="原规范/需求/当前代码证据/文档结构核验；不代表所有语言或研究目标通过", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")

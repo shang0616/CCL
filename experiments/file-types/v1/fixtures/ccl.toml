@@ -1,0 +1,11 @@
+# P0 candidate only. The S0 compiler does not read this file.
+manifest_version = 1
+
+[package]
+name = "d13-policy-fixture"
+version = "0.0.0"
+language_version = "0.1"
+
+[source]
+directory = "."
+default_locale = "zh-CN"

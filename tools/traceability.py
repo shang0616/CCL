@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import naming_requirements
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "CCL_语言与编译器技术规范_v0.1.md"
@@ -55,6 +56,7 @@ for r in original:
     ch = int(r["section"].split(".")[0]); line = int(r["source_start"])
     spec = {0:"P0/全程",1:"P0–P8",2:"P0–P8",3:"P1–P6",4:"P2（统一语义为P0约束）",5:"P1基础/P2–P4扩展",6:"P1基础/P3–P6扩展",7:"P0设计/P4完整",8:"P4数据/P5张量",9:"P4并行/P5设备",10:"P3（§10.1前端步骤P1）",11:"P3–P8",12:"P6",13:"P6",14:"P7",15:"P7/P8",16:"P7完整/全程安全约束",17:"P2/P3/P5",18:r["section"].removeprefix("18."),19:"随阶段落地",20:"对应P1–P8",21:"P0–P8研究",22:"全程",24:"v0.1规范及工程层"}[ch]
     r.update(source_sha256=HASH, spec_phase=spec, subset_phase="未纳入S0", full_phase=spec,
+             decision_status="按对应RFC/ADR分范围，未整批冻结",
              owner="研究负责人（待指定）" if ch in (12,13,14,15,21) else "CCL工程实施者（本轮AI Agent）",
              subset_status="未实现", experiment_status="未开展", goal_validation_status="未整体验证",
              current_module="无", test_ids="未执行", evidence_paths="无", original_mapping_phase=old["phase"])
@@ -131,6 +133,8 @@ for n,line in enumerate(user_lines,1):
     if item==14:
         published=ROOT/"docs/evidence/s0/git-publication.json"
         row.update(status="已实现" if published.exists() else "部分实现",subset_status="已推送验证后代码" if published.exists() else "已关联SHA256远端，等待验证后推送",evidence_paths=str(published.relative_to(ROOT)).replace("\\","/") if published.exists() else "docs/evidence/s0/git-preparation.json",blocker="快进推送并核验远端" if not published.exists() else "仅记录已发布代码提交；不自指最终文档提交")
+    if item==15:
+        row.update(status="部分实现",status_scope="D13推荐/纳入与待验收",decision_ids="D02/D13",validation_ids="V-FILE/V-GOV",subset_status="规范/设计/有限检查已纳入；生产集成未完成",experiment_status="56候选检查、3输出/IR断言及19次兼容观察完成；9项生产差距保留",goal_validation_status="D13未Accepted；无全球唯一性保证",decision_status="Recommended baseline; not Accepted",current_module="docs/adr/0013-file-naming-v1.md; experiments/file-types/v1/policy_probe.py",test_ids="tools/verify_file_policy.py; tools/document_check.py",evidence_paths="docs/planning/d13-acceptance.json; docs/evidence/d13/policy-probe.json; docs/evidence/d13/ecosystem-snapshot.json",task_ids="P0-D13-01/P0-D13-02/P0-D13-03/P0-D13-04/P0-D13-05/P0-D13-06/P0-D13-07/P0-D13-08/P0-D13-09/P0-D13-10",blocker="范围阶段门未完成，不自动接受；保留历史S0命名。")
     extra.append(row)
     supplement_sources.append(dict(source_file=row["source_file"],source_sha256=source_hash,start=n,end=n,requirement_id=row["id"]))
 
@@ -144,19 +148,23 @@ for item,start in enumerate(starts,1):
         subset_status="归属与实验要求已记录",experiment_status="文档检查完成；优势实验未验证",goal_validation_status="未证明首创、性能或认知/学习/自改优势",task_ids="S0-10",blocker="各研究目标仍按原规范与实验推进")
     extra.append(row);supplement_sources.append(dict(source_file=row["source_file"],source_sha256=dh,start=start+1,end=end,requirement_id=row["id"]))
 
+naming_rows,naming_refs,naming_index=naming_requirements.collect(ROOT,original[0])
+extra.extend(naming_rows);supplement_sources.extend(naming_refs)
 rows=original+extra
 with (OUT/"requirements.csv").open("w",encoding="utf-8-sig",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="S0-v1; original 1460-line units and IDs preserved"
+mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="S0 + D13 recommendation v1; original 1460-line units and existing IDs preserved";mapping["naming_spec"]=naming_index
 (OUT/"source-map.json").write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 counts=Counter(r["status"] for r in rows)
 summary=dict(spec_sha256=HASH,source_lines=1460,original_requirements=704,requirements=len(rows),original_ids_preserved=True,
+    naming_spec_sha256=naming_requirements.HASH,naming_spec_lines=455,d13_status="Recommended baseline",d13_accepted=False,
+    prior_723_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/d13/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
     all_status_counts=dict(counts),subset_status_counts=dict(Counter(r["subset_status"] for r in rows)),
     scope_status_counts={scope:dict(Counter(r["status"] for r in rows if r["status_scope"]==scope)) for scope in sorted({r["status_scope"] for r in rows})},
     research_experiment_rule="实验完成不等于能力目标验证；失败不关闭目标",human_participants=0,learnability_validated=False,
     phase_fields=["spec_phase","subset_phase","full_phase"],source_supplements=len(extra))
 (OUT/"matrix-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-md=["# CCL 完整需求追踪矩阵 S0修订","",f"共{len(rows)}条：原始704条ID、原文及来源行保持不变，新增14条用户修订和5项第25章增补。原规范1460行及哈希保持基线身份。","",
+md=["# CCL 完整需求追踪矩阵 S0与D13推荐修订","",f"共{len(rows)}条：原始704条及此前全部723条ID/条文身份保留，当前含15条用户修订、5项第25章增补及{len(naming_rows)}条文件命名记录。原规范1460行和新命名规范455行保留各自哈希/来源覆盖。D13状态为Recommended，未Accepted。","",
     "状态必须结合范围：S0运行通过、完整能力达成、研究实验完成和目标验证分别记录，不用一个进度百分比混合。当前真实用户参与数0，易学性未验证。","",
     "[CSV主矩阵](requirements.csv)包含规范阶段/子集阶段/完整阶段、责任、实际模块、测试、证据和阻碍；[来源映射](source-map.json)、[统计](matrix-summary.json)、[初始状态快照](history/initial-baseline.json)可核对ID连续性。","",
     "原规范§23文献、标题、排版及引导语保留在来源索引，不伪装成实现要求。下面是精简阅读视图，完整原文/验收/状态对象以CSV为准。","",

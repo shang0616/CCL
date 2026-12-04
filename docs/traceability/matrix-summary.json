@@ -2,12 +2,17 @@
   "spec_sha256": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9",
   "source_lines": 1460,
   "original_requirements": 704,
-  "requirements": 723,
+  "requirements": 878,
   "original_ids_preserved": true,
+  "naming_spec_sha256": "AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478",
+  "naming_spec_lines": 455,
+  "d13_status": "Recommended baseline",
+  "d13_accepted": false,
+  "prior_723_ids_preserved": true,
   "all_status_counts": {
-    "尚未实现": 308,
-    "已实现": 35,
-    "部分实现": 189,
+    "尚未实现": 385,
+    "已实现": 42,
+    "部分实现": 260,
     "需要研究": 191
   },
   "subset_status_counts": {
@@ -26,9 +31,17 @@
     "工程要求已落实": 12,
     "双语样例已运行，真实易学性未验证": 1,
     "已推送验证后代码": 1,
-    "归属与实验要求已记录": 5
+    "规范/设计/有限检查已纳入；生产集成未完成": 1,
+    "归属与实验要求已记录": 5,
+    "部分已有S0兼容或P0模型/文档；非完整集成": 63,
+    "推荐已记录；完整生产能力未验证": 68,
+    "状态/边界已记录，非功能达成": 14,
+    "以d13-acceptance.json逐门状态为准": 9
   },
   "scope_status_counts": {
+    "D13推荐/纳入与待验收": {
+      "部分实现": 1
+    },
     "产品S0最低工程验收项": {
       "已实现": 5
     },
@@ -38,6 +51,14 @@
     },
     "产品能力/约束": {
       "尚未实现": 238
+    },
+    "推荐条款/完整集成要求": {
+      "部分实现": 63,
+      "尚未实现": 77
+    },
+    "推荐边界/文档流程": {
+      "已实现": 7,
+      "部分实现": 7
     },
     "文档/流程": {
       "尚未实现": 68,
@@ -70,5 +91,5 @@
     "subset_phase",
     "full_phase"
   ],
-  "source_supplements": 19
+  "source_supplements": 174
 }

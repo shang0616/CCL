@@ -2,6 +2,8 @@
 
 CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能数据与并行计算、GPU、证据驱动认知、持续学习和连续递归自改。技术借鉴与研究目标见 [有效规范索引](SPEC.md)及[差异化设计增补](docs/spec/25-differentiation-v1.md)。
 
+[D13文件命名推荐](docs/adr/0013-file-naming-v1.md)已纳入：未来统一`.cclng`源码、`.ccir` IR、`ccl.toml`及`ccl.lock`。D13尚未Accepted；当前S0仍按以下历史`.ccl`样例运行，不自动读取项目/文件locale。有限公开检索不构成扩展名全球唯一性证明，见[冲突检查及剩余验收](docs/audit/d13-extension-ecosystem.md)。
+
 当前交付是 **Rust 实现的中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。包含真实程序、错误诊断、IR 导出及自动测试。它还不是完整语言，也没有 CCL 自动本机/GPU 后端或认知运行时；易学性尚无实际用户研究证据。
 
 ## 构建与运行
@@ -41,7 +43,8 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 
 ## 评审与证据
 
-- [本轮交付报告](docs/reports/s0-delivery.md)：完成项、命令结果、未完成能力及后续计划。
+- [D13 纳入报告](docs/reports/d13-integration.md)：推荐命名、D02 补充、需求追踪、实测差距及剩余验收。
+- [S0 交付报告](docs/reports/s0-delivery.md)：首个运行子集、命令结果、未完成能力及后续计划。
 - [总体方案](docs/design/technical-proposal.md)与[P0/P1 当前实施表](docs/planning/p0-p1-plan.md)。
 - [完整需求 CSV](docs/traceability/requirements.csv)、[阅读视图](docs/traceability/requirements.md)、[来源映射](docs/traceability/source-map.json)、[状态统计](docs/traceability/matrix-summary.json)。原有需求 ID 保持不变。
 - [验证目录](docs/planning/validation-catalog.md)、[风险与研究](docs/planning/risks-and-research.md)、[文档核验结果](docs/audit/document-verification.json)。

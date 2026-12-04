@@ -1,0 +1,17 @@
+{
+  "name": "cclng-language-prototype",
+  "displayName": "CCL D13 P0 Recognition Prototype",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {"vscode": "^1.85.0"},
+  "contributes": {
+    "languages": [
+      {"id": "cclng", "aliases": ["CCL Cognitive Computing Language"], "extensions": [".cclng"], "firstLine": "^#!ccl +locale=[A-Za-z0-9-]+[ \\t]*$", "configuration": "./language-configuration.json"},
+      {"id": "ccl-core-ir-prototype", "aliases": ["CCL S0 Core IR JSON"], "extensions": [".ccir"]}
+    ],
+    "grammars": [
+      {"language": "cclng", "scopeName": "source.cclng", "path": "./cclng.tmLanguage.json"},
+      {"language": "ccl-core-ir-prototype", "scopeName": "source.cclng.core-ir", "path": "./ccir.tmLanguage.json"}
+    ]
+  }
+}

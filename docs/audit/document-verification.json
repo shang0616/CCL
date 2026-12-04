@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 723
+      "details": 878
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 79,
+        "links": 123,
         "errors": []
       }
     },
@@ -106,6 +106,46 @@
     },
     {
       "check": "关联交付材料齐全",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "文件命名规范原文及哈希保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "文件命名规范455行来源完整覆盖",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "本轮前723条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13保持推荐且不声明全球唯一",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13十项接受门关联并保留未完成项",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13候选验证不冒称生产集成",
+      "passed": true,
+      "details": {
+        "candidate_cases": 56,
+        "production_assertions": 3,
+        "observations": 19,
+        "gaps": 9
+      }
+    },
+    {
+      "check": "D13冲突记录保留检索边界",
       "passed": true,
       "details": ""
     }
