@@ -62,3 +62,7 @@ Rust 1.100.1，host x86_64-pc-windows-gnu，MinGW GCC 14.2.0 链接。serde/serd
 下一步先做小范围使用性试点、改进诊断和IR独立安全验证，再逐一明确新类型/错误/模块规则并实现。第二平台、自动native、并行/GPU及认知/自改按相应阶段推进；不重复请求已有总体授权，只有重大核心语义或授权范围改变时提交具体影响方案。
 
 本轮工作记录是实际命令/测试/原始测量，不虚构人时或研究结论。远端关联及快进发布信息分别记录于 git-preparation.json 和发布后的 git-publication.json；不会覆盖原仓库历史。
+
+## 已验证的代码发布
+
+经验证代码已快进推送至 [CCL 仓库](https://github.com/shang0616/CCL)，代码提交 `5ecb9580847032365e2f77eaf5c002775acc1d2df6f8228458c75ef3dfe9e6b7`。原始提交仍为祖先，已核对推送提交中的 Rust/类型IR/测试/依赖文件与实际测试的原始字节哈希一致。后续评审记录提交只更新发布和追踪材料，不改变已测 Rust 代码。发布记录见 [git-publication.json](../evidence/s0/git-publication.json)。
