@@ -2,7 +2,7 @@
   "spec_sha256": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9",
   "source_lines": 1460,
   "original_requirements": 704,
-  "requirements": 897,
+  "requirements": 898,
   "original_ids_preserved": true,
   "naming_spec_sha256": "AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478",
   "naming_spec_lines": 455,
@@ -11,19 +11,20 @@
   "prior_723_ids_preserved": true,
   "all_status_counts": {
     "尚未实现": 368,
-    "已实现": 91,
+    "已实现": 92,
     "部分实现": 247,
     "需要研究": 191
   },
   "subset_status_counts": {
     "文档已记录": 112,
-    "未实现": 412,
+    "未实现": 380,
     "普通入口状态和诊断修复已验证；易学性未复测": 1,
     "S0双执行路径/拒绝/定位及结果失效定向验证；完整能力仍按原范围；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过": 3,
     "S3范围收尾：cold未显示加速；候选未采纳": 1,
     "S0已运行验证；完整范围未完成；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过": 3,
     "S0已运行验证；完整范围未完成": 146,
-    "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过": 1,
+    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证": 32,
+    "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证": 1,
     "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放": 2,
     "S0双执行路径/拒绝/定位及结果失效定向验证；完整能力仍按原范围": 5,
     "unsafe区域或优化前后等价尚未实现": 2,
@@ -58,6 +59,7 @@
     "本轮评审/修复/定向验证完成；下一阶段仅提收敛计划": 1,
     "本轮有限实现/测试通过；非完整构建/分发体系验收": 1,
     "有限实现、测试与本轮程序验收通过；S4–S6已完成基线不重开": 1,
+    "本有限工程与预定义实验通过；全部成功/失败及冻结/保留集身份保存": 1,
     "归属与实验要求已记录": 5,
     "本条S0文件入口已实现验证": 30,
     "相关单文件功能或治理已验证；本条完整范围尚缺": 15,
@@ -119,6 +121,9 @@
     "文档/研究边界要求": {
       "已实现": 5
     },
+    "有限关系世界用户程序及实验评价；非完整认知能力": {
+      "已实现": 1
+    },
     "有限自动本机用户函数子集，非完整后端": {
       "部分实现": 3
     },
@@ -162,6 +167,7 @@
   "prior_894_ids_preserved": true,
   "prior_895_ids_preserved": true,
   "prior_896_ids_preserved": true,
+  "prior_897_ids_preserved": true,
   "research_experiment_rule": "实验完成不等于能力目标验证；失败不关闭目标",
   "human_participants": 1,
   "learnability_validated": false,
@@ -170,8 +176,8 @@
     "subset_phase",
     "full_phase"
   ],
-  "source_supplements": 193,
-  "current_engineering_batch": "Independent host-bound I64 input v1 and CCL statistics; S4-S6 closed baseline retained",
+  "source_supplements": 194,
+  "current_engineering_batch": "Independent evidence mini v0.1 CCL application experiment; prior accepted scope and complete goals unchanged",
   "new_human_tests": 0,
   "performance_optimization_adopted": false,
   "cold_candidate_status": "not adopted; evidence retained"

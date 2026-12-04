@@ -1,0 +1,370 @@
+#!ccl locale=en
+# Evidence mini v0.1. Application protocol only; no new language operations.
+# State columns: version, source, sign, from, to, active (64 slots each).
+# Seen query IDs at 384, candidate IDs at 416, current epoch at 544.
+fn filled(size: I64, value: I64) -> Array<I64>:
+    var result = 0..size
+    for i in 0..size:
+        set(mut result, i, value)
+    return take result
+
+fn bump(mut counters: Array<I64>, index: I64):
+    let next = counters[index] + 1
+    set(mut counters, index, next)
+
+fn record(tag: I64, size: I64):
+    print(tag)
+    print(size)
+
+fn protocol(code: I64, event: I64, position: I64, epoch: I64) -> I64:
+    record(900, 4)
+    print(code)
+    print(event)
+    print(position)
+    print(epoch)
+    return -1
+
+fn entity_ok(value: I64, count: I64) -> Bool:
+    return value >= 0 and value < count
+
+fn evidence_ok(value: I64) -> Bool:
+    return value >= 0 and value < 64
+
+fn version_ok(value: I64) -> Bool:
+    return value >= 1 and value <= 128
+
+fn update_record(state: Array<I64>, id: I64, event: I64, operation: I64, old_epoch: I64):
+    record(110, 10)
+    print(event)
+    print(state[544])
+    print(operation)
+    print(id)
+    print(state[64 + id])
+    print(state[id])
+    print(state[128 + id])
+    print(state[192 + id])
+    print(state[256 + id])
+    print(state[320 + id])
+    # Explicit full invalidation: earlier output epochs are archival, not current.
+    record(111, 3)
+    print(event)
+    print(old_epoch)
+    print(state[544])
+
+fn add_evidence(data: Array<I64>, at: I64, count: I64, mut state: Array<I64>, event: I64) -> I64:
+    let epoch = state[544]
+    if len(data) - at < 7:
+        return protocol(14, event, len(data) + 1, epoch)
+    let id = data[at + 1]
+    let source = data[at + 2]
+    let version = data[at + 3]
+    let sign = data[at + 4]
+    let start = data[at + 5]
+    let end = data[at + 6]
+    if not evidence_ok(id):
+        return protocol(16, event, at + 2, epoch)
+    if source < 0 or source > 65535:
+        return protocol(17, event, at + 3, epoch)
+    if not version_ok(version):
+        return protocol(18, event, at + 4, epoch)
+    if sign != 1 and sign != -1:
+        return protocol(19, event, at + 5, epoch)
+    if not entity_ok(start, count):
+        return protocol(20, event, at + 6, epoch)
+    if not entity_ok(end, count):
+        return protocol(20, event, at + 7, epoch)
+    if state[320 + id] == 1:
+        return protocol(23, event, at + 2, epoch)
+    if version != state[id] + 1:
+        return protocol(22, event, at + 4, epoch)
+    set(mut state, id, version)
+    set(mut state, 64 + id, source)
+    set(mut state, 128 + id, sign)
+    set(mut state, 192 + id, start)
+    set(mut state, 256 + id, end)
+    set(mut state, 320 + id, 1)
+    set(mut state, 544, epoch + 1)
+    update_record(state, id, event, 1, epoch)
+    return at + 7
+
+fn revoke_evidence(data: Array<I64>, at: I64, mut state: Array<I64>, event: I64) -> I64:
+    let epoch = state[544]
+    if len(data) - at < 3:
+        return protocol(14, event, len(data) + 1, epoch)
+    let id = data[at + 1]
+    let version = data[at + 2]
+    if not evidence_ok(id):
+        return protocol(16, event, at + 2, epoch)
+    if not version_ok(version):
+        return protocol(18, event, at + 3, epoch)
+    if state[320 + id] == 0:
+        return protocol(24, event, at + 2, epoch)
+    if state[id] != version:
+        return protocol(25, event, at + 3, epoch)
+    set(mut state, 320 + id, 0)
+    set(mut state, 544, epoch + 1)
+    update_record(state, id, event, 2, epoch)
+    return at + 3
+
+# Search from the current base evidence, with no reflexive initialization.
+# Work: queue[0..16), predecessor edge[16..32), visited[32..48).
+fn search(state: Array<I64>, start: I64, end: I64, mut counters: Array<I64>) -> Array<I64>:
+    var path = filled(33, 0)
+    var work = filled(48, 0)
+    set(mut work, 0, start)
+    set(mut work, 32 + start, 1)
+    var head = 0
+    var tail = 1
+    var found = -1
+    while head < tail and found < 0:
+        let current = work[head]
+        head = head + 1
+        var edge = 0
+        while edge < 64 and found < 0:
+            bump(mut counters, 5)
+            if state[320 + edge] == 1 and state[128 + edge] == 1 and state[192 + edge] == current:
+                let next = state[256 + edge]
+                if next == end:
+                    found = edge
+                else:
+                    if work[32 + next] == 0:
+                        set(mut work, 32 + next, 1)
+                        set(mut work, 16 + next, edge)
+                        set(mut work, tail, next)
+                        tail = tail + 1
+            edge = edge + 1
+    if found >= 0:
+        var length = 1
+        set(mut path, 1, found)
+        let first_version = state[found]
+        set(mut path, 2, first_version)
+        var previous = state[192 + found]
+        while previous != start:
+            let back = work[16 + previous]
+            let back_version = state[back]
+            set(mut path, 1 + 2 * length, back)
+            set(mut path, 2 + 2 * length, back_version)
+            length = length + 1
+            previous = state[192 + back]
+        set(mut path, 0, length)
+        for i in 0..length / 2:
+            let j = length - 1 - i
+            let left_id = path[1 + 2 * i]
+            let left_version = path[2 + 2 * i]
+            let right_id = path[1 + 2 * j]
+            let right_version = path[2 + 2 * j]
+            set(mut path, 1 + 2 * i, right_id)
+            set(mut path, 2 + 2 * i, right_version)
+            set(mut path, 1 + 2 * j, left_id)
+            set(mut path, 2 + 2 * j, left_version)
+    return take path
+
+fn negative_count(state: Array<I64>, start: I64, end: I64) -> I64:
+    var total = 0
+    for edge in 0..64:
+        if state[320 + edge] == 1 and state[128 + edge] == -1 and state[192 + edge] == start and state[256 + edge] == end:
+            total = total + 1
+    return total
+
+fn print_pairs(path: Array<I64>, length: I64):
+    for i in 0..2 * length:
+        print(path[1 + i])
+
+fn query_record(state: Array<I64>, path: Array<I64>, id: I64, start: I64, end: I64, event: I64):
+    let positives = path[0]
+    let negatives = negative_count(state, start, end)
+    var status = 0
+    if positives > 0:
+        status = 1
+    if negatives > 0:
+        status = status + 2
+    record(200, 8 + 2 * (positives + negatives))
+    print(event)
+    print(id)
+    print(state[544])
+    print(start)
+    print(end)
+    print(status)
+    print(positives)
+    print(negatives)
+    print_pairs(path, positives)
+    for edge in 0..64:
+        if state[320 + edge] == 1 and state[128 + edge] == -1 and state[192 + edge] == start and state[256 + edge] == end:
+            print(edge)
+            print(state[edge])
+
+fn query(data: Array<I64>, at: I64, count: I64, mut state: Array<I64>, mut counters: Array<I64>, event: I64) -> I64:
+    let epoch = state[544]
+    if len(data) - at < 4:
+        return protocol(14, event, len(data) + 1, epoch)
+    if counters[0] >= 32:
+        return protocol(26, event, at + 1, epoch)
+    let id = data[at + 1]
+    let start = data[at + 2]
+    let end = data[at + 3]
+    if id < 0 or id >= 32:
+        return protocol(16, event, at + 2, epoch)
+    if not entity_ok(start, count):
+        return protocol(20, event, at + 3, epoch)
+    if not entity_ok(end, count):
+        return protocol(20, event, at + 4, epoch)
+    if state[384 + id] != 0:
+        return protocol(21, event, at + 2, epoch)
+    set(mut state, 384 + id, 1)
+    bump(mut counters, 0)
+    let path = search(state, start, end, mut counters)
+    query_record(state, path, id, start, end, event)
+    return at + 4
+
+# Candidate verification terminates only in actual current positive base edges.
+# Encode (reason, first bad reference) as reason * 100 + index, or zero.
+fn verify_path(state: Array<I64>, start: I64, end: I64, path: Array<I64>, mut counters: Array<I64>) -> I64:
+    let length = path[0]
+    if length == 0:
+        return 100
+    var current = start
+    for i in 0..length:
+        bump(mut counters, 4)
+        let id = path[1 + 2 * i]
+        let version = path[2 + 2 * i]
+        if state[id] == 0:
+            return 200 + i + 1
+        if state[320 + id] == 0:
+            return 300 + i + 1
+        if state[id] != version:
+            return 400 + i + 1
+        if state[128 + id] != 1:
+            return 500 + i + 1
+        if state[192 + id] != current:
+            return 600 + i + 1
+        current = state[256 + id]
+    if current != end:
+        return 700
+    return 0
+
+fn reference_fields(data: Array<I64>, at: I64, length: I64, event: I64, epoch: I64) -> I64:
+    if len(data) - at < 5 + 2 * length:
+        return protocol(14, event, len(data) + 1, epoch)
+    for i in 0..length:
+        let position = at + 5 + 2 * i
+        if not evidence_ok(data[position]):
+            return protocol(16, event, position + 1, epoch)
+        if not version_ok(data[position + 1]):
+            return protocol(18, event, position + 2, epoch)
+    return 0
+
+fn candidate_record(state: Array<I64>, path: Array<I64>, id: I64, start: I64, end: I64, event: I64, result: I64):
+    let length = path[0]
+    record(300, 9 + 2 * length)
+    print(event)
+    print(id)
+    print(state[544])
+    print(start)
+    print(end)
+    var accepted = 0
+    if result == 0:
+        accepted = 1
+    print(accepted)
+    print(result / 100)
+    print(result % 100)
+    print(length)
+    print_pairs(path, length)
+
+fn candidate(data: Array<I64>, at: I64, count: I64, mut state: Array<I64>, mut counters: Array<I64>, event: I64) -> I64:
+    let epoch = state[544]
+    if len(data) - at < 5:
+        return protocol(14, event, len(data) + 1, epoch)
+    let id = data[at + 1]
+    let start = data[at + 2]
+    let end = data[at + 3]
+    let length = data[at + 4]
+    if id < 0 or id >= 128:
+        return protocol(16, event, at + 2, epoch)
+    if not entity_ok(start, count):
+        return protocol(20, event, at + 3, epoch)
+    if not entity_ok(end, count):
+        return protocol(20, event, at + 4, epoch)
+    if length < 0 or length > 16:
+        return protocol(27, event, at + 5, epoch)
+    if reference_fields(data, at, length, event, epoch) < 0:
+        return -1
+    if state[416 + id] != 0:
+        return protocol(21, event, at + 2, epoch)
+    set(mut state, 416 + id, 1)
+    bump(mut counters, 1)
+    var path = filled(33, 0)
+    set(mut path, 0, length)
+    for i in 0..2 * length:
+        let value = data[at + 5 + i]
+        set(mut path, 1 + i, value)
+    let result = verify_path(state, start, end, path, mut counters)
+    if result == 0:
+        bump(mut counters, 2)
+    else:
+        bump(mut counters, 3)
+    candidate_record(state, path, id, start, end, event, result)
+    return at + 5 + 2 * length
+
+fn replay(data: Array<I64>):
+    let size = len(data)
+    if size < 3:
+        protocol(14, 0, size + 1, 0)
+        return
+    if data[0] != 1:
+        protocol(11, 0, 1, 0)
+        return
+    let count = data[1]
+    if count < 1 or count > 16:
+        protocol(12, 0, 2, 0)
+        return
+    let events = data[2]
+    if events < 0 or events > 128:
+        protocol(13, 0, 3, 0)
+        return
+    record(100, 4)
+    print(1)
+    print(count)
+    print(events)
+    print(0)
+    var state = filled(545, 0)
+    var counters = filled(6, 0)
+    var at = 3
+    var processed = 0
+    while processed < events and at >= 0:
+        let event = processed + 1
+        if at >= size:
+            let epoch = state[544]
+            at = protocol(14, event, size + 1, epoch)
+        else:
+            let operation = data[at]
+            if operation == 1:
+                at = add_evidence(data, at, count, mut state, event)
+            else:
+                if operation == 2:
+                    at = revoke_evidence(data, at, mut state, event)
+                else:
+                    if operation == 3:
+                        at = query(data, at, count, mut state, mut counters, event)
+                    else:
+                        if operation == 4:
+                            at = candidate(data, at, count, mut state, mut counters, event)
+                        else:
+                            let bad_epoch = state[544]
+                            at = protocol(15, event, at + 1, bad_epoch)
+        if at >= 0:
+            processed = processed + 1
+    if at < 0:
+        return
+    if at != size:
+        let final_epoch = state[544]
+        protocol(28, events + 1, at + 1, final_epoch)
+        return
+    record(400, 8)
+    print(processed)
+    print(state[544])
+    for i in 0..6:
+        print(counters[i])
+
+fn main():
+    let events = read_ints()
+    replay(events)

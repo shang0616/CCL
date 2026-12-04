@@ -1,0 +1,341 @@
+{
+  "name": "holdout-05",
+  "section": "holdout",
+  "input_sha256": "a1c217847b811112ea8c0fab9510ebfb96e5b462399f2eb5d7d93bc63b26f5fc",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": null,
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\holdout\\holdout-05\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 140.4227,
+    "peak_working_set_bytes": 8097792
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\holdout\\holdout-05\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 10.7731,
+    "peak_working_set_bytes": 5550080
+  },
+  "evaluation_ns": {
+    "interpret": 1491000,
+    "native": 1252000
+  },
+  "interpret_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 10,
+      "query_states_correct": 10,
+      "determinate_queries": 6,
+      "determinate_completed": 6,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "stale_query_proofs": 0,
+      "unknown_queries": 4,
+      "unknown_correct": 4,
+      "conflict_queries": 1,
+      "conflict_correct": 1,
+      "candidate_rejections": 3,
+      "stale_candidate_rejections": 2
+    },
+    "queries": [
+      {
+        "event": 1,
+        "query": 0,
+        "epoch": 0,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 11,
+        "query": 1,
+        "epoch": 9,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 14,
+        "query": 2,
+        "epoch": 10,
+        "expected_state": 3,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 17,
+        "query": 3,
+        "epoch": 12,
+        "expected_state": 2,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 22,
+        "query": 4,
+        "epoch": 13,
+        "expected_state": 2,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 24,
+        "query": 5,
+        "epoch": 14,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 28,
+        "query": 6,
+        "epoch": 17,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 31,
+        "query": 7,
+        "epoch": 19,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 33,
+        "query": 8,
+        "epoch": 20,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 35,
+        "query": 9,
+        "epoch": 21,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "native_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 10,
+      "query_states_correct": 10,
+      "determinate_queries": 6,
+      "determinate_completed": 6,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "stale_query_proofs": 0,
+      "unknown_queries": 4,
+      "unknown_correct": 4,
+      "conflict_queries": 1,
+      "conflict_correct": 1,
+      "candidate_rejections": 3,
+      "stale_candidate_rejections": 2
+    },
+    "queries": [
+      {
+        "event": 1,
+        "query": 0,
+        "epoch": 0,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 11,
+        "query": 1,
+        "epoch": 9,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 14,
+        "query": 2,
+        "epoch": 10,
+        "expected_state": 3,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 17,
+        "query": 3,
+        "epoch": 12,
+        "expected_state": 2,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 22,
+        "query": 4,
+        "epoch": 13,
+        "expected_state": 2,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 24,
+        "query": 5,
+        "epoch": 14,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 28,
+        "query": 6,
+        "epoch": 17,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 31,
+        "query": 7,
+        "epoch": 19,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 33,
+        "query": 8,
+        "epoch": 20,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 35,
+        "query": 9,
+        "epoch": 21,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "independent_evaluation": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 210814,
+    "allocation_attempts": 27,
+    "allocations": 27,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 7248,
+    "freed_buffers": 27,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:2192",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "allocate:5:384",
+      "release:5",
+      "release:4",
+      "allocate:6:264",
+      "allocate:7:384",
+      "release:7",
+      "release:6",
+      "allocate:8:264",
+      "release:8",
+      "allocate:9:264",
+      "allocate:10:384",
+      "release:10",
+      "release:9",
+      "allocate:11:264",
+      "allocate:12:384",
+      "release:12",
+      "release:11",
+      "allocate:13:264",
+      "release:13",
+      "allocate:14:264",
+      "release:14",
+      "allocate:15:264",
+      "release:15",
+      "allocate:16:264",
+      "allocate:17:384",
+      "release:17",
+      "release:16",
+      "allocate:18:264",
+      "allocate:19:384",
+      "release:19",
+      "release:18",
+      "allocate:20:264",
+      "allocate:21:384",
+      "release:21",
+      "release:20",
+      "allocate:22:264",
+      "allocate:23:384",
+      "release:23",
+      "release:22",
+      "allocate:24:264",
+      "allocate:25:384",
+      "release:25",
+      "release:24",
+      "allocate:26:264",
+      "allocate:27:384",
+      "release:27",
+      "release:26",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 210814,
+    "allocation_attempts": 27,
+    "allocations": 27,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 7248,
+    "freed_buffers": 27,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1838800,
+  "fault": null
+}

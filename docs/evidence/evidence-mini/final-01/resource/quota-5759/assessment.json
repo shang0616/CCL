@@ -1,0 +1,117 @@
+{
+  "name": "quota-5759",
+  "section": "resource",
+  "input_sha256": "4f752269fd2d6e02c7cace0cf0cd1564b3221a1468b5f8c4d4afbc1dd553c2da",
+  "flags": [
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "5759"
+  ],
+  "expected_fault": "E_QUOTA",
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\quota-5759\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000",
+      "--quota-bytes",
+      "5759"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 125.6914,
+    "peak_working_set_bytes": 8024064
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\quota-5759\\输入 事件.txt",
+      "--steps",
+      "20000000",
+      "--quota-bytes",
+      "5759"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 9.8878,
+    "peak_working_set_bytes": 5447680
+  },
+  "semantic_grade": "not an unknown answer; expected controlled runtime failure",
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "fault_exit": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 8744,
+    "allocation_attempts": 5,
+    "allocations": 4,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5376,
+    "freed_buffers": 4,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:704",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "release:4",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 8744,
+    "allocation_attempts": 5,
+    "allocations": 4,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5376,
+    "freed_buffers": 4,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1418700,
+  "fault": {
+    "code": "E_QUOTA",
+    "message": "CCL array payload quota exceeded / CCL 数组数据配额不足",
+    "span": {
+      "start": 321,
+      "end": 322
+    },
+    "trace": [
+      {
+        "start": 4201,
+        "end": 4207
+      },
+      {
+        "start": 8273,
+        "end": 8279
+      },
+      {
+        "start": 13030,
+        "end": 13035
+      },
+      {
+        "start": 13826,
+        "end": 13832
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": "steps-36653",
+  "section": "resource",
+  "input_sha256": "4f752269fd2d6e02c7cace0cf0cd1564b3221a1468b5f8c4d4afbc1dd553c2da",
+  "flags": [
+    "--steps",
+    "36653"
+  ],
+  "expected_fault": "E_STEPS",
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\steps-36653\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "36653"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 136.7673,
+    "peak_working_set_bytes": 8036352
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\steps-36653\\输入 事件.txt",
+      "--steps",
+      "36653"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 28.6396,
+    "peak_working_set_bytes": 5550080
+  },
+  "semantic_grade": "not an unknown answer; expected controlled runtime failure",
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "fault_exit": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 36653,
+    "allocation_attempts": 10,
+    "allocations": 10,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5760,
+    "freed_buffers": 10,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:704",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "allocate:5:384",
+      "release:5",
+      "release:4",
+      "allocate:6:264",
+      "allocate:7:384",
+      "release:7",
+      "release:6",
+      "allocate:8:264",
+      "release:8",
+      "allocate:9:264",
+      "allocate:10:384",
+      "release:10",
+      "release:9",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 36653,
+    "allocation_attempts": 10,
+    "allocations": 10,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5760,
+    "freed_buffers": 10,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1424700,
+  "fault": {
+    "code": "E_STEPS",
+    "message": "execution budget exhausted / 执行步数预算耗尽",
+    "span": {
+      "start": 7203,
+      "end": 7209
+    },
+    "trace": [
+      {
+        "start": 8320,
+        "end": 8332
+      },
+      {
+        "start": 13030,
+        "end": 13035
+      },
+      {
+        "start": 13826,
+        "end": 13832
+      }
+    ]
+  }
+}

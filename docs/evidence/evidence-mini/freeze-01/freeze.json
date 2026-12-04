@@ -1,0 +1,22 @@
+{
+  "schema": "ccl.evidence-mini.freeze.v0.1",
+  "source_manifest": {
+    "docs/cognition/evidence-mini-v0.1.md": "2a1c46eaecfe8ac0aa300b7e8cc363d5d9c2004b5ca3b933daff7772c0f3a60e",
+    "tests/test_evidence_mini.py": "495f2ff8f0c2bd45173faefd7d656237eee9e7745d3fdabe8554c95cc50543b1",
+    "tools/view_evidence_mini.py": "b0ebcac326e1326b460cfa0d99c616eb9aa3b76b5152e38ac9282d8457437b0f",
+    "tools/verify_evidence_mini.py": "cc6555ac5f12045a96cadf21fa3fcade70bfc27f321e658beb04c3d9d6193f56",
+    "experiments/evidence-mini/v1/cases.py": "e3974139c58dd2ec3bb763ce5add57f2a91820e2b7f188f4f6dc28bc47f7857c",
+    "experiments/evidence-mini/v1/harness.py": "ef30734378207f699e83f40909ad2c0ec5bd79cfe6d3951a64b164a980f0d12d",
+    "experiments/evidence-mini/v1/reference.py": "5ffecde9aa5928c7e0618b95379ee610a59d8bd9d12a89cd8868f8f8a05d2fc5",
+    "examples/evidence-mini/alternative-path-after-revocation.txt": "9a5500356c451da937affcab8e5e6ed9111a192bdee75a4360986c22179e5b06",
+    "examples/evidence-mini/demo.txt": "4f752269fd2d6e02c7cace0cf0cd1564b3221a1468b5f8c4d4afbc1dd553c2da",
+    "examples/evidence-mini/evidence-en.cclng": "1eb3bc9f8420787aa61bb4f98b97bb0f02fdf0bf82ca3169de67a7f8f6da7f1b",
+    "examples/evidence-mini/evidence.cclng": "2d86f739db4049d7ea3df86cfcc0a145d8e40f11c78a175eb9bf342c26ef0777",
+    "examples/evidence-mini/negative-is-exact-no-explosion.txt": "604e24ff9535af3d9cee273aa04fc5677060d9a958e532315100efa00e031eb0"
+  },
+  "directed_report": "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-04\\results.json",
+  "directed_report_sha256": "bbbafecc9d4304fb6a2a7339ab52c2f6337475dc47c6073a4ac824174e268e31",
+  "seed": 3424526374,
+  "heldouts_generated": false,
+  "baseline": "40f8052074c15210c5978450549222bbef407f93101c235c1457dd57eaa67391"
+}

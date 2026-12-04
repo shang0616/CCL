@@ -1,0 +1,115 @@
+{
+  "name": "allocation-4",
+  "section": "resource",
+  "input_sha256": "4f752269fd2d6e02c7cace0cf0cd1564b3221a1468b5f8c4d4afbc1dd553c2da",
+  "flags": [
+    "--steps",
+    "20000000",
+    "--fail-allocation",
+    "4"
+  ],
+  "expected_fault": "E_ALLOC",
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\allocation-4\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000",
+      "--fail-allocation",
+      "4"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 118.8787,
+    "peak_working_set_bytes": 7942144
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\resource\\allocation-4\\输入 事件.txt",
+      "--steps",
+      "20000000",
+      "--fail-allocation",
+      "4"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 9.2402,
+    "peak_working_set_bytes": 5443584
+  },
+  "semantic_grade": "not an unknown answer; expected controlled runtime failure",
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "fault_exit": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 8264,
+    "allocation_attempts": 4,
+    "allocations": 3,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5112,
+    "freed_buffers": 3,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:704",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 8264,
+    "allocation_attempts": 4,
+    "allocations": 3,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5112,
+    "freed_buffers": 3,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1109600,
+  "fault": {
+    "code": "E_ALLOC",
+    "message": "injected detectable allocation failure / 注入的可检测分配失败",
+    "span": {
+      "start": 321,
+      "end": 322
+    },
+    "trace": [
+      {
+        "start": 4169,
+        "end": 4175
+      },
+      {
+        "start": 8273,
+        "end": 8279
+      },
+      {
+        "start": 13030,
+        "end": 13035
+      },
+      {
+        "start": 13826,
+        "end": 13832
+      }
+    ]
+  }
+}

@@ -10,6 +10,8 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 处理外部整数数据：窗口点 **统计示例 → 选择数据文件 → 解释运行／本机运行**。同一份CCL程序输出数量、顺序checked总和、最小、最大、大于阈值的数量；换数据文件后重跑即可。[程序、数据与简短说明](examples/bound-input/README.md)包含双语源码和命令行方式。[RFC0004](docs/rfc/0004-host-bound-integer-input-v1.md)限定为宿主绑定输入，不是完整文件IO；Python不解析或计算统计。
 
+独立研究程序：[证据推导与全量失效重算微型样机](examples/evidence-mini/README.md)复用相同入口，由CCL实际记录证据、检查候选、查询四种支持状态并处理撤销/更正；宿主只运行和格式化。它使用现有S0，不是完整认知运行时或持久记忆。[报告](docs/reports/evidence-mini-v0.1-delivery.md)将工程结果、冻结后保留集和研究局限分开。
+
 ## 构建与运行
 
 已验证平台为 Windows x64。固定 Rust 1.100.1 GNU ABI，使用 PATH 中的 MinGW GCC 链接器；MSVC 是另一条路线，不能混用它的对象/原生库。首次安装只写项目 `.tools`，不改全局 PATH：
@@ -32,11 +34,14 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 .\tools\cargo.ps1 test --locked
 .\tools\cargo.ps1 test --release --locked
 python -X utf8 tools/verify_bound_input.py --run-id my-new-input-check
+python -X utf8 tools/verify_evidence_mini.py --phase directed --run-id my-new-evidence-check
 python tools/traceability.py
 python tools/document_check.py
 ```
 
-当前独立输入及入口回归使用verify_bound_input，需已有项目GNU工具链、GCC及Python/Tk；[本次结果](docs/evidence/bound-input/final-01/results.json)、[S6结果](docs/evidence/s6/final-05/results.json)、[S5历史结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。verify_s6及旧记录器属于当时源版本，不把原“Rust未变”断言套到新能力；本次Rust已实际重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)，本轮不追加性能实验。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
+输入及入口全套回归仍可使用verify_bound_input，需已有项目GNU工具链、GCC及Python/Tk；[40f8052结果](docs/evidence/bound-input/final-01/results.json)、[S6结果](docs/evidence/s6/final-05/results.json)、[S5历史结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。verify_s6及旧记录器属于当时源版本，不把原“Rust未变”断言套到后来的输入能力；40f8052批次Rust已实际重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
+
+上述输入工作现已按40f8052验收；其Rust重跑属于当时记录。新的证据应用实验未改Rust/运行时/原入口，按身份沿用旧结果，只运行相关评价、程序、资源和入口验证。完整directed→freeze→final复现命令见[独立报告](docs/reports/evidence-mini-v0.1-delivery.md)，不能将directed开发集冒称保留集。新实验只记录限定的执行/验证成本，没有追加旧语言性能实验或优化工程。
 
 ## 从样例理解规则
 
@@ -52,6 +57,8 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 文件策略见[RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)，结构限制及解析路径纠正见[RFC0003 v2](docs/rfc/0003-s0-resource-depth-v2.md)。当前64限制是S0实现边界，不冻结为长期语言上限；不改变结合顺序绕过检查。
 
 ## 评审与证据
+
+- [证据微型样机v0.1交付](docs/reports/evidence-mini-v0.1-delivery.md)、[实施表](docs/planning/evidence-mini-plan-v0.1.md)：60定向+32冻结后保留、503查询，完整重算独立参照与双路径/错误/成本记录；不外推现实零幻觉或完整认知能力。
 
 - [独立宿主绑定整数统计交付](docs/reports/bound-input-delivery.md)、[实施表](docs/planning/bound-input-plan-v1.md)：复用S4–S6，运行时解析、CCL统计、双位置诊断及双路径资源对照；不是完整IO或新后端工程。
 

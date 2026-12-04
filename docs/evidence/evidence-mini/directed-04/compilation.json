@@ -1,0 +1,146 @@
+{
+  "emit_ms": 110.0429,
+  "gcc_ms": 3716.658,
+  "binary_bytes": 252449,
+  "binary_sha256": "fbeb4bf8dd60e9ab4611d28d5a92f8a4733178bf77a1e0b98042d60bbdc9b0e6",
+  "functions": [
+    {
+      "name": "filled",
+      "registers": 15,
+      "slots": 4,
+      "blocks": 4
+    },
+    {
+      "name": "bump",
+      "registers": 9,
+      "slots": 3,
+      "blocks": 1
+    },
+    {
+      "name": "record",
+      "registers": 4,
+      "slots": 2,
+      "blocks": 1
+    },
+    {
+      "name": "protocol",
+      "registers": 12,
+      "slots": 4,
+      "blocks": 1
+    },
+    {
+      "name": "entity_ok",
+      "registers": 8,
+      "slots": 3,
+      "blocks": 4
+    },
+    {
+      "name": "evidence_ok",
+      "registers": 8,
+      "slots": 2,
+      "blocks": 4
+    },
+    {
+      "name": "version_ok",
+      "registers": 8,
+      "slots": 2,
+      "blocks": 4
+    },
+    {
+      "name": "update_record",
+      "registers": 58,
+      "slots": 5,
+      "blocks": 1
+    },
+    {
+      "name": "add_evidence",
+      "registers": 196,
+      "slots": 14,
+      "blocks": 34
+    },
+    {
+      "name": "revoke_evidence",
+      "registers": 94,
+      "slots": 7,
+      "blocks": 16
+    },
+    {
+      "name": "search",
+      "registers": 242,
+      "slots": 27,
+      "blocks": 37
+    },
+    {
+      "name": "negative_count",
+      "registers": 46,
+      "slots": 8,
+      "blocks": 16
+    },
+    {
+      "name": "print_pairs",
+      "registers": 15,
+      "slots": 3,
+      "blocks": 4
+    },
+    {
+      "name": "query_record",
+      "registers": 95,
+      "slots": 13,
+      "blocks": 22
+    },
+    {
+      "name": "query",
+      "registers": 119,
+      "slots": 12,
+      "blocks": 22
+    },
+    {
+      "name": "verify_path",
+      "registers": 98,
+      "slots": 10,
+      "blocks": 25
+    },
+    {
+      "name": "reference_fields",
+      "registers": 59,
+      "slots": 7,
+      "blocks": 13
+    },
+    {
+      "name": "candidate_record",
+      "registers": 42,
+      "slots": 9,
+      "blocks": 4
+    },
+    {
+      "name": "candidate",
+      "registers": 180,
+      "slots": 17,
+      "blocks": 34
+    },
+    {
+      "name": "replay",
+      "registers": 191,
+      "slots": 17,
+      "blocks": 52
+    },
+    {
+      "name": "main",
+      "registers": 3,
+      "slots": 1,
+      "blocks": 1
+    }
+  ],
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fexcess-precision=standard",
+    "-Wl,--stack,8388608",
+    "-municode"
+  ],
+  "span_strategy": "eager",
+  "manual_ir": false,
+  "full_native_backend": false
+}

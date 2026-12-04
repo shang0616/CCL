@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "独立宿主绑定整数输入/CCL统计；当前Rust76项×两配置、Python54项、74组双路径对照及固定入口，无性能或人类实验；S4-S6历史验收身份保留，非完整IO/后端或长期目标验收",
+  "scope": "现有CCL上的有限证据微型样机：全量失效/重算、503查询、冻结后32保留用例、资源/双路径/固定入口及范围核验；旧Rust按未变身份沿用，不验收完整P6/持久记忆或优势",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 897
+      "details": 898
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -54,7 +54,7 @@
       "details": ""
     },
     {
-      "check": "D09与P6持久认知状态不误计S0",
+      "check": "D09/P6完整认知阶段和持久状态不误计有限应用实验",
       "passed": true,
       "details": ""
     },
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 359,
+        "links": 394,
         "errors": []
       }
     },
@@ -465,6 +465,56 @@
     },
     {
       "check": "夹具碰撞失败和独占创建复现保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "有限样机冻结规则与实际测试源身份一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "本轮897条旧身份保留且仅增加独立任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部29220份既有证据原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "原长期状态及规范/完整阶段均未改变",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "样机134组真实双路径和独立检查通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "完整重算参照及非全未知结果",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "保留集生成器种子输入摘要可核对",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "现有固定入口与新程序贯通不计用户试验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "31项受控Fault与清理不冒充未知",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "成本范围和完整能力界限保留",
       "passed": true,
       "details": ""
     }

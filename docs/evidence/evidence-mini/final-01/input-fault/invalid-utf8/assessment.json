@@ -1,0 +1,89 @@
+{
+  "name": "invalid-utf8",
+  "section": "input-fault",
+  "input_sha256": "1b45ad06cffbe998b5244ac3e18ae7f3a0baccc11e7dd6e3709d84b78f5e5694",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": "E_INPUT_ENCODING",
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\invalid-utf8\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 147.4408,
+    "peak_working_set_bytes": 8011776
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\invalid-utf8\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 20.446,
+    "peak_working_set_bytes": 5365760
+  },
+  "semantic_grade": "not an unknown answer; expected controlled runtime failure",
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "fault_exit": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 4,
+    "allocation_attempts": 0,
+    "allocations": 0,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 0,
+    "freed_buffers": 0,
+    "explicit_copy_elements": 0,
+    "resource_events": []
+  },
+  "native_stats": {
+    "steps": 4,
+    "allocation_attempts": 0,
+    "allocations": 0,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 0,
+    "freed_buffers": 0,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 3505000,
+  "fault": {
+    "code": "E_INPUT_ENCODING",
+    "message": "数据不是有效UTF-8 / invalid UTF-8 input",
+    "span": {
+      "start": 13801,
+      "end": 13819
+    },
+    "trace": [],
+    "input": {
+      "file": "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\invalid-utf8\\输入 事件.txt",
+      "line": 2
+    }
+  }
+}

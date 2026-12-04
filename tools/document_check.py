@@ -49,7 +49,7 @@ check("阶段责任和实验目标分栏齐全", not missing, missing)
 check("12目标与15研究问题保留", all(f"G-{n:02}" in {r["id"] for r in rows} for n in range(1, 13)) and all(any(r["task_ids"] == f"Q{n:02}" for r in rows) for n in range(1, 16)))
 check("长期目标未被原型或失败实验关闭", all(r["status"] != "已实现" and "未" in r["goal_validation_status"] for r in rows if r["id"].startswith("G-")))
 cognition = [r for r in original if r["section"].split(".")[0] in ("12", "13")]
-check("D09与P6持久认知状态不误计S0", all(r["decision_ids"] == "D09" and r["full_phase"] == "P6" and r["subset_status"] == "未实现" for r in cognition))
+check("D09/P6完整认知阶段和持久状态不误计有限应用实验", all(r["decision_ids"] == "D09" and r["full_phase"] == "P6" for r in cognition) and all(r["subset_status"] == "未实现" for r in cognition if r["section"].split(".")[0] == "13"))
 proposal = (ROOT / "docs/design/technical-proposal.md").read_text(encoding="utf-8")
 catalog = (ROOT / "docs/planning/validation-catalog.md").read_text(encoding="utf-8")
 decisions = set(re.findall(r"^## (D\d+) ", proposal, re.M))
@@ -251,7 +251,7 @@ bound=json.loads((ROOT/'docs/evidence/bound-input/final-01/results.json').read_t
 prior_bound=json.loads((ROOT/'docs/evidence/bound-input/prior-traceability-identity.json').read_text('utf-8'))
 prior_rows=[r for r in rows if r['id'] in set(prior_bound['ids'])]
 identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-check('独立输入工作保留原896条身份',len(prior_rows)==prior_bound['count']==896 and identity==prior_bound['canonical_clause_identity_sha256'] and len(rows)==897)
+check('独立输入工作保留原896条身份',len(prior_rows)==prior_bound['count']==896 and identity==prior_bound['canonical_clause_identity_sha256'] and len(rows)>=897)
 history_bound=json.loads((ROOT/'docs/evidence/bound-input/historical-evidence-manifest.json').read_text('utf-8'))
 changed=[p for p,h in history_bound['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
 check('全部26000份已发布证据字节不变',not changed and len(history_bound['files'])==26000,changed)
@@ -269,7 +269,32 @@ frozen_rows=list(csv.DictReader((ROOT/'docs/evidence/bound-input/prior-review-so
 previous_phases={r['id']:(r['spec_phase'],r['full_phase']) for r in frozen_rows}
 check('旧规范阶段与完整达成阶段不变',all((r['spec_phase'],r['full_phase'])==previous_phases[r['id']] for r in rows if r['id'] in previous_phases))
 check('夹具碰撞失败和独占创建复现保留',not json.loads((ROOT/'docs/evidence/bound-input/verification-02/results.json').read_text('utf-8'))['passed'] and any(r['exit_code']!=0 for r in json.loads((ROOT/'docs/evidence/bound-input/rust-fixture-diagnosis-03/runs.json').read_text('utf-8'))) and (ROOT/'docs/evidence/bound-input/rust-fixture-diagnosis-03/exclusive-bound_input.rs').is_file())
-report = dict(client_date="2026-12-04", scope="独立宿主绑定整数输入/CCL统计；当前Rust76项×两配置、Python54项、74组双路径对照及固定入口，无性能或人类实验；S4-S6历史验收身份保留，非完整IO/后端或长期目标验收", passed=all(c["passed"] for c in checks), checks=checks)
+mini_root=ROOT/'docs/evidence/evidence-mini'
+mini=json.loads((mini_root/'final-01/results.json').read_text('utf-8'))
+freeze=json.loads((mini_root/'freeze-01/freeze.json').read_text('utf-8'))
+changed=[p for p,h in mini['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(mini_root/'final-01/inputs'/p).lower()!=h or freeze['source_manifest'].get(p)!=h]
+check('有限样机冻结规则与实际测试源身份一致',mini['passed'] and mini['phase']=='final' and not changed and sha(mini_root/'freeze-01/freeze.json').lower()==mini['freeze_sha256'] and not freeze['heldouts_generated'],changed)
+prior_mini=json.loads((mini_root/'prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_mini['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('本轮897条旧身份保留且仅增加独立任务',len(prior_rows)==prior_mini['count']==897 and identity==prior_mini['canonical_clause_identity_sha256'] and len(rows)==898)
+history_mini=json.loads((mini_root/'historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in history_mini['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部29220份既有证据原字节保留',not changed and len(history_mini['files'])==29220,changed)
+old_rows=list(csv.DictReader((mini_root/'prior-review-source/docs/traceability/requirements.csv').open(encoding='utf-8-sig')))
+old_status={r['id']:(r['status'],r['spec_phase'],r['full_phase']) for r in old_rows}
+check('原长期状态及规范/完整阶段均未改变',all((r['status'],r['spec_phase'],r['full_phase'])==old_status[r['id']] for r in rows if r['id'] in old_status))
+check('样机134组真实双路径和独立检查通过',len(mini['rows'])==134 and all(r['passed'] and all(r['checks'].values()) for r in mini['rows']) and all(c['passed'] for c in mini['commands']+mini['checks']))
+primary=[r for r in mini['rows'] if r['section'] in ['directed','holdout']]
+check('完整重算参照及非全未知结果',len(primary)==92 and len([r for r in primary if r['section']=='holdout'])==32 and mini['metrics']['queries']==mini['metrics']['query_states_correct']==503 and mini['metrics']['determinate_queries']==mini['metrics']['determinate_completed']==327 and mini['metrics']['unknown_correct']==176 and mini['metrics']['conflict_correct']==83 and mini['metrics']['invalid_proof_acceptances']==mini['metrics']['stale_proof_acceptances']==mini['metrics']['stale_conclusions']==0)
+holdout=json.loads((mini_root/'final-01/holdout-manifest.json').read_text('utf-8'))
+check('保留集生成器种子输入摘要可核对',holdout['seed']==freeze['seed']==3424526374 and len(holdout['cases'])==32 and holdout['freeze_sha256']==mini['freeze_sha256'] and all(sha(mini_root/'final-01/heldout-inputs'/(r['name']+'.txt')).lower()==r['input_sha256']==next(x['input_sha256'] for x in mini['rows'] if x['section']=='holdout' and x['name']==r['name']) for r in holdout['cases']))
+window=json.loads((mini_root/'final-01/window-result.json').read_text('utf-8'))
+check('现有固定入口与新程序贯通不计用户试验',window['passed'] and window['both_modes'] and window['initialized'] and not window['participant_test'] and window['compiler_sha256']==mini['compiler_sha256'] and mini['new_human_tests']==0)
+resource=[r for r in mini['rows'] if r['expected_fault']]
+check('31项受控Fault与清理不冒充未知',len(resource)==31 and all(r['passed'] and r['interpret_stats']['live_buffers']==r['interpret_stats']['live_bytes']==0 for r in resource))
+check('成本范围和完整能力界限保留',len(mini['timings'])==2 and all(r['repetitions']==3 and r['warmups']==1 for r in mini['timings']) and not mini['runtime_or_language_changed'] and not mini['full_cognitive_runtime'] and not mini['persistent_memory'] and not mini['efficiency_advantage_verified'] and mini['architecture_superiority_claim'] is None and not mini['real_world_zero_hallucination_claim'] and not mini['eager_default_changed'] and mini['d13_status']=='Recommended; not Accepted')
+report = dict(client_date="2026-12-04", scope="现有CCL上的有限证据微型样机：全量失效/重算、503查询、冻结后32保留用例、资源/双路径/固定入口及范围核验；旧Rust按未变身份沿用，不验收完整P6/持久记忆或优势", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

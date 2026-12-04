@@ -1,0 +1,188 @@
+{
+  "name": "alternative-path-after-revocation",
+  "section": "directed",
+  "input_sha256": "9a5500356c451da937affcab8e5e6ed9111a192bdee75a4360986c22179e5b06",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": null,
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\debug\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\directed\\alternative-path-after-revocation\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 124.9746,
+    "peak_working_set_bytes": 8052736
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\directed-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\directed\\alternative-path-after-revocation\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 11.5157,
+    "peak_working_set_bytes": 5529600
+  },
+  "interpret_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 3,
+      "query_states_correct": 3,
+      "determinate_queries": 2,
+      "determinate_completed": 2,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 1,
+      "unknown_correct": 1,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 5,
+        "query": 0,
+        "epoch": 4,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 7,
+        "query": 1,
+        "epoch": 5,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 9,
+        "query": 2,
+        "epoch": 6,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "native_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 3,
+      "query_states_correct": 3,
+      "determinate_queries": 2,
+      "determinate_completed": 2,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 1,
+      "unknown_correct": 1,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 5,
+        "query": 0,
+        "epoch": 4,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 7,
+        "query": 1,
+        "epoch": 5,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 9,
+        "query": 2,
+        "epoch": 6,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "independent_evaluation": true,
+    "manual_states": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 48422,
+    "allocation_attempts": 9,
+    "allocations": 9,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5448,
+    "freed_buffers": 9,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:392",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "allocate:5:384",
+      "release:5",
+      "release:4",
+      "allocate:6:264",
+      "allocate:7:384",
+      "release:7",
+      "release:6",
+      "allocate:8:264",
+      "allocate:9:384",
+      "release:9",
+      "release:8",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 48422,
+    "allocation_attempts": 9,
+    "allocations": 9,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5448,
+    "freed_buffers": 9,
+    "explicit_copy_elements": 0
+  },
+  "native_elapsed_ns": null,
+  "fault": null
+}

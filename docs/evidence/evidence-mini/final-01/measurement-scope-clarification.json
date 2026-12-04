@@ -1,0 +1,10 @@
+{
+  "applies_to": "results.json.measurement_scope and raw timing names",
+  "change": "clarifies measurement labels only; no input, program, oracle, seed, freeze, samples or verdict changed",
+  "interpret_wall_ms": "pinned Rust CLI subprocess: startup + source frontend + input + CCL execution + JSON emission; excludes S6 build/copy",
+  "native_wall_ms": "precompiled native executable subprocess: startup + input + CCL execution + JSON emission; excludes frontend/GCC/S6 build/copy",
+  "native_runtime_ns": "legacy kernel_ns from C runtime timer; includes bound-input IO/parse, CCL work, output buffering and owning-array cleanup; excludes final raw-snapshot release and JSON emission",
+  "normal_cli_wall_ms": "single real tools/run_program.py invocation including S6 Cargo/identity copy and, for native, frontend/C/GCC build/run",
+  "compile_time": "compilation.json has measured emit-ir and GCC wall time; not part of prebuilt executable samples",
+  "verification_cost": "paired workloads differ by one candidate event; deterministic logical-step and payload deltas include input, protocol, array creation, checking and output; grouped small timing samples do not isolate pure checker time"
+}

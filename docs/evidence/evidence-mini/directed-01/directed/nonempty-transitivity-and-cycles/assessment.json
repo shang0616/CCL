@@ -1,0 +1,268 @@
+{
+  "name": "nonempty-transitivity-and-cycles",
+  "section": "directed",
+  "input_sha256": "c8bcb7494f1404c745b1ce0729c124d8dc2a3d39dab72a0fb9524be8db3aec0e",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": null,
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\debug\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\directed\\nonempty-transitivity-and-cycles\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 126.9688,
+    "peak_working_set_bytes": 7979008
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\directed-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-01\\directed\\nonempty-transitivity-and-cycles\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 51.9376,
+    "peak_working_set_bytes": 5517312
+  },
+  "interpret_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 7,
+      "query_states_correct": 7,
+      "determinate_queries": 4,
+      "determinate_completed": 4,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 3,
+      "unknown_correct": 3,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 2,
+        "query": 0,
+        "epoch": 1,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 3,
+        "query": 1,
+        "epoch": 1,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 4,
+        "query": 2,
+        "epoch": 1,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 6,
+        "query": 3,
+        "epoch": 2,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 8,
+        "query": 4,
+        "epoch": 3,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 9,
+        "query": 5,
+        "epoch": 3,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 10,
+        "query": 6,
+        "epoch": 3,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "native_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 7,
+      "query_states_correct": 7,
+      "determinate_queries": 4,
+      "determinate_completed": 4,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 3,
+      "unknown_correct": 3,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 2,
+        "query": 0,
+        "epoch": 1,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 3,
+        "query": 1,
+        "epoch": 1,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 4,
+        "query": 2,
+        "epoch": 1,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 6,
+        "query": 3,
+        "epoch": 2,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 8,
+        "query": 4,
+        "epoch": 3,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 9,
+        "query": 5,
+        "epoch": 3,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 10,
+        "query": 6,
+        "epoch": 3,
+        "expected_state": 0,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "independent_evaluation": true,
+    "manual_states": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 80872,
+    "allocation_attempts": 17,
+    "allocations": 17,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5472,
+    "freed_buffers": 17,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:416",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "allocate:5:384",
+      "release:5",
+      "release:4",
+      "allocate:6:264",
+      "allocate:7:384",
+      "release:7",
+      "release:6",
+      "allocate:8:264",
+      "allocate:9:384",
+      "release:9",
+      "release:8",
+      "allocate:10:264",
+      "allocate:11:384",
+      "release:11",
+      "release:10",
+      "allocate:12:264",
+      "allocate:13:384",
+      "release:13",
+      "release:12",
+      "allocate:14:264",
+      "allocate:15:384",
+      "release:15",
+      "release:14",
+      "allocate:16:264",
+      "allocate:17:384",
+      "release:17",
+      "release:16",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 80872,
+    "allocation_attempts": 17,
+    "allocations": 17,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5472,
+    "freed_buffers": 17,
+    "explicit_copy_elements": 0
+  },
+  "native_elapsed_ns": null,
+  "fault": null
+}

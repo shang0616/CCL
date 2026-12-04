@@ -1,0 +1,370 @@
+#!ccl locale=zh-CN
+# Evidence mini v0.1. Application protocol only; no new language operations.
+# State columns: version, source, sign, from, to, active (64 slots each).
+# Seen query IDs at 384, candidate IDs at 416, current epoch at 544.
+函数 filled(size: 整数, value: 整数) -> 数组<整数>:
+    变量 result = 0..size
+    遍历 i 在 0..size:
+        写入项(可变 result, i, value)
+    返回 消费 result
+
+函数 bump(可变 counters: 数组<整数>, index: 整数):
+    令 next = counters[index] + 1
+    写入项(可变 counters, index, next)
+
+函数 record(tag: 整数, size: 整数):
+    输出(tag)
+    输出(size)
+
+函数 protocol(code: 整数, event: 整数, position: 整数, epoch: 整数) -> 整数:
+    record(900, 4)
+    输出(code)
+    输出(event)
+    输出(position)
+    输出(epoch)
+    返回 -1
+
+函数 entity_ok(value: 整数, count: 整数) -> 布尔:
+    返回 value >= 0 且 value < count
+
+函数 evidence_ok(value: 整数) -> 布尔:
+    返回 value >= 0 且 value < 64
+
+函数 version_ok(value: 整数) -> 布尔:
+    返回 value >= 1 且 value <= 128
+
+函数 update_record(state: 数组<整数>, id: 整数, event: 整数, operation: 整数, old_epoch: 整数):
+    record(110, 10)
+    输出(event)
+    输出(state[544])
+    输出(operation)
+    输出(id)
+    输出(state[64 + id])
+    输出(state[id])
+    输出(state[128 + id])
+    输出(state[192 + id])
+    输出(state[256 + id])
+    输出(state[320 + id])
+    # Explicit full invalidation: earlier output epochs are archival, not current.
+    record(111, 3)
+    输出(event)
+    输出(old_epoch)
+    输出(state[544])
+
+函数 add_evidence(data: 数组<整数>, at: 整数, count: 整数, 可变 state: 数组<整数>, event: 整数) -> 整数:
+    令 epoch = state[544]
+    如果 长度(data) - at < 7:
+        返回 protocol(14, event, 长度(data) + 1, epoch)
+    令 id = data[at + 1]
+    令 source = data[at + 2]
+    令 version = data[at + 3]
+    令 sign = data[at + 4]
+    令 start = data[at + 5]
+    令 end = data[at + 6]
+    如果 非 evidence_ok(id):
+        返回 protocol(16, event, at + 2, epoch)
+    如果 source < 0 或 source > 65535:
+        返回 protocol(17, event, at + 3, epoch)
+    如果 非 version_ok(version):
+        返回 protocol(18, event, at + 4, epoch)
+    如果 sign != 1 且 sign != -1:
+        返回 protocol(19, event, at + 5, epoch)
+    如果 非 entity_ok(start, count):
+        返回 protocol(20, event, at + 6, epoch)
+    如果 非 entity_ok(end, count):
+        返回 protocol(20, event, at + 7, epoch)
+    如果 state[320 + id] == 1:
+        返回 protocol(23, event, at + 2, epoch)
+    如果 version != state[id] + 1:
+        返回 protocol(22, event, at + 4, epoch)
+    写入项(可变 state, id, version)
+    写入项(可变 state, 64 + id, source)
+    写入项(可变 state, 128 + id, sign)
+    写入项(可变 state, 192 + id, start)
+    写入项(可变 state, 256 + id, end)
+    写入项(可变 state, 320 + id, 1)
+    写入项(可变 state, 544, epoch + 1)
+    update_record(state, id, event, 1, epoch)
+    返回 at + 7
+
+函数 revoke_evidence(data: 数组<整数>, at: 整数, 可变 state: 数组<整数>, event: 整数) -> 整数:
+    令 epoch = state[544]
+    如果 长度(data) - at < 3:
+        返回 protocol(14, event, 长度(data) + 1, epoch)
+    令 id = data[at + 1]
+    令 version = data[at + 2]
+    如果 非 evidence_ok(id):
+        返回 protocol(16, event, at + 2, epoch)
+    如果 非 version_ok(version):
+        返回 protocol(18, event, at + 3, epoch)
+    如果 state[320 + id] == 0:
+        返回 protocol(24, event, at + 2, epoch)
+    如果 state[id] != version:
+        返回 protocol(25, event, at + 3, epoch)
+    写入项(可变 state, 320 + id, 0)
+    写入项(可变 state, 544, epoch + 1)
+    update_record(state, id, event, 2, epoch)
+    返回 at + 3
+
+# Search from the current base evidence, with no reflexive initialization.
+# Work: queue[0..16), predecessor edge[16..32), visited[32..48).
+函数 search(state: 数组<整数>, start: 整数, end: 整数, 可变 counters: 数组<整数>) -> 数组<整数>:
+    变量 path = filled(33, 0)
+    变量 work = filled(48, 0)
+    写入项(可变 work, 0, start)
+    写入项(可变 work, 32 + start, 1)
+    变量 head = 0
+    变量 tail = 1
+    变量 found = -1
+    当 head < tail 且 found < 0:
+        令 current = work[head]
+        head = head + 1
+        变量 edge = 0
+        当 edge < 64 且 found < 0:
+            bump(可变 counters, 5)
+            如果 state[320 + edge] == 1 且 state[128 + edge] == 1 且 state[192 + edge] == current:
+                令 next = state[256 + edge]
+                如果 next == end:
+                    found = edge
+                否则:
+                    如果 work[32 + next] == 0:
+                        写入项(可变 work, 32 + next, 1)
+                        写入项(可变 work, 16 + next, edge)
+                        写入项(可变 work, tail, next)
+                        tail = tail + 1
+            edge = edge + 1
+    如果 found >= 0:
+        变量 长度 = 1
+        写入项(可变 path, 1, found)
+        令 first_version = state[found]
+        写入项(可变 path, 2, first_version)
+        变量 previous = state[192 + found]
+        当 previous != start:
+            令 back = work[16 + previous]
+            令 back_version = state[back]
+            写入项(可变 path, 1 + 2 * 长度, back)
+            写入项(可变 path, 2 + 2 * 长度, back_version)
+            长度 = 长度 + 1
+            previous = state[192 + back]
+        写入项(可变 path, 0, 长度)
+        遍历 i 在 0..长度 / 2:
+            令 j = 长度 - 1 - i
+            令 left_id = path[1 + 2 * i]
+            令 left_version = path[2 + 2 * i]
+            令 right_id = path[1 + 2 * j]
+            令 right_version = path[2 + 2 * j]
+            写入项(可变 path, 1 + 2 * i, right_id)
+            写入项(可变 path, 2 + 2 * i, right_version)
+            写入项(可变 path, 1 + 2 * j, left_id)
+            写入项(可变 path, 2 + 2 * j, left_version)
+    返回 消费 path
+
+函数 negative_count(state: 数组<整数>, start: 整数, end: 整数) -> 整数:
+    变量 total = 0
+    遍历 edge 在 0..64:
+        如果 state[320 + edge] == 1 且 state[128 + edge] == -1 且 state[192 + edge] == start 且 state[256 + edge] == end:
+            total = total + 1
+    返回 total
+
+函数 print_pairs(path: 数组<整数>, 长度: 整数):
+    遍历 i 在 0..2 * 长度:
+        输出(path[1 + i])
+
+函数 query_record(state: 数组<整数>, path: 数组<整数>, id: 整数, start: 整数, end: 整数, event: 整数):
+    令 positives = path[0]
+    令 negatives = negative_count(state, start, end)
+    变量 status = 0
+    如果 positives > 0:
+        status = 1
+    如果 negatives > 0:
+        status = status + 2
+    record(200, 8 + 2 * (positives + negatives))
+    输出(event)
+    输出(id)
+    输出(state[544])
+    输出(start)
+    输出(end)
+    输出(status)
+    输出(positives)
+    输出(negatives)
+    print_pairs(path, positives)
+    遍历 edge 在 0..64:
+        如果 state[320 + edge] == 1 且 state[128 + edge] == -1 且 state[192 + edge] == start 且 state[256 + edge] == end:
+            输出(edge)
+            输出(state[edge])
+
+函数 query(data: 数组<整数>, at: 整数, count: 整数, 可变 state: 数组<整数>, 可变 counters: 数组<整数>, event: 整数) -> 整数:
+    令 epoch = state[544]
+    如果 长度(data) - at < 4:
+        返回 protocol(14, event, 长度(data) + 1, epoch)
+    如果 counters[0] >= 32:
+        返回 protocol(26, event, at + 1, epoch)
+    令 id = data[at + 1]
+    令 start = data[at + 2]
+    令 end = data[at + 3]
+    如果 id < 0 或 id >= 32:
+        返回 protocol(16, event, at + 2, epoch)
+    如果 非 entity_ok(start, count):
+        返回 protocol(20, event, at + 3, epoch)
+    如果 非 entity_ok(end, count):
+        返回 protocol(20, event, at + 4, epoch)
+    如果 state[384 + id] != 0:
+        返回 protocol(21, event, at + 2, epoch)
+    写入项(可变 state, 384 + id, 1)
+    bump(可变 counters, 0)
+    令 path = search(state, start, end, 可变 counters)
+    query_record(state, path, id, start, end, event)
+    返回 at + 4
+
+# Candidate verification terminates only in actual current positive base edges.
+# Encode (reason, first bad reference) as reason * 100 + index, or zero.
+函数 verify_path(state: 数组<整数>, start: 整数, end: 整数, path: 数组<整数>, 可变 counters: 数组<整数>) -> 整数:
+    令 长度 = path[0]
+    如果 长度 == 0:
+        返回 100
+    变量 current = start
+    遍历 i 在 0..长度:
+        bump(可变 counters, 4)
+        令 id = path[1 + 2 * i]
+        令 version = path[2 + 2 * i]
+        如果 state[id] == 0:
+            返回 200 + i + 1
+        如果 state[320 + id] == 0:
+            返回 300 + i + 1
+        如果 state[id] != version:
+            返回 400 + i + 1
+        如果 state[128 + id] != 1:
+            返回 500 + i + 1
+        如果 state[192 + id] != current:
+            返回 600 + i + 1
+        current = state[256 + id]
+    如果 current != end:
+        返回 700
+    返回 0
+
+函数 reference_fields(data: 数组<整数>, at: 整数, 长度: 整数, event: 整数, epoch: 整数) -> 整数:
+    如果 长度(data) - at < 5 + 2 * 长度:
+        返回 protocol(14, event, 长度(data) + 1, epoch)
+    遍历 i 在 0..长度:
+        令 position = at + 5 + 2 * i
+        如果 非 evidence_ok(data[position]):
+            返回 protocol(16, event, position + 1, epoch)
+        如果 非 version_ok(data[position + 1]):
+            返回 protocol(18, event, position + 2, epoch)
+    返回 0
+
+函数 candidate_record(state: 数组<整数>, path: 数组<整数>, id: 整数, start: 整数, end: 整数, event: 整数, result: 整数):
+    令 长度 = path[0]
+    record(300, 9 + 2 * 长度)
+    输出(event)
+    输出(id)
+    输出(state[544])
+    输出(start)
+    输出(end)
+    变量 accepted = 0
+    如果 result == 0:
+        accepted = 1
+    输出(accepted)
+    输出(result / 100)
+    输出(result % 100)
+    输出(长度)
+    print_pairs(path, 长度)
+
+函数 candidate(data: 数组<整数>, at: 整数, count: 整数, 可变 state: 数组<整数>, 可变 counters: 数组<整数>, event: 整数) -> 整数:
+    令 epoch = state[544]
+    如果 长度(data) - at < 5:
+        返回 protocol(14, event, 长度(data) + 1, epoch)
+    令 id = data[at + 1]
+    令 start = data[at + 2]
+    令 end = data[at + 3]
+    令 长度 = data[at + 4]
+    如果 id < 0 或 id >= 128:
+        返回 protocol(16, event, at + 2, epoch)
+    如果 非 entity_ok(start, count):
+        返回 protocol(20, event, at + 3, epoch)
+    如果 非 entity_ok(end, count):
+        返回 protocol(20, event, at + 4, epoch)
+    如果 长度 < 0 或 长度 > 16:
+        返回 protocol(27, event, at + 5, epoch)
+    如果 reference_fields(data, at, 长度, event, epoch) < 0:
+        返回 -1
+    如果 state[416 + id] != 0:
+        返回 protocol(21, event, at + 2, epoch)
+    写入项(可变 state, 416 + id, 1)
+    bump(可变 counters, 1)
+    变量 path = filled(33, 0)
+    写入项(可变 path, 0, 长度)
+    遍历 i 在 0..2 * 长度:
+        令 value = data[at + 5 + i]
+        写入项(可变 path, 1 + i, value)
+    令 result = verify_path(state, start, end, path, 可变 counters)
+    如果 result == 0:
+        bump(可变 counters, 2)
+    否则:
+        bump(可变 counters, 3)
+    candidate_record(state, path, id, start, end, event, result)
+    返回 at + 5 + 2 * 长度
+
+函数 处理(data: 数组<整数>):
+    令 size = 长度(data)
+    如果 size < 3:
+        protocol(14, 0, size + 1, 0)
+        返回
+    如果 data[0] != 1:
+        protocol(11, 0, 1, 0)
+        返回
+    令 count = data[1]
+    如果 count < 1 或 count > 16:
+        protocol(12, 0, 2, 0)
+        返回
+    令 events = data[2]
+    如果 events < 0 或 events > 128:
+        protocol(13, 0, 3, 0)
+        返回
+    record(100, 4)
+    输出(1)
+    输出(count)
+    输出(events)
+    输出(0)
+    变量 state = filled(545, 0)
+    变量 counters = filled(6, 0)
+    变量 at = 3
+    变量 processed = 0
+    当 processed < events 且 at >= 0:
+        令 event = processed + 1
+        如果 at >= size:
+            令 epoch = state[544]
+            at = protocol(14, event, size + 1, epoch)
+        否则:
+            令 operation = data[at]
+            如果 operation == 1:
+                at = add_evidence(data, at, count, 可变 state, event)
+            否则:
+                如果 operation == 2:
+                    at = revoke_evidence(data, at, 可变 state, event)
+                否则:
+                    如果 operation == 3:
+                        at = query(data, at, count, 可变 state, 可变 counters, event)
+                    否则:
+                        如果 operation == 4:
+                            at = candidate(data, at, count, 可变 state, 可变 counters, event)
+                        否则:
+                            令 bad_epoch = state[544]
+                            at = protocol(15, event, at + 1, bad_epoch)
+        如果 at >= 0:
+            processed = processed + 1
+    如果 at < 0:
+        返回
+    如果 at != size:
+        令 final_epoch = state[544]
+        protocol(28, events + 1, at + 1, final_epoch)
+        返回
+    record(400, 8)
+    输出(processed)
+    输出(state[544])
+    遍历 i 在 0..6:
+        输出(counters[i])
+
+函数 主程序():
+    令 events = 读取整数输入()
+    处理(events)

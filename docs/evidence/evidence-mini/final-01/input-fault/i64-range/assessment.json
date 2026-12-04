@@ -1,0 +1,89 @@
+{
+  "name": "i64-range",
+  "section": "input-fault",
+  "input_sha256": "c5c29af0c2b1ba23907ca40686689919361601e7740335050476b290f2f87ee8",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": "E_INPUT_RANGE",
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-final-01\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\i64-range\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 130.3086,
+    "peak_working_set_bytes": 8003584
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\final-01\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\i64-range\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 11.1474,
+    "peak_working_set_bytes": 5369856
+  },
+  "semantic_grade": "not an unknown answer; expected controlled runtime failure",
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "fault_exit": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 20,
+    "allocation_attempts": 0,
+    "allocations": 0,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 0,
+    "freed_buffers": 0,
+    "explicit_copy_elements": 0,
+    "resource_events": []
+  },
+  "native_stats": {
+    "steps": 20,
+    "allocation_attempts": 0,
+    "allocations": 0,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 0,
+    "freed_buffers": 0,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1459400,
+  "fault": {
+    "code": "E_INPUT_RANGE",
+    "message": "数据整数超出I64范围 / input integer outside I64",
+    "span": {
+      "start": 13801,
+      "end": 13819
+    },
+    "trace": [],
+    "input": {
+      "file": "D:\\ccl\\docs\\evidence\\evidence-mini\\final-01\\input-fault\\i64-range\\输入 事件.txt",
+      "line": 1
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "duplicate-candidate-id",
+  "section": "directed",
+  "input_sha256": "4767af57e357557f943c3b7a9eed3078dd6313aa8073dc808052d595d4840218",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": null,
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-directed-03\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-03\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-03\\directed\\duplicate-candidate-id\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 129.2155,
+    "peak_working_set_bytes": 7954432
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\directed-03\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-03\\directed\\duplicate-candidate-id\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 11.186,
+    "peak_working_set_bytes": 5472256
+  },
+  "evaluation_ns": {
+    "interpret": 52900,
+    "native": 25700
+  },
+  "interpret_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 0,
+      "query_states_correct": 0,
+      "determinate_queries": 0,
+      "determinate_completed": 0,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "stale_query_proofs": 0,
+      "unknown_queries": 0,
+      "unknown_correct": 0,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 1,
+      "stale_candidate_rejections": 0
+    },
+    "queries": []
+  },
+  "native_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 0,
+      "query_states_correct": 0,
+      "determinate_queries": 0,
+      "determinate_completed": 0,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "stale_query_proofs": 0,
+      "unknown_queries": 0,
+      "unknown_correct": 0,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 1,
+      "stale_candidate_rejections": 0
+    },
+    "queries": []
+  },
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "independent_evaluation": true,
+    "manual_protocol": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 8964,
+    "allocation_attempts": 4,
+    "allocations": 4,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 4776,
+    "freed_buffers": 4,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:104",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "release:4",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 8964,
+    "allocation_attempts": 4,
+    "allocations": 4,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 4776,
+    "freed_buffers": 4,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1805600,
+  "fault": null
+}

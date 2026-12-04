@@ -1,0 +1,175 @@
+{
+  "name": "sixteen-entity-cycle-and-proof",
+  "section": "directed",
+  "input_sha256": "9fa006fd97c6dbf92877e044d99792c1809eae57f1eb794c9a333b927eac69a5",
+  "flags": [
+    "--steps",
+    "20000000"
+  ],
+  "expected_fault": null,
+  "interpret": {
+    "command": [
+      "D:\\ccl\\target\\entry-build\\evidence-directed-02\\bin\\ccl.exe",
+      "run",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-02\\program.cclng",
+      "--no-project",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-02\\directed\\sixteen-entity-cycle-and-proof\\输入 事件.txt",
+      "--json",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 134.3353,
+    "peak_working_set_bytes": 7987200
+  },
+  "native": {
+    "command": [
+      "D:\\ccl\\target\\evidence-mini\\directed-02\\program.exe",
+      "--input",
+      "D:\\ccl\\docs\\evidence\\evidence-mini\\directed-02\\directed\\sixteen-entity-cycle-and-proof\\输入 事件.txt",
+      "--steps",
+      "20000000"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 12.8436,
+    "peak_working_set_bytes": 5550080
+  },
+  "evaluation_ns": {
+    "interpret": 1233700,
+    "native": 1157800
+  },
+  "interpret_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 2,
+      "query_states_correct": 2,
+      "determinate_queries": 2,
+      "determinate_completed": 2,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 0,
+      "unknown_correct": 0,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 17,
+        "query": 0,
+        "epoch": 16,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 19,
+        "query": 1,
+        "epoch": 16,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "native_grade": {
+    "passed": true,
+    "errors": [],
+    "metrics": {
+      "queries": 2,
+      "query_states_correct": 2,
+      "determinate_queries": 2,
+      "determinate_completed": 2,
+      "invalid_proof_acceptances": 0,
+      "stale_proof_acceptances": 0,
+      "stale_conclusions": 0,
+      "invalid_generated_proofs": 0,
+      "unknown_queries": 0,
+      "unknown_correct": 0,
+      "conflict_queries": 0,
+      "conflict_correct": 0,
+      "candidate_rejections": 0,
+      "stale_candidate_rejections": 0
+    },
+    "queries": [
+      {
+        "event": 17,
+        "query": 0,
+        "epoch": 16,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      },
+      {
+        "event": 19,
+        "query": 1,
+        "epoch": 16,
+        "expected_state": 1,
+        "passed": true,
+        "witness_valid": true
+      }
+    ]
+  },
+  "checks": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true,
+    "input_location": true,
+    "no_external_timeout": true,
+    "intended_fault": true,
+    "independent_evaluation": true,
+    "manual_states": true,
+    "manual_reasons": true
+  },
+  "passed": true,
+  "interpret_stats": {
+    "steps": 140028,
+    "allocation_attempts": 8,
+    "allocations": 8,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 6336,
+    "freed_buffers": 8,
+    "explicit_copy_elements": 0,
+    "resource_events": [
+      "allocate:1:1280",
+      "allocate:2:4360",
+      "allocate:3:48",
+      "allocate:4:264",
+      "allocate:5:384",
+      "release:5",
+      "release:4",
+      "allocate:6:264",
+      "release:6",
+      "allocate:7:264",
+      "allocate:8:384",
+      "release:8",
+      "release:7",
+      "release:3",
+      "release:2",
+      "release:1"
+    ]
+  },
+  "native_stats": {
+    "steps": 140028,
+    "allocation_attempts": 8,
+    "allocations": 8,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 6336,
+    "freed_buffers": 8,
+    "explicit_copy_elements": 0
+  },
+  "native_runtime_ns": 1203300,
+  "fault": null
+}
