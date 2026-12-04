@@ -1,0 +1,57 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "stats": {
+      "steps": 9,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 16,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0,
+      "resource_events": [
+        "allocate:1:16",
+        "release:1"
+      ]
+    },
+    "fault": {
+      "code": "E_DIV_ZERO",
+      "message": "integer division by zero / 整数除零",
+      "span": {
+        "start": 119,
+        "end": 120
+      },
+      "trace": [
+        {
+          "start": 157,
+          "end": 161
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "code": "E_DIV_ZERO",
+    "message": "integer division by zero / 整数除零",
+    "span": {
+      "start": 119,
+      "end": 120
+    },
+    "trace": [
+      {
+        "start": 157,
+        "end": 161
+      }
+    ]
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 6,
+    "column": 12,
+    "tk_index": "6.11"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn foo(a: Array<I64>, n: I64) -> I64:\n    print(99)\n    return sum(a) + n\nfn zero() -> I64:\n    return 1 / 0\nfn main():\n    print(foo([1,2], zero()))\n",
+  "original": null
+}

@@ -1,0 +1,28 @@
+{
+  "baseline_commit": "1c727eb9725b360342933ffcb860482e1c9163d51eea3e062983abc733da5325",
+  "dependencies": [
+    {
+      "path": "tools/native_functions_probe.py",
+      "sha256": "5f55ddf977f22fb3949b2c857ef900620a74da0c118cab585f633bc67ae6496a",
+      "byte_identical_to_baseline": true
+    },
+    {
+      "path": "tools/probe_support.py",
+      "sha256": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+      "byte_identical_to_baseline": true
+    },
+    {
+      "path": "tools/playground.ps1",
+      "sha256": "57eddc19fe1eaef05f5d1a197fb9621518f39d46e3e958426d46c10ff68940b2",
+      "byte_identical_to_baseline": true
+    },
+    {
+      "path": "locales/registry.json",
+      "sha256": "3a179272bac3c68cf5e5a10a515b4ab08183c3f3529c78634948875fd59c1f6a",
+      "byte_identical_to_baseline": true
+    }
+  ],
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "gcc_version": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+  "scope": "Read-only identity binding for test helpers and locale/tool entry; these unchanged files were used by baseline and repaired tests."
+}

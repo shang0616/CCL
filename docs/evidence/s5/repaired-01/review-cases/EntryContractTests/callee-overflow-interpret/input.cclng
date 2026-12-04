@@ -1,0 +1,10 @@
+#!ccl locale=en
+fn inner(data: Array<I64>) -> I64:
+    let local = [7,8]
+    return sum(data) + sum(local)
+fn middle(data: Array<I64>) -> I64:
+    return inner(data)
+fn main():
+    let a = [9223372036854775807]
+    print(9)
+    print(middle(a))

@@ -1,0 +1,28 @@
+{
+  "passed": false,
+  "command": {
+    "command": [
+      "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_playground_response.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 439.7583,
+    "peak_working_set_bytes": 32940032,
+    "stdout_log": "docs/evidence/s5/response-failure-01/response-diagnostics.stdout.log",
+    "stderr_log": "docs/evidence/s5/response-failure-01/response-diagnostics.stderr.log"
+  },
+  "source_manifest": {
+    "tools/playground_model.py": "cf9cb785d9e0aebac5803c7b40d4b55495b7807c7e34dea45be2428b8e7a4129",
+    "tests/test_playground_response.py": "63859cfd550d7fe7e2b63f1a3e50bae85cf962657758b250a3d680a21a540055",
+    "tests/test_playground_review.py": "0d7011db00851760926ab5d1706ab01f4228064642b86873db43da062dd05b3c"
+  },
+  "scope": "Actual wrong-compiler response: preserve stderr/exit without fallback. Development failure retained, not an environment/compiler defect."
+}

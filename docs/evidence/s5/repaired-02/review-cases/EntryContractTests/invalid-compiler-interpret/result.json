@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "diagnostic": {
+      "code": "E_COMPILER",
+      "message": "CCL解释执行未完成：[WinError 216] 该版本的 %1 与你运行的 Windows 版本不兼容。请查看计算机的系统信息，然后联系软件发布者。",
+      "span": null,
+      "trace": [],
+      "function": null
+    }
+  },
+  "diagnostic": {
+    "code": "E_COMPILER",
+    "message": "CCL解释执行未完成：[WinError 216] 该版本的 %1 与你运行的 Windows 版本不兼容。请查看计算机的系统信息，然后联系软件发布者。",
+    "span": null,
+    "trace": [],
+    "function": null
+  },
+  "mode": "interpret",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1)\n",
+  "original": null
+}

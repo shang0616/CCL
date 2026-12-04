@@ -45,7 +45,6 @@ def source_position(source,byte_offset):
 
 
 def _run_interpreted(source,original=None,compiler=COMPILER):
-    if not Path(compiler).is_file():raise RuntimeError('还没有构建编译器。请从“启动CCL.cmd”打开。')
     extension=Path(original).suffix.lower() if original else '.cclng'
     if extension not in ('.cclng','.ccl'):raise ValueError('请选择 .cclng 源码；.ccir 是 IR 文件。')
     project=project_for(original) if original else None
@@ -53,12 +52,14 @@ def _run_interpreted(source,original=None,compiler=COMPILER):
     with tempfile.TemporaryDirectory(prefix='buffer-',dir=scratch) as directory:
         if not Path(directory).resolve().is_relative_to(scratch.resolve()):raise RuntimeError('invalid scratch path')
         path=Path(directory)/('buffer'+extension)
+        def failure(message):return failure_result(source,original,path,'interpret','E_COMPILER',message)
+        if not Path(compiler).is_file():return failure('还没有构建CCL编译器；请从“启动CCL.cmd”打开。')
         path.write_bytes(source.encode('utf-8'))
         command=[str(compiler),'run',str(path),'--json']+(['--project',str(project)] if project else ['--no-project'])
-        p=subprocess.run(command,capture_output=True,timeout=20,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        stdout=p.stdout.decode('utf-8',errors='replace');stderr=p.stderr.decode('utf-8',errors='replace')
-        try:payload=json.loads(stdout)
-        except json.JSONDecodeError:raise RuntimeError('编译器没有返回可读结果：\n'+stderr+stdout)
+        try:p=subprocess.run(command,capture_output=True,timeout=20,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        except (OSError,subprocess.TimeoutExpired) as e:return failure('CCL解释执行未完成：'+str(e))
+        try:payload=json.loads(p.stdout.decode('utf-8'))
+        except (UnicodeError,json.JSONDecodeError):return failure(compiler_response_message(p,'解释执行'))
     return finish_result(source,original,path,payload,p.returncode,'interpret')
 
 
@@ -77,6 +78,16 @@ def finish_result(source,original,path,payload,exit_code,mode):
         source=source,original=str(original) if original else None)
 
 
+def failure_result(source,original,path,mode,code,message,span=None,function=None):
+    payload=dict(output=[],diagnostic=dict(code=code,message=message,span=span,trace=[],function=function))
+    return finish_result(source,original,path,payload,1,mode)
+
+
+def compiler_response_message(process,stage):
+    detail=(process.stderr.decode('utf-8',errors='replace')+'\n'+process.stdout.decode('utf-8',errors='replace')).strip()
+    return f'CCL{stage}没有返回可读结果（退出状态 {process.returncode}）。'+('\n'+detail[:3000] if detail else '')
+
+
 @lru_cache(maxsize=1)
 def native_emitter():
     path=ROOT/'experiments/native-core/v2/emit_c.py'
@@ -92,8 +103,7 @@ def _native_in_directory(source,original,compiler,directory):
     project=project_for(original) if original else None
     flags=['--project',str(project)] if project else ['--no-project']
     def failure(code,message,span=None,function=None):
-        payload=dict(output=[],diagnostic=dict(code=code,message=message,span=span,trace=[],function=function))
-        return finish_result(source,original,path,payload,1,'native')
+        return failure_result(source,original,path,'native',code,message,span,function)
     def invoke(name,command,timeout):
         p=subprocess.run([str(x) for x in command],capture_output=True,timeout=timeout,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         (directory/(name+'.stdout.log')).write_bytes(p.stdout);(directory/(name+'.stderr.log')).write_bytes(p.stderr)
@@ -102,7 +112,7 @@ def _native_in_directory(source,original,compiler,directory):
     try:compiled=invoke('emit-ir',[compiler,'emit-ir',path,'--json',*flags],20)
     except (OSError,subprocess.TimeoutExpired) as e:return failure('E_COMPILER','CCL前端未完成：'+str(e))
     try:program=json.loads(compiled.stdout.decode('utf-8'))
-    except (UnicodeError,json.JSONDecodeError):return failure('E_COMPILER','CCL前端没有返回有效的诊断或Core IR。')
+    except (UnicodeError,json.JSONDecodeError):return failure('E_COMPILER',compiler_response_message(compiled,'前端'))
     if compiled.returncode:return finish_result(source,original,path,program,compiled.returncode,'native')
     (directory/'program.ccir').write_bytes(compiled.stdout)
     emitter=native_emitter()
@@ -145,6 +155,7 @@ def display_result(result):
     if result['diagnostic']:
         d=result['diagnostic'];p=result['position']
         external=result['external_diagnostic']
+        if d.get('function') and not external:text+=f'\n函数“{d["function"]}”'
         if external:
             location=''
             if external['position']:location=f' 第 {external["position"]["line"]} 行，第 {external["position"]["column"]} 列'

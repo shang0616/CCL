@@ -57,7 +57,10 @@ class Playground:
 
     def modified(self,event=None):
         if self.editor.edit_modified():
-            self.dirty=True;self.result=None;self.editor.tag_remove('error','1.0','end');self.editor.edit_modified(False)
+            self.dirty=True;self.invalidate_result();self.editor.edit_modified(False)
+
+    def invalidate_result(self):
+        self.result=None;self.editor.tag_remove('error','1.0','end')
 
     def confirm_discard(self):
         return not self.dirty or messagebox.askyesno('保留修改','当前修改还没保存。是否放弃修改并打开另一份？',parent=self.root)
@@ -91,7 +94,8 @@ class Playground:
             path=Path(name)
             if path.suffix.lower()!='.cclng':raise ValueError('新源码请保存为 .cclng。')
             path.write_bytes(self.editor.get('1.0','end-1c').encode('utf-8'))
-            self.current=path;self.dirty=False;self.file_label.set(str(path));self.status.set('已保存。')
+            self.current=path;self.dirty=False;self.invalidate_result();self.file_label.set(str(path));self.status.set('已保存；请重新运行。')
+            self.show('已保存。请重新运行以查看这份文件的结果。')
         except (OSError,ValueError) as e:messagebox.showerror('无法保存',str(e),parent=self.root)
 
     def open_consumption(self):
@@ -109,7 +113,7 @@ class Playground:
 
     def run(self,mode='interpret'):
         if self.busy:return
-        source=self.editor.get('1.0','end-1c');original=self.current;self.busy=True;self.result=None
+        source=self.editor.get('1.0','end-1c');original=self.current;self.busy=True;self.invalidate_result()
         self.run_button.configure(state='disabled');self.native_button.configure(state='disabled');self.editor.configure(state='disabled')
         self.status.set('正在本机编译并运行……' if mode=='native' else '正在解释运行……')
         def work():

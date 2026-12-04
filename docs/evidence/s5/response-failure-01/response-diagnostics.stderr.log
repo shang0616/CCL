@@ -1,0 +1,24 @@
+test_invalid_compiler_response_keeps_exit_and_stderr (test_playground_response.ResponseDiagnosticsTests.test_invalid_compiler_response_keeps_exit_and_stderr) ... 
+  test_invalid_compiler_response_keeps_exit_and_stderr (test_playground_response.ResponseDiagnosticsTests.test_invalid_compiler_response_keeps_exit_and_stderr) (mode='interpret') ... FAIL
+  test_invalid_compiler_response_keeps_exit_and_stderr (test_playground_response.ResponseDiagnosticsTests.test_invalid_compiler_response_keeps_exit_and_stderr) (mode='native') ... FAIL
+
+======================================================================
+FAIL: test_invalid_compiler_response_keeps_exit_and_stderr (test_playground_response.ResponseDiagnosticsTests.test_invalid_compiler_response_keeps_exit_and_stderr) (mode='interpret')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_response.py", line 21, in test_invalid_compiler_response_keeps_exit_and_stderr
+    self.assertIn(stderr[:240],result['diagnostic']['message'])
+AssertionError: "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file 'D:\\\\ccl\\\\run': [Errno 2] No such file or directory" not found in 'CCL编译器没有返回有效的诊断或执行结果。'
+
+======================================================================
+FAIL: test_invalid_compiler_response_keeps_exit_and_stderr (test_playground_response.ResponseDiagnosticsTests.test_invalid_compiler_response_keeps_exit_and_stderr) (mode='native')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_response.py", line 21, in test_invalid_compiler_response_keeps_exit_and_stderr
+    self.assertIn(stderr[:240],result['diagnostic']['message'])
+AssertionError: "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe: can't open file 'D:\\\\ccl\\\\emit-ir': [Errno 2] No such file or directory" not found in 'CCL前端没有返回有效的诊断或Core IR。'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.156s
+
+FAILED (failures=2)

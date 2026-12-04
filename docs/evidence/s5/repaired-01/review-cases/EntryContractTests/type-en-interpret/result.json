@@ -1,0 +1,34 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "diagnostic": {
+      "code": "E_TYPE",
+      "message": "incompatible operands; no implicit conversions / 操作数类型不兼容，没有隐式转换",
+      "span": {
+        "end": 41,
+        "start": 37
+      },
+      "trace": []
+    },
+    "file": "D:\\ccl\\target\\playground\\buffer-v9jp6dup\\buffer.cclng",
+    "status": "error"
+  },
+  "diagnostic": {
+    "code": "E_TYPE",
+    "message": "incompatible operands; no implicit conversions / 操作数类型不兼容，没有隐式转换",
+    "span": {
+      "end": 41,
+      "start": 37
+    },
+    "trace": []
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 3,
+    "column": 11,
+    "tk_index": "3.10"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(true + 1)\n",
+  "original": null
+}

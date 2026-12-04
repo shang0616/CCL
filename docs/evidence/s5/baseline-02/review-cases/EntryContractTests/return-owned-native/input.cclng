@@ -1,0 +1,9 @@
+#!ccl locale=en
+fn make(n: I64) -> Array<I64>:
+    return 0..n
+fn forward(take data: Array<I64>) -> Array<I64>:
+    return take data
+fn main():
+    let a = forward(make(4))
+    print(sum(a))
+    print(len(a))

@@ -1,0 +1,182 @@
+{
+  "passed": true,
+  "baseline": false,
+  "scope": "Unified entry consistency and related repairs; no compiler semantics or performance changes",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 28259.4397,
+      "peak_working_set_bytes": 53329920,
+      "stdout_log": "docs/evidence/s5/repaired-02/entry-review.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/entry-review.stderr.log",
+      "passed": true,
+      "tests": 13
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_response.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 357.9258,
+      "peak_working_set_bytes": 32931840,
+      "stdout_log": "docs/evidence/s5/repaired-02/response-diagnostics.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/response-diagnostics.stderr.log",
+      "passed": true,
+      "tests": 1
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 800.7235,
+      "peak_working_set_bytes": 18898944,
+      "stdout_log": "docs/evidence/s5/repaired-02/existing-playground.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/existing-playground.stderr.log",
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_native.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 8615.0259,
+      "peak_working_set_bytes": 30199808,
+      "stdout_log": "docs/evidence/s5/repaired-02/existing-native-entry.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/existing-native-entry.stderr.log",
+      "passed": true,
+      "tests": 10
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_subset.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 238.4106,
+      "peak_working_set_bytes": 24236032,
+      "stdout_log": "docs/evidence/s5/repaired-02/existing-native-rejection.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/existing-native-rejection.stderr.log",
+      "passed": true,
+      "tests": 2
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/playground.py",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 4298.415,
+      "peak_working_set_bytes": 33931264,
+      "stdout_log": "docs/evidence/s5/repaired-02/existing-hidden-smoke.stdout.log",
+      "stderr_log": "docs/evidence/s5/repaired-02/existing-hidden-smoke.stderr.log",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "all-previously-published-evidence-unchanged",
+      "passed": true,
+      "details": {
+        "files": 19819,
+        "changed": []
+      }
+    },
+    {
+      "name": "rust-core-examples-and-native-runtime-unchanged",
+      "passed": true,
+      "details": {
+        "files": 53,
+        "changed": [],
+        "rust_tests_rerun": false
+      }
+    },
+    {
+      "name": "native-lowerer-unchanged-from-S4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "eager-default-unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "tested-functional-inputs-unchanged",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "source_manifest": {
+    "tools/playground_model.py": "5c7f78bf0dfb85b6b66af98690f5eff36b22120853d8b8b802b91c660181d9d0",
+    "tools/playground.py": "9860cae15abb431dc24e0e0998fac5ea97ee92b3735956483a7d9fe292480f60",
+    "tests/test_playground_review.py": "0d7011db00851760926ab5d1706ab01f4228064642b86873db43da062dd05b3c",
+    "tests/test_playground_response.py": "63859cfd550d7fe7e2b63f1a3e50bae85cf962657758b250a3d680a21a540055",
+    "tests/test_playground.py": "52c5b9d63e80a3d28adc019f7cd97053dce7e397ee9247425c4ba3e90f27ed88",
+    "tests/test_playground_native.py": "39a6f13031fde3727f8651dec00c9060bf3be95f9093a33451df4427ac45e205",
+    "tests/test_native_subset.py": "67c536baf99e3593fd005043887c30c04651bfcd4ec69ed59658686f4044d03f",
+    "tools/verify_s5.py": "64517d6dd6a5697e00f231d165cbacb68d82f9fcdfa41561f42205edbe1e70e5",
+    "experiments/native-core/v2/emit_c.py": "80c095271a8b762100c65751949cf3c1a41b960e5fa63ffa578732eddac31e03",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "compiler_binary_sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+  "total_tests": 32,
+  "hidden_gui_smoke": true,
+  "human_retests": 0,
+  "learnability_validated": false,
+  "performance_experiments": false,
+  "long_benchmarks_rerun": false,
+  "eager_default_changed": false,
+  "cold_candidate": "not adopted; S3 evidence and unresolved causes retained",
+  "d13_status": "Recommended; not Accepted"
+}

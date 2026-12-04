@@ -1,0 +1,61 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [
+      "12"
+    ],
+    "kernel_ns": 8300,
+    "stats": {
+      "steps": 23,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 16,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0
+    },
+    "fault": {
+      "code": "E_BOUNDS",
+      "span": {
+        "start": 99,
+        "end": 102
+      },
+      "trace": [
+        {
+          "start": 152,
+          "end": 158
+        }
+      ],
+      "message": "数组下标超出范围；第一项的下标是0。"
+    },
+    "resource_events_recorded": true,
+    "resource_events": [
+      "allocate:1:16",
+      "release:1"
+    ]
+  },
+  "diagnostic": {
+    "code": "E_BOUNDS",
+    "span": {
+      "start": 99,
+      "end": 102
+    },
+    "trace": [
+      {
+        "start": 152,
+        "end": 158
+      }
+    ],
+    "message": "数组下标超出范围；第一项的下标是0。"
+  },
+  "mode": "native",
+  "position": {
+    "line": 5,
+    "column": 5,
+    "tk_index": "5.4"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn change(mut data: Array<I64>):\n    set(mut data, 0, 10)\n    print(sum(data))\n    set(mut data, 9, 0)\nfn main():\n    var a = [1,2]\n    change(mut a)\n",
+  "original": null
+}

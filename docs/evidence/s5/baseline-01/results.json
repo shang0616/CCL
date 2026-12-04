@@ -1,0 +1,83 @@
+{
+  "passed": false,
+  "baseline": true,
+  "scope": "Unified entry consistency and related repairs; no compiler semantics or performance changes",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_review.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 28874.0909,
+      "peak_working_set_bytes": 53829632,
+      "stdout_log": "docs/evidence/s5/baseline-01/entry-review.stdout.log",
+      "stderr_log": "docs/evidence/s5/baseline-01/entry-review.stderr.log",
+      "passed": false,
+      "tests": 12
+    }
+  ],
+  "checks": [
+    {
+      "name": "all-previously-published-evidence-unchanged",
+      "passed": true,
+      "details": {
+        "files": 19819,
+        "changed": []
+      }
+    },
+    {
+      "name": "rust-core-examples-and-native-runtime-unchanged",
+      "passed": true,
+      "details": {
+        "files": 53,
+        "changed": [],
+        "rust_tests_rerun": false
+      }
+    },
+    {
+      "name": "native-lowerer-unchanged-from-S4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "eager-default-unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "tested-functional-inputs-unchanged",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "source_manifest": {
+    "tools/playground_model.py": "8b0a5d44d000bc8d90b513080cc3c458297161a512d6d804b5bf76ec961403d2",
+    "tools/playground.py": "aa1228c84c26892e15478546e78aff11b57c79c22cea39eaca6bba5fd2e6cdf2",
+    "tests/test_playground_review.py": "cf74435c531f78ea601cd44dc9e626dc8f3efe9679af238705ac6b5811b78edb",
+    "tests/test_playground.py": "52c5b9d63e80a3d28adc019f7cd97053dce7e397ee9247425c4ba3e90f27ed88",
+    "tests/test_playground_native.py": "39a6f13031fde3727f8651dec00c9060bf3be95f9093a33451df4427ac45e205",
+    "tests/test_native_subset.py": "67c536baf99e3593fd005043887c30c04651bfcd4ec69ed59658686f4044d03f",
+    "tools/verify_s5.py": "7cfb5e7d899c617593dac1ce48a8ec8d1009598b3c728837b11444469d420658",
+    "experiments/native-core/v2/emit_c.py": "80c095271a8b762100c65751949cf3c1a41b960e5fa63ffa578732eddac31e03",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "compiler_binary_sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+  "total_tests": 12,
+  "hidden_gui_smoke": false,
+  "human_retests": 0,
+  "learnability_validated": false,
+  "performance_experiments": false,
+  "long_benchmarks_rerun": false,
+  "eager_default_changed": false,
+  "cold_candidate": "not adopted; S3 evidence and unresolved causes retained",
+  "d13_status": "Recommended; not Accepted"
+}

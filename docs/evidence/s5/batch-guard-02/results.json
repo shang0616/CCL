@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "command": {
+    "command": [
+      "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "tools/verify_s5.py",
+      "--run-id",
+      "repaired-02",
+      "--baseline"
+    ],
+    "exit_code": 2,
+    "timed_out": false,
+    "wall_ms": 120.5909,
+    "peak_working_set_bytes": 21266432,
+    "stdout_log": "docs/evidence/s5/batch-guard-02/refuse-existing-batch.stdout.log",
+    "stderr_log": "docs/evidence/s5/batch-guard-02/refuse-existing-batch.stderr.log"
+  },
+  "evidence_files_checked": 554,
+  "work_files_checked": 230,
+  "original_batch_unchanged": true,
+  "verifier_sha256": "64517d6dd6a5697e00f231d165cbacb68d82f9fcdfa41561f42205edbe1e70e5"
+}

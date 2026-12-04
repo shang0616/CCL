@@ -1,0 +1,34 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "diagnostic": {
+      "code": "E_ALIAS_AMBIGUOUS",
+      "message": "alias '处理' is ambiguous: core.collection.map, core.collection.filter; S0 does not select by type / 别名有歧义，S0 不按类型猜测",
+      "span": {
+        "end": 56,
+        "start": 50
+      },
+      "trace": []
+    },
+    "file": "D:\\ccl\\target\\playground\\buffer-yolr_las\\buffer.cclng",
+    "status": "error"
+  },
+  "diagnostic": {
+    "code": "E_ALIAS_AMBIGUOUS",
+    "message": "alias '处理' is ambiguous: core.collection.map, core.collection.filter; S0 does not select by type / 别名有歧义，S0 不按类型猜测",
+    "span": {
+      "end": 56,
+      "start": 50
+    },
+    "trace": []
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 3,
+    "column": 8,
+    "tk_index": "3.7"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=zh-CN\n函数 主程序():\n    输出(处理([1]))\n",
+  "original": null
+}

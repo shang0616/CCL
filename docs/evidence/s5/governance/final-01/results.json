@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/traceability.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 275.4821,
+      "peak_working_set_bytes": 26419200,
+      "stdout_log": "docs/evidence/s5/governance/final-01/traceability.stdout.log",
+      "stderr_log": "docs/evidence/s5/governance/final-01/traceability.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "tools/document_check.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 5772.7513,
+      "peak_working_set_bytes": 53407744,
+      "stdout_log": "docs/evidence/s5/governance/final-01/document-check.stdout.log",
+      "stderr_log": "docs/evidence/s5/governance/final-01/document-check.stderr.log",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "tools/traceability.py": "7d73fe01dbb7b9ff64ddfe677574592abebb5e321773c8cd4bb36bc6d2698b6c",
+    "tools/s5_traceability.py": "fed305c0c83912adb7cde8d7a1b279891e66420640d069656f65b40143e4e583",
+    "tools/document_check.py": "20b0fcbb56f897eb7c58356ad5cbfa7d8a517858952c4cf91919cc6e76770a20",
+    "docs/traceability/requirements.csv": "e04d29d35ab14a43937de98a3f88b448fe63f374c55785d614fb7fcb5ad54f1a",
+    "docs/traceability/source-map.json": "18490e9727f56e3b4a1beb3431efc442b96ea8753b9bbedce1cb8e1697668b5d",
+    "docs/traceability/matrix-summary.json": "1944872b5b034c5007055fe4f2e242a30f752f00e51ac73a9a508461f851c902",
+    "docs/planning/validation-catalog.md": "c22ddddebd8b1d5ade0648bffb510534d1cb01f5a9a13bb4c103b86d66e2b3a6",
+    "docs/planning/risks-and-research.md": "fd4a352b94e50deed2f2bcacdbd7ec11dcbaf754ac8d50cde7cd4e30e2cf2200",
+    "docs/audit/document-verification.json": "61696d20807b1c349aee7f1e75747ee3db6405d4d6ff3494ceeab3802ebeec5e"
+  }
+}

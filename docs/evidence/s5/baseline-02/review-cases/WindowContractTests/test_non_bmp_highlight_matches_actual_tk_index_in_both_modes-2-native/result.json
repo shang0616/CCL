@@ -1,0 +1,49 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "kernel_ns": 2600,
+    "stats": {
+      "steps": 7,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 8,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0
+    },
+    "fault": {
+      "code": "E_BOUNDS",
+      "span": {
+        "start": 56,
+        "end": 60
+      },
+      "trace": [],
+      "message": "数组下标超出范围；第一项的下标是0。"
+    },
+    "resource_events_recorded": true,
+    "resource_events": [
+      "allocate:1:8",
+      "release:1"
+    ]
+  },
+  "diagnostic": {
+    "code": "E_BOUNDS",
+    "span": {
+      "start": 56,
+      "end": 60
+    },
+    "trace": [],
+    "message": "数组下标超出范围；第一项的下标是0。"
+  },
+  "mode": "native",
+  "position": {
+    "line": 4,
+    "column": 11,
+    "tk_index": "4.10"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    let 𐐀 = [1]\n    print(𐐀[9])\n",
+  "original": "D:\\ccl\\examples\\start\\01-run.cclng"
+}

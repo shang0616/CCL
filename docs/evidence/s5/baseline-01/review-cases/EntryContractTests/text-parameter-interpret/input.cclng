@@ -1,0 +1,5 @@
+#!ccl locale=en
+fn echo(text: Text) -> Text:
+    return text
+fn main():
+    print(1)

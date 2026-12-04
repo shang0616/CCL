@@ -1,0 +1,11 @@
+{
+  "confirmed_behaviors": [
+    "native rejection then successful interpretation keeps the old highlight",
+    "runtime fault then unlocated tool error keeps the old highlight",
+    "Save As to a new project retains the previous result and highlight",
+    "unavailable compiler raises from interpreted mode but is a structured native diagnostic"
+  ],
+  "invalid_test_case": "The attempted Text parameter annotation is not part of S0. That parser rejection is correct, not a native subset defect. Replace only the review input with a valid unused function containing a text literal, and rerun before claiming a display defect.",
+  "test_harness_note": "Repeated hidden Tk roots left their own after timers pending; cancel those test-owned timers in teardown. The old raw Tcl messages remain in this batch.",
+  "original_test_and_product_sources_retained": true
+}

@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "diagnostic": {
+      "code": "E_COMPILER",
+      "message": "CCL编译器没有返回有效的诊断或执行结果。",
+      "span": null,
+      "trace": [],
+      "function": null
+    }
+  },
+  "diagnostic": {
+    "code": "E_COMPILER",
+    "message": "CCL编译器没有返回有效的诊断或执行结果。",
+    "span": null,
+    "trace": [],
+    "function": null
+  },
+  "mode": "interpret",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1)\n",
+  "original": null
+}

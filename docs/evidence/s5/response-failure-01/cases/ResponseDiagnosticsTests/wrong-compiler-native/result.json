@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "diagnostic": {
+      "code": "E_COMPILER",
+      "message": "CCL前端没有返回有效的诊断或Core IR。",
+      "span": null,
+      "trace": [],
+      "function": null
+    }
+  },
+  "diagnostic": {
+    "code": "E_COMPILER",
+    "message": "CCL前端没有返回有效的诊断或Core IR。",
+    "span": null,
+    "trace": [],
+    "function": null
+  },
+  "mode": "native",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn main():\n    print(1)\n",
+  "original": null
+}

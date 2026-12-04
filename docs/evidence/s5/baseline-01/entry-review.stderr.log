@@ -1,0 +1,87 @@
+test_bom_crlf_non_bmp_identifier_fault_location (test_playground_review.EntryContractTests.test_bom_crlf_non_bmp_identifier_fault_location) ... ok
+test_checked_fault_output_trace_position_and_cleanup (test_playground_review.EntryContractTests.test_checked_fault_output_trace_position_and_cleanup) ... ok
+test_existing_read_mutate_consume_and_owned_return (test_playground_review.EntryContractTests.test_existing_read_mutate_consume_and_owned_return) ... ok
+test_frontend_diagnostics_equal_before_native_subset (test_playground_review.EntryContractTests.test_frontend_diagnostics_equal_before_native_subset) ... ok
+test_ir_extension_rejected_on_both_paths (test_playground_review.EntryContractTests.test_ir_extension_rejected_on_both_paths) ... ok
+test_unavailable_compiler_is_structured_in_both_modes (test_playground_review.EntryContractTests.test_unavailable_compiler_is_structured_in_both_modes) ... 
+  test_unavailable_compiler_is_structured_in_both_modes (test_playground_review.EntryContractTests.test_unavailable_compiler_is_structured_in_both_modes) (mode='interpret') ... ERROR
+test_unlocated_subset_rejection_displays_function (test_playground_review.EntryContractTests.test_unlocated_subset_rejection_displays_function) ... ERROR
+test_cancelled_save_preserves_result_and_context (test_playground_review.WindowContractTests.test_cancelled_save_preserves_result_and_context) ... ok
+test_native_rejection_then_interpret_success_clears_highlight (test_playground_review.WindowContractTests.test_native_rejection_then_interpret_success_clears_highlight) ... invalid command name "1566087164992poll"
+    while executing
+"1566087164992poll"
+    ("after" script)
+FAIL
+test_non_bmp_highlight_matches_actual_tk_index_in_both_modes (test_playground_review.WindowContractTests.test_non_bmp_highlight_matches_actual_tk_index_in_both_modes) ... invalid command name "1566086951232poll"
+    while executing
+"1566086951232poll"
+    ("after" script)
+ok
+test_runtime_fault_then_tool_error_clears_highlight (test_playground_review.WindowContractTests.test_runtime_fault_then_tool_error_clears_highlight) ... invalid command name "1566087054208poll"
+    while executing
+"1566087054208poll"
+    ("after" script)
+FAIL
+test_save_as_new_project_invalidates_previous_result (test_playground_review.WindowContractTests.test_save_as_new_project_invalidates_previous_result) ... invalid command name "1566086950656poll"
+    while executing
+"1566086950656poll"
+    ("after" script)
+FAIL
+
+======================================================================
+ERROR: test_unavailable_compiler_is_structured_in_both_modes (test_playground_review.EntryContractTests.test_unavailable_compiler_is_structured_in_both_modes) (mode='interpret')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_review.py", line 98, in test_unavailable_compiler_is_structured_in_both_modes
+    result=self.execute('missing-compiler',source,mode=mode,compiler=self.work/'absent-ccl.exe')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tests\test_playground_review.py", line 47, in execute
+    answer=REAL_RUN(source,original,compiler,mode=mode,**({'artifact_dir':native_dir} if mode=='native' else {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tools\playground_model.py", line 130, in run_buffer
+    if mode=='interpret':return _run_interpreted(source,original,compiler)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tools\playground_model.py", line 48, in _run_interpreted
+    if not Path(compiler).is_file():raise RuntimeError('还没有构建编译器。请从“启动CCL.cmd”打开。')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 还没有构建编译器。请从“启动CCL.cmd”打开。
+
+======================================================================
+ERROR: test_unlocated_subset_rejection_displays_function (test_playground_review.EntryContractTests.test_unlocated_subset_rejection_displays_function)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_review.py", line 105, in test_unlocated_subset_rejection_displays_function
+    self.assertEqual(interpreted['payload']['output'],['1'])
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'output'
+
+======================================================================
+FAIL: test_native_rejection_then_interpret_success_clears_highlight (test_playground_review.WindowContractTests.test_native_rejection_then_interpret_success_clears_highlight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_review.py", line 152, in test_native_rejection_then_interpret_success_clears_highlight
+    self.assertFalse(self.app.editor.tag_ranges('error'))
+AssertionError: (<textindex object: '3.4'>, <textindex object: '3.5'>) is not false
+
+======================================================================
+FAIL: test_runtime_fault_then_tool_error_clears_highlight (test_playground_review.WindowContractTests.test_runtime_fault_then_tool_error_clears_highlight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_review.py", line 161, in test_runtime_fault_then_tool_error_clears_highlight
+    self.assertIsNone(n['position']);self.assertFalse(self.app.editor.tag_ranges('error'))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<textindex object: '3.10'>, <textindex object: '3.11'>) is not false
+
+======================================================================
+FAIL: test_save_as_new_project_invalidates_previous_result (test_playground_review.WindowContractTests.test_save_as_new_project_invalidates_previous_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_review.py", line 173, in test_save_as_new_project_invalidates_previous_result
+    self.assertEqual(self.app.current,saved);self.assertIsNone(self.app.result)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'exit_code': 1, 'payload': {'output': [], 'stats': {'steps': 3, 'allocation_attempts': 0, 'allocations': 0, 'live_buffers': 0, 'live_bytes': 0, 'peak_bytes': 0, 'freed_buffers': 0, 'explicit_copy_elements': 0, 'resource_events': []}, 'fault': {'code': 'E_DIV_ZERO', 'message': 'integer division by zero / 整数除零', 'span': {'start': 21, 'end': 22}, 'trace': []}}, 'diagnostic': {'code': 'E_DIV_ZERO', 'message': 'integer division by zero / 整数除零', 'span': {'start': 21, 'end': 22}, 'trace': []}, 'mode': 'interpret', 'position': {'line': 2, 'column': 11, 'tk_index': '2.10'}, 'external_diagnostic': None, 'source': 'fn main():\n    print(1 / 0)\n', 'original': 'D:\\ccl\\target\\tmpefylcbrs\\a\\main.cclng'} is not None
+
+----------------------------------------------------------------------
+Ran 12 tests in 28.530s
+
+FAILED (failures=3, errors=2)
