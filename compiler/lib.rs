@@ -1,3 +1,5 @@
+#[path = "../runtime/bound_input.rs"]
+pub mod bound_input;
 pub mod diagnostic;
 pub mod files;
 #[path = "../runtime/interpreter.rs"]

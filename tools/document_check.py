@@ -216,7 +216,11 @@ check('无效Text注解输入不冒称产品缺陷',bool(invalid_s5['invalid_tes
 response_s5=json.loads((ROOT/'docs/evidence/s5/response-failure-01/results.json').read_text('utf-8'))
 check('结构化响应丢失详情的真实失败保留',not response_s5['passed'] and response_s5['command']['exit_code']==1 and not response_s5['command']['timed_out'] and all(sha(ROOT/'docs/evidence/s5/response-failure-01/inputs'/p).lower()==h for p,h in response_s5['source_manifest'].items()) and response_s5['source_manifest']['tests/test_playground_response.py']==s5['source_manifest']['tests/test_playground_response.py'])
 dependencies_s5=json.loads((ROOT/'docs/evidence/s5/dependency-identity.json').read_text('utf-8'))
-check('历史S5辅助依赖及实际编译器身份',all(sha((ROOT/'docs/evidence/s6/historical-s5-source'/r['path']) if (ROOT/'docs/evidence/s6/historical-s5-source'/r['path']).is_file() else ROOT/r['path']).lower()==sha(ROOT/'docs/evidence/s5/dependencies'/r['path']).lower()==r['sha256'] and r['byte_identical_to_baseline'] for r in dependencies_s5['dependencies']) and s5['compiler_binary_sha256']==active['compiler_binary_sha256']['debug'])
+def historical_dependency(path):
+    for archive in ['docs/evidence/s6/historical-s5-source','docs/evidence/bound-input/historical-s6-source']:
+        if (ROOT/archive/path).is_file():return ROOT/archive/path
+    return ROOT/path
+check('历史S5辅助依赖及实际编译器身份',all(sha(historical_dependency(r['path'])).lower()==sha(ROOT/'docs/evidence/s5/dependencies'/r['path']).lower()==r['sha256'] and r['byte_identical_to_baseline'] for r in dependencies_s5['dependencies']) and s5['compiler_binary_sha256']==active['compiler_binary_sha256']['debug'])
 check('S5保持eager和语义边界无新性能实验',not s5['eager_default_changed'] and not s5['performance_experiments'] and not s5['long_benchmarks_rerun'] and all(c['passed'] for c in s5['checks']) and not summary['performance_optimization_adopted'] and s5['d13_status']=='Recommended; not Accepted')
 check('S5无参与者新测验且长期目标未升级',s5['human_retests']==summary['new_human_tests']==0 and not s5['learnability_validated'] and not summary['learnability_validated'] and (ROOT/'docs/planning/s6-plan.md').is_file())
 prior_s6=json.loads((ROOT/'docs/evidence/s6/prior-traceability-identity.json').read_text('utf-8'))
@@ -227,8 +231,8 @@ history_s6=json.loads((ROOT/'docs/evidence/s6/historical-evidence-manifest.json'
 changed=[p for p,h in history_s6['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
 check('全部21843份已发布旧证据不变',not changed and len(history_s6['files'])==21843,changed)
 s6=json.loads((ROOT/'docs/evidence/s6/final-05/results.json').read_text('utf-8'))
-changed=[p for p,h in s6['source_manifest'].items() if sha(ROOT/p).lower()!=h]
-check('S6当前功能与真实测试源版本绑定',s6['passed'] and not changed and s6['tests']==40 and all(c['passed'] and not c['timed_out'] for c in s6['commands']),changed)
+changed=[p for p,h in s6['source_manifest'].items() if sha(ROOT/'docs/evidence/bound-input/historical-s6-source'/p).lower()!=h]
+check('已完成S6真实测试与当时源码快照绑定',s6['passed'] and not changed and s6['tests']==40 and all(c['passed'] and not c['timed_out'] for c in s6['commands']),changed)
 receipt_s6=json.loads((ROOT/'docs/evidence/s6/final-05/production-entry/receipt.json').read_text('utf-8'))
 ready_s6=json.loads((ROOT/'docs/evidence/s6/final-05/production-entry/window-ready.json').read_text('utf-8'))
 launch_s6=json.loads((ROOT/'docs/evidence/s6/final-05/production-entry/launch.json').read_text('utf-8'))
@@ -243,7 +247,29 @@ check('真实Cargo首次增量及修改身份',not versions[0]['binary']['cargo_
 check('S6未扩大性能人类实验或长期验收',not s6['performance_experiments'] and s6['human_retests']==0 and not s6['eager_default_changed'] and s6['d13_status']=='Recommended; not Accepted' and not summary['learnability_validated'])
 git_cause=json.loads((ROOT/'docs/evidence/s6/git-environment-cause-01/results.json').read_text('utf-8'))
 check('空Git配置故障复现修复及失败批次保留',git_cause['reproduced'] and [r['exit_code'] for r in git_cause['observations']]==[128,0] and not json.loads((ROOT/'docs/evidence/s6/final-03/results.json').read_text('utf-8'))['passed'] and not json.loads((ROOT/'docs/evidence/s6/final-04/results.json').read_text('utf-8'))['passed'] and s6['build_fixture_tests']==8)
-report = dict(client_date="2026-12-04", scope="原规范/全部旧证据/S6 Cargo入口构建与源码/产物身份；40项相关测试，无性能或人类实验，旧Rust测试按未变身份沿用；不证明完整构建生态或长期目标", passed=all(c["passed"] for c in checks), checks=checks)
+bound=json.loads((ROOT/'docs/evidence/bound-input/final-01/results.json').read_text('utf-8'))
+prior_bound=json.loads((ROOT/'docs/evidence/bound-input/prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_bound['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('独立输入工作保留原896条身份',len(prior_rows)==prior_bound['count']==896 and identity==prior_bound['canonical_clause_identity_sha256'] and len(rows)==897)
+history_bound=json.loads((ROOT/'docs/evidence/bound-input/historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in history_bound['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部26000份已发布证据字节不变',not changed and len(history_bound['files'])==26000,changed)
+changed=[p for p,h in bound['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(ROOT/'docs/evidence/bound-input/final-01/inputs'/p).lower()!=h]
+check('输入能力代码与真实测试输入身份绑定',bound['passed'] and not changed and all(c['passed'] and not c['timed_out'] for c in bound['commands']+bound['checks'] if 'timed_out' in c) and all(c['passed'] for c in bound['checks']),changed)
+rust=[c for c in bound['commands'] if c['name'] in ['rust-test-debug','rust-test-release']]
+check('当前Rust两配置实际重跑不沿用旧身份',len(rust)==2 and all(c['passed'] and c['tests']==76 for c in rust) and bound['rust_integration_tests_per_configuration']==76)
+check('输入及既有入口真实54项回归通过',bound['python_tests']==54 and all(c['passed'] for c in bound['commands']) and sum(c.get('tests',0) for c in bound['commands'] if not c['name'].startswith('rust-test'))==54)
+input_pairs=json.loads((ROOT/'docs/evidence/bound-input/final-01/runtime/pairs.json').read_text('utf-8'))
+check('输入双路径74例故障双位置清理与资源一致',len(input_pairs)==bound['parity_cases']==74 and all(r['passed'] and all(r['checks'].values()) for r in input_pairs))
+identity_bound=json.loads((ROOT/'docs/evidence/bound-input/final-01/codegen-identity.json').read_text('utf-8'))
+check('旧84项生成C不变且eager保留',len(identity_bound)==84 and all(c['matched'] for c in identity_bound) and not bound['eager_default_changed'])
+check('输入扩展不升级完整IO或长期目标',not bound['native_full_backend'] and not bound['native_text_output_added'] and not bound['performance_experiments'] and bound['performance_ranking_claim'] is None and bound['new_human_tests']==0 and not bound['learnability_validated'] and bound['d13_status']=='Recommended; not Accepted')
+frozen_rows=list(csv.DictReader((ROOT/'docs/evidence/bound-input/prior-review-source/docs/traceability/requirements.csv').open(encoding='utf-8-sig')))
+previous_phases={r['id']:(r['spec_phase'],r['full_phase']) for r in frozen_rows}
+check('旧规范阶段与完整达成阶段不变',all((r['spec_phase'],r['full_phase'])==previous_phases[r['id']] for r in rows if r['id'] in previous_phases))
+check('夹具碰撞失败和独占创建复现保留',not json.loads((ROOT/'docs/evidence/bound-input/verification-02/results.json').read_text('utf-8'))['passed'] and any(r['exit_code']!=0 for r in json.loads((ROOT/'docs/evidence/bound-input/rust-fixture-diagnosis-03/runs.json').read_text('utf-8'))) and (ROOT/'docs/evidence/bound-input/rust-fixture-diagnosis-03/exclusive-bound_input.rs').is_file())
+report = dict(client_date="2026-12-04", scope="独立宿主绑定整数输入/CCL统计；当前Rust76项×两配置、Python54项、74组双路径对照及固定入口，无性能或人类实验；S4-S6历史验收身份保留，非完整IO/后端或长期目标验收", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

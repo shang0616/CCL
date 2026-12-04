@@ -13,7 +13,7 @@ import uuid
 ROOT=Path(__file__).resolve().parents[1]
 SCHEMA='ccl.entry-build.v1'
 ENTRY_FILES=['tools/entry_build.py','tools/launch_playground.py','tools/playground.ps1',
-             'tools/cargo.ps1','tools/playground.py','tools/playground_model.py','启动CCL.cmd']
+             'tools/cargo.ps1','tools/playground.py','tools/playground_model.py','tools/run_program.py','启动CCL.cmd']
 BUILD_FILES=['Cargo.toml','Cargo.lock','rust-toolchain.toml','build.rs']
 BUILD_DIRS=['compiler','runtime','locales','.cargo']
 ENV_KEYS=['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','CARGO_BUILD_TARGET','CARGO_TARGET_DIR',

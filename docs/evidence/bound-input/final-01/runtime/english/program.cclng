@@ -1,0 +1,26 @@
+#!ccl locale=en
+fn statistics(data: Array<I64>, threshold: I64):
+    let count = len(data)
+    var total = 0
+    var minimum = data[0]
+    var maximum = data[0]
+    var above = 0
+    for index in 0..count:
+        let current = data[index]
+        total = total + current
+        if current < minimum:
+            minimum = current
+        if current > maximum:
+            maximum = current
+        if current > threshold:
+            above = above + 1
+    print(count)
+    print(total)
+    print(minimum)
+    print(maximum)
+    print(above)
+
+fn main():
+    let threshold = 10  # Change the threshold here.
+    let data = read_ints()
+    statistics(data, threshold)

@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "product_defect_observed": false,
+  "test_failure": "The test work directory used only the leaf name 'runtime', colliding with the preceding batch. Exclusive mkdir correctly refused to overwrite historical artifacts.",
+  "correction": "Derive target work name from the full evidence path hash; preserve the old work directory and failed batch."
+}

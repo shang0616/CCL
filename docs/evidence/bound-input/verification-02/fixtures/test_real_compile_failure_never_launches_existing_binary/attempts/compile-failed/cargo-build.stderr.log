@@ -1,0 +1,10 @@
+   Compiling ccl v0.0.1 (D:\ccl\target\bound-input-verification\verification-02\fixtures\test_real_compile_failure_never_launches_existing_binary space)
+error: this file contains an unclosed delimiter
+ --> compiler\main.rs:1:42
+  |
+1 | fn main( { intentional Rust syntax error
+  |        - - unclosed delimiter           ^
+  |        |
+  |        unclosed delimiter
+
+error: could not compile `ccl` (bin "ccl") due to 1 previous error

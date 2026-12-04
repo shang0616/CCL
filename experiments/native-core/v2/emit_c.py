@@ -19,6 +19,15 @@ class Unsupported(ValueError):
         self.function=function
 
 
+def uses_input(p):
+    return any(ins['op'].get('Call',{}).get('target',{}).get('Builtin')=='core.input.read_i64'
+        for f in p['functions'] for block in f['blocks'] for ins in block['instructions'])
+
+
+def flags_for(p):
+    return STRICT_C_FLAGS + (['-municode'] if os.name=='nt' and uses_input(p) else [])
+
+
 def lower(p, span_strategy="eager"):
     if p["schema"] != "ccl.core.s0.v1" or not 0 < len(p["functions"]) <= 256:
         raise Unsupported("compiler-verified S0 functions only")
@@ -37,14 +46,19 @@ def lower(p, span_strategy="eager"):
         if len(f["registers"])>512 or len(f["slots"])>128 or len(f["blocks"])>256:
             anchor=next((ins['span'] for block in f['blocks'] for ins in block['instructions']),None)
             raise Unsupported("experimental per-function size limit (512 registers/128 slots/256 blocks)；当前函数超出本机实验规模。",anchor,f['display'])
-    lines=['/* AUTOMATIC Core IR subset lowering v2; runtime helpers handwritten. */','#include "runtime.h"']
+    bound=uses_input(p)
+    if bound and p.get('registry_version')!='s0-bound-input-v1':raise Unsupported('host input requires versioned registry')
+    lines=['/* AUTOMATIC Core IR subset lowering v2; runtime helpers handwritten. */']
+    if bound:lines.append('#define CCL_HOST_INPUT 1')
+    lines.append('#include "runtime.h"')
     lines += [signature(i,f)+';' for i,f in enumerate(p["functions"])]
     for i,f in enumerate(p["functions"]):
         lines.extend(lower_function(p, i, f, signature(i,f), span_strategy))
-    lines += ['int main(int argc,char **argv) { Context c=new_context(); if(!options(&c,argc,argv)) return 2;',
+    lines += [('static int host_run' if bound else 'int main')+'(int argc,char **argv) { Context c=new_context(); if(!options(&c,argc,argv)) return 2;',
         'fesetround(FE_TONEAREST); double start=now_ns(); uint8_t unit=0;',
         'if(c.depth_limit>64) fail(&c,"E_LIMIT_CONFIG"); else fn'+str(p['entry'])+'(&c,0,0,0,&unit);',
-        'double elapsed=now_ns()-start; emit_result(&c,elapsed); return c.fault ? 1 : 0; }']
+        'double elapsed=now_ns()-start; '+('release_input(&c); ' if bound else '')+'emit_result(&c,elapsed); return c.fault ? 1 : 0; }']
+    if bound:lines += ['#ifdef _WIN32','int wmain(int argc,wchar_t **argv) { return input_windows_entry(argc,argv,host_run); }','#else','int main(int argc,char **argv) { return host_run(argc,argv); }','#endif']
     return '\n'.join(lines)+'\n'
 
 
@@ -143,7 +157,8 @@ def lower_function(program, index, f, signature, span_strategy):
                     continue
                 if 'Builtin' not in target:raise Unsupported('unknown call target')
                 fn=target['Builtin']; a=v['args']; d=v['dst']
-                if fn=='core.array.len': assign(d,f'(int64_t)r{a[0]}.buffer->len')
+                if fn=='core.input.read_i64': assign(d,'read_bound_i64(c)')
+                elif fn=='core.array.len': assign(d,f'(int64_t)r{a[0]}.buffer->len')
                 elif fn=='core.array.sum': assign(d,f'sum_ref(c,r{a[0]})')
                 elif fn=='core.array.get': assign(d,f'get_i64(c,r{a[0]},r{a[1]})')
                 elif fn=='core.array.set': emit(f'set_i64(c,r{a[0]},r{a[1]},r{a[2]});')

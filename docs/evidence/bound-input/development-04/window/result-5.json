@@ -1,0 +1,52 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "stats": {
+      "steps": 24,
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "resource_events": []
+    },
+    "fault": {
+      "code": "E_INPUT_LINE",
+      "message": "数据行须为一个十进制整数，不能留空或含其他内容 / expected one decimal integer per line",
+      "span": {
+        "start": 707,
+        "end": 725
+      },
+      "trace": [],
+      "input": {
+        "file": "D:\\ccl\\docs\\evidence\\bound-input\\development-04\\window\\第九行 错误.txt",
+        "line": 9
+      }
+    }
+  },
+  "diagnostic": {
+    "code": "E_INPUT_LINE",
+    "message": "数据行须为一个十进制整数，不能留空或含其他内容 / expected one decimal integer per line",
+    "span": {
+      "start": 707,
+      "end": 725
+    },
+    "trace": [],
+    "input": {
+      "file": "D:\\ccl\\docs\\evidence\\bound-input\\development-04\\window\\第九行 错误.txt",
+      "line": 9
+    }
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 25,
+    "column": 12,
+    "tk_index": "25.11"
+  },
+  "external_diagnostic": null,
+  "source": "#!ccl locale=zh-CN\n函数 计算统计(数据: 数组<整数>, 阈值: 整数):\n    令 数量 = 长度(数据)\n    变量 合计 = 0\n    变量 最小 = 数据[0]\n    变量 最大 = 数据[0]\n    变量 超过数量 = 0\n    遍历 索引 在 0..数量:\n        令 当前 = 数据[索引]\n        合计 = 合计 + 当前\n        如果 当前 < 最小:\n            最小 = 当前\n        如果 当前 > 最大:\n            最大 = 当前\n        如果 当前 > 阈值:\n            超过数量 = 超过数量 + 1\n    输出(数量)\n    输出(合计)\n    输出(最小)\n    输出(最大)\n    输出(超过数量)\n\n函数 主程序():\n    令 阈值 = 10  # 仅在这里修改阈值\n    令 数据 = 读取整数输入()\n    计算统计(数据, 阈值)\n",
+  "original": "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng"
+}

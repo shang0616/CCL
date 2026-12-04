@@ -2,7 +2,7 @@ use ccl::{
     compile,
     diagnostic::{Diagnostic, Span},
     files::{self, Failure},
-    interpreter::{Limits, execute},
+    interpreter::{Limits, execute_with_input},
     ir,
 };
 use serde_json::json;
@@ -18,10 +18,11 @@ struct Options {
     canonical: bool,
     output: Option<PathBuf>,
     limits: Limits,
+    input: Option<PathBuf>,
 }
 fn options(args: &[String]) -> Result<Options, String> {
     if args.len() < 2 || !["check", "run", "emit-ir", "check-ir"].contains(&args[0].as_str()) {
-        return Err("usage: ccl check|run|emit-ir|check-ir FILE [--locale en|zh-CN] [--project PATH|--no-project] [--output FILE.ccir] [--json] [--canonical] [--legacy-ir] [--steps N] [--quota-bytes N] [--depth N] [--output-bytes N] [--fail-allocation N]".into());
+        return Err("usage: ccl check|run|emit-ir|check-ir FILE [--input DATA (run only)] [--locale en|zh-CN] [--project PATH|--no-project] [--output FILE.ccir] [--json] [--canonical] [--legacy-ir] [--steps N] [--quota-bytes N] [--depth N] [--output-bytes N] [--fail-allocation N]".into());
     }
     let mut o = Options {
         command: args[0].clone(),
@@ -33,6 +34,7 @@ fn options(args: &[String]) -> Result<Options, String> {
         canonical: false,
         output: None,
         limits: Limits::default(),
+        input: None,
     };
     let mut seen = std::collections::BTreeSet::new();
     let mut i = 2;
@@ -55,6 +57,7 @@ fn options(args: &[String]) -> Result<Options, String> {
                     "--locale" => o.locale = Some(value.clone()),
                     "--project" => o.project = Some(value.into()),
                     "--output" => o.output = Some(value.into()),
+                    "--input" => o.input = Some(value.into()),
                     "--steps" | "--quota-bytes" | "--depth" | "--output-bytes"
                     | "--fail-allocation" => {
                         let n = value.parse::<usize>().map_err(|_| {
@@ -77,6 +80,9 @@ fn options(args: &[String]) -> Result<Options, String> {
     }
     if o.project.is_some() && o.no_project {
         return Err("--project conflicts with --no-project / 项目选项冲突".into());
+    }
+    if o.input.is_some() && o.command != "run" {
+        return Err("--input requires run / 输入绑定仅用于执行".into());
     }
     if o.output.is_some() && o.command != "emit-ir" {
         return Err("--output requires emit-ir / 此输出选项只用于IR导出".into());
@@ -232,7 +238,7 @@ fn run() -> i32 {
         }
         return 0;
     }
-    let outcome = execute(&program, o.limits);
+    let outcome = execute_with_input(&program, o.limits, o.input);
     let code = i32::from(outcome.fault.is_some());
     if machine {
         println!(

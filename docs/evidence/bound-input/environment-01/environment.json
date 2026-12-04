@@ -1,0 +1,43 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 246.1061,
+      "peak_working_set_bytes": 5439488,
+      "stdout_log": "docs/evidence/bound-input/environment-01/gcc.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/environment-01/gcc.stderr.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 31.1158,
+      "peak_working_set_bytes": 5783552,
+      "stdout_log": "docs/evidence/bound-input/environment-01/python.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/environment-01/python.stderr.log"
+    },
+    {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 81.9683,
+      "peak_working_set_bytes": 7278592,
+      "stdout_log": "docs/evidence/bound-input/environment-01/git.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/environment-01/git.stderr.log"
+    }
+  ],
+  "performance_experiment": false
+}

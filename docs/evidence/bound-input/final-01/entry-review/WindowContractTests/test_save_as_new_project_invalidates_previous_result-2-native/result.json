@@ -1,0 +1,46 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "kernel_ns": 2300,
+    "stats": {
+      "steps": 3,
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0
+    },
+    "fault": {
+      "code": "E_DIV_ZERO",
+      "span": {
+        "start": 21,
+        "end": 22
+      },
+      "trace": [],
+      "message": "整数除数不能为0。"
+    },
+    "resource_events_recorded": true,
+    "resource_events": []
+  },
+  "diagnostic": {
+    "code": "E_DIV_ZERO",
+    "span": {
+      "start": 21,
+      "end": 22
+    },
+    "trace": [],
+    "message": "整数除数不能为0。"
+  },
+  "mode": "native",
+  "position": {
+    "line": 2,
+    "column": 11,
+    "tk_index": "2.10"
+  },
+  "external_diagnostic": null,
+  "source": "fn main():\n    print(1 / 0)\n",
+  "original": "D:\\ccl\\target\\tmpybdaz7va\\b\\新文件.cclng"
+}

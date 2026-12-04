@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "原规范/全部旧证据/S6 Cargo入口构建与源码/产物身份；40项相关测试，无性能或人类实验，旧Rust测试按未变身份沿用；不证明完整构建生态或长期目标",
+  "scope": "独立宿主绑定整数输入/CCL统计；当前Rust76项×两配置、Python54项、74组双路径对照及固定入口，无性能或人类实验；S4-S6历史验收身份保留，非完整IO/后端或长期目标验收",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 896
+      "details": 897
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 334,
+        "links": 359,
         "errors": []
       }
     },
@@ -389,7 +389,7 @@
       "details": []
     },
     {
-      "check": "S6当前功能与真实测试源版本绑定",
+      "check": "已完成S6真实测试与当时源码快照绑定",
       "passed": true,
       "details": []
     },
@@ -415,6 +415,56 @@
     },
     {
       "check": "空Git配置故障复现修复及失败批次保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "独立输入工作保留原896条身份",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部26000份已发布证据字节不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "输入能力代码与真实测试输入身份绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "当前Rust两配置实际重跑不沿用旧身份",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入及既有入口真实54项回归通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入双路径74例故障双位置清理与资源一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "旧84项生成C不变且eager保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入扩展不升级完整IO或长期目标",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "旧规范阶段与完整达成阶段不变",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "夹具碰撞失败和独占创建复现保留",
       "passed": true,
       "details": ""
     }

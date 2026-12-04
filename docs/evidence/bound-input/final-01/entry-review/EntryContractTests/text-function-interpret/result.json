@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "payload": {
+    "output": [
+      "1"
+    ],
+    "stats": {
+      "steps": 4,
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "resource_events": []
+    },
+    "fault": null
+  },
+  "diagnostic": null,
+  "mode": "interpret",
+  "position": null,
+  "external_diagnostic": null,
+  "source": "#!ccl locale=en\nfn greeting():\n    print(\"hi\")\nfn main():\n    print(1)\n",
+  "original": null
+}

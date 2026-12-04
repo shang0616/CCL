@@ -1,0 +1,3600 @@
+[
+  {
+    "name": "quota",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\quota\\中文 整数数据.txt",
+      "--quota-bytes",
+      "23"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\quota\\中文 整数数据.txt",
+        "--quota-bytes",
+        "23"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 24.3831,
+      "peak_working_set_bytes": 5791744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/quota/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/quota/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\quota\\中文 整数数据.txt",
+        "--quota-bytes",
+        "23"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 43.2489,
+      "peak_working_set_bytes": 7430144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/quota/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/quota/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "allocation",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\allocation\\中文 整数数据.txt",
+      "--fail-allocation",
+      "1"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\allocation\\中文 整数数据.txt",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.0164,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/allocation/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/allocation/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\allocation\\中文 整数数据.txt",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 36.8803,
+      "peak_working_set_bytes": 7454720,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/allocation/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/allocation/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "second-allocation-fault",
+    "program": "repeat",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\second-allocation-fault\\中文 整数数据.txt",
+      "--fail-allocation",
+      "2"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\repeat.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\second-allocation-fault\\中文 整数数据.txt",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 21.4851,
+      "peak_working_set_bytes": 5791744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/second-allocation-fault/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/second-allocation-fault/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\repeat\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\second-allocation-fault\\中文 整数数据.txt",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.8017,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/second-allocation-fault/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/second-allocation-fault/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "normal-statistics",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-statistics\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-statistics\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 13.3719,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/normal-statistics/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/normal-statistics/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-statistics\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 40.4568,
+      "peak_working_set_bytes": 7454720,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/normal-statistics/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/normal-statistics/reference.stderr.log"
+    },
+    "input_sha256": "cfd0326e812d30721e94c1d93428cefd307ace1ddaa7a974a5fd7917f9893a5d",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "normal-english",
+    "program": "english",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-english\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\english.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-english\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 19.405,
+      "peak_working_set_bytes": 5816320,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/normal-english/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/normal-english/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\english\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\normal-english\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 37.8174,
+      "peak_working_set_bytes": 7442432,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/normal-english/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/normal-english/reference.stderr.log"
+    },
+    "input_sha256": "cfd0326e812d30721e94c1d93428cefd307ace1ddaa7a974a5fd7917f9893a5d",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "other-data",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\other-data\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\other-data\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.09,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/other-data/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/other-data/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\other-data\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 33.4297,
+      "peak_working_set_bytes": 7467008,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/other-data/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/other-data/reference.stderr.log"
+    },
+    "input_sha256": "4e0d6b6263bc31068ade27285ab842df0b9eccdf951c4dd79d5c81585e68bfba",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "all-equal-threshold",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\all-equal-threshold\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\all-equal-threshold\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.1546,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/all-equal-threshold/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/all-equal-threshold/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\all-equal-threshold\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 41.705,
+      "peak_working_set_bytes": 7454720,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/all-equal-threshold/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/all-equal-threshold/reference.stderr.log"
+    },
+    "input_sha256": "eb0de6356b4b9ca0eff375478f9afb07dca0e5c74232a5b0f242bbfec91dd2e2",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "single-negative",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\single-negative\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\single-negative\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.9033,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/single-negative/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/single-negative/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\single-negative\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 39.5963,
+      "peak_working_set_bytes": 7462912,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/single-negative/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/single-negative/reference.stderr.log"
+    },
+    "input_sha256": "7ed00270e394c3e190d18a977f5d0e1ed889bdc03a637e8fe35f00946841b0bf",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "too-many-bytes",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-bytes\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-bytes\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 17.1443,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/too-many-bytes/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/too-many-bytes/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-bytes\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 36.8573,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/too-many-bytes/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/too-many-bytes/reference.stderr.log"
+    },
+    "input_sha256": "730b665dc1a5b8f05df551d0fe17f5a2df35517f4b9c69a9c2eca6ddb637e13a",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "exact-byte-limit",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-byte-limit\\中文 整数数据.txt",
+      "--steps",
+      "2000000"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-byte-limit\\中文 整数数据.txt",
+        "--steps",
+        "2000000"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 16.8481,
+      "peak_working_set_bytes": 5386240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/exact-byte-limit/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/exact-byte-limit/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-byte-limit\\中文 整数数据.txt",
+        "--steps",
+        "2000000"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 74.4554,
+      "peak_working_set_bytes": 7491584,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/exact-byte-limit/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/exact-byte-limit/reference.stderr.log"
+    },
+    "input_sha256": "72f82c5d541d5dbc6af026ab81f09c21606a20cd512252585601309a64d00809",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "too-many-elements",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-elements\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-elements\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.552,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/too-many-elements/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/too-many-elements/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\too-many-elements\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 46.9679,
+      "peak_working_set_bytes": 7442432,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/too-many-elements/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/too-many-elements/reference.stderr.log"
+    },
+    "input_sha256": "6baf36b2b159b0c81deee4c905efcf5ed78c93628901b94591a4659a05011492",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "exact-element-limit",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-element-limit\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-element-limit\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 12.0597,
+      "peak_working_set_bytes": 5459968,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/exact-element-limit/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/exact-element-limit/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\exact-element-limit\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 65.1985,
+      "peak_working_set_bytes": 7553024,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/exact-element-limit/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/exact-element-limit/reference.stderr.log"
+    },
+    "input_sha256": "aa7e035ac5f29775076628e6fddd71a9edaa62e970002d633900babd63ea358f",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "empty",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\empty\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\empty\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 19.9923,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/empty/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/empty/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\empty\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 52.878,
+      "peak_working_set_bytes": 7430144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/empty/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/empty/reference.stderr.log"
+    },
+    "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bom-empty",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-empty\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-empty\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 20.4524,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bom-empty/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bom-empty/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-empty\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 48.3116,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bom-empty/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bom-empty/reference.stderr.log"
+    },
+    "input_sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "unbound",
+    "program": "statistics",
+    "flags": [],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.9546,
+      "peak_working_set_bytes": 4673536,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/unbound/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/unbound/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.4534,
+      "peak_working_set_bytes": 6656000,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/unbound/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/unbound/reference.stderr.log"
+    },
+    "input_sha256": null,
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "missing",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\target\\bound-input-tests\\runtime\\不存在.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\不存在.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.0823,
+      "peak_working_set_bytes": 4812800,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/missing/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/missing/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\不存在.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 41.3111,
+      "peak_working_set_bytes": 6705152,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/missing/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/missing/reference.stderr.log"
+    },
+    "input_sha256": null,
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "directory",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\target\\bound-input-tests\\runtime"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\target\\bound-input-tests\\runtime"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 12.5984,
+      "peak_working_set_bytes": 4923392,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/directory/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/directory/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\target\\bound-input-tests\\runtime"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 35.2401,
+      "peak_working_set_bytes": 6684672,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/directory/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/directory/reference.stderr.log"
+    },
+    "input_sha256": null,
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bom-crlf",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-crlf\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-crlf\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 10.6985,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bom-crlf/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bom-crlf/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bom-crlf\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 37.2708,
+      "peak_working_set_bytes": 7454720,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bom-crlf/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bom-crlf/reference.stderr.log"
+    },
+    "input_sha256": "9eaa88c0baabc98d4916890592e802d9a87c42b212017d7457dedaf849a8d254",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "i64-bounds",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\i64-bounds\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\i64-bounds\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.595,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/i64-bounds/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/i64-bounds/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\i64-bounds\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 39.7038,
+      "peak_working_set_bytes": 7467008,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/i64-bounds/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/i64-bounds/reference.stderr.log"
+    },
+    "input_sha256": "fe017b93a33b88a73e94b7e12d062a29921e803d30e3b74bf7aec423df9c625a",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-success",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-success\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-success\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 20.3059,
+      "peak_working_set_bytes": 5812224,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-success/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-success/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-success\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 51.4743,
+      "peak_working_set_bytes": 7311360,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-success/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-success/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-0",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-0\\中文 整数数据.txt",
+      "--steps",
+      "0"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-0\\中文 整数数据.txt",
+        "--steps",
+        "0"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.4969,
+      "peak_working_set_bytes": 4681728,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-0/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-0/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-0\\中文 整数数据.txt",
+        "--steps",
+        "0"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 35.9527,
+      "peak_working_set_bytes": 6500352,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-0/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-0/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-1",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-1\\中文 整数数据.txt",
+      "--steps",
+      "1"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-1\\中文 整数数据.txt",
+        "--steps",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.6445,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-1/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-1/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-1\\中文 整数数据.txt",
+        "--steps",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.3512,
+      "peak_working_set_bytes": 7286784,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-1/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-1/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-2",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-2\\中文 整数数据.txt",
+      "--steps",
+      "2"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-2\\中文 整数数据.txt",
+        "--steps",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.7761,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-2/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-2/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-2\\中文 整数数据.txt",
+        "--steps",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.0939,
+      "peak_working_set_bytes": 7286784,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-2/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-2/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-3",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-3\\中文 整数数据.txt",
+      "--steps",
+      "3"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-3\\中文 整数数据.txt",
+        "--steps",
+        "3"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.7668,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-3/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-3/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-3\\中文 整数数据.txt",
+        "--steps",
+        "3"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 98.176,
+      "peak_working_set_bytes": 7278592,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-3/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-3/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-4",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-4\\中文 整数数据.txt",
+      "--steps",
+      "4"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-4\\中文 整数数据.txt",
+        "--steps",
+        "4"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.8908,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-4/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-4/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-4\\中文 整数数据.txt",
+        "--steps",
+        "4"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.3319,
+      "peak_working_set_bytes": 7282688,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-4/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-4/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-5",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-5\\中文 整数数据.txt",
+      "--steps",
+      "5"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-5\\中文 整数数据.txt",
+        "--steps",
+        "5"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.1533,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-5/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-5/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-5\\中文 整数数据.txt",
+        "--steps",
+        "5"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 40.4056,
+      "peak_working_set_bytes": 7286784,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-5/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-5/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-6",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-6\\中文 整数数据.txt",
+      "--steps",
+      "6"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-6\\中文 整数数据.txt",
+        "--steps",
+        "6"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.742,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-6/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-6/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-6\\中文 整数数据.txt",
+        "--steps",
+        "6"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 35.3123,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-6/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-6/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-7",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-7\\中文 整数数据.txt",
+      "--steps",
+      "7"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-7\\中文 整数数据.txt",
+        "--steps",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.7141,
+      "peak_working_set_bytes": 5341184,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-7/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-7/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-7\\中文 整数数据.txt",
+        "--steps",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 34.6739,
+      "peak_working_set_bytes": 7327744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-7/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-7/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-8",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-8\\中文 整数数据.txt",
+      "--steps",
+      "8"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-8\\中文 整数数据.txt",
+        "--steps",
+        "8"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.8059,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-8/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-8/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-8\\中文 整数数据.txt",
+        "--steps",
+        "8"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.6582,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-8/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-8/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-9",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-9\\中文 整数数据.txt",
+      "--steps",
+      "9"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-9\\中文 整数数据.txt",
+        "--steps",
+        "9"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.3571,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-9/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-9/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-9\\中文 整数数据.txt",
+        "--steps",
+        "9"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 36.7729,
+      "peak_working_set_bytes": 7315456,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-9/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-9/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-10",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-10\\中文 整数数据.txt",
+      "--steps",
+      "10"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-10\\中文 整数数据.txt",
+        "--steps",
+        "10"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.4827,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-10/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-10/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-10\\中文 整数数据.txt",
+        "--steps",
+        "10"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.8679,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-10/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-10/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-11",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-11\\中文 整数数据.txt",
+      "--steps",
+      "11"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-11\\中文 整数数据.txt",
+        "--steps",
+        "11"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.2449,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-11/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-11/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-11\\中文 整数数据.txt",
+        "--steps",
+        "11"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 40.2643,
+      "peak_working_set_bytes": 7319552,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-11/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-11/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-12",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-12\\中文 整数数据.txt",
+      "--steps",
+      "12"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-12\\中文 整数数据.txt",
+        "--steps",
+        "12"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 62.4581,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-12/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-12/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-12\\中文 整数数据.txt",
+        "--steps",
+        "12"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 45.5877,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-12/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-12/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-13",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-13\\中文 整数数据.txt",
+      "--steps",
+      "13"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-13\\中文 整数数据.txt",
+        "--steps",
+        "13"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.6905,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-13/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-13/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-13\\中文 整数数据.txt",
+        "--steps",
+        "13"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 43.1444,
+      "peak_working_set_bytes": 7331840,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-13/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-13/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-14",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-14\\中文 整数数据.txt",
+      "--steps",
+      "14"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-14\\中文 整数数据.txt",
+        "--steps",
+        "14"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.3722,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-14/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-14/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-14\\中文 整数数据.txt",
+        "--steps",
+        "14"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 45.9375,
+      "peak_working_set_bytes": 7327744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-14/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-14/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-15",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-15\\中文 整数数据.txt",
+      "--steps",
+      "15"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-15\\中文 整数数据.txt",
+        "--steps",
+        "15"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.1954,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-15/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-15/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-15\\中文 整数数据.txt",
+        "--steps",
+        "15"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 43.1048,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-15/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-15/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-16",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-16\\中文 整数数据.txt",
+      "--steps",
+      "16"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-16\\中文 整数数据.txt",
+        "--steps",
+        "16"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.937,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-16/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-16/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-16\\中文 整数数据.txt",
+        "--steps",
+        "16"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.8818,
+      "peak_working_set_bytes": 7327744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-16/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-16/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-17",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-17\\中文 整数数据.txt",
+      "--steps",
+      "17"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-17\\中文 整数数据.txt",
+        "--steps",
+        "17"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 49.4332,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-17/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-17/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-17\\中文 整数数据.txt",
+        "--steps",
+        "17"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 35.3713,
+      "peak_working_set_bytes": 7319552,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-17/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-17/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-18",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-18\\中文 整数数据.txt",
+      "--steps",
+      "18"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-18\\中文 整数数据.txt",
+        "--steps",
+        "18"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.8412,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-18/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-18/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-18\\中文 整数数据.txt",
+        "--steps",
+        "18"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.2692,
+      "peak_working_set_bytes": 7323648,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-18/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-18/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-19",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-19\\中文 整数数据.txt",
+      "--steps",
+      "19"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-19\\中文 整数数据.txt",
+        "--steps",
+        "19"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.6871,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-19/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-19/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-19\\中文 整数数据.txt",
+        "--steps",
+        "19"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.3869,
+      "peak_working_set_bytes": 7327744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-19/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-19/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-20",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-20\\中文 整数数据.txt",
+      "--steps",
+      "20"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-20\\中文 整数数据.txt",
+        "--steps",
+        "20"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.3632,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-20/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-20/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-20\\中文 整数数据.txt",
+        "--steps",
+        "20"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.9697,
+      "peak_working_set_bytes": 7315456,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-20/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-20/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-21",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-21\\中文 整数数据.txt",
+      "--steps",
+      "21"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-21\\中文 整数数据.txt",
+        "--steps",
+        "21"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.7671,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-21/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-21/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-21\\中文 整数数据.txt",
+        "--steps",
+        "21"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.3826,
+      "peak_working_set_bytes": 7315456,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-21/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-21/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-22",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-22\\中文 整数数据.txt",
+      "--steps",
+      "22"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-22\\中文 整数数据.txt",
+        "--steps",
+        "22"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 67.3383,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-22/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-22/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-22\\中文 整数数据.txt",
+        "--steps",
+        "22"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 35.5519,
+      "peak_working_set_bytes": 7315456,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-22/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-22/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-23",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-23\\中文 整数数据.txt",
+      "--steps",
+      "23"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-23\\中文 整数数据.txt",
+        "--steps",
+        "23"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 13.1678,
+      "peak_working_set_bytes": 5382144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-23/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-23/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-23\\中文 整数数据.txt",
+        "--steps",
+        "23"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 40.0382,
+      "peak_working_set_bytes": 7319552,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-23/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-23/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "step-24",
+    "program": "read",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-24\\中文 整数数据.txt",
+      "--steps",
+      "24"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\read.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-24\\中文 整数数据.txt",
+        "--steps",
+        "24"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 15.3892,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-24/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-24/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\read\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\step-24\\中文 整数数据.txt",
+        "--steps",
+        "24"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 33.6416,
+      "peak_working_set_bytes": 7327744,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/step-24/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/step-24/reference.stderr.log"
+    },
+    "input_sha256": "ad53e8806d17c82d38902738d1d47d96bddaade27513466322efa0f793149dd0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-0",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-0\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 12.5315,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-0/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-0/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 107.6457,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-0/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-0/reference.stderr.log"
+    },
+    "input_sha256": "f9c724e91cad6b90a0a425694a59829891504431e356b07cc2d853e59ddcd36d",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-1",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-1\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 12.7417,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-1/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-1/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 34.8577,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-1/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-1/reference.stderr.log"
+    },
+    "input_sha256": "d18b7512ad60c2d89b59a3ecee7e177edbcf25a56e2f45dcc0fc9519f3b227ff",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-2",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-2\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.4146,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-2/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-2/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 36.0795,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-2/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-2/reference.stderr.log"
+    },
+    "input_sha256": "f199c355cedfd5c68d6a4eef38d38705f6052658e090f7ea6435b7e8ad16d1a3",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-3",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-3\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-3\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.0001,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-3/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-3/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-3\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 29.1482,
+      "peak_working_set_bytes": 7426048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-3/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-3/reference.stderr.log"
+    },
+    "input_sha256": "6f980d92cdade8d639069c76495d13f507fb3fa19e0d165f2c4bea4c3f12da51",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-4",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-4\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-4\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 86.0707,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-4/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-4/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-4\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 44.6758,
+      "peak_working_set_bytes": 7421952,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-4/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-4/reference.stderr.log"
+    },
+    "input_sha256": "6053df079d14bd7ab4481f203ff9feed775b31ca7fe805d11ca290d9a2d66933",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-5",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-5\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-5\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.5173,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-5/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-5/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-5\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 48.7276,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-5/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-5/reference.stderr.log"
+    },
+    "input_sha256": "91a5f7d52b556d67c376aa2ff6cb4194518d9c57b0ac648bfd6b3f6bfe491a07",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-6",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-6\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-6\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.4181,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-6/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-6/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-6\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 40.648,
+      "peak_working_set_bytes": 7446528,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-6/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-6/reference.stderr.log"
+    },
+    "input_sha256": "d0bbb7ef5ffa6e1fe4399b69a4557cbc6fb501a3f048945e0f44b738cd311034",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-7",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-7\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-7\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.5173,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-7/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-7/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-7\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 43.4202,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-7/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-7/reference.stderr.log"
+    },
+    "input_sha256": "baf4c9fa9912a648b2e546cf90d4182a32469cadebb63b2f60c3a0079c5a6713",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-8",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-8\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-8\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 51.8764,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-8/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-8/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-8\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 36.8396,
+      "peak_working_set_bytes": 7426048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-8/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-8/reference.stderr.log"
+    },
+    "input_sha256": "df6faa34ac3f083993ffaf9f5da0a8c82add653f28a76db252c7e601a209c8bf",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-9",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-9\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-9\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.2365,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-9/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-9/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-9\\中文 整数数据.txt"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 37.6584,
+      "peak_working_set_bytes": 7462912,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-9/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-9/reference.stderr.log"
+    },
+    "input_sha256": "b99a5675e7eef3058dd8bac5e7716560dcaa205b7b39cfaa4c539a1771a3a06a",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": false,
+    "error": "None != 'E_INPUT_LINE'"
+  },
+  {
+    "name": "bad-row-10",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-10\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-10\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 11.2726,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-10/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-10/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-10\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.1848,
+      "peak_working_set_bytes": 7426048,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-10/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-10/reference.stderr.log"
+    },
+    "input_sha256": "ba5602168649a8507f4b8a02ccdfe646f21a67704cd79e5466148ca77508aa6d",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-11",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-11\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-11\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.9317,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-11/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-11/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-11\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 117.0159,
+      "peak_working_set_bytes": 7442432,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-11/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-11/reference.stderr.log"
+    },
+    "input_sha256": "773e040f1fa9a19c83b04c5119a6d46924469da4b3e8bbb4c63f5d4e6a9d320f",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-12",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-12\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-12\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.8193,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-12/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-12/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-12\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.5848,
+      "peak_working_set_bytes": 7430144,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-12/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-12/reference.stderr.log"
+    },
+    "input_sha256": "19d06888703fc1e08ce6f974b0b3b7e7e23e8bc048f74a68c1b69f9eee699d0d",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bad-row-13",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-13\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-13\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.9118,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-13/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-13/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bad-row-13\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.6452,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bad-row-13/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bad-row-13/reference.stderr.log"
+    },
+    "input_sha256": "9d1a16a944edd0ffc5554c37cb8b3f70d821ae84dcb55435ae530d0d3e5c5d32",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "bare-cr",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bare-cr\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bare-cr\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 48.8606,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bare-cr/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bare-cr/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\bare-cr\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.4489,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/bare-cr/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/bare-cr/reference.stderr.log"
+    },
+    "input_sha256": "1092f3da081f46047853850eaeeae92393bc1e307b2916a1e6ed70b100fbb2d5",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "range-0",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-0\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.51,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-0/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-0/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.0539,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-0/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-0/reference.stderr.log"
+    },
+    "input_sha256": "b63aa2d3bdce3e6bf521c66003bcd4af83bde03197f7e3e759e50eb4fa256eff",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "range-1",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-1\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.2156,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-1/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-1/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 101.3646,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-1/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-1/reference.stderr.log"
+    },
+    "input_sha256": "fbed1762a41f4ec468be8ab432976fbe2b6b5be92ffa80fca2c1c8e8c47fef99",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "range-2",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-2\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 12.8646,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-2/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-2/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\range-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 38.7105,
+      "peak_working_set_bytes": 7434240,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/range-2/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/range-2/reference.stderr.log"
+    },
+    "input_sha256": "8499d4e09d0efb32d66b3b02b5359f2c1e4ef6ee233e6d1749c83bc6dfd48f06",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "prefix-overflow",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\prefix-overflow\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\prefix-overflow\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.3051,
+      "peak_working_set_bytes": 5357568,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/prefix-overflow/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/prefix-overflow/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\prefix-overflow\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 40.1107,
+      "peak_working_set_bytes": 7475200,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/prefix-overflow/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/prefix-overflow/reference.stderr.log"
+    },
+    "input_sha256": "a7402c2841ae8b94e6db4c50ebb5e30313f3294e4abe22cf0486739b66a74590",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-0",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-0\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 17.3713,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-0/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-0/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-0\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 98.2302,
+      "peak_working_set_bytes": 7442432,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-0/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-0/reference.stderr.log"
+    },
+    "input_sha256": "3fe9d2aa332c81468130ca93b677045b683580a55dba63d116e9caa9c140be9a",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-1",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-1\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.7389,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-1/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-1/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-1\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.2409,
+      "peak_working_set_bytes": 7446528,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-1/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-1/reference.stderr.log"
+    },
+    "input_sha256": "cdee6555092658de369e8000dbda44c5dcf04dfc93cb0c6513a6ad4a10b2c5e4",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-2",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-2\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 14.2175,
+      "peak_working_set_bytes": 5345280,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-2/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-2/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-2\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 95.4835,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-2/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-2/reference.stderr.log"
+    },
+    "input_sha256": "90381ac23bdba66b5265818c1036d73d552cca2f5027b9310d66e9ca0bbf21ba",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-3",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-3\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-3\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 10.846,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-3/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-3/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-3\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 37.3021,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-3/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-3/reference.stderr.log"
+    },
+    "input_sha256": "21b71bb23f42996d93388338edb0b612213eb1962704125bca28500c818ea0c6",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-4",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-4\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-4\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 21.7546,
+      "peak_working_set_bytes": 5349376,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-4/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-4/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-4\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 103.2267,
+      "peak_working_set_bytes": 7438336,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-4/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-4/reference.stderr.log"
+    },
+    "input_sha256": "e2a9d6aad8ad9a41835e6987c510b5f2c6ca442487294a7153e405c7068ebed0",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  },
+  {
+    "name": "utf8-5",
+    "program": "statistics",
+    "flags": [
+      "--input",
+      "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-5\\中文 整数数据.txt"
+    ],
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\bound-input-tests\\runtime\\statistics.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-5\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 13.893,
+      "peak_working_set_bytes": 5353472,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-5/native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-5/native.stderr.log"
+    },
+    "reference": {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\statistics\\program.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\utf8-5\\中文 整数数据.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 103.7359,
+      "peak_working_set_bytes": 7446528,
+      "stdout_log": "docs/evidence/bound-input/development-03/runtime/utf8-5/reference.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/development-03/runtime/utf8-5/reference.stderr.log"
+    },
+    "input_sha256": "74ae425a3fc226e62c0e42ada67d509ed2e91c435d7182e77335a7863d7de0aa",
+    "checks": {
+      "output": true,
+      "exit_code": true,
+      "fault": true,
+      "stats": true,
+      "cleaned": true,
+      "cleanup_order": true,
+      "input_location": true
+    },
+    "passed": true
+  }
+]

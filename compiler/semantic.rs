@@ -93,9 +93,15 @@ pub fn lower(ast: &syntax::Ast, registry: &Registry) -> Result<Program, Diagnost
         }
         functions.push(c.f);
     }
+    let has_input = functions.iter().any(|f| f.blocks.iter().any(|b| b.instructions.iter().any(|i| matches!(&i.op, Op::Call { target: Target::Builtin(id), .. } if id == "core.input.read_i64"))));
     Ok(Program {
         schema: ir::SCHEMA.into(),
-        registry_version: "s0-v1".into(),
+        registry_version: if has_input {
+            ir::INPUT_REGISTRY
+        } else {
+            "s0-v1"
+        }
+        .into(),
         entry,
         functions,
     })

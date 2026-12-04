@@ -1,0 +1,20 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "D:\\ccl\\target\\bound-input-verification\\final-01\\fixtures\\test_git_commit_and_dirty_source_are_recorded space",
+    "-c",
+    "user.name=CCL fixture",
+    "-c",
+    "user.email=fixture@example.invalid",
+    "commit",
+    "-q",
+    "-m",
+    "fixture baseline"
+  ],
+  "cwd": "D:\\ccl\\target\\bound-input-verification\\final-01\\fixtures\\test_git_commit_and_dirty_source_are_recorded space",
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout_log": "git-2.stdout.log",
+  "stderr_log": "git-2.stderr.log"
+}

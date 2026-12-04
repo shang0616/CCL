@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn load() -> Array<I64>:
+    let local = [9]
+    return read_ints()
+fn main():
+    let prior = [8]
+    let data = load()
+    print(sum(data))

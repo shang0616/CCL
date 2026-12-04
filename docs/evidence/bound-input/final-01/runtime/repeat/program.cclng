@@ -1,0 +1,7 @@
+#!ccl locale=en
+fn main():
+    var a = read_ints()
+    let b = read_ints()
+    set(mut a, 0, 99)
+    print(sum(b))
+    print(sum(a))

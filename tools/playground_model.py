@@ -21,6 +21,14 @@ NATIVE_FAULT_MESSAGES={
     'E_LIMIT_CONFIG':'当前执行预算配置超出S0实现边界。',
     'E_OUTPUT':'输出超过本次输出预算。',
     'E_IR_RUNTIME':'本机实验运行时遇到内部错误。',
+    'E_INPUT_UNBOUND':'没有绑定输入文件；请先选择数据文件。',
+    'E_INPUT_IO':'无法读取绑定的普通数据文件。',
+    'E_INPUT_BYTES':'输入超过1048576字节上限。',
+    'E_INPUT_ELEMENTS':'输入超过10000个元素上限。',
+    'E_INPUT_ENCODING':'数据文件不是有效UTF-8。',
+    'E_INPUT_EMPTY':'没有可统计的数据。',
+    'E_INPUT_LINE':'数据行须为一个十进制整数，不能留空或含其他内容。',
+    'E_INPUT_RANGE':'数据整数超出I64范围。',
 }
 
 
@@ -44,7 +52,15 @@ def source_position(source,byte_offset):
     return dict(line=line,column=display_column,tk_index=f'{line}.{tk_column}')
 
 
-def _run_interpreted(source,original=None,compiler=COMPILER):
+def runtime_flags(input_path=None,limits=None):
+    flags=['--input',str(Path(input_path).resolve())] if input_path is not None else []
+    for name,value in (limits or {}).items():
+        if name not in ('steps','quota_bytes','depth','output_bytes','fail_allocation') or not isinstance(value,int) or value<0:raise ValueError('无效运行预算：'+name)
+        flags += ['--'+name.replace('_','-'),str(value)]
+    return flags
+
+
+def _run_interpreted(source,original=None,compiler=COMPILER,input_path=None,limits=None):
     extension=Path(original).suffix.lower() if original else '.cclng'
     if extension not in ('.cclng','.ccl'):raise ValueError('请选择 .cclng 源码；.ccir 是 IR 文件。')
     project=project_for(original) if original else None
@@ -55,7 +71,7 @@ def _run_interpreted(source,original=None,compiler=COMPILER):
         def failure(message):return failure_result(source,original,path,'interpret','E_COMPILER',message)
         if not Path(compiler).is_file():return failure('还没有构建CCL编译器；请从“启动CCL.cmd”打开。')
         path.write_bytes(source.encode('utf-8'))
-        command=[str(compiler),'run',str(path),'--json']+(['--project',str(project)] if project else ['--no-project'])
+        command=[str(compiler),'run',str(path),'--json']+(['--project',str(project)] if project else ['--no-project'])+runtime_flags(input_path,limits)
         try:p=subprocess.run(command,capture_output=True,timeout=20,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except (OSError,subprocess.TimeoutExpired) as e:return failure('CCL解释执行未完成：'+str(e))
         try:payload=json.loads(p.stdout.decode('utf-8'))
@@ -96,7 +112,7 @@ def native_emitter():
     return module
 
 
-def _native_in_directory(source,original,compiler,directory):
+def _native_in_directory(source,original,compiler,directory,input_path=None,limits=None):
     extension=Path(original).suffix.lower() if original else '.cclng'
     if extension not in ('.cclng','.ccl'):raise ValueError('请选择 .cclng 源码；.ccir 是 IR 文件。')
     path=directory/('buffer'+extension);path.write_bytes(source.encode('utf-8'))
@@ -122,12 +138,12 @@ def _native_in_directory(source,original,compiler,directory):
     gcc=shutil.which('gcc')
     if not gcc:return failure('E_NATIVE_TOOLCHAIN','未找到GCC，未执行程序。本机运行需要现有GCC工具链；也可显式选择“解释运行”。')
     exe=directory/('program.exe' if os.name=='nt' else 'program')
-    try:built=invoke('gcc',[gcc,*emitter.STRICT_C_FLAGS,'-I',ROOT/'experiments/native-core/v2',cpath,'-o',exe,'-lm'],60)
+    try:built=invoke('gcc',[gcc,*emitter.flags_for(program),'-I',ROOT/'experiments/native-core/v2',cpath,'-o',exe,'-lm'],60)
     except (OSError,subprocess.TimeoutExpired) as e:return failure('E_NATIVE_BUILD','本机编译未完成：'+str(e))
     if built.returncode:
         detail=built.stderr.decode('utf-8',errors='replace')[:3000]
         return failure('E_NATIVE_BUILD','GCC本机编译失败，未执行程序。\n'+detail)
-    try:executed=invoke('native',[exe],20)
+    try:executed=invoke('native',[exe,*runtime_flags(input_path if emitter.uses_input(program) else None,limits)],20)
     except (OSError,subprocess.TimeoutExpired) as e:return failure('E_NATIVE_RUN','本机程序未正常完成：'+str(e))
     try:outcome=json.loads(executed.stdout.decode('utf-8'))
     except (UnicodeError,json.JSONDecodeError):return failure('E_NATIVE_RUN',f'本机程序没有返回有效结果（退出状态 {executed.returncode}）。')
@@ -136,17 +152,17 @@ def _native_in_directory(source,original,compiler,directory):
     return finish_result(source,original,path,outcome,executed.returncode,'native')
 
 
-def run_buffer(source,original=None,compiler=COMPILER,mode='interpret',artifact_dir=None):
-    if mode=='interpret':return _run_interpreted(source,original,compiler)
+def run_buffer(source,original=None,compiler=COMPILER,mode='interpret',artifact_dir=None,input_path=None,limits=None):
+    if mode=='interpret':return _run_interpreted(source,original,compiler,input_path,limits)
     if mode!='native':raise ValueError('执行方式只能是 interpret 或 native。')
     if artifact_dir is not None:
         directory=Path(artifact_dir).resolve();directory.mkdir(parents=True,exist_ok=False)
-        return _native_in_directory(source,original,compiler,directory)
+        return _native_in_directory(source,original,compiler,directory,input_path,limits)
     scratch=ROOT/'target/playground';scratch.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='native-',dir=scratch) as folder:
         directory=Path(folder).resolve()
         if not directory.is_relative_to(scratch.resolve()):raise RuntimeError('invalid scratch path')
-        return _native_in_directory(source,original,compiler,directory)
+        return _native_in_directory(source,original,compiler,directory,input_path,limits)
 
 
 def display_result(result):
@@ -155,6 +171,11 @@ def display_result(result):
     if result['diagnostic']:
         d=result['diagnostic'];p=result['position']
         external=result['external_diagnostic']
+        data=d.get('input') or {}
+        if data.get('file'):
+            text+='\n数据文件 '+data['file']
+            if data.get('line') is not None:text+=' 第 '+str(data['line'])+' 行'
+            text+='（数据位置，独立于下方CCL源码位置）'
         if d.get('function') and not external:text+=f'\n函数“{d["function"]}”'
         if external:
             location=''

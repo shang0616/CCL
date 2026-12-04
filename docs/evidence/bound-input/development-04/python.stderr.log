@@ -1,0 +1,17 @@
+setUpClass (test_bound_input.BoundInputTests) ... ERROR
+test_window_binds_runs_changes_data_and_locates_source_not_data (test_bound_input.InputWindowTests.test_window_binds_runs_changes_data_and_locates_source_not_data) ... ok
+
+======================================================================
+ERROR: setUpClass (test_bound_input.BoundInputTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_bound_input.py", line 29, in setUpClass
+    cls.work.mkdir(parents=True, exist_ok=False)
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'D:\\ccl\\target\\bound-input-tests\\runtime'
+
+----------------------------------------------------------------------
+Ran 1 test in 6.506s
+
+FAILED (errors=1)

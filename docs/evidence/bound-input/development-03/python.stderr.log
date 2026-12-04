@@ -1,0 +1,41 @@
+test_array_quota_and_allocation_cleanup (test_bound_input.BoundInputTests.test_array_quota_and_allocation_cleanup) ... ok
+test_bilingual_statistics_and_change_only_data (test_bound_input.BoundInputTests.test_bilingual_statistics_and_change_only_data) ... ok
+test_byte_and_element_limits (test_bound_input.BoundInputTests.test_byte_and_element_limits) ... ok
+test_eager_remains_default_and_old_c_stays_identical (test_bound_input.BoundInputTests.test_eager_remains_default_and_old_c_stays_identical) ... ok
+test_empty_missing_unbound_and_directory (test_bound_input.BoundInputTests.test_empty_missing_unbound_and_directory) ... ok
+test_encoding_newlines_signs_and_boundaries (test_bound_input.BoundInputTests.test_encoding_newlines_signs_and_boundaries) ... ok
+test_every_short_read_step_budget_preserves_cleanup_and_fault (test_bound_input.BoundInputTests.test_every_short_read_step_budget_preserves_cleanup_and_fault) ... ok
+test_invalid_rows_are_not_skipped (test_bound_input.BoundInputTests.test_invalid_rows_are_not_skipped) ... 
+  test_invalid_rows_are_not_skipped (test_bound_input.BoundInputTests.test_invalid_rows_are_not_skipped) (row=b'1\r') ... FAIL
+test_prefix_sum_overflow_has_source_arithmetic_position (test_bound_input.BoundInputTests.test_prefix_sum_overflow_has_source_arithmetic_position) ... ok
+test_repeated_reads_are_independent_without_deep_copy (test_bound_input.BoundInputTests.test_repeated_reads_are_independent_without_deep_copy) ... ERROR
+test_utf8_validation_precedes_integer_validation (test_bound_input.BoundInputTests.test_utf8_validation_precedes_integer_validation) ... ok
+test_window_binds_runs_changes_data_and_locates_source_not_data (test_bound_input.InputWindowTests.test_window_binds_runs_changes_data_and_locates_source_not_data) ... ok
+
+======================================================================
+ERROR: test_repeated_reads_are_independent_without_deep_copy (test_bound_input.BoundInputTests.test_repeated_reads_are_independent_without_deep_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_bound_input.py", line 144, in test_repeated_reads_are_independent_without_deep_copy
+    r = self.pair('repeat', b'1\n2\n3', program='repeat', expected=['6', '104'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tests\test_bound_input.py", line 59, in pair
+    folder.mkdir(exist_ok=False)
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [WinError 183] 当文件已存在时，无法创建该文件。: 'D:\\ccl\\docs\\evidence\\bound-input\\development-03\\runtime\\repeat'
+
+======================================================================
+FAIL: test_invalid_rows_are_not_skipped (test_bound_input.BoundInputTests.test_invalid_rows_are_not_skipped) (row=b'1\r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_bound_input.py", line 112, in test_invalid_rows_are_not_skipped
+    self.pair('bad-row-' + str(i), b'1\n' + row + b'\n3\n', fault='E_INPUT_LINE', line=2)
+  File "D:\ccl\tests\test_bound_input.py", line 78, in pair
+    self.assertEqual((r.get('fault') or {}).get('code'), fault)
+AssertionError: None != 'E_INPUT_LINE'
+
+----------------------------------------------------------------------
+Ran 12 tests in 19.448s
+
+FAILED (failures=1, errors=1)

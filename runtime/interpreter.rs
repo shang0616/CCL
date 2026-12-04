@@ -1,7 +1,9 @@
+use crate::bound_input::{self, BoundInput};
 use crate::diagnostic::{Diagnostic, Span};
 use crate::ir::{self, Function, Literal, Mode, Op, Program, Target, Terminator};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
 use std::rc::Rc;
 
 pub const MAX_CALL_DEPTH: usize = 64;
@@ -64,11 +66,16 @@ struct Engine<'a> {
     stats: Stats,
     output: Vec<String>,
     output_size: usize,
+    input: BoundInput,
 }
 
 /// Execute compiler-produced IR. Structural verification is repeated here, but
 /// importing adversarial IR is not a supported S0 execution interface.
 pub fn execute(program: &Program, limits: Limits) -> Outcome {
+    execute_with_input(program, limits, None)
+}
+
+pub fn execute_with_input(program: &Program, limits: Limits, input: Option<PathBuf>) -> Outcome {
     if limits.depth > MAX_CALL_DEPTH {
         return Outcome {
             output: vec![],
@@ -97,6 +104,7 @@ pub fn execute(program: &Program, limits: Limits) -> Outcome {
         stats: Stats::default(),
         output: vec![],
         output_size: 0,
+        input: BoundInput::new(input),
     };
     let fault = e.user_call(program.entry, vec![], 0, Span::default()).err();
     Outcome {
@@ -489,6 +497,9 @@ impl Engine<'_> {
         }
     }
     fn builtin(&mut self, id: &str, args: &[Value], span: Span) -> Result<Value, Diagnostic> {
+        if id == "core.input.read_i64" {
+            return self.read_input(span);
+        }
         if id == "core.io.print" {
             let mut line = String::new();
             let remaining = self.limits.output_bytes.saturating_sub(self.output_size);
@@ -576,6 +587,38 @@ impl Engine<'_> {
             }
             _ => Err(fault("E_IR_RUNTIME", "unknown builtin", span)),
         }
+    }
+
+    fn read_input(&mut self, span: Span) -> Result<Value, Diagnostic> {
+        let bytes = self.input.snapshot(span)?;
+        for _ in bytes.iter() {
+            self.tick(span).map_err(|e| self.input.locate(e, None))?;
+        }
+        let count = self.input.validate(&bytes, span)?;
+        let value = self
+            .allocate(count, span)
+            .map_err(|e| self.input.locate(e, None))?;
+        let id = value.array(span)?;
+        let filled = (|| {
+            for (index, line) in bound_input::lines(&bytes).enumerate() {
+                self.tick(span).map_err(|e| self.input.locate(e, None))?;
+                let item = bound_input::parse_integer(line).map_err(|code| {
+                    self.input.error(
+                        code,
+                        bound_input::input_message(code),
+                        span,
+                        Some(index + 1),
+                    )
+                })?;
+                self.heap.get_mut(&id).unwrap()[index] = item;
+            }
+            Ok::<_, Diagnostic>(())
+        })();
+        if let Err(error) = filled {
+            self.release(value);
+            return Err(error);
+        }
+        Ok(value)
     }
 }
 fn binary(op: &str, a: &Value, b: &Value, span: Span) -> Result<Value, Diagnostic> {

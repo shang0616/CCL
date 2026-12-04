@@ -1,0 +1,145 @@
+{
+  "schema": "ccl.entry-build.v1",
+  "workspace": "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+  "attempt": "compile-failed",
+  "status": "failed",
+  "stage": "cargo_build",
+  "source_before": {
+    "inventory_sha256": "6a1592a0eff421c6cda5b904038411d69413a6802e298a3302c42e930985c781",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "d69d712cf4d26a87da849530ec2e07df54846afcc45e80c813ce91a64c09e669",
+        "compiler/main.rs": "0adc4d2dab3cc49e7e6596aa60592d3cb011ba0eb346c732e550a3afc51637b9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "0efb6f05ccc3715cd59b801c6f56f78655076a4897886171201202436e527682",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "2d8b6a3e419bf7b4aa2ecf9ba1f60b1cfd63eb0557dc8f47e67cabc16945f4d7",
+        "tools/playground_model.py": "68eddd40e3aecbd2c9fa8c50517ee55e28ad6fff15438e15001346d19f6058f0",
+        "tools/run_program.py": "92c19eb423eaec2f6a3c9765be5a33f92473fd5027368f3ec3c05b68aae1effd",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "ceafe277b4acb0ed22c205d0506a95995a31b3870aa622e761f1d52875d0c56d",
+      "dirty": true,
+      "status_porcelain_z": " M tools/entry_build.py\u0000 M tools/playground.py\u0000 M tools/playground_model.py\u0000?? tools/run_program.py\u0000"
+    }
+  },
+  "environment_sha256": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_TARGET_DIR": "a1bae61988b2a5a578a10b07a12150355076e4d76cc58a1b244419cfdd12f034",
+    "CARGO_INCREMENTAL": null,
+    "RUSTUP_TOOLCHAIN": null,
+    "RUSTC": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "toolchain": {
+    "cargo-version": {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "cargo-version.stdout.log",
+      "stderr_log": "cargo-version.stderr.log"
+    },
+    "rustc-version": {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "rustc-version.stdout.log",
+      "stderr_log": "rustc-version.stderr.log"
+    },
+    "gcc_path": "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+    "gcc-version": {
+      "command": [
+        "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+        "--version"
+      ],
+      "cwd": "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout_log": "gcc-version.stdout.log",
+      "stderr_log": "gcc-version.stderr.log"
+    }
+  },
+  "build": {
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-File",
+      "D:\\ccl\\tools\\cargo.ps1",
+      "build",
+      "--locked",
+      "--bin",
+      "ccl",
+      "--message-format=json-render-diagnostics",
+      "--manifest-path",
+      "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space\\Cargo.toml"
+    ],
+    "cwd": "D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space",
+    "exit_code": 101,
+    "timed_out": false,
+    "stdout_log": "cargo-build.stdout.log",
+    "stderr_log": "cargo-build.stderr.log"
+  },
+  "source_after": {
+    "inventory_sha256": "6a1592a0eff421c6cda5b904038411d69413a6802e298a3302c42e930985c781",
+    "files": {
+      "build": {
+        "Cargo.lock": "2284bbe1ca209aba6ea161af5bfb98518f7b1988eefb11d032a6adc313db1241",
+        "Cargo.toml": "d69d712cf4d26a87da849530ec2e07df54846afcc45e80c813ce91a64c09e669",
+        "compiler/main.rs": "0adc4d2dab3cc49e7e6596aa60592d3cb011ba0eb346c732e550a3afc51637b9",
+        "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b"
+      },
+      "entry": {
+        "tools/entry_build.py": "0efb6f05ccc3715cd59b801c6f56f78655076a4897886171201202436e527682",
+        "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+        "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+        "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+        "tools/playground.py": "2d8b6a3e419bf7b4aa2ecf9ba1f60b1cfd63eb0557dc8f47e67cabc16945f4d7",
+        "tools/playground_model.py": "68eddd40e3aecbd2c9fa8c50517ee55e28ad6fff15438e15001346d19f6058f0",
+        "tools/run_program.py": "92c19eb423eaec2f6a3c9765be5a33f92473fd5027368f3ec3c05b68aae1effd",
+        "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+      }
+    },
+    "git": {
+      "available": false,
+      "reason": "not a Git checkout root"
+    },
+    "entry_git": {
+      "available": true,
+      "commit": "ceafe277b4acb0ed22c205d0506a95995a31b3870aa622e761f1d52875d0c56d",
+      "dirty": true,
+      "status_porcelain_z": " M tools/entry_build.py\u0000 M tools/playground.py\u0000 M tools/playground_model.py\u0000?? tools/run_program.py\u0000"
+    }
+  },
+  "failure": {
+    "code": "E_ENTRY_BUILD",
+    "message": "CCL构建失败（退出状态 101），未启动窗口。请查看 D:\\ccl\\target\\bound-input-verification\\verification-02\\fixtures\\test_real_compile_failure_never_launches_existing_binary space\\target\\entry-build\\compile-failed\\cargo-build.stderr.log"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "matrix_generation_exit": 0,
+  "document_check_exit": 1,
+  "stage": "historical phase comparison",
+  "reason": "The new document checker omitted docs/traceability from the frozen CSV path. The CSV snapshot exists under its original repository path.",
+  "product_tests_affected": false,
+  "correction": "Correct the lookup path and rerun only document verification in a new batch."
+}

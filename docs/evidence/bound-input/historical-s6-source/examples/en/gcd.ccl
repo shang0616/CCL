@@ -1,0 +1,12 @@
+fn gcd(a: I64, b: I64) -> I64:
+    var x = a
+    var y = b
+    while y != 0:
+        let remainder = x % y
+        x = y
+        y = remainder
+    return x
+
+fn main():
+    print(gcd(48, 18))
+    print(gcd(0, 7))

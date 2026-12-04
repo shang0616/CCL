@@ -1,0 +1,7 @@
+{
+  "issue": "Timestamp-only test paths can collide across concurrent Rust test threads on this Windows host.",
+  "evidence": "With create_new replacing overwrite, 3 of 40 parallel replays fail explicitly with Windows AlreadyExists/code 80 at fixture creation. See runs.json and exclusive-0/8/27.stdout.log. Prior diagnosis-02 had 1 mixed-data failure in 25 replays.",
+  "product_defect_observed": false,
+  "fix": "Add a per-process atomic sequence to pid+timestamp names, retain exclusive create, and revalidate the fixtures and complete Rust suites in a new batch.",
+  "performance_experiment": false
+}

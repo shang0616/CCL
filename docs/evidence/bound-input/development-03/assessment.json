@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "product_defect_observed": false,
+  "test_failures": [
+    "bad-row-9 appended LF after a terminal CR, creating a valid CRLF row rather than the intended bare-CR input; runtime correctly accepted it",
+    "repeat evidence case reused the compiled-program directory name; exclusive mkdir correctly refused to overwrite it"
+  ],
+  "original_inputs_logs_and_failed_test_source_preserved": true,
+  "correction": "Use an embedded bare CR and a distinct repeat-data evidence name in the next new batch. Keep CRLF acceptance as required."
+}

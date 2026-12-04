@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\ccl\tools\verify_bound_input.py", line 156, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\ccl\tools\verify_bound_input.py", line 38, in main
+    manifest = {name: entry.sha(ROOT / name) for name in sorted(names)}
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tools\entry_build.py", line 29, in sha
+    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ccl\\build.rs'

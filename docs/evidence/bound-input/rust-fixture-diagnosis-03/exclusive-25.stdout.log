@@ -1,0 +1,16 @@
+
+running 11 tests
+test host_input_ir_cannot_claim_legacy_registry_or_wrong_signature ... ok
+test unbound_and_missing_input_fail_at_read_call ... ok
+test checked_sum_prefix_overflow_is_not_final_sum_or_data_parse_error ... ok
+test repeated_reads_are_owning_independent_arrays_without_clone ... ok
+test signs_bom_crlf_and_i64_boundaries ... ok
+test raw_snapshot_is_stable_within_one_execution_context ... ok
+test actual_bilingual_program_and_ir_are_equivalent ... ok
+test byte_and_element_limits_and_valid_maximum ... ok
+test malformed_data_has_own_line_not_source_line_and_no_partial_array ... ok
+test quota_allocation_and_step_faults_clean_all_owners ... ok
+test input_binding_is_only_a_run_option_not_an_ir_input_path ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+

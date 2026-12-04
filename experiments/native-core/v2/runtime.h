@@ -39,6 +39,12 @@ typedef struct {
     size_t quota, attempts, fail_allocation, allocations, live_buffers, live_bytes;
     size_t peak_bytes, freed, copied, output_limit, output_len;
     char output[65536];
+#ifdef CCL_HOST_INPUT
+    const char *input_path;
+    unsigned char *input_bytes;
+    size_t input_size, input_line;
+    bool input_loaded, input_diagnostic;
+#endif
 } Context;
 #define MARK_SPAN(c,start,end) do { PROFILE(instruction_span_updates); (c)->span_start=(start); (c)->span_end=(end); } while(0)
 static double now_ns(void) {
@@ -157,6 +163,9 @@ static Context new_context(void) {
 static bool options(Context *c,int argc,char **argv) {
     for(int i=1;i<argc;i+=2) {
         if(i+1==argc) return false;
+#ifdef CCL_HOST_INPUT
+        if(!strcmp(argv[i],"--input")) { if(c->input_path) return false; c->input_path=argv[i+1]; continue; }
+#endif
         char *end=NULL; unsigned long long n=strtoull(argv[i+1],&end,10);
         if(!*argv[i+1] || *end || argv[i+1][0]=='-') return false;
         if(!strcmp(argv[i],"--steps")) c->step_limit=n;
@@ -169,6 +178,9 @@ static bool options(Context *c,int argc,char **argv) {
     }
     return true;
 }
+#ifdef CCL_HOST_INPUT
+#include "host_input.h"
+#endif
 static void emit_result(Context *c,double elapsed) {
     printf("{\"output\":["); bool comma=false;
     for(size_t start=0,i=0;i<c->output_len;++i) if(c->output[i]=='\n') {
@@ -179,7 +191,17 @@ static void emit_result(Context *c,double elapsed) {
     if(c->fault) {
         printf("{\"code\":\"%s\",\"span\":{\"start\":%zu,\"end\":%zu},\"trace\":[",c->fault,c->span_start,c->span_end);
         for(size_t i=0;i<c->trace_len;++i) printf("%s{\"start\":%zu,\"end\":%zu}",i?",":"",c->trace[i].start,c->trace[i].end);
-        printf("]}");
+        printf("]");
+#ifdef CCL_HOST_INPUT
+        if(c->input_diagnostic) {
+            printf(",\"input\":{\"file\":");
+            if(c->input_path) input_json_string(c->input_path); else printf("null");
+            printf(",\"line\":");
+            if(c->input_line) printf("%zu",c->input_line); else printf("null");
+            putchar('}');
+        }
+#endif
+        putchar('}');
     }
     else printf("null");
     printf(",\"resource_events_recorded\":%s,\"resource_events\":[",c->record_events?"true":"false");

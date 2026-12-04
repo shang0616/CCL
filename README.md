@@ -8,6 +8,8 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 第一次使用可双击根目录 **启动CCL.cmd**，每次先调用Cargo增量构建，成功后用本次校验过的编译器副本打开窗口；失败则停止并给出日志路径，不启动旧exe。在同一窗口打开例子、编辑、显式选择“解释运行”或“本机运行（实验）”并定位错误。不支持本机子集时具体诊断，不自动切换路径。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要已有GNU工具链及Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
 
+处理外部整数数据：窗口点 **统计示例 → 选择数据文件 → 解释运行／本机运行**。同一份CCL程序输出数量、顺序checked总和、最小、最大、大于阈值的数量；换数据文件后重跑即可。[程序、数据与简短说明](examples/bound-input/README.md)包含双语源码和命令行方式。[RFC0004](docs/rfc/0004-host-bound-integer-input-v1.md)限定为宿主绑定输入，不是完整文件IO；Python不解析或计算统计。
+
 ## 构建与运行
 
 已验证平台为 Windows x64。固定 Rust 1.100.1 GNU ABI，使用 PATH 中的 MinGW GCC 链接器；MSVC 是另一条路线，不能混用它的对象/原生库。首次安装只写项目 `.tools`，不改全局 PATH：
@@ -29,12 +31,12 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 ```powershell
 .\tools\cargo.ps1 test --locked
 .\tools\cargo.ps1 test --release --locked
-python tools/verify_s6.py --run-id my-new-entry-build
+python -X utf8 tools/verify_bound_input.py --run-id my-new-input-check
 python tools/traceability.py
 python tools/document_check.py
 ```
 
-当前入口回归使用verify_s6，需已有项目GNU工具链、GCC及Python/Tk；[S6结果](docs/evidence/s6/final-05/results.json)、[S5历史结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。旧批次的记录器与源版本绑定，不将历史结果当当前输入已重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)，本轮不追加性能实验。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
+当前独立输入及入口回归使用verify_bound_input，需已有项目GNU工具链、GCC及Python/Tk；[本次结果](docs/evidence/bound-input/final-01/results.json)、[S6结果](docs/evidence/s6/final-05/results.json)、[S5历史结果](docs/evidence/s5/repaired-02/results.json)及[S2历史验证](docs/evidence/s2/verification/final-04/report.json)、[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)保留。verify_s6及旧记录器属于当时源版本，不把原“Rust未变”断言套到新能力；本次Rust已实际重跑。基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU；Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。历史本机/性能命令见[S2报告](docs/reports/s2-delivery.md)，本轮不追加性能实验。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
 
 ## 从样例理解规则
 
@@ -50,6 +52,8 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 文件策略见[RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)，结构限制及解析路径纠正见[RFC0003 v2](docs/rfc/0003-s0-resource-depth-v2.md)。当前64限制是S0实现边界，不冻结为长期语言上限；不改变结合顺序绕过检查。
 
 ## 评审与证据
+
+- [独立宿主绑定整数统计交付](docs/reports/bound-input-delivery.md)、[实施表](docs/planning/bound-input-plan-v1.md)：复用S4–S6，运行时解析、CCL统计、双位置诊断及双路径资源对照；不是完整IO或新后端工程。
 
 - [S6：Cargo入口构建与产物身份](docs/reports/s6-delivery.md)、[执行表v2](docs/planning/s6-plan-v2.md)：每次构建、失败停止、源码与二进制摘要、固定副本贯通窗口，40项相关测试及真实PowerShell/隐藏窗口通过。
 - [S5：S4入口评审与四类定向修复](docs/reports/s5-entry-review.md)、[实施表](docs/planning/s5-plan.md)：旧高亮、另存为旧结果、编译器故障适配及函数名显示已修复，32项相关测试及隐藏窗口通过；当时的[S6建议](docs/planning/s6-plan.md)保留历史身份，后续实施见S6交付。

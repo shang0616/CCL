@@ -1,0 +1,6 @@
+{
+  "serial_command_executed_tests": false,
+  "serial_failure": "The PowerShell wrapper did not forward the -- separator as intended; Cargo rejected --test-threads. No serial test result is claimed.",
+  "parallel_command_passed": true,
+  "followup": "See diagnosis-02/03 for direct test-executable replays and exclusive-create evidence of timestamp collisions."
+}

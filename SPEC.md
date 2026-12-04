@@ -6,6 +6,7 @@
 
 - [第 25 章 与现有高性能语言的差异化设计及技术借鉴 v1](docs/spec/25-differentiation-v1.md)：根据用户补充的长期定位新增。
 - [RFC 0001 首个子集 S0 v1](docs/rfc/0001-first-subset-v1.md)：只固定本轮运行验证所需语义。
+- [RFC 0004 宿主绑定整数输入 v1](docs/rfc/0004-host-bound-integer-input-v1.md)：有限只读绑定、拥有数组、快照与双位置诊断；不提供完整文件IO，不改既有调用/数值规则。
 - [ADR 0001 总体方向与有限实施授权](docs/adr/0001-accepted-direction-v1.md)。
 - [ADR 0002 Rust GNU 工具链](docs/adr/0002-rust-gnu-v1.md)。
 

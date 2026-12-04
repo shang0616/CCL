@@ -1,0 +1,497 @@
+{
+  "passed": false,
+  "commands": [
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "build",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 3611.9953,
+      "peak_working_set_bytes": 79290368,
+      "stdout_log": "docs/evidence/bound-input/verification-02/rust-build-debug.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/rust-build-debug.stderr.log",
+      "name": "rust-build-debug",
+      "passed": true
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "test",
+        "--locked"
+      ],
+      "exit_code": 101,
+      "timed_out": false,
+      "wall_ms": 7949.2151,
+      "peak_working_set_bytes": 79208448,
+      "stdout_log": "docs/evidence/bound-input/verification-02/rust-test-debug.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/rust-test-debug.stderr.log",
+      "name": "rust-test-debug",
+      "passed": false,
+      "tests": 0
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "test",
+        "--release",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 12444.4381,
+      "peak_working_set_bytes": 79626240,
+      "stdout_log": "docs/evidence/bound-input/verification-02/rust-test-release.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/rust-test-release.stderr.log",
+      "name": "rust-test-release",
+      "passed": true,
+      "tests": 76
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\cargo.ps1",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 679.3605,
+      "peak_working_set_bytes": 79548416,
+      "stdout_log": "docs/evidence/bound-input/verification-02/rust-build-release.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/rust-build-release.stderr.log",
+      "name": "rust-build-release",
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_bound_input.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 20843.1859,
+      "peak_working_set_bytes": 45359104,
+      "stdout_log": "docs/evidence/bound-input/verification-02/input-runtime-and-window.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/input-runtime-and-window.stderr.log",
+      "name": "input-runtime-and-window",
+      "passed": true,
+      "tests": 14
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_entry_build.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 37277.3349,
+      "peak_working_set_bytes": 32727040,
+      "stdout_log": "docs/evidence/bound-input/verification-02/entry-build-contract.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/entry-build-contract.stderr.log",
+      "name": "entry-build-contract",
+      "passed": true,
+      "tests": 8
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_review.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 24695.7146,
+      "peak_working_set_bytes": 53399552,
+      "stdout_log": "docs/evidence/bound-input/verification-02/entry-review.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/entry-review.stderr.log",
+      "name": "entry-review",
+      "passed": true,
+      "tests": 13
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_response.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 261.4645,
+      "peak_working_set_bytes": 33042432,
+      "stdout_log": "docs/evidence/bound-input/verification-02/response-diagnostics.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/response-diagnostics.stderr.log",
+      "name": "response-diagnostics",
+      "passed": true,
+      "tests": 1
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 568.9802,
+      "peak_working_set_bytes": 18886656,
+      "stdout_log": "docs/evidence/bound-input/verification-02/existing-window.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/existing-window.stderr.log",
+      "name": "existing-window",
+      "passed": true,
+      "tests": 6
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_native.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 7150.3114,
+      "peak_working_set_bytes": 30244864,
+      "stdout_log": "docs/evidence/bound-input/verification-02/existing-native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/existing-native.stderr.log",
+      "name": "existing-native",
+      "passed": true,
+      "tests": 10
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_subset.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 201.7395,
+      "peak_working_set_bytes": 24162304,
+      "stdout_log": "docs/evidence/bound-input/verification-02/existing-native-rejection.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/existing-native-rejection.stderr.log",
+      "name": "existing-native-rejection",
+      "passed": true,
+      "tests": 2
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_program.py",
+        "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng",
+        "--mode",
+        "interpret",
+        "--input",
+        "D:\\ccl\\examples\\bound-input\\numbers.txt",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 3012.8243,
+      "peak_working_set_bytes": 42221568,
+      "stdout_log": "docs/evidence/bound-input/verification-02/pinned-cli-interpret.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/pinned-cli-interpret.stderr.log",
+      "name": "pinned-cli-interpret",
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_program.py",
+        "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng",
+        "--mode",
+        "native",
+        "--input",
+        "D:\\ccl\\examples\\bound-input\\numbers.txt",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 4216.2809,
+      "peak_working_set_bytes": 42360832,
+      "stdout_log": "docs/evidence/bound-input/verification-02/pinned-cli-native.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/pinned-cli-native.stderr.log",
+      "name": "pinned-cli-native",
+      "passed": true
+    },
+    {
+      "command": [
+        "powershell.exe",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\playground.ps1",
+        "--run-id",
+        "input-verification-02",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 9899.3461,
+      "peak_working_set_bytes": 79458304,
+      "stdout_log": "docs/evidence/bound-input/verification-02/pinned-powershell-window.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/pinned-powershell-window.stderr.log",
+      "name": "pinned-powershell-window",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.5524,
+      "peak_working_set_bytes": 6688768,
+      "stdout_log": "docs/evidence/bound-input/verification-02/source-check.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/source-check.stderr.log",
+      "name": "source-check",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng",
+        "--output",
+        "D:\\ccl\\docs\\evidence\\bound-input\\verification-02\\statistics.ccir"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.534,
+      "peak_working_set_bytes": 6868992,
+      "stdout_log": "docs/evidence/bound-input/verification-02/ir-export.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/ir-export.stderr.log",
+      "name": "ir-export",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\bound-input\\verification-02\\statistics.ccir",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.3887,
+      "peak_working_set_bytes": 6291456,
+      "stdout_log": "docs/evidence/bound-input/verification-02/ir-check.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/ir-check.stderr.log",
+      "name": "ir-check",
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\examples\\bound-input\\statistics-zh.cclng",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\bound-input\\verification-02\\invalid-data.txt"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 30.5917,
+      "peak_working_set_bytes": 7487488,
+      "stdout_log": "docs/evidence/bound-input/verification-02/human-cli-input-diagnostic.stdout.log",
+      "stderr_log": "docs/evidence/bound-input/verification-02/human-cli-input-diagnostic.stderr.log",
+      "name": "human-cli-input-diagnostic",
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "pinned-cli-output-interpret",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "pinned-cli-output-native",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "real-pinned-input-both-modes-and-initialized-window",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all-input-parity-records",
+      "passed": true,
+      "details": {
+        "cases": 74
+      }
+    },
+    {
+      "name": "old84-c-artifacts-byte-identical",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "eager-default",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all-published-evidence-unchanged",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "tested-inputs-still-current",
+      "passed": false,
+      "details": null
+    },
+    {
+      "name": "no-published-test-executable",
+      "passed": false,
+      "details": null
+    }
+  ],
+  "source_manifest": {
+    ".cargo/config.toml": "645f6d618464287e9165711e41f88ed10988a11f16ef1df3d7746be508cb059a",
+    "Cargo.lock": "8b3dff78675cd07448c921990c6a79a0266ee1dcf2219d904a774aedd2f5c98e",
+    "Cargo.toml": "b831248339bfe60117b68209b07ea48f2c0c7d5b0f1bdcb585860083d0dbeb1d",
+    "compiler/diagnostic.rs": "f47fb46ba91ff6235e50883d03b715495195efbed20702a5aa565d1a4b5184ad",
+    "compiler/files.rs": "888242e136b9e6b6b36321aa7753a79a00857514f59ebc471b47436b79095e74",
+    "compiler/ir.rs": "e391fee20bd4d3aee73b609d24a08fa9437be81d645343b3304e8e27e2e97484",
+    "compiler/lib.rs": "c907f26c73c4d5e4fa00888c8138c8e57c359f108c0162ded0aa67c12181b918",
+    "compiler/main.rs": "fb0c1d18a66ac4cefc367fc1cc6c525609d44b7b1190c0eadc1400d86d6a827c",
+    "compiler/semantic.rs": "773484b223569b4ddaea2e40b907d70fbe58f722cd7fd61f82a5f994e8df9cc8",
+    "compiler/syntax.rs": "a7bdc3fbf3c21b6ed6cacf62e0888ba8e04e01781567eb6e677e616a1b22d0e7",
+    "docs/rfc/0004-host-bound-integer-input-v1.md": "4471d13f322586027e19e91f0637e59ca802a14c6e614c428fe8ab89fc02578f",
+    "examples/bound-input/README.md": "5f36d53f970ef1b3ab3d773022db652196aa282a0d390e49f88418fbfce9e8a1",
+    "examples/bound-input/numbers.txt": "cfd0326e812d30721e94c1d93428cefd307ace1ddaa7a974a5fd7917f9893a5d",
+    "examples/bound-input/other-numbers.txt": "4e0d6b6263bc31068ade27285ab842df0b9eccdf951c4dd79d5c81585e68bfba",
+    "examples/bound-input/statistics-en.cclng": "d07092160837795f0226aea34b380f5ebe0b1a29822681d6ed133573c0720d7c",
+    "examples/bound-input/statistics-zh.cclng": "c121690ff92bdff4dc4aa204fdcc3d23e9e9f7c805765ad86536ca72a91870bc",
+    "experiments/native-core/v2/emit_c.py": "8e3c342e467be7ae453d0c12b6a52eeb8f6292ab7156affd8965fdd8d7094466",
+    "experiments/native-core/v2/host_input.h": "25a759c946b29eb96298b6e8a08a6d2faf8dd82edb3cd852e50e5c96126e3151",
+    "experiments/native-core/v2/runtime.h": "4ba235a704f702fadc4f6936f6bc7a1d0315f778f15ff89cc201c7abd58300e4",
+    "locales/registry.json": "d60b743986fc7ca273859e6d40662cc56245d793ca5e93923b6b2fd4ec97ca40",
+    "runtime/bound_input.rs": "fe38b15dbea0011cc24c6f88c6e7d3bb14fc917573f086f733746ee6645a383a",
+    "runtime/interpreter.rs": "ae863dfcc99240de2ef94015860715d7095b618af32046ccc2771047b66ea9a9",
+    "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b",
+    "tests/bound_input.rs": "43b153b29f47e7b0e4188f835bdf5089d855ed956ff1885d0c3011c040cde481",
+    "tests/diagnostic_guidance.rs": "babd67328343e8b9906ff7423abc702229ee8daf96e73d237f98d3562b490d73",
+    "tests/files.rs": "f13d4aa76aedd22c0ae7a040488a16c7360b4b9ca8fd1fa175f55d97ad2d8c90",
+    "tests/robustness.rs": "5a876d68b04d0f60ee6935ec2778d409ee31fe6a1936d740c7d39e79e27a3834",
+    "tests/s0.rs": "d95853219c7949450931cd5bf9e7f7d78849ac44805c670920c09af97b51b6e3",
+    "tests/test_bound_input.py": "43f0d2b657fff216cd03abe36358bcbd30f79d8d46a4e4f2f52f95488a0c13a2",
+    "tests/test_entry_build.py": "8c2625523ec2b9c5147f0cc23ff48b856ead66d0fd8f34730c35db1824e4fcae",
+    "tests/test_native_subset.py": "67c536baf99e3593fd005043887c30c04651bfcd4ec69ed59658686f4044d03f",
+    "tests/test_playground.py": "52c5b9d63e80a3d28adc019f7cd97053dce7e397ee9247425c4ba3e90f27ed88",
+    "tests/test_playground_native.py": "39a6f13031fde3727f8651dec00c9060bf3be95f9093a33451df4427ac45e205",
+    "tests/test_playground_response.py": "63859cfd550d7fe7e2b63f1a3e50bae85cf962657758b250a3d680a21a540055",
+    "tests/test_playground_review.py": "0d7011db00851760926ab5d1706ab01f4228064642b86873db43da062dd05b3c",
+    "tests/test_robustness_recorder.py": "8e3a0a1f55505c974b48542b936b25056ca1a4c372a354c294713de05f605f81",
+    "tests/test_sampler_startup.py": "c018e9e0ff46ce4f4b58d3013e92157b628512a63fd3277757ac1acb2a15688f",
+    "tests/test_span_analysis.py": "cfdcda636699946a4db2429cfed35e34fd332298f17f8c2adafbeac604155d07",
+    "tests/test_study_criteria.py": "2c171841f9140e43be401a3927261a7dfe3047a77e5b5b5e47c993a46dd042eb",
+    "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+    "tools/entry_build.py": "0efb6f05ccc3715cd59b801c6f56f78655076a4897886171201202436e527682",
+    "tools/launch_playground.py": "70b559fcc30a302e71e902b1ca84f85fe6ba4be3d77121d67ef480a48d4b3774",
+    "tools/native_functions_probe.py": "5f55ddf977f22fb3949b2c857ef900620a74da0c118cab585f633bc67ae6496a",
+    "tools/playground.ps1": "3765ada2fa0bd6718a65489e0e0e4471e0a1033f10a3b1d5494def1800bab3d9",
+    "tools/playground.py": "2d8b6a3e419bf7b4aa2ecf9ba1f60b1cfd63eb0557dc8f47e67cabc16945f4d7",
+    "tools/playground_model.py": "68eddd40e3aecbd2c9fa8c50517ee55e28ad6fff15438e15001346d19f6058f0",
+    "tools/probe_support.py": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+    "tools/run_program.py": "92c19eb423eaec2f6a3c9765be5a33f92473fd5027368f3ec3c05b68aae1effd",
+    "tools/verify_bound_input.py": "ec171c0f10e2436f833ba0507d8053db62a64365d1a7032df87b40377b4485ff",
+    "启动CCL.cmd": "67af65d2cb63ee954216299b7e9d04bc9fc57c89248a3038c00ef8980513e6a4"
+  },
+  "compiler_binary_sha256": {
+    "debug": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "release": "61f888198188ea2075fc0b8fee17f99bbc3915761bcd01eeb85fc1a781731948"
+  },
+  "rust_integration_tests_per_configuration": 0,
+  "python_tests": 54,
+  "parity_cases": 74,
+  "scope": "host-bound UTF-8 I64 input v1, not general file IO",
+  "new_registry": "s0-bound-input-v1",
+  "native_full_backend": false,
+  "native_text_output_added": false,
+  "runtime_unit_probe_is_manual": true,
+  "performance_experiments": false,
+  "performance_ranking_claim": null,
+  "new_human_tests": 0,
+  "learnability_validated": false,
+  "eager_default_changed": false,
+  "d13_status": "Recommended; not Accepted"
+}

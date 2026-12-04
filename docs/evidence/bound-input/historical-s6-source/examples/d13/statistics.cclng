@@ -1,0 +1,20 @@
+#!ccl locale=en
+fn total(data: Array<I64>) -> I64:
+    var result = 0
+    for i in 0..len(data):
+        result = result + data[i]
+    return result
+
+fn even_total(data: Array<I64>) -> I64:
+    var result = 0
+    for i in 0..len(data):
+        let value = data[i]
+        if value % 2 == 0:
+            result = result + value
+    return result
+
+fn main():
+    let data = 1..101
+    print(total(data))
+    print(even_total(data))
+    print(len(data))

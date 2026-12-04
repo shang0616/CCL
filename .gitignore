@@ -4,3 +4,5 @@
 *.pdb
 # S4 native regression binaries stay local; sources, hashes and raw logs are evidence.
 /docs/evidence/s4/**/*.exe
+# Host-input probes retain local binaries; publish source/IR/input/log identities.
+/docs/evidence/bound-input/**/*.exe

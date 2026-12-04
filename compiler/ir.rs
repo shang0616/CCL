@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
 pub const SCHEMA: &str = "ccl.core.s0.v1";
+pub const INPUT_REGISTRY: &str = "s0-bound-input-v1";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Type {
     I64,
@@ -144,6 +145,7 @@ pub fn builtin_signature(id: &str, types: &[Type]) -> Option<(Vec<(Type, Mode)>,
     use Mode::*;
     use Type::*;
     Some(match id {
+        "core.input.read_i64" => (vec![], ArrayI64),
         "core.array.len" | "core.array.sum" => (vec![(ArrayI64, Read)], I64),
         "core.array.get" => (vec![(ArrayI64, Read), (I64, Copy)], I64),
         "core.array.set" => (vec![(ArrayI64, Mut), (I64, Copy), (I64, Copy)], Unit),
@@ -167,7 +169,7 @@ pub fn result_mode(ty: Type) -> Mode {
 /// the source lowerer. External IR is inspectable but deliberately not executable.
 pub fn verify(p: &Program) -> Result<(), Diagnostic> {
     let bad = |m: &str| Diagnostic::new("E_IR", m, Span::default());
-    if p.schema != SCHEMA || p.registry_version != "s0-v1" {
+    if p.schema != SCHEMA || !["s0-v1", INPUT_REGISTRY].contains(&p.registry_version.as_str()) {
         return Err(bad("unknown IR/registry version"));
     }
     if p.entry >= p.functions.len() {
@@ -343,8 +345,15 @@ pub fn verify(p: &Program) -> Result<(), Diagnostic> {
                                     callee.result,
                                 )
                             }
-                            Target::Builtin(id) => builtin_signature(id, &types)
-                                .ok_or_else(|| bad("unknown builtin"))?,
+                            Target::Builtin(id) => {
+                                if id == "core.input.read_i64"
+                                    && p.registry_version != INPUT_REGISTRY
+                                {
+                                    return Err(bad("host input requires its versioned registry"));
+                                }
+                                builtin_signature(id, &types)
+                                    .ok_or_else(|| bad("unknown builtin"))?
+                            }
                         };
                         if params.len() != args.len()
                             || reg(*dst)?.ty != result

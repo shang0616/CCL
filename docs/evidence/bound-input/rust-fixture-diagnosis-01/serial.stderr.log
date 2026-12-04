@@ -1,0 +1,8 @@
+error: unexpected argument '--test-threads' found
+
+  tip: a similar argument exists: '--test'
+  tip: to pass '--test-threads' as a value, use '-- --test-threads'
+
+Usage: cargo.exe test --locked --test [<NAME>] [TESTNAME] [-- [ARGS]...]
+
+For more information, try '--help'.

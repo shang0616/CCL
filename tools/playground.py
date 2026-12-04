@@ -23,7 +23,7 @@ STEPS=[
 
 class Playground:
     def __init__(self,root,compiler=model.COMPILER):
-        self.root=root;self.compiler=compiler;self.current=None;self.dirty=False;self.busy=False;self.result=None;self.closed=False;self.mailbox=queue.Queue()
+        self.root=root;self.compiler=compiler;self.current=None;self.input_path=None;self.dirty=False;self.busy=False;self.result=None;self.closed=False;self.mailbox=queue.Queue()
         root.title('CCL · 打开、修改、运行');root.geometry('1080x760');root.minsize(820,620)
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x')
         ttk.Button(bar,text='打开文件',command=self.open_file).pack(side='left')
@@ -33,6 +33,12 @@ class Playground:
         ttk.Button(bar,text='本机支持范围',command=self.native_scope).pack(side='left',padx=6)
         ttk.Button(bar,text='定位错误',command=self.locate).pack(side='left',padx=6)
         ttk.Button(bar,text='单独了解：消费',command=self.open_consumption).pack(side='right')
+        inputs=ttk.Frame(root,padding=8);inputs.pack(fill='x')
+        ttk.Button(inputs,text='统计示例',command=self.open_statistics).pack(side='left')
+        ttk.Button(inputs,text='选择数据文件',command=self.choose_input).pack(side='left',padx=6)
+        ttk.Button(inputs,text='清除绑定',command=lambda:self.bind_input(None)).pack(side='left',padx=6)
+        self.input_label=tk.StringVar(value='未绑定数据文件')
+        ttk.Label(inputs,textvariable=self.input_label).pack(side='left')
         pane=ttk.Panedwindow(root,orient='horizontal');pane.pack(fill='both',expand=True,padx=8)
         left=ttk.Frame(pane);pane.add(left,weight=1)
         ttk.Label(left,text='从这里选一个例子',padding=6).pack(anchor='w')
@@ -87,6 +93,20 @@ class Playground:
         name=filedialog.askopenfilename(parent=self.root,filetypes=[('CCL源码','*.cclng *.ccl')],initialdir=ROOT/'examples')
         if name:self.load(Path(name))
 
+    def open_statistics(self):
+        self.load(ROOT/'examples/bound-input/statistics-zh.cclng','先选择数据文件，再选择解释或本机运行。五行依次为：数量、总和、最小值、最大值、大于阈值的数量。阈值在主程序第一行。')
+
+    def choose_input(self):
+        if self.busy:return
+        name=filedialog.askopenfilename(parent=self.root,title='选择每行一个整数的UTF-8数据文件',filetypes=[('文本数据','*.txt'),('所有文件','*.*')])
+        if name:self.bind_input(Path(name))
+
+    def bind_input(self,path):
+        if self.busy:return
+        self.input_path=Path(path).resolve() if path is not None else None
+        self.input_label.set(str(self.input_path) if self.input_path else '未绑定数据文件')
+        self.invalidate_result();self.show('输入绑定已更新。请重新运行；只有源码中的读取操作会读取该文件。')
+
     def save_as(self):
         if self.busy:return
         name=filedialog.asksaveasfilename(parent=self.root,defaultextension='.cclng',filetypes=[('CCL源码','*.cclng')])
@@ -109,16 +129,17 @@ class Playground:
     def native_scope(self):
         messagebox.showinfo('本机有限子集',
             '支持整数、浮点计算、布尔、整数数组和普通函数，含只读、可变、消费和拥有数组返回。\n\n'
+            '支持本次绑定的UTF-8逐行整数输入；统计示例输出五个整数。不是通用文件读写。\n\n'
             '暂不支持文本值，以及文本、整个数组、浮点数的直接输出。函数规模也有实验限额。\n\n'
             '需要现有GCC工具链。出现不支持诊断后，可自行选择解释运行；程序不会自动改换方式。',parent=self.root)
 
     def run(self,mode='interpret'):
         if self.busy:return
-        source=self.editor.get('1.0','end-1c');original=self.current;self.busy=True;self.invalidate_result()
+        source=self.editor.get('1.0','end-1c');original=self.current;input_path=self.input_path;self.busy=True;self.invalidate_result()
         self.run_button.configure(state='disabled');self.native_button.configure(state='disabled');self.editor.configure(state='disabled')
         self.status.set('正在本机编译并运行……' if mode=='native' else '正在解释运行……')
         def work():
-            try:answer=(model.run_buffer(source,original,compiler=self.compiler,mode=mode),None)
+            try:answer=(model.run_buffer(source,original,compiler=self.compiler,mode=mode,**({'input_path':input_path} if input_path is not None else {})),None)
             except Exception as e:answer=(None,str(e))
             self.mailbox.put(answer)
         threading.Thread(target=work,daemon=True).start()
@@ -184,6 +205,17 @@ def main():
         app.native_button.invoke();wait_for_run()
         assert app.result['mode']=='native' and app.result['diagnostic']['code']=='E_NATIVE_SUBSET' and app.editor.tag_ranges('error')
         assert example.read_bytes()==before
+        app.load(ROOT/'examples/bound-input/statistics-zh.cclng',confirm=False)
+        app.bind_input(ROOT/'examples/bound-input/numbers.txt')
+        input_results=[]
+        for mode in ('interpret','native'):
+            app.run(mode);wait_for_run()
+            assert app.result['payload']['output']==['6','44','-5','20','2']
+            input_results.append(app.result)
+        if args.build_receipt:
+            entry_build.write_json(args.build_receipt.parent/'bound-input-smoke.json',dict(
+                compiler=str(compiler),compiler_sha256=entry_build.sha(compiler),
+                input_sha256=entry_build.sha(ROOT/'examples/bound-input/numbers.txt'),results=input_results))
         print(json.dumps(dict(gui_constructed=True,run_button_and_worker=True,example_run=True,edit_and_both_modes=True,native_rejection_highlight=True,error_highlight=True,tk_version=tk.TkVersion,participant_retest=False)))
         root.destroy();return
     root.mainloop()

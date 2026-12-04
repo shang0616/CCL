@@ -1,0 +1,47 @@
+{
+  "exit_code": 1,
+  "payload": {
+    "output": [],
+    "stats": {
+      "steps": 9,
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "live_buffers": 0,
+      "live_bytes": 0,
+      "peak_bytes": 16,
+      "freed_buffers": 1,
+      "explicit_copy_elements": 0,
+      "resource_events": [
+        "allocate:1:16",
+        "release:1"
+      ]
+    },
+    "fault": {
+      "code": "E_BOUNDS",
+      "message": "array index outside 0..len / 数组索引越界",
+      "span": {
+        "start": 78,
+        "end": 82
+      },
+      "trace": []
+    }
+  },
+  "diagnostic": {
+    "code": "E_BOUNDS",
+    "message": "array index outside 0..len / 数组索引越界",
+    "span": {
+      "start": 78,
+      "end": 82
+    },
+    "trace": []
+  },
+  "mode": "interpret",
+  "position": {
+    "line": 4,
+    "column": 8,
+    "tk_index": "4.7"
+  },
+  "external_diagnostic": null,
+  "source": "﻿#!ccl locale=zh-CN\r\n函数 主程序():\r\n    令 𐐀 = [1, 2]\r\n    输出(𐐀[9])\r\n",
+  "original": null
+}

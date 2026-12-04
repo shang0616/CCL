@@ -8,11 +8,19 @@ pub struct Span {
 }
 
 #[derive(Clone, Debug, Serialize)]
+pub struct InputLocation {
+    pub file: Option<String>,
+    pub line: Option<usize>,
+}
+
+#[derive(Clone, Debug, Serialize)]
 pub struct Diagnostic {
     pub code: String,
     pub message: String,
     pub span: Span,
     pub trace: Vec<Span>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub input: Option<InputLocation>,
 }
 
 impl Diagnostic {
@@ -22,6 +30,7 @@ impl Diagnostic {
             message: message.into(),
             span,
             trace: vec![],
+            input: None,
         }
     }
     pub fn render(&self, source: &str, path: &str) -> String {
@@ -57,6 +66,14 @@ impl Diagnostic {
                 .count()
                 + 1;
             result.push_str(&format!("\n  called from / 调用于 {path}:{n}"));
+        }
+        if let Some(input) = &self.input {
+            if let Some(file) = &input.file {
+                result.push_str(&format!("\n  data file / 数据文件: {file}"));
+                if let Some(line) = input.line {
+                    result.push_str(&format!("; data line / 数据行: {line}"));
+                }
+            }
         }
         result
     }

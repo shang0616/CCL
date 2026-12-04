@@ -1,0 +1,5 @@
+#!ccl locale=en
+fn main():
+    let data = read_ints()
+    print(sum(data))
+    print(len(data))

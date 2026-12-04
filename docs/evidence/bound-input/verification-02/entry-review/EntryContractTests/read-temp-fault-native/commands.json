@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "D:\\ccl\\target\\debug\\ccl.exe",
+      "emit-ir",
+      "D:\\ccl\\target\\bound-input-verification\\verification-02\\entry-review\\EntryContractTests\\read-temp-fault-native\\buffer.cclng",
+      "--json",
+      "--no-project"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "D:\\gcc\\mingw64\\bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard",
+      "-Wl,--stack,8388608",
+      "-I",
+      "D:\\ccl\\experiments\\native-core\\v2",
+      "D:\\ccl\\target\\bound-input-verification\\verification-02\\entry-review\\EntryContractTests\\read-temp-fault-native\\program.c",
+      "-o",
+      "D:\\ccl\\target\\bound-input-verification\\verification-02\\entry-review\\EntryContractTests\\read-temp-fault-native\\program.exe",
+      "-lm"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "D:\\ccl\\target\\bound-input-verification\\verification-02\\entry-review\\EntryContractTests\\read-temp-fault-native\\program.exe"
+    ],
+    "exit_code": 1
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "python_tests_passed": 54,
+  "interpreter_native_parity_cases_passed": 74,
+  "rust_debug_suite": "Failed during the new Rust test suite; see rust-test-debug logs and the later fixture collision diagnosis. Remaining Rust suites did not run in that debug command. Release suite passed.",
+  "fixture_cause": "Timestamp-only names collided; exclusive-create diagnosis-03 reproduced AlreadyExists, and the final helper adds an atomic sequence.",
+  "other_failed_checks": [
+    "Tested-source hash changed while diagnosing the failed fixture; do not claim this batch binds final source.",
+    "Window test placed ignored executables inside its local evidence artifact directory; final test keeps binaries in target and copies only source/IR/logs. Local old executables are retained, excluded from Git."
+  ],
+  "history_retained": true
+}

@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "stage": "verification input inventory before running build/tests",
+  "reason": "The recorder treated optional build.rs as present; this workspace has no build.rs. No product command was executed in this batch.",
+  "correction": "Apply the existing S6 inventory's is_file condition, and retain this failed recorder and logs."
+}
