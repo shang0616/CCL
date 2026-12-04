@@ -1,0 +1,217 @@
+{
+  "entry": 1,
+  "functions": [
+    {
+      "blocks": [
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 0,
+                  "mode": "Read",
+                  "slot": 0
+                }
+              },
+              "span": {
+                "end": 76,
+                "start": 72
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    0
+                  ],
+                  "dst": 1,
+                  "target": {
+                    "Builtin": "core.array.sum"
+                  }
+                }
+              },
+              "span": {
+                "end": 71,
+                "start": 68
+              }
+            }
+          ],
+          "terminator": {
+            "Return": 1
+          }
+        }
+      ],
+      "display": "finish",
+      "fault_cleanup": "reverse_resource_creation",
+      "params": [
+        0
+      ],
+      "registers": [
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        }
+      ],
+      "result": "I64",
+      "slots": [
+        {
+          "display": "data",
+          "mode": "Take",
+          "mutable": false,
+          "ty": "ArrayI64"
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "instructions": [
+            {
+              "op": {
+                "Constant": {
+                  "dst": 0,
+                  "value": {
+                    "I64": 1
+                  }
+                }
+              },
+              "span": {
+                "end": 108,
+                "start": 107
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 1,
+                  "value": {
+                    "I64": 2
+                  }
+                }
+              },
+              "span": {
+                "end": 110,
+                "start": 109
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 2,
+                  "value": {
+                    "I64": 3
+                  }
+                }
+              },
+              "span": {
+                "end": 112,
+                "start": 111
+              }
+            },
+            {
+              "op": {
+                "Array": {
+                  "dst": 3,
+                  "items": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              },
+              "span": {
+                "end": 107,
+                "start": 106
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    3
+                  ],
+                  "dst": 4,
+                  "target": {
+                    "User": 0
+                  }
+                }
+              },
+              "span": {
+                "end": 105,
+                "start": 99
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    4
+                  ],
+                  "dst": 5,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              },
+              "span": {
+                "end": 98,
+                "start": 93
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 5
+                }
+              },
+              "span": {
+                "end": 98,
+                "start": 93
+              }
+            }
+          ],
+          "terminator": {
+            "Return": null
+          }
+        }
+      ],
+      "display": "main",
+      "fault_cleanup": "reverse_resource_creation",
+      "params": [],
+      "registers": [
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Take",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        }
+      ],
+      "result": "Unit",
+      "slots": []
+    }
+  ],
+  "registry_version": "s0-v1",
+  "schema": "ccl.core.s0.v1"
+}

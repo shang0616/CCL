@@ -116,9 +116,10 @@ identity=hashlib.sha256(json.dumps(sorted((r["id"],r["source_start"],r["source_e
 check("本轮前878条ID及条文身份保留",len(prior_rows)==prior_s1["count"]==878 and identity==prior_s1["canonical_clause_identity_sha256"])
 current=json.loads((ROOT/"docs/evidence/s1/verification.json").read_text(encoding="utf-8"))
 current_manifest=json.loads((ROOT/"docs/evidence/s1/source-manifest.json").read_text(encoding="utf-8"))
-current_changed=[name for name,h in current_manifest.items() if sha(ROOT/name).lower()!=h.lower()]
-check("当前交付代码输入与实际测试哈希一致",not current_changed and current["source_manifest"]==current_manifest,current_changed)
-check("当前Debug Release及研究工具回归实际通过",current["passed"] and current["rust_integration_tests_per_configuration"]==65 and current["python_study_regressions"]==3 and all(r["passed"] for r in current["commands"]) and all(r["passed"] for r in current["assertions"]),dict(commands=len(current["commands"]),assertions=len(current["assertions"])))
+s1_archive=ROOT/'docs/evidence/s2/historical-s1-source'
+current_changed=[name for name,h in current_manifest.items() if not (s1_archive/name).is_file() or sha(s1_archive/name).lower()!=h.lower()]
+check("历史S1交付代码快照与实际测试哈希一致",not current_changed and current["source_manifest"]==current_manifest,current_changed)
+check("历史S1 Debug Release及研究工具回归实际通过",current["passed"] and current["rust_integration_tests_per_configuration"]==65 and current["python_study_regressions"]==3 and all(r["passed"] for r in current["commands"]) and all(r["passed"] for r in current["assertions"]),dict(commands=len(current["commands"]),assertions=len(current["assertions"])))
 before=json.loads((ROOT/"docs/evidence/s1/robustness-before/results.json").read_text(encoding="utf-8"))
 after=[json.loads((ROOT/f"docs/evidence/s1/robustness-after-{config}/results.json").read_text(encoding="utf-8")) for config in ["debug","release"]]
 check("深度失败保留且两构建独立进程回归",before["crashes"]==4 and all(a["all_after_repair_expectations_pass"] and a["crashes"]==0 and len(a["records"])==17 and a["independent_processes"] for a in after))
@@ -144,7 +145,27 @@ history_integrity=json.loads((ROOT/"docs/evidence/s1/history-integrity.json").re
 check("232份历史S0及D13证据字节保留",history_integrity["unchanged"] and history_integrity["historical_files_checked"]==232 and not history_integrity["changed"])
 logging_fix=json.loads((ROOT/"docs/evidence/s1/logging-representation.json").read_text(encoding="utf-8"))
 check("日志表示保留且新写入器字节检查通过",logging_fix["passed"] and logging_fix["old_logs_preserved"] and not logging_fix["measurement_values_changed"] and all(c["passed"] for c in logging_fix["byte_preservation_checks"]) and sha(ROOT/"tools/probe_support.py").lower()==logging_fix["current_writer_sha256"])
-report = dict(client_date="2026-12-03", scope="原规范/需求/当前代码证据/文档结构核验；不代表所有语言或研究目标通过", passed=all(c["passed"] for c in checks), checks=checks)
+prior_s2=json.loads((ROOT/'docs/evidence/s2/prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_s2['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('S2前884条ID及条文身份保留',len(prior_rows)==prior_s2['count']==884 and identity==prior_s2['canonical_clause_identity_sha256'])
+historical=json.loads((ROOT/'docs/evidence/s2/historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in historical['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部既有S0/D13/S1原始证据字节保留',not changed,dict(files=len(historical['files']),changed=changed))
+active=json.loads((ROOT/'docs/evidence/s2/verification/final-04/report.json').read_text('utf-8'))
+changed=[p for p,h in active['source_manifest'].items() if sha(ROOT/p).lower()!=h]
+check('当前S2代码与实测哈希及回归一致',active['passed'] and not changed and active['rust_integration_tests_per_configuration']==65 and active['python_tests']==15 and all(r['passed'] for r in active['commands']+active['assertions']),changed)
+robust=[json.loads((ROOT/f'docs/evidence/s2/robustness/final-04-{c}/results.json').read_text('utf-8')) for c in ['debug','release']]
+check('S2独立进程19例且三种IR路径不混称',all(r['all_after_repair_expectations_pass'] and r['crashes']==0 and len(r['records'])==19 and all(not x['timed_out'] for x in r['records']) and sum(x['generic_parser_probe'] for x in r['records'])==1 for r in robust))
+fn=json.loads((ROOT/'docs/evidence/s2/native/functions-final-01/results.json').read_text('utf-8'))
+check('有限普通函数及全部故障清理边界差分',fn['passed'] and not fn['full_native_backend'] and not fn['manual_ir'] and len(fn['records'])==42 and len(fn['budget_sweeps'])==329 and len(fn['failure_sweeps'])==65 and all(x['passed'] for x in fn['records']+fn['budget_sweeps']+fn['failure_sweeps']) and all(sha(ROOT/p).lower()==h for p,h in fn['experiment_source_sha256'].items()) and fn['compiler_binary_sha256']==active['compiler_binary_sha256']['release'])
+perf=json.loads((ROOT/'docs/evidence/s2/performance/span-ab-01/results.json').read_text('utf-8'))
+frozen_root=ROOT/'docs/evidence/s2/performance/span-ab-01/inputs'
+check('同一MFR实验原始样本及负收益保留',perf['passed'] and len(perf['records'])==8 and all(r['measured_samples']==20 and r['warmups']==5 and len(r['samples'])==25 for r in perf['records']) and all(sha(frozen_root/p).lower()==h for p,h in perf['source_sha256'].items()) and perf['ranking_claim'] is None and summary['performance_optimization_adopted'] is False)
+failed=json.loads((ROOT/'docs/evidence/s2/native/functions-eager-01/results.json').read_text('utf-8'))
+check('S2首批编译失败完整保留',not failed['passed'] and len(failed['records'])==42 and all(not x['passed'] for x in failed['records']) and (ROOT/'docs/evidence/s2/native/functions-eager-01/lowerer-emit_c.py').is_file())
+check('正常入口不冒称参与者复测或认知自改',active['new_participant_tests']==summary['new_human_tests']==0 and not active['learnability_validated'] and (ROOT/'tools/playground.py').is_file() and 'import learnability' not in (ROOT/'tools/playground.py').read_text('utf-8'))
+report = dict(client_date="2026-12-04", scope="原规范/需求/当前S2代码证据/文档结构核验；S0/S1快照独立核对，不代表全部语言或研究目标通过", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

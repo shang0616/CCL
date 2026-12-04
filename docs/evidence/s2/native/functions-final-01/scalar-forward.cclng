@@ -1,0 +1,5 @@
+#!ccl locale=en
+fn main():
+    print(add(2, 4))
+fn add(x: I64, y: I64) -> I64:
+    return x + y

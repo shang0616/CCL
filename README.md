@@ -4,7 +4,9 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 [D13文件命名推荐 v2](docs/adr/0013-file-naming-v2.md)保持Recommended，未Accepted。当前已接入`.cclng`源码、`.ccir` IR、最小`ccl.toml`、项目/文件/CLI locale选择及类型分流；`ccl.lock`生成、TOML语言包和缓存尚未实现。历史`.ccl`保留兼容。有限检索不是全球唯一性证明，见[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)。
 
-当前正式入口是 **Rust 中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。另有单函数Core IR子集自动经C/GCC生成本机程序的隔离实验，尚无完整本机/GPU后端或认知运行时。一次真实初学者辅助试点已记录困难及未完成题，易学性目标仍未验证。
+当前正式入口是 **Rust 中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。另有支持有限普通用户函数的Core IR→C/GCC隔离实验，尚无完整本机/GPU后端或认知运行时。一次真实初学者辅助试点已记录困难及未完成题，普通使用窗口与研究记录器分开，易学性目标仍未复测。
+
+第一次使用可双击根目录 **启动CCL.cmd**，在窗口打开例子、修改、运行和定位错误。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
 
 ## 构建与运行
 
@@ -27,12 +29,12 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 ```powershell
 .\tools\cargo.ps1 test --locked
 .\tools\cargo.ps1 test --release --locked
-python tools/verify_s1.py
-python tools/native_core_probe.py --compiler target/release/ccl.exe
-python tools/native_core_benchmark.py
+python tools/verify_s2.py --run-id my-new-verification
+python tools/native_functions_probe.py --run-id my-new-calls --span-strategy cold --sweep --allocation-sweep
+python tools/mfr_cost_probe.py --run-id my-new-cost --strategies eager cold
 ```
 
-后两条是有限本机实验，需PATH中的GCC/G++及本地Rust；基础CCL程序不需要Python、Clang、LLVM SDK、LLM或GPU。Python仅用于实验/验证及研究界面。新验证见[S0增量证据](docs/evidence/s1/verification.json)，[历史S0](docs/evidence/s0/verification.json)及D13首次观察保留，不用新结果覆盖。离线构建还需要Cargo.lock固定crate缓存，锁文件本身不等于离线分发完成。
+后两条是有限本机实验，需PATH中的GCC及本地Rust；基础CCL解释执行不需要Python、Clang、LLVM SDK、LLM或GPU。Python用于实验/验证与轻量窗口。批次名须为新名称，旧目录拒绝覆盖。当前见[S2验证](docs/evidence/s2/verification/final-04/report.json)，[S1](docs/evidence/s1/verification.json)、[历史S0](docs/evidence/s0/verification.json)及D13首次观察保留。verify_s1已冻结保护，不再改写旧指针。离线构建还需要固定crate缓存，锁文件本身不等于离线分发完成。
 
 ## 从样例理解规则
 
@@ -45,11 +47,12 @@ python tools/native_core_benchmark.py
 
 S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。后续语法及完整借用模型没有全部冻结。
 
-文件策略见[RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)，结构限制见[RFC0003](docs/rfc/0003-s0-resource-depth-v1.md)。当前表达式AST高度和解释器调用深度均有限制，超限明确诊断；不通过改变结合顺序绕过检查。
+文件策略见[RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)，结构限制及解析路径纠正见[RFC0003 v2](docs/rfc/0003-s0-resource-depth-v2.md)。当前64限制是S0实现边界，不冻结为长期语言上限；不改变结合顺序绕过检查。
 
 ## 评审与证据
 
-- [本轮分阶段交付](docs/reports/s1-delivery.md)、[真实性能数据](docs/reports/s1-performance.md)、[初学者观察](docs/reports/s1-learnability.md)。S1是工程批次名，语言仍为S0子集。
+- [本轮收敛交付](docs/reports/s2-delivery.md)、[单项性能负结果](docs/reports/s2-performance.md)、[下一阶段实施表](docs/planning/s2-plan.md)。S2是工程批次名，语言仍为S0子集；eager默认保留。
+- [S1分阶段交付](docs/reports/s1-delivery.md)、[S1性能](docs/reports/s1-performance.md)、[真实初学者观察](docs/reports/s1-learnability.md)保留历史身份，当前参与者没有新增任务。
 - [历史D13纳入报告](docs/reports/d13-integration.md)：首次推荐及当时差距，当前进展见v2决策。
 - [S0 交付报告](docs/reports/s0-delivery.md)：首个运行子集、命令结果、未完成能力及后续计划。
 - [总体方案](docs/design/technical-proposal.md)与[P0/P1 当前实施表](docs/planning/p0-p1-plan.md)。

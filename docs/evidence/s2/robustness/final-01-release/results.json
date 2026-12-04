@@ -1,0 +1,1061 @@
+{
+  "phase": "after",
+  "configuration": "release",
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "json_probe_binary_sha256": "ef8086bc232ea441c11f3fe8bfc5d93667b8ba1f42e0585c64e4e8d05e46f80a",
+  "commit_at_execution": "ac59ac5e090592571d43f515e4a548626fb1929b1306234f1285e4d582c7e645",
+  "independent_processes": true,
+  "timeout_seconds": 12,
+  "scope": "finite adversarial inputs, NOT a stack-safety proof; paths separately labelled",
+  "records": [
+    {
+      "name": "left-32",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/left-32.cclng",
+      "input_sha256": "78dd4383925ed4b0b7930efde386229ffc1ee64992e169eb7b0fea3bec568f60",
+      "input_bytes": 148,
+      "controlled": true,
+      "diagnostic": {},
+      "expected_after_repair": null,
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [
+        "32"
+      ],
+      "stats": {
+        "steps": 66,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\left-32.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.5801,
+      "peak_working_set_bytes": 5402624,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/left-32.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/left-32.stderr.log"
+    },
+    {
+      "name": "left-1000",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/left-1000.cclng",
+      "input_sha256": "91db69a1b2b06bda535efb0a6a0fc00ccfbd0417bbb6ace1c6caa02d4fc14636",
+      "input_bytes": 4020,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_AST_DEPTH",
+        "message": "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+        "span": {
+          "end": 26,
+          "start": 25
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_AST_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\left-1000.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 22.3472,
+      "peak_working_set_bytes": 5320704,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/left-1000.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/left-1000.stderr.log"
+    },
+    {
+      "name": "left-10000",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/left-10000.cclng",
+      "input_sha256": "93bcbe90ab90431d108450f3afd7b68688f9caa1bc9ed51f2231c8d3936fc1fc",
+      "input_bytes": 40020,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_AST_DEPTH",
+        "message": "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+        "span": {
+          "end": 26,
+          "start": 25
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_AST_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\left-10000.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 26.9607,
+      "peak_working_set_bytes": 7671808,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/left-10000.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/left-10000.stderr.log"
+    },
+    {
+      "name": "left-30000",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/left-30000.cclng",
+      "input_sha256": "0525349cff7b1c7e945e015696a900a843ff9547ef887cab6c4621aa6e4ff2a6",
+      "input_bytes": 120020,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_AST_DEPTH",
+        "message": "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+        "span": {
+          "end": 26,
+          "start": 25
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_AST_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\left-30000.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 29.1537,
+      "peak_working_set_bytes": 9146368,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/left-30000.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/left-30000.stderr.log"
+    },
+    {
+      "name": "nested-16",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/nested-16.cclng",
+      "input_sha256": "883769e17a437c0e183a3136c0dacdf766015d46bf703128fdd955a165ed0714",
+      "input_bytes": 56,
+      "controlled": true,
+      "diagnostic": {},
+      "expected_after_repair": null,
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [
+        "1"
+      ],
+      "stats": {
+        "steps": 4,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\nested-16.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.5345,
+      "peak_working_set_bytes": 5390336,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/nested-16.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/nested-16.stderr.log"
+    },
+    {
+      "name": "nested-500",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/nested-500.cclng",
+      "input_sha256": "3cd1a4531c37787895fd285cbf9dd632ca0749de0c40fb8f6f5b2a31ec52037b",
+      "input_bytes": 1024,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_PARSE",
+        "message": "expression nesting limit / 表达式嵌套过深",
+        "span": {
+          "end": 85,
+          "start": 84
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_PARSE",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\nested-500.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 22.9228,
+      "peak_working_set_bytes": 5361664,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/nested-500.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/nested-500.stderr.log"
+    },
+    {
+      "name": "large-literal",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/large-literal.cclng",
+      "input_sha256": "5017bdbd8d36e825653534c16fcad6000e668ef92c9935fe424174e750dee561",
+      "input_bytes": 20043,
+      "controlled": true,
+      "diagnostic": {},
+      "expected_after_repair": null,
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [
+        "10000"
+      ],
+      "stats": {
+        "steps": 30008,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:80000",
+          "release:1"
+        ]
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\large-literal.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 29.031,
+      "peak_working_set_bytes": 8146944,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/large-literal.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/large-literal.stderr.log"
+    },
+    {
+      "name": "large-range-quota",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/large-range-quota.cclng",
+      "input_sha256": "4160b0108a85e602327148f3ab01f09a8d48c56ada2285605d3ce2f8b0d6f0bc",
+      "input_bytes": 52,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_QUOTA",
+        "message": "CCL array payload quota exceeded / CCL 数组数据配额不足",
+        "span": {
+          "start": 23,
+          "end": 24
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_QUOTA",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [],
+      "stats": {
+        "steps": 3,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\large-range-quota.cclng",
+        "--json",
+        "--locale",
+        "en",
+        "--quota-bytes",
+        "1024"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 24.9498,
+      "peak_working_set_bytes": 5406720,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/large-range-quota.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/large-range-quota.stderr.log"
+    },
+    {
+      "name": "calls-default",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/calls-default.cclng",
+      "input_sha256": "e1e3436854ecf47201f7266036489d4349af8484c2d15da8560022fdef618566",
+      "input_bytes": 80,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_DEPTH",
+        "message": "call depth budget exceeded / 函数调用深度预算耗尽",
+        "span": {
+          "start": 36,
+          "end": 41
+        },
+        "trace": [
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 36,
+            "end": 41
+          },
+          {
+            "start": 70,
+            "end": 75
+          }
+        ]
+      },
+      "expected_after_repair": "E_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [],
+      "stats": {
+        "steps": 254,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\calls-default.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 21.1887,
+      "peak_working_set_bytes": 5480448,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/calls-default.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/calls-default.stderr.log"
+    },
+    {
+      "name": "calls-unbounded-request",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/calls-unbounded-request.cclng",
+      "input_sha256": "e1e3436854ecf47201f7266036489d4349af8484c2d15da8560022fdef618566",
+      "input_bytes": 80,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_LIMIT_CONFIG",
+        "message": "call depth must be <= 64 in this interpreter / 当前解释器的调用深度上限为64",
+        "span": {
+          "start": 0,
+          "end": 0
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_LIMIT_CONFIG",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [],
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\calls-unbounded-request.cclng",
+        "--json",
+        "--locale",
+        "en",
+        "--depth",
+        "100000"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 18.45,
+      "peak_working_set_bytes": 5398528,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/calls-unbounded-request.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/calls-unbounded-request.stderr.log"
+    },
+    {
+      "name": "steps-exhausted",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/steps-exhausted.cclng",
+      "input_sha256": "7a025f5c6524222bafc36ae945163b101193ebb1b8b2f1c0f2f79d536d702dec",
+      "input_bytes": 71,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_STEPS",
+        "message": "execution budget exhausted / 执行步数预算耗尽",
+        "span": {
+          "start": 0,
+          "end": 0
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_STEPS",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": [
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6"
+      ],
+      "stats": {
+        "steps": 100,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\steps-exhausted.cclng",
+        "--json",
+        "--locale",
+        "en",
+        "--steps",
+        "100"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 20.7314,
+      "peak_working_set_bytes": 5459968,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/steps-exhausted.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/steps-exhausted.stderr.log"
+    },
+    {
+      "name": "bad-input",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/bad-input.cclng",
+      "input_sha256": "2b86578ae9ba0ba7a73fdc8763ba09a18e9d0ec3b9d7a5e8fe52476dfdb1faf1",
+      "input_bytes": 23,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_PARSE",
+        "message": "expected name / 需要名称",
+        "span": {
+          "end": 20,
+          "start": 19
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_PARSE",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\bad-input.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 28.6703,
+      "peak_working_set_bytes": 5275648,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/bad-input.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/bad-input.stderr.log"
+    },
+    {
+      "name": "deep-block",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/deep-block.cclng",
+      "input_sha256": "0012417971721f9ece16bfaf8f1b6be7bf8794a4662c8279ed5c13cf4c3e6557",
+      "input_bytes": 21524,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_DEPTH",
+        "message": "too many nested blocks / 块嵌套过深",
+        "span": {
+          "end": 8898,
+          "start": 8642
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep-block.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 20.3906,
+      "peak_working_set_bytes": 5279744,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/deep-block.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/deep-block.stderr.log"
+    },
+    {
+      "name": "check-long-left",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/check-long-left.cclng",
+      "input_sha256": "93bcbe90ab90431d108450f3afd7b68688f9caa1bc9ed51f2231c8d3936fc1fc",
+      "input_bytes": 40020,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_AST_DEPTH",
+        "message": "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+        "span": {
+          "end": 26,
+          "start": 25
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_AST_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "check",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\check-long-left.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 22.7862,
+      "peak_working_set_bytes": 7663616,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/check-long-left.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/check-long-left.stderr.log"
+    },
+    {
+      "name": "emit-ir-long-left",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/emit-ir-long-left.cclng",
+      "input_sha256": "93bcbe90ab90431d108450f3afd7b68688f9caa1bc9ed51f2231c8d3936fc1fc",
+      "input_bytes": 40020,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_AST_DEPTH",
+        "message": "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+        "span": {
+          "end": 26,
+          "start": 25
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_AST_DEPTH",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\emit-ir-long-left.cclng",
+        "--json",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 23.0987,
+      "peak_working_set_bytes": 7663616,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/emit-ir-long-left.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/emit-ir-long-left.stderr.log"
+    },
+    {
+      "name": "deep-ir",
+      "coverage": "historical root array: typed Program rejection before deep parsing",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/deep-ir.ccir",
+      "input_sha256": "bcceb0294795c71a83dc2b1174d451c0c90d028dd4611fb6042e9d50ac343298",
+      "input_bytes": 1001,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_IR",
+        "message": "invalid type: sequence, expected a string at line 1 column 1",
+        "span": {
+          "end": 0,
+          "start": 0
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_IR",
+      "expected_message": "invalid type: sequence",
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep-ir.ccir",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 22.6119,
+      "peak_working_set_bytes": 5066752,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/deep-ir.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/deep-ir.stderr.log"
+    },
+    {
+      "name": "deep-ir-known-field",
+      "coverage": "typed Program.functions[].blocks[].instructions[].op.Constant.value.Text reached; rejects sequence at String leaf",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/deep-ir-known-field.ccir",
+      "input_sha256": "fc2918504f475173b6da83b86e2f4c214e43216df6d76579864527cbe3a17109",
+      "input_bytes": 1230,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_IR",
+        "message": "invalid type: sequence, expected a string at line 1 column 219",
+        "span": {
+          "end": 0,
+          "start": 0
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_IR",
+      "expected_message": "expected a string",
+      "expected_parser_column": 220,
+      "passed_after_repair": false,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep-ir-known-field.ccir",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 21.3404,
+      "peak_working_set_bytes": 5111808,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/deep-ir-known-field.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/deep-ir-known-field.stderr.log"
+    },
+    {
+      "name": "deep-json-parser",
+      "coverage": "generic serde_json::Value recursive parser harness, NOT typed CCL loader or IR verification",
+      "generic_parser_probe": true,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/deep-json-parser.ccir",
+      "input_sha256": "bcceb0294795c71a83dc2b1174d451c0c90d028dd4611fb6042e9d50ac343298",
+      "input_bytes": 1001,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_IR",
+        "message": "recursion limit exceeded at line 1 column 128",
+        "span": {
+          "end": 0,
+          "start": 0
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_IR",
+      "expected_message": "recursion limit exceeded",
+      "expected_parser_column": 128,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\examples\\ir-json-probe.exe",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep-json-parser.ccir"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 23.19,
+      "peak_working_set_bytes": 4964352,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/deep-json-parser.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/deep-json-parser.stderr.log"
+    },
+    {
+      "name": "deep-manifest",
+      "coverage": "source -> typed IR -> interpreter",
+      "generic_parser_probe": false,
+      "input": "docs/evidence/s2/robustness/final-01-release/inputs/deep-manifest.cclng",
+      "input_sha256": "0153b9e628129591134c80b93c80ab3b8425f103e86711fb3ccc95b790d376ea",
+      "input_bytes": 24,
+      "controlled": true,
+      "diagnostic": {
+        "code": "E_MANIFEST_SYNTAX",
+        "message": "TOML parse error at line 2, column 83\n  |\n2 | x=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n  |                                                                                   ^\ncannot recurse further; max recursion depth met\n",
+        "span": {
+          "end": 102,
+          "start": 101
+        },
+        "trace": []
+      },
+      "expected_after_repair": "E_MANIFEST_SYNTAX",
+      "expected_message": null,
+      "expected_parser_column": null,
+      "passed_after_repair": true,
+      "output": null,
+      "stats": null,
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "check",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep-manifest.cclng",
+        "--json",
+        "--locale",
+        "en",
+        "--project",
+        "D:\\ccl\\docs\\evidence\\s2\\robustness\\final-01-release\\inputs\\deep.toml"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 23.5927,
+      "peak_working_set_bytes": 5431296,
+      "stdout_log": "docs/evidence/s2/robustness/final-01-release/deep-manifest.stdout.log",
+      "stderr_log": "docs/evidence/s2/robustness/final-01-release/deep-manifest.stderr.log"
+    }
+  ],
+  "crashes": 0,
+  "all_after_repair_expectations_pass": false
+}

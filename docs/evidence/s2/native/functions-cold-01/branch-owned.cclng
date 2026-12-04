@@ -1,0 +1,10 @@
+#!ccl locale=en
+fn choose(yes: Bool) -> Array<I64>:
+    if yes:
+        return [1,2]
+    return [3,4]
+fn main():
+    let a = choose(true)
+    let b = choose(false)
+    print(sum(a))
+    print(sum(b))

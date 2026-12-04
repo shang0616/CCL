@@ -1,0 +1,3610 @@
+{
+  "workload": "same S1 map/filter/reduce only",
+  "optimization": "instruction source-span traffic only; no tick/check removal",
+  "hypothesis": "eager metadata stores may contribute overhead; counts alone cannot assign time fractions",
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "source_sha256": {
+    "tools/mfr_cost_probe.py": "3b4fef6648e7ffaf44c2f0b74ce2d8e165f6ba98d61751af4e0ff06a0f41cfc2",
+    "tools/native_functions_probe.py": "e1c47418f5d3200ab4736a06dbc0dac1a2870faaba3672d2d30c86d1d9e7b171",
+    "tools/mfr_workload.py": "3067e2761eee9b63a23b1924e6d1a49cfa3fdaca66c251d5bb736ad4ba3e5bee",
+    "tools/probe_support.py": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+    "experiments/native-core/v2/emit_c.py": "93fb90899d112d4ac6e852bb1bace0ee1cd5d6c232535749ea8029bf82187de5",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "versions": {
+      "gcc": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0\r\nCopyright (C) 2024 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+      "python": "Python 3.12.10\r\n"
+    },
+    "power_thermal_controlled": false
+  },
+  "records": [
+    {
+      "size": 1000,
+      "strategy": "eager",
+      "profile": "strict-S0 IR steps + eight counters; bounded resource events=0; cost instrumentation off",
+      "events": 0,
+      "measured_samples": 20,
+      "warmups": 5,
+      "samples": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "kernel_ns": 91000,
+          "wall_ms": 85.8943,
+          "peak_working_set_bytes": 5103616,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 85.8943,
+            "peak_working_set_bytes": 5103616,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-0.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-0.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "kernel_ns": 83800,
+          "wall_ms": 6.1422,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 6.1422,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-1.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-1.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 2,
+          "warmup": true,
+          "kernel_ns": 85900,
+          "wall_ms": 6.0704,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 6.0704,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-2.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-2.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 3,
+          "warmup": true,
+          "kernel_ns": 81700,
+          "wall_ms": 9.4082,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 9.4082,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-3.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-3.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 4,
+          "warmup": true,
+          "kernel_ns": 81700,
+          "wall_ms": 63.6946,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 63.6946,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-4.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-4.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "kernel_ns": 112000,
+          "wall_ms": 16.9411,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.9411,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-5.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-5.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "kernel_ns": 92200,
+          "wall_ms": 13.2219,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.2219,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-6.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-6.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "kernel_ns": 84800,
+          "wall_ms": 16.4145,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.4145,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-7.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-7.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "kernel_ns": 95000,
+          "wall_ms": 15.3638,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.3638,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-8.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-8.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "kernel_ns": 107600,
+          "wall_ms": 13.7077,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.7077,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-9.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-9.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "kernel_ns": 83000,
+          "wall_ms": 9.5027,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 9.5027,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-10.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-10.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "kernel_ns": 87700,
+          "wall_ms": 8.4406,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 8.4406,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-11.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-11.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "kernel_ns": 85300,
+          "wall_ms": 8.2007,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 8.2007,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-12.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-12.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "kernel_ns": 85700,
+          "wall_ms": 9.692,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 9.692,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-13.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-13.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "kernel_ns": 83300,
+          "wall_ms": 7.7791,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.7791,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-14.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-14.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "kernel_ns": 83200,
+          "wall_ms": 7.4281,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.4281,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-15.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-15.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "kernel_ns": 97700,
+          "wall_ms": 37.6655,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 37.6655,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-16.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-16.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "kernel_ns": 83200,
+          "wall_ms": 13.8356,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.8356,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-17.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-17.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "kernel_ns": 83200,
+          "wall_ms": 13.1741,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.1741,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-18.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-18.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "kernel_ns": 85300,
+          "wall_ms": 12.3649,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 12.3649,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-19.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-19.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "kernel_ns": 102700,
+          "wall_ms": 15.4597,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.4597,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-20.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-20.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 21,
+          "warmup": false,
+          "kernel_ns": 88500,
+          "wall_ms": 16.587,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.587,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-21.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-21.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 22,
+          "warmup": false,
+          "kernel_ns": 89000,
+          "wall_ms": 16.3867,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.3867,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-22.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-22.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 23,
+          "warmup": false,
+          "kernel_ns": 90200,
+          "wall_ms": 14.9157,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.9157,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-23.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-23.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 24,
+          "warmup": false,
+          "kernel_ns": 82400,
+          "wall_ms": 16.068,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.068,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-24.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events0-24.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        }
+      ],
+      "median_kernel_ms": 0.0867,
+      "iqr_kernel_ms": 0.009625000000000009,
+      "median_wall_ms": 13.771650000000001,
+      "iqr_wall_ms": 6.503000000000004,
+      "median_peak_working_set_bytes": 4669440.0,
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "input_sha256": "d279713e3c889ef7579ac6cf87c312dacb33fe702f05d51ed5f8f43dfb7d18b4"
+    },
+    {
+      "size": 1000,
+      "strategy": "eager",
+      "profile": "strict-S0 IR steps + eight counters; bounded resource events=1; cost instrumentation off",
+      "events": 1,
+      "measured_samples": 20,
+      "warmups": 5,
+      "samples": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "kernel_ns": 91300,
+          "wall_ms": 8.1367,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 8.1367,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-0.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-0.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "kernel_ns": 97500,
+          "wall_ms": 6.0681,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 6.0681,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-1.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-1.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 2,
+          "warmup": true,
+          "kernel_ns": 80400,
+          "wall_ms": 6.1091,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 6.1091,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-2.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-2.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 3,
+          "warmup": true,
+          "kernel_ns": 93600,
+          "wall_ms": 16.1868,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.1868,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-3.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-3.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 4,
+          "warmup": true,
+          "kernel_ns": 84800,
+          "wall_ms": 8.8599,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 8.8599,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-4.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-4.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "kernel_ns": 92700,
+          "wall_ms": 15.0744,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.0744,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-5.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-5.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "kernel_ns": 95300,
+          "wall_ms": 17.6763,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 17.6763,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-6.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-6.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "kernel_ns": 91700,
+          "wall_ms": 16.2091,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.2091,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-7.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-7.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "kernel_ns": 97400,
+          "wall_ms": 14.1919,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.1919,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-8.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-8.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "kernel_ns": 98700,
+          "wall_ms": 15.4477,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.4477,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-9.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-9.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "kernel_ns": 85200,
+          "wall_ms": 12.3049,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 12.3049,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-10.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-10.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "kernel_ns": 84500,
+          "wall_ms": 7.9111,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.9111,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-11.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-11.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "kernel_ns": 85300,
+          "wall_ms": 7.7831,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.7831,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-12.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-12.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "kernel_ns": 87500,
+          "wall_ms": 10.3565,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 10.3565,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-13.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-13.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "kernel_ns": 82400,
+          "wall_ms": 7.8761,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.8761,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-14.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-14.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "kernel_ns": 83700,
+          "wall_ms": 7.3951,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 7.3951,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-15.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-15.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "kernel_ns": 94900,
+          "wall_ms": 17.265,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 17.265,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-16.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-16.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "kernel_ns": 126300,
+          "wall_ms": 14.2296,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.2296,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-17.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-17.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "kernel_ns": 105100,
+          "wall_ms": 16.6288,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.6288,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-18.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-18.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "kernel_ns": 91100,
+          "wall_ms": 15.393,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.393,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-19.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-19.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "kernel_ns": 96200,
+          "wall_ms": 18.3723,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 18.3723,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-20.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-20.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 21,
+          "warmup": false,
+          "kernel_ns": 109900,
+          "wall_ms": 16.6175,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.6175,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-21.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-21.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 22,
+          "warmup": false,
+          "kernel_ns": 96300,
+          "wall_ms": 17.5273,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 17.5273,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-22.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-22.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 23,
+          "warmup": false,
+          "kernel_ns": 90600,
+          "wall_ms": 16.2871,
+          "peak_working_set_bytes": 4669440,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.2871,
+            "peak_working_set_bytes": 4669440,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-23.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-23.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        },
+        {
+          "iteration": 24,
+          "warmup": false,
+          "kernel_ns": 105700,
+          "wall_ms": 16.326,
+          "peak_working_set_bytes": 4665344,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.326,
+            "peak_working_set_bytes": 4665344,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-24.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-events1-24.stderr.log"
+          },
+          "stats": {
+            "steps": 52708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 24000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 1000
+          }
+        }
+      ],
+      "median_kernel_ms": 0.0938,
+      "iqr_kernel_ms": 0.01077500000000002,
+      "median_wall_ms": 15.42035,
+      "iqr_wall_ms": 4.802525000000003,
+      "median_peak_working_set_bytes": 4669440.0,
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "input_sha256": "d279713e3c889ef7579ac6cf87c312dacb33fe702f05d51ed5f8f43dfb7d18b4"
+    },
+    {
+      "size": 100000,
+      "strategy": "eager",
+      "profile": "strict-S0 IR steps + eight counters; bounded resource events=0; cost instrumentation off",
+      "events": 0,
+      "measured_samples": 20,
+      "warmups": 5,
+      "samples": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "kernel_ns": 7442200,
+          "wall_ms": 208.591,
+          "peak_working_set_bytes": 7237632,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 208.591,
+            "peak_working_set_bytes": 7237632,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-0.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-0.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "kernel_ns": 7321500,
+          "wall_ms": 26.0117,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 26.0117,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-1.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-1.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 2,
+          "warmup": true,
+          "kernel_ns": 7235100,
+          "wall_ms": 89.78,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 89.78,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-2.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-2.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 3,
+          "warmup": true,
+          "kernel_ns": 8035700,
+          "wall_ms": 62.4165,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 62.4165,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-3.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-3.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 4,
+          "warmup": true,
+          "kernel_ns": 7628200,
+          "wall_ms": 63.3201,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 63.3201,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-4.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-4.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "kernel_ns": 7437800,
+          "wall_ms": 23.7341,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 23.7341,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-5.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-5.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "kernel_ns": 7336600,
+          "wall_ms": 22.4376,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 22.4376,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-6.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-6.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "kernel_ns": 7347700,
+          "wall_ms": 20.5381,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 20.5381,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-7.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-7.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "kernel_ns": 6963900,
+          "wall_ms": 19.0935,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 19.0935,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-8.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-8.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "kernel_ns": 7112300,
+          "wall_ms": 18.6297,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 18.6297,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-9.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-9.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "kernel_ns": 7310000,
+          "wall_ms": 17.2374,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 17.2374,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-10.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-10.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "kernel_ns": 7355700,
+          "wall_ms": 15.5854,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.5854,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-11.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-11.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "kernel_ns": 7258900,
+          "wall_ms": 17.6614,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 17.6614,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-12.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-12.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "kernel_ns": 7267200,
+          "wall_ms": 25.6504,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 25.6504,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-13.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-13.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "kernel_ns": 7354400,
+          "wall_ms": 15.9473,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.9473,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-14.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-14.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "kernel_ns": 7196400,
+          "wall_ms": 16.6006,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.6006,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-15.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-15.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "kernel_ns": 7333600,
+          "wall_ms": 15.8735,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.8735,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-16.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-16.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "kernel_ns": 7246100,
+          "wall_ms": 14.4364,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.4364,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-17.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-17.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "kernel_ns": 7522300,
+          "wall_ms": 16.046,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.046,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-18.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-18.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "kernel_ns": 7116600,
+          "wall_ms": 42.4502,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 42.4502,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-19.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-19.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "kernel_ns": 7729100,
+          "wall_ms": 20.8656,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 20.8656,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-20.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-20.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 21,
+          "warmup": false,
+          "kernel_ns": 7411700,
+          "wall_ms": 16.4007,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.4007,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-21.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-21.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 22,
+          "warmup": false,
+          "kernel_ns": 7488700,
+          "wall_ms": 19.1053,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 19.1053,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-22.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-22.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 23,
+          "warmup": false,
+          "kernel_ns": 7174300,
+          "wall_ms": 18.1359,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 18.1359,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-23.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-23.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 24,
+          "warmup": false,
+          "kernel_ns": 7454800,
+          "wall_ms": 13.6002,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "0"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.6002,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-24.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events0-24.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        }
+      ],
+      "median_kernel_ms": 7.3351,
+      "iqr_kernel_ms": 0.18454999999999888,
+      "median_wall_ms": 17.89865,
+      "iqr_wall_ms": 4.598649999999999,
+      "median_peak_working_set_bytes": 6504448.0,
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "input_sha256": "3c35484675a3f8099c3673ea2e4ae634783269481e1bad79ecc95b53d2744086"
+    },
+    {
+      "size": 100000,
+      "strategy": "eager",
+      "profile": "strict-S0 IR steps + eight counters; bounded resource events=1; cost instrumentation off",
+      "events": 1,
+      "measured_samples": 20,
+      "warmups": 5,
+      "samples": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "kernel_ns": 6991200,
+          "wall_ms": 27.1322,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 27.1322,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-0.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-0.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "kernel_ns": 7320600,
+          "wall_ms": 89.8787,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 89.8787,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-1.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-1.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 2,
+          "warmup": true,
+          "kernel_ns": 7730600,
+          "wall_ms": 64.9004,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 64.9004,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-2.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-2.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 3,
+          "warmup": true,
+          "kernel_ns": 7151100,
+          "wall_ms": 48.7164,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 48.7164,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-3.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-3.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 4,
+          "warmup": true,
+          "kernel_ns": 7380400,
+          "wall_ms": 46.4133,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 46.4133,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-4.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-4.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "kernel_ns": 7267600,
+          "wall_ms": 23.0374,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 23.0374,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-5.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-5.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "kernel_ns": 7243300,
+          "wall_ms": 24.4033,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 24.4033,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-6.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-6.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 7,
+          "warmup": false,
+          "kernel_ns": 7537400,
+          "wall_ms": 23.4095,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 23.4095,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-7.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-7.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 8,
+          "warmup": false,
+          "kernel_ns": 7064400,
+          "wall_ms": 22.1228,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 22.1228,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-8.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-8.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 9,
+          "warmup": false,
+          "kernel_ns": 7903600,
+          "wall_ms": 22.8952,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 22.8952,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-9.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-9.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 10,
+          "warmup": false,
+          "kernel_ns": 7300100,
+          "wall_ms": 16.2969,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.2969,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-10.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-10.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 11,
+          "warmup": false,
+          "kernel_ns": 7382000,
+          "wall_ms": 15.2071,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.2071,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-11.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-11.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 12,
+          "warmup": false,
+          "kernel_ns": 6844700,
+          "wall_ms": 15.5094,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.5094,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-12.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-12.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 13,
+          "warmup": false,
+          "kernel_ns": 7236500,
+          "wall_ms": 14.8775,
+          "peak_working_set_bytes": 6500352,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.8775,
+            "peak_working_set_bytes": 6500352,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-13.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-13.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 14,
+          "warmup": false,
+          "kernel_ns": 7145900,
+          "wall_ms": 13.5377,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.5377,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-14.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-14.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 15,
+          "warmup": false,
+          "kernel_ns": 7268100,
+          "wall_ms": 13.8846,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.8846,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-15.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-15.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 16,
+          "warmup": false,
+          "kernel_ns": 7206200,
+          "wall_ms": 13.9477,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.9477,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-16.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-16.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 17,
+          "warmup": false,
+          "kernel_ns": 7091300,
+          "wall_ms": 15.5201,
+          "peak_working_set_bytes": 6500352,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.5201,
+            "peak_working_set_bytes": 6500352,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-17.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-17.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 18,
+          "warmup": false,
+          "kernel_ns": 7503300,
+          "wall_ms": 14.1536,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 14.1536,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-18.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-18.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 19,
+          "warmup": false,
+          "kernel_ns": 7335600,
+          "wall_ms": 16.6086,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 16.6086,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-19.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-19.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 20,
+          "warmup": false,
+          "kernel_ns": 7118000,
+          "wall_ms": 13.3219,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.3219,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-20.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-20.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 21,
+          "warmup": false,
+          "kernel_ns": 7394100,
+          "wall_ms": 13.8552,
+          "peak_working_set_bytes": 6508544,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 13.8552,
+            "peak_working_set_bytes": 6508544,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-21.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-21.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 22,
+          "warmup": false,
+          "kernel_ns": 7317000,
+          "wall_ms": 21.1018,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 21.1018,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-22.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-22.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 23,
+          "warmup": false,
+          "kernel_ns": 7250200,
+          "wall_ms": 15.7728,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 15.7728,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-23.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-23.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        },
+        {
+          "iteration": 24,
+          "warmup": false,
+          "kernel_ns": 7050600,
+          "wall_ms": 19.8203,
+          "peak_working_set_bytes": 6504448,
+          "record": {
+            "command": [
+              "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+              "--steps",
+              "100000000",
+              "--events",
+              "1"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_ms": 19.8203,
+            "peak_working_set_bytes": 6504448,
+            "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-24.stdout.log",
+            "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-events1-24.stderr.log"
+          },
+          "stats": {
+            "steps": 5266708,
+            "allocation_attempts": 3,
+            "allocations": 3,
+            "live_buffers": 0,
+            "live_bytes": 0,
+            "peak_bytes": 2400000,
+            "freed_buffers": 3,
+            "explicit_copy_elements": 100000
+          }
+        }
+      ],
+      "median_kernel_ms": 7.258900000000001,
+      "iqr_kernel_ms": 0.20827500000000043,
+      "median_wall_ms": 15.64645,
+      "iqr_wall_ms": 7.254925,
+      "median_peak_working_set_bytes": 6504448.0,
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "input_sha256": "3c35484675a3f8099c3673ea2e4ae634783269481e1bad79ecc95b53d2744086"
+    }
+  ],
+  "builds": [
+    {
+      "name": "1000-eager-profile",
+      "size": 1000,
+      "strategy": "eager",
+      "instrumented": true,
+      "source_to_ir": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-1000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.4946,
+        "peak_working_set_bytes": 5718016,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-emit.stderr.log"
+      },
+      "lower_ms": 0.2531,
+      "gcc": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-DCCL_COST_PROFILE=1",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-1000-eager.c",
+          "-o",
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager-profile.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1711.6402,
+        "peak_working_set_bytes": 6074368,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-profile-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-profile-build.stderr.log"
+      },
+      "total_compile_ms": 1729.3879,
+      "binary_bytes": 86745,
+      "generated_c_bytes": 14092
+    },
+    {
+      "name": "1000-eager",
+      "size": 1000,
+      "strategy": "eager",
+      "instrumented": false,
+      "source_to_ir": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-1000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.4946,
+        "peak_working_set_bytes": 5718016,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-emit.stderr.log"
+      },
+      "lower_ms": 0.2531,
+      "gcc": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-1000-eager.c",
+          "-o",
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1132.8912,
+        "peak_working_set_bytes": 6045696,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-build.stderr.log"
+      },
+      "total_compile_ms": 1150.6389,
+      "binary_bytes": 83143,
+      "generated_c_bytes": 14092
+    },
+    {
+      "name": "100000-eager-profile",
+      "size": 100000,
+      "strategy": "eager",
+      "instrumented": true,
+      "source_to_ir": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-100000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 34.5531,
+        "peak_working_set_bytes": 5754880,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-emit.stderr.log"
+      },
+      "lower_ms": 0.5142,
+      "gcc": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-DCCL_COST_PROFILE=1",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-100000-eager.c",
+          "-o",
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager-profile.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1432.588,
+        "peak_working_set_bytes": 6066176,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-profile-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-profile-build.stderr.log"
+      },
+      "total_compile_ms": 1467.6553,
+      "binary_bytes": 86745,
+      "generated_c_bytes": 14098
+    },
+    {
+      "name": "100000-eager",
+      "size": 100000,
+      "strategy": "eager",
+      "instrumented": false,
+      "source_to_ir": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-100000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 34.5531,
+        "peak_working_set_bytes": 5754880,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-emit.stderr.log"
+      },
+      "lower_ms": 0.5142,
+      "gcc": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\performance\\eager-baseline-01\\mfr-100000-eager.c",
+          "-o",
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1206.8583,
+        "peak_working_set_bytes": 6033408,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-build.stderr.log"
+      },
+      "total_compile_ms": 1241.9256,
+      "binary_bytes": 83143,
+      "generated_c_bytes": 14098
+    }
+  ],
+  "profiles": [
+    {
+      "size": 1000,
+      "strategy": "eager",
+      "passed": true,
+      "checks": {
+        "output": true,
+        "exit_code": true,
+        "fault": true,
+        "stats": true,
+        "cleaned": true,
+        "cleanup_order": true
+      },
+      "counts": {
+        "tick_calls": 52708,
+        "instruction_span_updates": 49708,
+        "ref_drops": 7347,
+        "ref_puts": 3675,
+        "ref_borrows": 3669,
+        "ref_moves": 3,
+        "cleanup_scans": 26,
+        "allocation_calls": 3,
+        "clone_elements": 1000,
+        "sum_elements": 0
+      },
+      "stats": {
+        "steps": 52708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 1000
+      },
+      "record": {
+        "command": [
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\1000-eager-profile.exe",
+          "--steps",
+          "100000000",
+          "--events",
+          "1"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 185.4159,
+        "peak_working_set_bytes": 5107712,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-profile-counts.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/1000-eager-profile-counts.stderr.log"
+      },
+      "not_used_for_throughput": true
+    },
+    {
+      "size": 100000,
+      "strategy": "eager",
+      "passed": true,
+      "checks": {
+        "output": true,
+        "exit_code": true,
+        "fault": true,
+        "stats": true,
+        "cleaned": true,
+        "cleanup_order": true
+      },
+      "counts": {
+        "tick_calls": 5266708,
+        "instruction_span_updates": 4966708,
+        "ref_drops": 733347,
+        "ref_puts": 366675,
+        "ref_borrows": 366669,
+        "ref_moves": 3,
+        "cleanup_scans": 26,
+        "allocation_calls": 3,
+        "clone_elements": 100000,
+        "sum_elements": 0
+      },
+      "stats": {
+        "steps": 5266708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 2400000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 100000
+      },
+      "record": {
+        "command": [
+          "D:\\ccl\\target\\mfr-cost\\eager-baseline-01\\100000-eager-profile.exe",
+          "--steps",
+          "100000000",
+          "--events",
+          "1"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 147.6325,
+        "peak_working_set_bytes": 7237632,
+        "stdout_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-profile-counts.stdout.log",
+        "stderr_log": "docs/evidence/s2/performance/eager-baseline-01/100000-eager-profile-counts.stderr.log"
+      },
+      "not_used_for_throughput": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "profiles_are_not_interchangeable": true,
+  "ranking_claim": null,
+  "kernel_scope": "compiled entry function including payload allocation/copy/IR ticks/cleanup; excludes context initialization, CLI options and JSON emission",
+  "end_to_end_scope": "one process launch, options, context initialization, kernel, JSON output; interpreter has no separate kernel timing",
+  "limitations": [
+    "one Windows machine, no platform claim",
+    "counter instrumentation perturbs code; counts are NOT time fractions",
+    "no new C++/Rust speed ranking; historical cross-language rows remain separately scoped",
+    "not a complete native backend",
+    "wall time noise and timer resolution affect small inputs"
+  ]
+}

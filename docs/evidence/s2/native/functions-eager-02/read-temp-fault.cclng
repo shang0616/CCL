@@ -1,0 +1,6 @@
+#!ccl locale=en
+fn boom(data: Array<I64>) -> I64:
+    let local = [8]
+    return data[9]
+fn main():
+    print(boom([1,2,3]))

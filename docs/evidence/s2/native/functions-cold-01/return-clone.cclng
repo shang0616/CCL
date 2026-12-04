@@ -1,0 +1,9 @@
+#!ccl locale=en
+fn copy(data: Array<I64>) -> Array<I64>:
+    return clone(data)
+fn main():
+    let a = [1,2,3]
+    var b = copy(a)
+    set(mut b, 0, 10)
+    print(sum(a))
+    print(sum(b))

@@ -1,0 +1,10 @@
+D:\ccl\docs\evidence\s2\native\functions-eager-01\v1-i64-max-range.c: In function 'main':
+D:\ccl\docs\evidence\s2\native\functions-eager-01\v1-i64-max-range.c:53:27: error: incompatible type for argument 1 of 'fail'
+   53 | if(c.depth_limit>64) fail(c,"E_LIMIT_CONFIG"); else fn0(&c,0,0,0,&unit);
+      |                           ^
+      |                           |
+      |                           Context
+In file included from D:\ccl\docs\evidence\s2\native\functions-eager-01\v1-i64-max-range.c:2:
+D:\ccl\experiments\native-core\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'
+   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }
+      |                  ~~~~~~~~~^

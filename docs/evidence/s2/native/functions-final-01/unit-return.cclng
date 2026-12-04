@@ -1,0 +1,6 @@
+#!ccl locale=en
+fn show(n: I64):
+    print(n)
+    return
+fn main():
+    show(8)

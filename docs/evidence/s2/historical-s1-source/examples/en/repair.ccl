@@ -1,0 +1,5 @@
+fn main():
+    var data = [1, 2, 3]
+    let size = len(data)
+    set(mut data, 0, size)
+    print(data)

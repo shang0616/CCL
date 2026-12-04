@@ -49,7 +49,7 @@ def reconcile(root, rows):
                 r.update(status="已实现" if g["status"] in {"passed","documented"} else "部分实现",status_scope="D13单项阶段门；非整体Accepted",
                     test_ids="tests/files.rs; tools/verify_s1.py; tools/document_check.py（以门的实际覆盖为准）",evidence_paths=CURRENT+"; docs/planning/d13-acceptance.json; docs/evidence/s1/d13-connected-code-search.json; docs/evidence/d13/policy-probe.json",
                     subset_status=g["status"]+"；"+g["reason"],experiment_status="以逐门证据为准",implementation_evidence=g["reason"],blocker="D13仍Recommended，完整验收及接受记录未完成")
-        if r["id"].startswith("USR-20261203-") and int(r["id"][-2:])>=16:
+        if r["id"].startswith("USR-20261203-") and 16<=int(r["id"][-2:])<=21:
             n=int(r["id"][-2:])
             configs={
                 16:("部分实现","P0文件/locale集成","D02/D13","compiler/files.rs; compiler/main.rs","tests/files.rs; tools/verify_s1.py",CURRENT+"; docs/planning/d13-acceptance.json","单文件生产功能通过；完整D13保持Recommended"),

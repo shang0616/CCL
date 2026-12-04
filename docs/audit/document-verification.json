@@ -1,6 +1,6 @@
 {
-  "client_date": "2026-12-03",
-  "scope": "原规范/需求/当前代码证据/文档结构核验；不代表所有语言或研究目标通过",
+  "client_date": "2026-12-04",
+  "scope": "原规范/需求/当前S2代码证据/文档结构核验；S0/S1快照独立核对，不代表全部语言或研究目标通过",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 884
+      "details": 890
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 196,
+        "links": 231,
         "errors": []
       }
     },
@@ -155,12 +155,12 @@
       "details": ""
     },
     {
-      "check": "当前交付代码输入与实际测试哈希一致",
+      "check": "历史S1交付代码快照与实际测试哈希一致",
       "passed": true,
       "details": []
     },
     {
-      "check": "当前Debug Release及研究工具回归实际通过",
+      "check": "历史S1 Debug Release及研究工具回归实际通过",
       "passed": true,
       "details": {
         "commands": 31,
@@ -212,6 +212,49 @@
     },
     {
       "check": "日志表示保留且新写入器字节检查通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S2前884条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部既有S0/D13/S1原始证据字节保留",
+      "passed": true,
+      "details": {
+        "files": 1274,
+        "changed": []
+      }
+    },
+    {
+      "check": "当前S2代码与实测哈希及回归一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "S2独立进程19例且三种IR路径不混称",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "有限普通函数及全部故障清理边界差分",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同一MFR实验原始样本及负收益保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S2首批编译失败完整保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "正常入口不冒称参与者复测或认知自改",
       "passed": true,
       "details": ""
     }

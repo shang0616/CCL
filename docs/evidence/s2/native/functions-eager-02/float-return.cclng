@@ -1,0 +1,7 @@
+#!ccl locale=en
+fn multiply(x: F64, y: F64) -> F64:
+    return x * y
+fn difference(x: F64, y: F64) -> F64:
+    return x - y
+fn main():
+    print(difference(multiply(1.0000000074505806, 0.9999999925494194), 1.0) == 0.0)

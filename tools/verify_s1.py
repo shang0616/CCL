@@ -9,6 +9,8 @@ import time
 from probe_support import run,save_record
 
 ROOT=Path(__file__).resolve().parents[1]
+if (ROOT/'docs/evidence/s1/verification.json').exists():
+    raise SystemExit('S1 evidence is frozen at ac59ac5. Use tools/verify_s2.py for a new immutable batch; do not overwrite S1 history.')
 P=argparse.ArgumentParser();P.add_argument('--run-id',default=time.strftime('%Y%m%d-%H%M%S'));args=P.parse_args()
 if Path(args.run_id).name!=args.run_id:raise SystemExit('invalid run-id')
 OUT=ROOT/'docs/evidence/s1/verification'/args.run_id;OUT.mkdir(parents=True,exist_ok=False)

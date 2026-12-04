@@ -1,0 +1,161 @@
+/* AUTOMATIC Core IR subset lowering v2; runtime helpers handwritten. */
+#include "runtime.h"
+static bool fn0(Context *c, size_t depth, size_t site_start, size_t site_end, int64_t *result, Ref a0);
+static bool fn1(Context *c, size_t depth, size_t site_start, size_t site_end, int64_t *result, Ref a0, int64_t a1);
+static bool fn2(Context *c, size_t depth, size_t site_start, size_t site_end, uint8_t *result);
+static bool fn0(Context *c, size_t depth, size_t site_start, size_t site_end, int64_t *result, Ref a0) {
+    Ref r0 = {NULL,false};
+    int64_t r1 = 0;
+    Ref s0 = {NULL,false};
+    s0=a0;
+    if(depth>=c->depth_limit) { c->span_start=site_start; c->span_end=site_end; fail(c,"E_DEPTH"); goto cleanup; }
+    goto b0;
+b0: ;
+    MARK_SPAN(c,74,80); if(!tick(c)) goto cleanup;
+    put_ref(c,&r0,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,67,73); if(!tick(c)) goto cleanup;
+    r1 = sum_ref(c,r0);
+    drop_ref(c,&r0);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,0,0); if(!tick(c)) goto cleanup;
+    *result = r1;
+    goto cleanup;
+cleanup: ;
+    clear_refs(c,(Ref*[]){&r0,&s0},2);
+    return !c->fault;
+}
+static bool fn1(Context *c, size_t depth, size_t site_start, size_t site_end, int64_t *result, Ref a0, int64_t a1) {
+    Ref r0 = {NULL,false};
+    int64_t r1 = 0;
+    int64_t r2 = 0;
+    int64_t r3 = 0;
+    Ref s0 = {NULL,false};
+    int64_t s1 = 0;
+    s0=a0;
+    s1=a1;
+    if(depth>=c->depth_limit) { c->span_start=site_start; c->span_end=site_end; fail(c,"E_DEPTH"); goto cleanup; }
+    goto b0;
+b0: ;
+    MARK_SPAN(c,181,187); if(!tick(c)) goto cleanup;
+    put_ref(c,&r0,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,174,180); if(!tick(c)) goto cleanup;
+    r1 = sum_ref(c,r0);
+    drop_ref(c,&r0);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,191,203); if(!tick(c)) goto cleanup;
+    r2 = s1;
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,174,180); if(!tick(c)) goto cleanup;
+    r3 = add_i64(c,r1,r2);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,0,0); if(!tick(c)) goto cleanup;
+    *result = r3;
+    goto cleanup;
+cleanup: ;
+    clear_refs(c,(Ref*[]){&r0,&s0},2);
+    return !c->fault;
+}
+static bool fn2(Context *c, size_t depth, size_t site_start, size_t site_end, uint8_t *result) {
+    int64_t r0 = 0;
+    int64_t r1 = 0;
+    int64_t r2 = 0;
+    Ref r3 = {NULL,false};
+    Ref r4 = {NULL,false};
+    int64_t r5 = 0;
+    uint8_t r6 = 0;
+    Ref r7 = {NULL,false};
+    Ref r8 = {NULL,false};
+    int64_t r9 = 0;
+    int64_t r10 = 0;
+    uint8_t r11 = 0;
+    Ref r12 = {NULL,false};
+    int64_t r13 = 0;
+    uint8_t r14 = 0;
+    Ref s0 = {NULL,false};
+    if(depth>=c->depth_limit) { c->span_start=site_start; c->span_end=site_end; fail(c,"E_DEPTH"); goto cleanup; }
+    goto b0;
+b0: ;
+    MARK_SPAN(c,246,247); if(!tick(c)) goto cleanup;
+    r0 = from_i64_bits(UINT64_C(1));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,249,250); if(!tick(c)) goto cleanup;
+    r1 = from_i64_bits(UINT64_C(2));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,252,253); if(!tick(c)) goto cleanup;
+    r2 = from_i64_bits(UINT64_C(3));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,245,246); if(!tick(c)) goto cleanup;
+    put_ref(c,&r3,allocate_ref(c,3));
+    if(c->fault) goto cleanup;
+    if(!tick(c)) goto cleanup; r3.buffer->data[0]=r0;
+    if(!tick(c)) goto cleanup; r3.buffer->data[1]=r1;
+    if(!tick(c)) goto cleanup; r3.buffer->data[2]=r2;
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,232,235); if(!tick(c)) goto cleanup;
+    put_ref(c,&s0,move_ref(&r3));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,280,286); if(!tick(c)) goto cleanup;
+    put_ref(c,&r4,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,267,279); if(!tick(c)) goto cleanup;
+    int64_t returned5 = 0;
+    bool ok5 = fn0(c,depth+1,267,279,&returned5,borrow_ref(r4));
+    drop_ref(c,&r4);
+    if(!ok5) { trace_site(c,267,279); goto cleanup; }
+    r5 = returned5;
+    MARK_SPAN(c,260,266); if(!tick(c)) goto cleanup;
+    print_i64(c,r5);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,260,266); if(!tick(c)) goto cleanup;
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,314,320); if(!tick(c)) goto cleanup;
+    put_ref(c,&r7,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,335,341); if(!tick(c)) goto cleanup;
+    put_ref(c,&r8,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,322,334); if(!tick(c)) goto cleanup;
+    int64_t returned9 = 0;
+    bool ok9 = fn0(c,depth+1,322,334,&returned9,borrow_ref(r8));
+    drop_ref(c,&r8);
+    if(!ok9) { trace_site(c,322,334); goto cleanup; }
+    r9 = returned9;
+    MARK_SPAN(c,301,313); if(!tick(c)) goto cleanup;
+    int64_t returned10 = 0;
+    bool ok10 = fn1(c,depth+1,301,313,&returned10,borrow_ref(r7),r9);
+    drop_ref(c,&r7);
+    if(!ok10) { trace_site(c,301,313); goto cleanup; }
+    r10 = returned10;
+    MARK_SPAN(c,294,300); if(!tick(c)) goto cleanup;
+    print_i64(c,r10);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,294,300); if(!tick(c)) goto cleanup;
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,364,370); if(!tick(c)) goto cleanup;
+    put_ref(c,&r12,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,357,363); if(!tick(c)) goto cleanup;
+    r13 = (int64_t)r12.buffer->len;
+    drop_ref(c,&r12);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,350,356); if(!tick(c)) goto cleanup;
+    print_i64(c,r13);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,350,356); if(!tick(c)) goto cleanup;
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,350,356); if(!tick(c)) goto cleanup;
+    clear_refs(c,(Ref*[]){&s0},1);
+    if(c->fault) goto cleanup;
+    MARK_SPAN(c,0,0); if(!tick(c)) goto cleanup;
+    *result = 0;
+    goto cleanup;
+cleanup: ;
+    clear_refs(c,(Ref*[]){&r3,&r4,&r7,&r8,&r12,&s0},6);
+    return !c->fault;
+}
+int main(int argc,char **argv) { Context c=new_context(); if(!options(&c,argc,argv)) return 2;
+fesetround(FE_TONEAREST); double start=now_ns(); uint8_t unit=0;
+if(c.depth_limit>64) fail(&c,"E_LIMIT_CONFIG"); else fn2(&c,0,0,0,&unit);
+double elapsed=now_ns()-start; emit_result(&c,elapsed); return c.fault ? 1 : 0; }

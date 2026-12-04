@@ -1,0 +1,7 @@
+#!ccl locale=en
+fn main():
+    let a = 0..1000
+    var b = clone(a)
+    set(mut b, 0, 9)
+    print(sum(a))
+    print(sum(b))

@@ -15,7 +15,8 @@
 - [D13 推荐决策与接受门 v2](docs/adr/0013-file-naming-v2.md)：统一源码`.cclng`、Core IR`.ccir`、CCL项目清单`ccl.toml`和锁`ccl.lock`。状态Recommended，不是Accepted，不声称全球唯一。
 - [D02文件/locale集成RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)、[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)、[P0验收状态](docs/planning/d13-acceptance.json)。
 - [RFC0003 结构深度边界](docs/rfc/0003-s0-resource-depth-v1.md)、[ADR0004 有限自动本机实验](docs/adr/0004-native-core-experiment-v1.md)。
+- [RFC0003 v2：解析验证路径及当前边界](docs/rfc/0003-s0-resource-depth-v2.md)、[ADR0005：有限用户函数及位置写入实验](docs/adr/0005-native-functions-and-span-experiment-v1.md)。既有调用语义不变。
 
 当前S0支持`.cclng`、文件/项目/CLI选择、类型分流及显式IR输出；历史`.ccl`作为已知兼容类型保留，只有该兼容入口仍无配置默认en。最小清单不是完整包管理，完整D13/编辑器/Unicode项目索引尚未验收。Cargo.toml/Cargo.lock继续属于Rust实现。
 
-本轮有单函数Core IR子集自动经C/GCC生成本机程序的实验，不是完整本机后端。本机、GPU、持续认知、持续学习、连续递归自改仍是长期目标；运行闭环或有限实验不等于长期体系验收。
+当前有含普通用户函数的有限Core IR子集经C/GCC生成本机程序的实验，不是完整本机后端。单一性能候选未显示收益，默认策略未改变。本机、GPU、持续认知、持续学习、连续递归自改仍是长期目标；运行闭环或有限实验不等于长期体系验收。

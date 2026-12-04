@@ -1,0 +1,9 @@
+#!ccl locale=en
+fn copy(data: Array<I64>) -> Array<I64>:
+    return clone(data)
+fn sum_copy(data: Array<I64>) -> I64:
+    return sum(copy(data))
+fn main():
+    let a = [2,4,6]
+    print(sum_copy(a))
+    print(sum(a))

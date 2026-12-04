@@ -1,0 +1,35 @@
+{
+  "initial_observation": "Before edits: fetched origin/main, local main and remote both ac59ac5; git status --short empty. Recorded here after implementation; not a fabricated new empty-workspace run.",
+  "baseline_commit": "ac59ac5e090592571d43f515e4a548626fb1929b1306234f1285e4d582c7e645",
+  "source_spec_sha256": "a5f66cf2122d8de0d251475b94c3b9acf31b426a1bee11f44e8f035ec5fce3c9",
+  "records": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "origin/main"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 61.6432,
+      "peak_working_set_bytes": 7311360,
+      "stdout_log": "docs/evidence/s2/publication-preparation/head.stdout.log",
+      "stderr_log": "docs/evidence/s2/publication-preparation/head.stderr.log"
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 65.1845,
+      "peak_working_set_bytes": 7311360,
+      "stdout_log": "docs/evidence/s2/publication-preparation/branch.stdout.log",
+      "stderr_log": "docs/evidence/s2/publication-preparation/branch.stderr.log"
+    }
+  ],
+  "authorization": "Existing user instruction: 完成验证后推送; no force push or history replacement"
+}

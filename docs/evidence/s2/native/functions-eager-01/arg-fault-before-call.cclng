@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn foo(a: Array<I64>, n: I64) -> I64:
+    print(99)
+    return sum(a) + n
+fn zero() -> I64:
+    return 1 / 0
+fn main():
+    print(foo([1,2], zero()))

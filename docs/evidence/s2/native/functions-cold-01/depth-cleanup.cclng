@@ -1,0 +1,7 @@
+#!ccl locale=en
+fn recur(take data: Array<I64>, n: I64) -> I64:
+    let local = [n]
+    return recur(take data, n + 1)
+fn main():
+    let a = [1]
+    print(recur(take a, 0))

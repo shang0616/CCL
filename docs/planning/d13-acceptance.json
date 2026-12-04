@@ -77,5 +77,17 @@
     "docs/evidence/s1/d13-ecosystem-current-v2.json",
     "docs/evidence/d13/policy-probe.json"
   ],
-  "acceptance_rule": "所有范围阶段门取得证据并记录接受理由后，另行版本化状态决定；不得由局部探针自动Accepted，且不要求或声称全球唯一性证明"
+  "acceptance_rule": "所有范围阶段门取得证据并记录接受理由后，另行版本化状态决定；不得由局部探针自动Accepted，且不要求或声称全球唯一性证明",
+  "s2_review": {
+    "file_policy_changed": false,
+    "regression_evidence": "docs/evidence/s2/verification/final-04/report.json",
+    "full_acceptance": false,
+    "remaining_dependencies": [
+      "complete ecosystem search",
+      "second platform execution",
+      "project-level Unicode/NFC/case/confusable index",
+      "editor/LSP and full AST normalization",
+      "language package locking, package/cache integration"
+    ]
+  }
 }

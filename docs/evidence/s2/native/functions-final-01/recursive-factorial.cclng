@@ -1,0 +1,7 @@
+#!ccl locale=en
+fn fact(n: I64) -> I64:
+    if n == 0:
+        return 1
+    return n * fact(n - 1)
+fn main():
+    print(fact(6))

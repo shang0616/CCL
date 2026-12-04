@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn total(data: Array<I64>) -> I64:
+    return sum(data)
+fn combine(a: Array<I64>, n: I64) -> I64:
+    return sum(a) + n
+fn main():
+    let a = [1,2,3]
+    print(combine(a, total(a)))

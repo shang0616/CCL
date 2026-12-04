@@ -1,0 +1,12 @@
+#!ccl locale=en
+fn even(n: I64) -> Bool:
+    if n == 0:
+        return true
+    return odd(n - 1)
+fn odd(n: I64) -> Bool:
+    if n == 0:
+        return false
+    return even(n - 1)
+fn main():
+    print(even(6))
+    print(odd(6))

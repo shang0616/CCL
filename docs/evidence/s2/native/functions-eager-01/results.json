@@ -1,0 +1,1872 @@
+{
+  "automatic_core_ir_subset_codegen": true,
+  "manual_ir": false,
+  "full_native_backend": false,
+  "span_strategy": "eager",
+  "profile": "IR step checks + ordered bounded resource events (1024) + eight resource counters",
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "experiment_source_sha256": {
+    "experiments/native-core/v2/emit_c.py": "cbc5126635cefa3b21b5310ae21c77ec605f4b499fcde491b69303d176d8109e",
+    "experiments/native-core/v2/runtime.h": "e9498bf228ceb40e189d228db19fe0f43ac509b6453f7d657aea26fab12a7263"
+  },
+  "records": [
+    {
+      "name": "v1-scalars",
+      "stage": "existing-main",
+      "input_sha256": "78642704c9308633d08ac2d675c3aedbd82a04b405a8388cf2e2ce9d75b12b26",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-scalars.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.5285,
+        "peak_working_set_bytes": 5447680,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-scalars-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-scalars-emit.stderr.log"
+      },
+      "generated_c_sha256": "8967c458205029dd9ff0a149eda4b89635ddf672bcf8696254b70ae0a7386ca5",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-scalars.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-scalars.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 871.5758,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-scalars-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-scalars-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-scalars.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-scalars.c:70:27: error: incompatible type for argument 1 of 'fail'\n   70 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-scalars.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-range-sum-reuse",
+      "stage": "existing-main",
+      "input_sha256": "a11ca770f6c468846a70d77faddae639e1d722bb7a62a8069e5cb560d6a88e67",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-range-sum-reuse.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.7321,
+        "peak_working_set_bytes": 5509120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-range-sum-reuse-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-range-sum-reuse-emit.stderr.log"
+      },
+      "generated_c_sha256": "2388e91e35c395e1ef8f99d660676033f2a2b8d07def709092d1eecf81cecd71",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-range-sum-reuse.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-range-sum-reuse.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 701.9131,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-range-sum-reuse-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-range-sum-reuse-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-range-sum-reuse.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-range-sum-reuse.c:83:27: error: incompatible type for argument 1 of 'fail'\n   83 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-range-sum-reuse.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-empty-ranges",
+      "stage": "existing-main",
+      "input_sha256": "5db0b26f11d24cc78564005261d3c6528aac005870274665acc846cd340f3710",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-empty-ranges.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.5601,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-empty-ranges-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-empty-ranges-emit.stderr.log"
+      },
+      "generated_c_sha256": "bb93a700ab5fb7b1a7f3896f394d85205b30d606682d29fd588066e5a652217f",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-empty-ranges.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-empty-ranges.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 662.9166,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-empty-ranges-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-empty-ranges-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-empty-ranges.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-empty-ranges.c:77:27: error: incompatible type for argument 1 of 'fail'\n   77 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-empty-ranges.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-i64-max-range",
+      "stage": "existing-main",
+      "input_sha256": "07bcf0e346587f76bf59b0c7594dc6753a74389d31167d581f1e95d7f9925124",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-i64-max-range.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.1203,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-i64-max-range-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-i64-max-range-emit.stderr.log"
+      },
+      "generated_c_sha256": "e70024815e156158fbeb70ee735c21773f4b006bd72c9c1e469b18cfb65a19cf",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-i64-max-range.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-i64-max-range.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 622.4552,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-i64-max-range-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-i64-max-range-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-i64-max-range.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-i64-max-range.c:53:27: error: incompatible type for argument 1 of 'fail'\n   53 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-i64-max-range.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-clone-mutate",
+      "stage": "existing-main",
+      "input_sha256": "e4ff0ae70fc66db9b7444619b9f2e0be73e8743afb2a83bdf861628d189c2825",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-mutate.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.2293,
+        "peak_working_set_bytes": 5447680,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-mutate-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-mutate-emit.stderr.log"
+      },
+      "generated_c_sha256": "861820ffeaabfafcff32be7b6d05528eae8d049a472fcf325260a685609e61c9",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-mutate.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-clone-mutate.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 807.2466,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-mutate-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-mutate-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-mutate.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-mutate.c:100:27: error: incompatible type for argument 1 of 'fail'\n  100 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-mutate.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-overflow-order",
+      "stage": "existing-main",
+      "input_sha256": "6ddf75189c5e98b3eb47a8641e8c6c616741a6503bb27b404b1f33a6dd372832",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-order.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 27.2885,
+        "peak_working_set_bytes": 5455872,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-order-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-order-emit.stderr.log"
+      },
+      "generated_c_sha256": "0c6af9c1712fdad5e68e68869938c6a42ef3ee04fb1ea5cb982851831380cae9",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-order.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-overflow-order.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 755.9285,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-order-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-order-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-order.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-order.c:42:27: error: incompatible type for argument 1 of 'fail'\n   42 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-order.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-overflow-negative",
+      "stage": "existing-main",
+      "input_sha256": "c69f8783daff56718712a54c83a23e6f5d74e765d8d7e8d616b9b80a0fd95ea7",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-negative.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 43.3434,
+        "peak_working_set_bytes": 5480448,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-negative-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-negative-emit.stderr.log"
+      },
+      "generated_c_sha256": "e8d9e6b51d0a562412f74f4bf5cd7f5cf060383d5e7e538da888d8333b68ec19",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-negative.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-overflow-negative.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 655.2114,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-negative-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-negative-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-negative.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-negative.c:40:27: error: incompatible type for argument 1 of 'fail'\n   40 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-negative.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-overflow-division",
+      "stage": "existing-main",
+      "input_sha256": "bcec1f7c56ccdcf07c36d8870dd60211fe4e7acca7f300d4732cee2ef4fdad33",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-division.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.4618,
+        "peak_working_set_bytes": 5464064,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-division-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-division-emit.stderr.log"
+      },
+      "generated_c_sha256": "9bc664d65352c7d11cb9c0e2154ed9a8a998e4fd45de4c45b848ec0f31a819ef",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-division.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-overflow-division.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 634.4352,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-division-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-division-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-division.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-division.c:34:27: error: incompatible type for argument 1 of 'fail'\n   34 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-division.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-overflow-remainder",
+      "stage": "existing-main",
+      "input_sha256": "5ae1a999abf6d6228ef5a23304834bc928a3f8979be8509316e789539c1a2dcc",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-remainder.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.6723,
+        "peak_working_set_bytes": 5468160,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-remainder-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-remainder-emit.stderr.log"
+      },
+      "generated_c_sha256": "2b0bd1f9c20e714e7475cce8ba88f4019714e47cb74ce25a0d141aad2cafa797",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-remainder.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-overflow-remainder.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 631.8765,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-remainder-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-overflow-remainder-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-remainder.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-remainder.c:34:27: error: incompatible type for argument 1 of 'fail'\n   34 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-overflow-remainder.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-divide-zero",
+      "stage": "existing-main",
+      "input_sha256": "b1549b19b3f027d172042d8e6ac1de0090e201b8917b50955a4af7e8b5e9f905",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-divide-zero.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.2608,
+        "peak_working_set_bytes": 5447680,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-divide-zero-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-divide-zero-emit.stderr.log"
+      },
+      "generated_c_sha256": "c3810efc385520c47084158e29fb571830516976e636b5b45be2447a541b87a9",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-divide-zero.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-divide-zero.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 622.2654,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-divide-zero-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-divide-zero-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-divide-zero.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-divide-zero.c:34:27: error: incompatible type for argument 1 of 'fail'\n   34 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-divide-zero.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-bounds-negative",
+      "stage": "existing-main",
+      "input_sha256": "3f9625988175e33c00ec34e75361e83ffd64032d7b73c876c8f1dec7d109591a",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-negative.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.2958,
+        "peak_working_set_bytes": 5492736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-negative-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-negative-emit.stderr.log"
+      },
+      "generated_c_sha256": "8b3d519ef33f821e66f328d203f48c0afcabb57d36a7aafbe17d3afa2d2e6f1a",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-negative.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-bounds-negative.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 674.6422,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-negative-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-negative-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-negative.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-negative.c:58:27: error: incompatible type for argument 1 of 'fail'\n   58 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-negative.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-bounds-write",
+      "stage": "existing-main",
+      "input_sha256": "c00a322468b0e7650fc40e8890deae55cbeee823f8165b313461fdd1f8bc15e5",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-write.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.7145,
+        "peak_working_set_bytes": 5505024,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-write-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-write-emit.stderr.log"
+      },
+      "generated_c_sha256": "e5b41cb5e0397bb65ea29a6a201e664214cd716fb158fc6f2ebefdede38e1429",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-write.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-bounds-write.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 674.6065,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-write-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-bounds-write-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-write.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-write.c:58:27: error: incompatible type for argument 1 of 'fail'\n   58 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-bounds-write.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-quota",
+      "stage": "existing-main",
+      "input_sha256": "792cd91cdd2f09874137ef0a4c2bb84c9c2d624b3b5699cce26add6f7ca469c7",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-quota.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.4066,
+        "peak_working_set_bytes": 5480448,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-quota-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-quota-emit.stderr.log"
+      },
+      "generated_c_sha256": "db3ed6339de3043606877df5b08429473906abb693ed6e3d6df2bd525f6c721c",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-quota.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-quota.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 682.5656,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-quota-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-quota-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-quota.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-quota.c:53:27: error: incompatible type for argument 1 of 'fail'\n   53 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-quota.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-allocate-first",
+      "stage": "existing-main",
+      "input_sha256": "792cd91cdd2f09874137ef0a4c2bb84c9c2d624b3b5699cce26add6f7ca469c7",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-first.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.7121,
+        "peak_working_set_bytes": 5476352,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-first-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-first-emit.stderr.log"
+      },
+      "generated_c_sha256": "db3ed6339de3043606877df5b08429473906abb693ed6e3d6df2bd525f6c721c",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-first.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-allocate-first.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 629.0305,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-first-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-first-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-first.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-first.c:53:27: error: incompatible type for argument 1 of 'fail'\n   53 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-first.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-allocate-second",
+      "stage": "existing-main",
+      "input_sha256": "37db8029cd48feea356e356c95dfba562449f63f19b7b24994ae117ad21efdc7",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-second.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.6153,
+        "peak_working_set_bytes": 5509120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-second-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-second-emit.stderr.log"
+      },
+      "generated_c_sha256": "71a73307ef596188cc05579089539fb7ba479b9e60e28da4f8689547d2405b93",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-second.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-allocate-second.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 647.8996,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-second-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-allocate-second-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-second.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-second.c:66:27: error: incompatible type for argument 1 of 'fail'\n   66 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-allocate-second.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-clone-steps",
+      "stage": "existing-main",
+      "input_sha256": "37db8029cd48feea356e356c95dfba562449f63f19b7b24994ae117ad21efdc7",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-steps.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.248,
+        "peak_working_set_bytes": 5505024,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-steps-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-steps-emit.stderr.log"
+      },
+      "generated_c_sha256": "71a73307ef596188cc05579089539fb7ba479b9e60e28da4f8689547d2405b93",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-steps.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-clone-steps.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 615.0171,
+        "peak_working_set_bytes": 6017024,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-steps-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-clone-steps-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-steps.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-steps.c:66:27: error: incompatible type for argument 1 of 'fail'\n   66 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-clone-steps.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-output-budget",
+      "stage": "existing-main",
+      "input_sha256": "56d77ee29acc818f3f6f750a8fd0b06bbba80a52e015d476c2f342ef3a107ae2",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-output-budget.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.6388,
+        "peak_working_set_bytes": 5476352,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-output-budget-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-output-budget-emit.stderr.log"
+      },
+      "generated_c_sha256": "a5d2b8bd6ffbd63318e54c25f28a89760ff6370e806ce28f2091ecc67cff822f",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-output-budget.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-output-budget.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 671.65,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-output-budget-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-output-budget-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-output-budget.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-output-budget.c:54:27: error: incompatible type for argument 1 of 'fail'\n   54 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-output-budget.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "v1-strict-f64",
+      "stage": "existing-main",
+      "input_sha256": "f8dbe1c3303c036485633c36195770993ae8a2a094d782ca7c92fc92369e2367",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-strict-f64.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 29.9422,
+        "peak_working_set_bytes": 5570560,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-strict-f64-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-strict-f64-emit.stderr.log"
+      },
+      "generated_c_sha256": "a778535ebfae8dd47b58788c4c794b218a405100404154854b395f4492f739ec",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-strict-f64.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\v1-strict-f64.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 852.3344,
+        "peak_working_set_bytes": 6029312,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/v1-strict-f64-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/v1-strict-f64-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-strict-f64.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-strict-f64.c:178:27: error: incompatible type for argument 1 of 'fail'\n  178 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\v1-strict-f64.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "scalar-forward",
+      "stage": "scalar",
+      "input_sha256": "ec10f771af12ae06b66abe533fcba63986681e4d858e0de45ab9a7750ecf8e23",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\scalar-forward.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.3173,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/scalar-forward-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/scalar-forward-emit.stderr.log"
+      },
+      "generated_c_sha256": "b4676b9a947c06692e91efdabbba2d9fa8212fc4d8ff8445f10deb8fa257cb65",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\scalar-forward.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\scalar-forward.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 601.6553,
+        "peak_working_set_bytes": 6017024,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/scalar-forward-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/scalar-forward-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\scalar-forward.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\scalar-forward.c:63:27: error: incompatible type for argument 1 of 'fail'\n   63 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\scalar-forward.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "recursive-factorial",
+      "stage": "scalar",
+      "input_sha256": "db92d63804045f96d5840b159f510100069d3b13615d10782498beca1523b66c",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\recursive-factorial.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.4102,
+        "peak_working_set_bytes": 5492736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/recursive-factorial-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/recursive-factorial-emit.stderr.log"
+      },
+      "generated_c_sha256": "60a08ce6b014cdef7f3dae590a5dd574d203e229967edf8b944e346d821dbba5",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\recursive-factorial.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\recursive-factorial.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 708.3141,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/recursive-factorial-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/recursive-factorial-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\recursive-factorial.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\recursive-factorial.c:97:27: error: incompatible type for argument 1 of 'fail'\n   97 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\recursive-factorial.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "mutual-bool",
+      "stage": "scalar",
+      "input_sha256": "785863731c33ac449c5eac5391954a52f18d0c245743b96db8d2467bc87b7a64",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mutual-bool.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.4264,
+        "peak_working_set_bytes": 5505024,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mutual-bool-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mutual-bool-emit.stderr.log"
+      },
+      "generated_c_sha256": "24c26e8973afee8e03f295de170e4e8cd8d0a8540610a80530f621ae50696464",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mutual-bool.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\mutual-bool.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 686.1524,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mutual-bool-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mutual-bool-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mutual-bool.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mutual-bool.c:162:27: error: incompatible type for argument 1 of 'fail'\n  162 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mutual-bool.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "float-return",
+      "stage": "scalar",
+      "input_sha256": "841cdfb55aee96970ce732b9ed3a523ce29932ad7c65ca4e543cb953196e9c42",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\float-return.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.3928,
+        "peak_working_set_bytes": 5525504,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/float-return-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/float-return-emit.stderr.log"
+      },
+      "generated_c_sha256": "68e1259205fa4c59e42af452193cb38960e943f0ba76bf86e609304fb058ab89",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\float-return.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\float-return.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 664.2723,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/float-return-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/float-return-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\float-return.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\float-return.c:108:27: error: incompatible type for argument 1 of 'fail'\n  108 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\float-return.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "unit-return",
+      "stage": "scalar",
+      "input_sha256": "1c61c33f42f4e90d1fd742eb69141be4a7a5054ccdb758fdf1d43812654848c9",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\unit-return.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.4435,
+        "peak_working_set_bytes": 5455872,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/unit-return-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/unit-return-emit.stderr.log"
+      },
+      "generated_c_sha256": "ef9a724eae46ea3c170b860c1254d2794a3a6f22c2451fc25f09b38920d9db33",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\unit-return.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\unit-return.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 663.5317,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/unit-return-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/unit-return-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\unit-return.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\unit-return.c:51:27: error: incompatible type for argument 1 of 'fail'\n   51 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\unit-return.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "left-to-right",
+      "stage": "scalar",
+      "input_sha256": "db6cb5b1aec757ace7c14234b509349bfc4b0bb215f6ed9451f0ea90d8d7fe3c",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\left-to-right.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.7643,
+        "peak_working_set_bytes": 5517312,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/left-to-right-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/left-to-right-emit.stderr.log"
+      },
+      "generated_c_sha256": "2c7bf28dc05b050fbc3f265786e155c4ddf844ec23a2a1b6bbccef8a4f7d244c",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\left-to-right.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\left-to-right.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 659.6313,
+        "peak_working_set_bytes": 5996544,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/left-to-right-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/left-to-right-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\left-to-right.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\left-to-right.c:102:27: error: incompatible type for argument 1 of 'fail'\n  102 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\left-to-right.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "read-reuse",
+      "stage": "readonly",
+      "input_sha256": "937248d74a4c5ab6d51ee7188e8d6c3348d7b151664123b3a30cec1368cf275e",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-reuse.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.0771,
+        "peak_working_set_bytes": 5480448,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-reuse-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-reuse-emit.stderr.log"
+      },
+      "generated_c_sha256": "d2e59c08439ef9639625655e304ddc91995c2e2d748985fc21225387bc5781fb",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-reuse.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\read-reuse.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 649.5029,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-reuse-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-reuse-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-reuse.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-reuse.c:116:27: error: incompatible type for argument 1 of 'fail'\n  116 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-reuse.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "nested-read",
+      "stage": "readonly",
+      "input_sha256": "9999d4234d9d7de8e52acb31a4a299d4e84a06991aff3fdcea14e293901603e3",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-read.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 14.8355,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/nested-read-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/nested-read-emit.stderr.log"
+      },
+      "generated_c_sha256": "4624bff502eabdfc258f4bd2b51937908860fbe6a96809bbcbd80412aacf3ffb",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-read.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\nested-read.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 626.9768,
+        "peak_working_set_bytes": 5992448,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/nested-read-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/nested-read-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-read.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-read.c:128:27: error: incompatible type for argument 1 of 'fail'\n  128 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-read.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "read-temporary",
+      "stage": "readonly",
+      "input_sha256": "2e4f0a35409a1051ae8de700c311f72a98b92b8bef6026a56ea8ba29bd8bb090",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temporary.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 32.7444,
+        "peak_working_set_bytes": 5435392,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-temporary-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-temporary-emit.stderr.log"
+      },
+      "generated_c_sha256": "4974de677f675a03986b9f6dfa1c9179ef22f950c5c46303f38f583561f5d5a5",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temporary.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\read-temporary.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 699.9859,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-temporary-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-temporary-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temporary.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temporary.c:73:27: error: incompatible type for argument 1 of 'fail'\n   73 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temporary.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "mut-nested",
+      "stage": "mutable",
+      "input_sha256": "fb9a623883fd8e4a0f6f08127149d6aa94ee77671208dc2606aab48aaef2863a",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-nested.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.8489,
+        "peak_working_set_bytes": 5529600,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mut-nested-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mut-nested-emit.stderr.log"
+      },
+      "generated_c_sha256": "eb2641b1a37956720f182c8f35a7657c46aedeeddad134c8d5c16011c6aead1b",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-nested.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\mut-nested.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 621.6037,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mut-nested-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mut-nested-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-nested.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-nested.c:162:27: error: incompatible type for argument 1 of 'fail'\n  162 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-nested.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "take-reassign",
+      "stage": "consume",
+      "input_sha256": "83f8e7d3598c53421487ffb79fce97661b508a00c53ed0d9950a729d63cf230a",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-reassign.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.1896,
+        "peak_working_set_bytes": 5472256,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-reassign-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-reassign-emit.stderr.log"
+      },
+      "generated_c_sha256": "09404241cf180d0d1dbd7362b3942ace331f8209c26ad4e06004fdc9d58bdc09",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-reassign.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\take-reassign.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 698.2017,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-reassign-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-reassign-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-reassign.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-reassign.c:117:27: error: incompatible type for argument 1 of 'fail'\n  117 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-reassign.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "take-fresh",
+      "stage": "consume",
+      "input_sha256": "99f884ed96b8da38b0a02bab23230c121573cfa38021e1263d2964108fa6c1c2",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-fresh.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 45.1692,
+        "peak_working_set_bytes": 5476352,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-fresh-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-fresh-emit.stderr.log"
+      },
+      "generated_c_sha256": "4e2f8403ab3efb9181058385a5ac4df5ef63c9eb144741ffafaf4b72167e2264",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-fresh.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\take-fresh.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 778.8803,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-fresh-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-fresh-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-fresh.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-fresh.c:73:27: error: incompatible type for argument 1 of 'fail'\n   73 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-fresh.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "return-owned",
+      "stage": "owned-return",
+      "input_sha256": "4154e787554a356660a05b88a2f6ae93d4e2df4862a9d4fcb02a275bf1e688db",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-owned.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.1025,
+        "peak_working_set_bytes": 5509120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/return-owned-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/return-owned-emit.stderr.log"
+      },
+      "generated_c_sha256": "1ecf5743ca80bfd0ccc79c3ff6e76c9bce901b123b897138b266220b3a83082e",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-owned.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\return-owned.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 716.5693,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/return-owned-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/return-owned-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-owned.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-owned.c:117:27: error: incompatible type for argument 1 of 'fail'\n  117 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-owned.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "return-clone",
+      "stage": "owned-return",
+      "input_sha256": "596da090d3a67641147f9ac5f4555f0b3e63731d29cc0c28c867fd570c957c8e",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-clone.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 19.8317,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/return-clone-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/return-clone-emit.stderr.log"
+      },
+      "generated_c_sha256": "8a14f1ab18bd5b08d13f394e52a94f7427ea1cc725a2f7bb4036347b1ea3059c",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-clone.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\return-clone.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 836.757,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/return-clone-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/return-clone-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-clone.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-clone.c:131:27: error: incompatible type for argument 1 of 'fail'\n  131 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\return-clone.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "nested-owned",
+      "stage": "owned-return",
+      "input_sha256": "a7c7b68974d9ff13e4a3d5963e056f64752a93054ecdbd61d20079d616fa9043",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-owned.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 19.6179,
+        "peak_working_set_bytes": 5488640,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/nested-owned-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/nested-owned-emit.stderr.log"
+      },
+      "generated_c_sha256": "32b773fdbbff5e261303976582804a888f29655b60a5fa8c40916d0e187a3014",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-owned.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\nested-owned.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 896.6896,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/nested-owned-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/nested-owned-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-owned.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-owned.c:129:27: error: incompatible type for argument 1 of 'fail'\n  129 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\nested-owned.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "branch-owned",
+      "stage": "owned-return",
+      "input_sha256": "7ffe2fb35beafc72e34f1c989bd320d3a0750ccddfa0ef1fa94a75fb0ef630c3",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\branch-owned.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 29.2056,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/branch-owned-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/branch-owned-emit.stderr.log"
+      },
+      "generated_c_sha256": "53fac4c0dc9ede7e1d911e4c02201aec2a87051125c9f1b56310dfa9b52930c6",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\branch-owned.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\branch-owned.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 966.6057,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/branch-owned-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/branch-owned-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\branch-owned.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\branch-owned.c:136:27: error: incompatible type for argument 1 of 'fail'\n  136 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\branch-owned.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "callee-overflow",
+      "stage": "fault",
+      "input_sha256": "757eb05941dae5b15d3f0b514436090092e22933c630353fba4cfc5e69266cb3",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\callee-overflow.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 24.2332,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/callee-overflow-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/callee-overflow-emit.stderr.log"
+      },
+      "generated_c_sha256": "ccc3ca1d587ee8cb2d2fc43eb4e7d6ddb86298729c55892de913b2899c33a6ce",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\callee-overflow.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\callee-overflow.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 838.1263,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/callee-overflow-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/callee-overflow-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\callee-overflow.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\callee-overflow.c:141:27: error: incompatible type for argument 1 of 'fail'\n  141 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\callee-overflow.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "mut-effects-fault",
+      "stage": "fault",
+      "input_sha256": "dbe820051e0605abb6f1fba58d7e0061c7049a5e3c3305a2f24491f0e52ae029",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-effects-fault.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 52.9921,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mut-effects-fault-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mut-effects-fault-emit.stderr.log"
+      },
+      "generated_c_sha256": "0e76a295fa16252db5e243243d0726d910f8957bc7a8bca23c166255a2cfdcd5",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-effects-fault.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\mut-effects-fault.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 798.6456,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/mut-effects-fault-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/mut-effects-fault-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-effects-fault.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-effects-fault.c:119:27: error: incompatible type for argument 1 of 'fail'\n  119 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\mut-effects-fault.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "take-allocation-fault",
+      "stage": "fault",
+      "input_sha256": "8ac5f71686a0d779998e55de962858750588f2270268f00e5c922cb0d51dbcd4",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-allocation-fault.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.9528,
+        "peak_working_set_bytes": 5488640,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-allocation-fault-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-allocation-fault-emit.stderr.log"
+      },
+      "generated_c_sha256": "beda959a539109916c522cbb69aaf5a68e39a687a8ed0a732fb55ede78670e29",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-allocation-fault.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\take-allocation-fault.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 842.4213,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/take-allocation-fault-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/take-allocation-fault-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-allocation-fault.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-allocation-fault.c:106:27: error: incompatible type for argument 1 of 'fail'\n  106 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\take-allocation-fault.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "read-temp-fault",
+      "stage": "fault",
+      "input_sha256": "d8b49a97d253488b29733cf15f622f12e03765493068b6d022cd1b3ca18760fa",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temp-fault.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 31.1115,
+        "peak_working_set_bytes": 5492736,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-temp-fault-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-temp-fault-emit.stderr.log"
+      },
+      "generated_c_sha256": "509c03db54dd7dd9d74adb8ce0f65b145e6aeb3c11ee6c9293a4265142c410ec",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temp-fault.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\read-temp-fault.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 942.3021,
+        "peak_working_set_bytes": 5992448,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/read-temp-fault-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/read-temp-fault-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temp-fault.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temp-fault.c:91:27: error: incompatible type for argument 1 of 'fail'\n   91 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\read-temp-fault.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "depth-cleanup",
+      "stage": "fault",
+      "input_sha256": "112174f7e03adbdab4a455c3ce74bf60573abc3781ee0c3f5eca40f876d04624",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-cleanup.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 69.0785,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-cleanup-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-cleanup-emit.stderr.log"
+      },
+      "generated_c_sha256": "eb13674b100d3e1679fed5dc9e63e0c23230e5e8e7f53ef7127dede16da45c39",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-cleanup.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\depth-cleanup.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 846.1778,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-cleanup-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-cleanup-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-cleanup.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-cleanup.c:108:27: error: incompatible type for argument 1 of 'fail'\n  108 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn1(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-cleanup.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "depth-zero",
+      "stage": "fault",
+      "input_sha256": "c0c63d7e8617d621ab62fbca25b3892a633ab4bc70e61d26b5a224556c950552",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-zero.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 15.4668,
+        "peak_working_set_bytes": 5414912,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-zero-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-zero-emit.stderr.log"
+      },
+      "generated_c_sha256": "e6f0869267446365ade3e39f650ff71147469112725144f5a3edd83a6e3ccd0f",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-zero.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\depth-zero.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 720.9688,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-zero-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-zero-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-zero.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-zero.c:26:27: error: incompatible type for argument 1 of 'fail'\n   26 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-zero.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "depth-config",
+      "stage": "fault",
+      "input_sha256": "c0c63d7e8617d621ab62fbca25b3892a633ab4bc70e61d26b5a224556c950552",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-config.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.7816,
+        "peak_working_set_bytes": 5435392,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-config-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-config-emit.stderr.log"
+      },
+      "generated_c_sha256": "e6f0869267446365ade3e39f650ff71147469112725144f5a3edd83a6e3ccd0f",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-config.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\depth-config.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 645.7981,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/depth-config-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/depth-config-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-config.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-config.c:26:27: error: incompatible type for argument 1 of 'fail'\n   26 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn0(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\depth-config.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    },
+    {
+      "name": "arg-fault-before-call",
+      "stage": "fault",
+      "input_sha256": "5f844b21ec781094953df78e96abcd12b5ed4b16c0c6836ef2ed1a8a602372a9",
+      "emit": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\arg-fault-before-call.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.3835,
+        "peak_working_set_bytes": 5496832,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/arg-fault-before-call-emit.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/arg-fault-before-call-emit.stderr.log"
+      },
+      "generated_c_sha256": "8151d9cb5e719d8148ff61159363499d2b6a8ddd7e8ecb1c060a0ba757648f57",
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-Wl,--stack,8388608",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v2",
+          "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\arg-fault-before-call.c",
+          "-o",
+          "D:\\ccl\\target\\native-core-v2\\functions-eager-01\\arg-fault-before-call.exe",
+          "-lm"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 623.9173,
+        "peak_working_set_bytes": 6053888,
+        "stdout_log": "docs/evidence/s2/native/functions-eager-01/arg-fault-before-call-build.stdout.log",
+        "stderr_log": "docs/evidence/s2/native/functions-eager-01/arg-fault-before-call-build.stderr.log"
+      },
+      "passed": false,
+      "error": "D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\arg-fault-before-call.c: In function 'main':\nD:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\arg-fault-before-call.c:117:27: error: incompatible type for argument 1 of 'fail'\n  117 | if(c.depth_limit>64) fail(c,\"E_LIMIT_CONFIG\"); else fn2(&c,0,0,0,&unit);\n      |                           ^\n      |                           |\n      |                           Context\nIn file included from D:\\ccl\\docs\\evidence\\s2\\native\\functions-eager-01\\arg-fault-before-call.c:2:\nD:\\ccl\\experiments\\native-core\\v2/runtime.h:53:27: note: expected 'Context *' but argument is of type 'Context'\n   53 | static void fail(Context *c, const char *code) { if (!c->fault) c->fault=code; }\n      |                  ~~~~~~~~~^\n"
+    }
+  ],
+  "budget_sweeps": [],
+  "passed": false,
+  "limitations": [
+    "compiler-produced IR only; no external IR execution",
+    "no Text or Text/Array/F64 printing",
+    "per-function 512 registers/128 slots/256 blocks; <=256 functions",
+    "call depth <=64, current S0 implementation boundary",
+    "experimental C ABI; no exported language ABI/debugger/GPU"
+  ],
+  "performance_ranking_claim": null
+}

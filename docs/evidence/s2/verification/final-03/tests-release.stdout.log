@@ -1,0 +1,100 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test inconsistent_indent_reports_actual_and_nearby_columns ... ok
+test multiple_array_values_have_actionable_s0_guidance ... ok
+test read_only_call_guides_removal_of_consumption_at_the_call_site ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 9 tests
+test bilingual_canonical_ir_and_entry_symbol_match_after_metadata ... ok
+test explicit_project_and_repository_stop_boundary ... ok
+test bom_crlf_unicode_paths_and_original_spans ... ok
+test legacy_sources_are_preserved_and_new_sources_require_locale ... ok
+test kinds_are_checked_before_content_and_do_not_execute_ir ... ok
+test manifests_are_bounded_strict_and_nearest ... ok
+test emit_output_is_explicit_typed_and_never_overwrites ... ok
+test locale_priority_table_and_conflicts ... ok
+test directive_errors_are_located_and_strings_are_not_directives ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+
+running 4 tests
+test semantic_entry_independently_checks_manually_built_ast ... ok
+test call_budget_cannot_disable_host_stack_protection ... ok
+test structural_limit_does_not_change_order_or_reject_flat_arrays ... ok
+test left_spines_are_rejected_before_recursive_lowering_or_drop ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 49 tests
+test borrowed_parameter_cannot_be_consumed ... ok
+test consuming_recursion_depth_failure_cleans_owner ... ok
+test conditional_move_is_conservative ... ok
+test integer_negative_division_and_remainder ... ok
+test allocation_failure_injection_cleans_all_successful_allocations ... ok
+test empty_i64_arrays_and_grouped_mut_arguments ... ok
+test completed_effects_are_not_rolled_back_on_fault ... ok
+test ir_unknown_opcode_is_rejected ... ok
+test loop_move_and_reassign_is_valid ... ok
+test immutable_array_cannot_mutate ... ok
+test evaluation_order_is_left_to_right ... ok
+test ambiguous_alias_has_precise_location ... ok
+test explicit_clone_preserves_original ... ok
+test consuming_call_requires_explicit_take ... ok
+test invalid_indentation_fullwidth_and_missing_return ... ok
+test bounds_checked_for_reads_and_writes ... ok
+test implicit_deep_copy_is_rejected ... ok
+test index_keeps_base_read_borrow ... ok
+test cross_call_fault_cleans_every_owner_in_reverse_order ... ok
+test crlf_and_unterminated_final_line ... ok
+test loop_move_must_restore_outer_value ... ok
+test integer_faults_are_checked ... ok
+test malformed_callee_parameter_is_rejected_without_panic ... ok
+test moved_argument_is_cleaned_when_later_argument_faults ... ok
+test moved_value_is_unavailable ... ok
+test mutable_call_requires_marker ... ok
+test moved_var_reinitializes ... ok
+test output_budget_fault_is_controlled ... ok
+test numeric_separator_rules_are_explicit ... ok
+test nested_readwrite_is_rejected ... ok
+test overlapping_mut_arguments_are_rejected ... ok
+test numeric_types_never_silently_convert ... ok
+test quota_is_distinct_from_detectable_allocation_failure ... ok
+test parser_depth_limit_is_controlled ... ok
+test ranges_empty_reverse_and_half_open ... ok
+test readonly_call_rejects_take_marker ... ok
+test range_even_boundary ... ok
+test prime_count_is_nontrivial ... ok
+test readonly_does_not_copy_payload ... ok
+test returned_new_owned_array_can_mutate ... ok
+test same_symbol_aliases_do_not_merge_different_operations ... ok
+test ir_roundtrip_and_corruption_rejection ... ok
+test scalar_and_boolean_precedence ... ok
+test short_circuit_skips_fault ... ok
+test strict_float_rounding_and_order ... ok
+test unicode_nfc_conflicts_are_detected ... ok
+test steps_fault_during_construction_or_clone_does_not_leak ... ok
+test deterministic_malformed_corpus_never_panics ... ok
+test bilingual_samples_run_and_canonicalize ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

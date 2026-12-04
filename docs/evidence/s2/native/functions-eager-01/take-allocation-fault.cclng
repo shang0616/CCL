@@ -1,0 +1,8 @@
+#!ccl locale=en
+fn copy(take data: Array<I64>) -> Array<I64>:
+    let local = [7]
+    return clone(data)
+fn main():
+    let a = [1,2]
+    let b = copy(take a)
+    print(sum(b))

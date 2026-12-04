@@ -1,0 +1,5 @@
+#!ccl locale=en
+fn finish(take data: Array<I64>) -> I64:
+    return sum(data)
+fn main():
+    print(finish([1,2,3]))

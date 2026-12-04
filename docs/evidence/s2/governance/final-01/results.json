@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/traceability.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 187.8755,
+      "peak_working_set_bytes": 26869760,
+      "stdout_log": "docs/evidence/s2/governance/final-01/traceability.stdout.log",
+      "stderr_log": "docs/evidence/s2/governance/final-01/traceability.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "tools/document_check.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 628.865,
+      "peak_working_set_bytes": 30834688,
+      "stdout_log": "docs/evidence/s2/governance/final-01/document-check.stdout.log",
+      "stderr_log": "docs/evidence/s2/governance/final-01/document-check.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-Command",
+        "$tokens=$null; $parseErrors=$null; [void][System.Management.Automation.Language.Parser]::ParseFile('D:\\ccl\\tools\\playground.ps1',[ref]$tokens,[ref]$parseErrors); Get-Command pythonw.exe | Select-Object Source | ConvertTo-Json -Compress; if($parseErrors.Count) { $parseErrors | Out-String; exit 1 }"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 322.4685,
+      "peak_working_set_bytes": 83345408,
+      "stdout_log": "docs/evidence/s2/governance/final-01/launcher-syntax.stdout.log",
+      "stderr_log": "docs/evidence/s2/governance/final-01/launcher-syntax.stderr.log",
+      "passed": true
+    }
+  ],
+  "review_material_sha256": {
+    "docs/traceability/requirements.csv": "116b913314cbf76f9997325d9285e8653e6f11343fe23607fa65d01121e32f9c",
+    "docs/traceability/source-map.json": "7c7980cf1a08be8e2e63a0273b3d2084920feaa07740295c97bc00d9e899e68d",
+    "docs/traceability/matrix-summary.json": "e51d8a456b78b191762d8f48da2d5fe2e3db6852bec36269b51ae099558cf3d4",
+    "docs/planning/validation-catalog.md": "e9d36c45047ef179d19967d3511cd79efe75fbc5eab9d532ddcf6f3d02915765",
+    "docs/planning/risks-and-research.md": "db1af7a401dbc68bf55408f703877c762c0f5d1e0b2bc63c1deaf3ad4fe75f6f",
+    "docs/audit/document-verification.json": "2c591278f5726159bbfb8733b9bd746b17fdbfd144b06acc5ade80e7bf22eab6"
+  }
+}
