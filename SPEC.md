@@ -12,9 +12,10 @@
 ## 文件命名推荐基线 未 Accepted
 
 - [CCL 文件命名与扩展名规范 v0.1](CCL_文件命名与扩展名规范_v0.1.md)，455行，原始 SHA-256 `AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478`，原样纳入。
-- [D13 推荐决策与接受门](docs/adr/0013-file-naming-v1.md)：统一源码`.cclng`、Core IR`.ccir`、CCL项目清单`ccl.toml`和锁`ccl.lock`。状态Recommended，不是Accepted，不声称全球唯一。
-- [D02候选locale/文件种类RFC0002](docs/rfc/0002-file-types-and-locales-v1.md)、[生态检查](docs/audit/d13-extension-ecosystem.md)、[P0验收状态](docs/planning/d13-acceptance.json)。
+- [D13 推荐决策与接受门 v2](docs/adr/0013-file-naming-v2.md)：统一源码`.cclng`、Core IR`.ccir`、CCL项目清单`ccl.toml`和锁`ccl.lock`。状态Recommended，不是Accepted，不声称全球唯一。
+- [D02文件/locale集成RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)、[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)、[P0验收状态](docs/planning/d13-acceptance.json)。
+- [RFC0003 结构深度边界](docs/rfc/0003-s0-resource-depth-v1.md)、[ADR0004 有限自动本机实验](docs/adr/0004-native-core-experiment-v1.md)。
 
-当前S0仍使用历史`.ccl`样例及显式`--locale`/默认en行为；文件指令、项目配置和默认文件类型分流尚未接入。推荐不自动改名或改变现有程序行为；Cargo.toml/Cargo.lock继续属于Rust实现。
+当前S0支持`.cclng`、文件/项目/CLI选择、类型分流及显式IR输出；历史`.ccl`作为已知兼容类型保留，只有该兼容入口仍无配置默认en。最小清单不是完整包管理，完整D13/编辑器/Unicode项目索引尚未验收。Cargo.toml/Cargo.lock继续属于Rust实现。
 
-本机、GPU、持续认知、持续学习、连续递归自改仍是长期目标。当前 S0 未实现这些能力；运行闭环不是长期体系验收。
+本轮有单函数Core IR子集自动经C/GCC生成本机程序的实验，不是完整本机后端。本机、GPU、持续认知、持续学习、连续递归自改仍是长期目标；运行闭环或有限实验不等于长期体系验收。

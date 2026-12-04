@@ -1,0 +1,1139 @@
+[
+  {
+    "case": "overflow",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8",
+          "release:1"
+        ]
+      },
+      "fault": {
+        "code": "E_OVERFLOW",
+        "message": "checked I64 operation overflow / \u68c0\u67e5\u578b\u6574\u6570\u8fd0\u7b97\u6ea2\u51fa",
+        "span": {
+          "start": 70,
+          "end": 89
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow.cclng",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.8117,
+      "peak_working_set_bytes": 5414912,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "overflow",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 9900,
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_OVERFLOW",
+        "span": {
+          "start": 70,
+          "end": 89
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-overflow.exe"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 64.7619,
+      "peak_working_set_bytes": 5029888,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "overflow",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 1612000,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_OVERFLOW",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "overflow"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 9.2672,
+      "peak_working_set_bytes": 5144576,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "overflow",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 1800,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_OVERFLOW"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "overflow"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 19.0098,
+      "peak_working_set_bytes": 4706304,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-overflow-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "divzero",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8",
+          "release:1"
+        ]
+      },
+      "fault": {
+        "code": "E_DIV_ZERO",
+        "message": "integer division by zero / \u6574\u6570\u9664\u96f6",
+        "span": {
+          "start": 70,
+          "end": 71
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero.cclng",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 17.2938,
+      "peak_working_set_bytes": 5410816,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "divzero",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 7500,
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_DIV_ZERO",
+        "span": {
+          "start": 70,
+          "end": 71
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-divzero.exe"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 63.8641,
+      "peak_working_set_bytes": 5033984,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "divzero",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 47700,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_DIV_ZERO",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "divzero"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 7.3897,
+      "peak_working_set_bytes": 5160960,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "divzero",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 1600,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_DIV_ZERO"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "divzero"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 19.5638,
+      "peak_working_set_bytes": 4710400,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-divzero-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "bounds",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8",
+          "release:1"
+        ]
+      },
+      "fault": {
+        "code": "E_BOUNDS",
+        "message": "array index outside 0..len / \u6570\u7ec4\u7d22\u5f15\u8d8a\u754c",
+        "span": {
+          "start": 70,
+          "end": 71
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds.cclng",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.5982,
+      "peak_working_set_bytes": 5414912,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "bounds",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 7600,
+      "stats": {
+        "steps": 10,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_BOUNDS",
+        "span": {
+          "start": 70,
+          "end": 71
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-bounds.exe"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 62.4034,
+      "peak_working_set_bytes": 5038080,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "bounds",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 870900,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_BOUNDS",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "bounds"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 8.201,
+      "peak_working_set_bytes": 5189632,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "bounds",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 2400,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_BOUNDS"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "bounds"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 22.4044,
+      "peak_working_set_bytes": 4702208,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-bounds-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-first",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "stats": {
+        "steps": 2,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "message": "injected detectable allocation failure / \u6ce8\u5165\u7684\u53ef\u68c0\u6d4b\u5206\u914d\u5931\u8d25",
+        "span": {
+          "start": 41,
+          "end": 42
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first.cclng",
+        "--json",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 17.1234,
+      "peak_working_set_bytes": 5390336,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-first",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 1000,
+      "stats": {
+        "steps": 2,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "span": {
+          "start": 41,
+          "end": 42
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-allocate-first.exe",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 63.6674,
+      "peak_working_set_bytes": 5021696,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-first",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 46200,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "allocate",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 7.6748,
+      "peak_working_set_bytes": 5152768,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-first",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 1000,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "allocate",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 19.9125,
+      "peak_working_set_bytes": 4710400,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-first-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-second",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "stats": {
+        "steps": 9,
+        "allocation_attempts": 2,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8",
+          "release:1"
+        ]
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "message": "injected detectable allocation failure / \u6ce8\u5165\u7684\u53ef\u68c0\u6d4b\u5206\u914d\u5931\u8d25",
+        "span": {
+          "start": 72,
+          "end": 77
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second.cclng",
+        "--json",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 16.3216,
+      "peak_working_set_bytes": 5419008,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-second",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 9100,
+      "stats": {
+        "steps": 9,
+        "allocation_attempts": 2,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "span": {
+          "start": 72,
+          "end": 77
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-allocate-second.exe",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 66.2208,
+      "peak_working_set_bytes": 5042176,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-second",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 51200,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 2,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "allocate",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 7.3166,
+      "peak_working_set_bytes": 5160960,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "allocate-second",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "7"
+      ],
+      "kernel_ns": 1600,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 2,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_ALLOC"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "allocate",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 18.6041,
+      "peak_working_set_bytes": 4710400,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-allocate-second-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "quota",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "stats": {
+        "steps": 2,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "fault": {
+        "code": "E_QUOTA",
+        "message": "CCL array payload quota exceeded / CCL \u6570\u7ec4\u6570\u636e\u914d\u989d\u4e0d\u8db3",
+        "span": {
+          "start": 41,
+          "end": 42
+        },
+        "trace": []
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota.cclng",
+        "--json",
+        "--quota-bytes",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 15.7107,
+      "peak_working_set_bytes": 5378048,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "quota",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 800,
+      "stats": {
+        "steps": 2,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_QUOTA",
+        "span": {
+          "start": 41,
+          "end": 42
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-quota.exe",
+        "--quota-bytes",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 64.4723,
+      "peak_working_set_bytes": 5021696,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "quota",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 48400,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_QUOTA",
+        "span": {
+          "start": 0,
+          "end": 0
+        }
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "allocate",
+        "--quota-bytes",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 7.7536,
+      "peak_working_set_bytes": 5132288,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "quota",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [],
+      "kernel_ns": 1100,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 1,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": {
+        "code": "E_QUOTA"
+      }
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "allocate",
+        "--quota-bytes",
+        "7"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 20.2108,
+      "peak_working_set_bytes": 4710400,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-quota-Rust-reference.stderr.log"
+    }
+  },
+  {
+    "case": "strict-f64",
+    "backend": "CCL-interpreter",
+    "passed": true,
+    "payload": {
+      "output": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "stats": {
+        "steps": 44,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "fault": null
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 18.5468,
+      "peak_working_set_bytes": 5435392,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-CCL-interpreter.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-CCL-interpreter.stderr.log"
+    }
+  },
+  {
+    "case": "strict-f64",
+    "backend": "CCL-native-subset",
+    "passed": true,
+    "payload": {
+      "output": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "kernel_ns": 1100,
+      "stats": {
+        "steps": 44,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": null
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cross-strict-f64.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 64.3922,
+      "peak_working_set_bytes": 5017600,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-CCL-native-subset.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-CCL-native-subset.stderr.log"
+    }
+  },
+  {
+    "case": "strict-f64",
+    "backend": "C++-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "kernel_ns": 300,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": null
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\cpp-0-1000.exe",
+        "--case",
+        "strict-f64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 7.4399,
+      "peak_working_set_bytes": 5062656,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-C++-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-C++-reference.stderr.log"
+    }
+  },
+  {
+    "case": "strict-f64",
+    "backend": "Rust-reference",
+    "passed": true,
+    "payload": {
+      "output": [
+        "true",
+        "true",
+        "true",
+        "true"
+      ],
+      "kernel_ns": 1600,
+      "stats": {
+        "steps": 0,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0
+      },
+      "fault": null
+    },
+    "execution": {
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-02\\rust-0-1000.exe",
+        "--case",
+        "strict-f64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 19.9347,
+      "peak_working_set_bytes": 5218304,
+      "stdout_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-Rust-reference.stdout.log",
+      "stderr_log": "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-02\\cross-strict-f64-Rust-reference.stderr.log"
+    }
+  }
+]

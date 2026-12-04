@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import naming_requirements
+import s1_traceability
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "CCL_语言与编译器技术规范_v0.1.md"
@@ -151,9 +152,10 @@ for item,start in enumerate(starts,1):
 naming_rows,naming_refs,naming_index=naming_requirements.collect(ROOT,original[0])
 extra.extend(naming_rows);supplement_sources.extend(naming_refs)
 rows=original+extra
+s1_traceability.reconcile(ROOT, rows)
 with (OUT/"requirements.csv").open("w",encoding="utf-8-sig",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="S0 + D13 recommendation v1; original 1460-line units and existing IDs preserved";mapping["naming_spec"]=naming_index
+mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="S1 engineering iteration of S0; D13 production subset, robustness, limited native and actual assisted user study; all baseline units/IDs preserved";mapping["naming_spec"]=naming_index
 (OUT/"source-map.json").write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 counts=Counter(r["status"] for r in rows)
 summary=dict(spec_sha256=HASH,source_lines=1460,original_requirements=704,requirements=len(rows),original_ids_preserved=True,
@@ -161,11 +163,12 @@ summary=dict(spec_sha256=HASH,source_lines=1460,original_requirements=704,requir
     prior_723_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/d13/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
     all_status_counts=dict(counts),subset_status_counts=dict(Counter(r["subset_status"] for r in rows)),
     scope_status_counts={scope:dict(Counter(r["status"] for r in rows if r["status_scope"]==scope)) for scope in sorted({r["status_scope"] for r in rows})},
-    research_experiment_rule="实验完成不等于能力目标验证；失败不关闭目标",human_participants=0,learnability_validated=False,
+    prior_878_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/s1/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
+    research_experiment_rule="实验完成不等于能力目标验证；失败不关闭目标",human_participants=1,learnability_validated=False,
     phase_fields=["spec_phase","subset_phase","full_phase"],source_supplements=len(extra))
 (OUT/"matrix-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-md=["# CCL 完整需求追踪矩阵 S0与D13推荐修订","",f"共{len(rows)}条：原始704条及此前全部723条ID/条文身份保留，当前含15条用户修订、5项第25章增补及{len(naming_rows)}条文件命名记录。原规范1460行和新命名规范455行保留各自哈希/来源覆盖。D13状态为Recommended，未Accepted。","",
-    "状态必须结合范围：S0运行通过、完整能力达成、研究实验完成和目标验证分别记录，不用一个进度百分比混合。当前真实用户参与数0，易学性未验证。","",
+md=["# CCL 完整需求追踪矩阵 S0增量与D13集成修订","",f"共{len(rows)}条：原始704条及此前全部878条ID/条文身份保留，当前含{len([r for r in rows if r['id'].startswith('USR-')])}条用户修订、5项第25章增补及{len(naming_rows)}条文件命名记录。原规范1460行和新命名规范455行保留各自哈希/来源覆盖。D13状态为Recommended，未Accepted。","",
+    "状态必须结合范围：S0运行通过、完整能力达成、研究实验完成和目标验证分别记录，不用一个进度百分比混合。当前有1名真实中文初学者辅助试点，易学性未验证；有限本机实验也不证明高性能竞争力。","",
     "[CSV主矩阵](requirements.csv)包含规范阶段/子集阶段/完整阶段、责任、实际模块、测试、证据和阻碍；[来源映射](source-map.json)、[统计](matrix-summary.json)、[初始状态快照](history/initial-baseline.json)可核对ID连续性。","",
     "原规范§23文献、标题、排版及引导语保留在来源索引，不伪装成实现要求。下面是精简阅读视图，完整原文/验收/状态对象以CSV为准。","",
     "|状态（含文档/流程）|记录数|","|---|---:|"]

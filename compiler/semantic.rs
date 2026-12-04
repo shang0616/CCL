@@ -22,6 +22,7 @@ struct Borrow {
 }
 
 pub fn lower(ast: &syntax::Ast, registry: &Registry) -> Result<Program, Diagnostic> {
+    syntax::validate_ast(ast)?;
     let mut names = BTreeMap::new();
     let mut signatures = vec![];
     for (i, f) in ast.functions.iter().enumerate() {
@@ -204,7 +205,7 @@ impl Checker<'_> {
             return Err(err(
                 "E_MOVED",
                 format!(
-                    "'{name}' was consumed; reassign var or use clone before moving / 数据已消费；可变绑定可重新赋值"
+                    "'{name}' was consumed; read-only calls keep the original / 数据‘{name}’已通过‘消费’转交，原名字不能继续读取。若函数只读取数组，请同时去掉函数参数和调用处的‘消费’；确需独立副本时才显式复制"
                 ),
                 span,
             ));
@@ -293,7 +294,7 @@ impl Checker<'_> {
         if want == Mode::Mut && !matches!(e.kind, ExprKind::Access(Mode::Mut, _)) {
             return Err(err(
                 "E_CALL_MODE",
-                "mutable parameter requires mut data / 可变参数需要显式标记",
+                "mutable parameter requires mut data / 此函数要修改数组，请在调用处给数组加‘可变’标记，例如 写入项(可变 数据, 索引, 新值)",
                 e.span,
             ));
         }
@@ -308,11 +309,18 @@ impl Checker<'_> {
             ExprKind::Group(inner) => self.expr(inner, want),
             ExprKind::Access(mode, n) => {
                 if *mode != want {
-                    return Err(err(
-                        "E_CALL_MODE",
-                        "argument marker differs from parameter mode / 调用标记与参数声明不一致",
-                        e.span,
-                    ));
+                    let message = match (*mode, want) {
+                        (Mode::Take, Mode::Read) => {
+                            "read-only parameter: remove take at this call / 此参数只读取数组，请去掉调用处的‘消费’，原数据仍可继续使用"
+                        }
+                        (Mode::Mut, Mode::Read) => {
+                            "read-only parameter: remove mut at this call / 此参数只读取数组，请去掉调用处的‘可变’"
+                        }
+                        _ => {
+                            "argument marker differs from parameter mode / 调用标记与参数声明不一致，请检查函数参数和调用处的‘只读/可变/消费’"
+                        }
+                    };
+                    return Err(err("E_CALL_MODE", message, e.span));
                 }
                 self.load(n, *mode, true, e.span)
             }

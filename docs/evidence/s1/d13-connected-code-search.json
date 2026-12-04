@@ -1,0 +1,98 @@
+{
+  "client_date": "2026-12-04",
+  "method": "GitHub connected read-only code-search API; extension filter, first five results; own repository excluded",
+  "records": [
+    {
+      "extension": ".cclng",
+      "url": "https://api.github.com/search/code?q=extension%3Acclng+-repo%3Ashang0616%2FCCL&per_page=10",
+      "service_error": false,
+      "total_count": 0,
+      "incomplete_results": false,
+      "matches": []
+    },
+    {
+      "extension": ".ccir",
+      "url": "https://api.github.com/search/code?q=extension%3Accir+-repo%3Ashang0616%2FCCL&per_page=5",
+      "service_error": false,
+      "total_count": 0,
+      "incomplete_results": false,
+      "matches": []
+    },
+    {
+      "extension": ".ccl",
+      "url": "https://api.github.com/search/code?q=extension%3Accl+-repo%3Ashang0616%2FCCL&per_page=5",
+      "service_error": false,
+      "total_count": 7712,
+      "incomplete_results": false,
+      "matches": [
+        {
+          "name": "Dockerfile.ccl",
+          "path": "Dockerfile.ccl",
+          "repository": "dimitri/pgloader",
+          "url": "https://github.com/dimitri/pgloader/blob/231ab86778ca5ffd7de40878714760c8b4860cdf/Dockerfile.ccl",
+          "blob_sha": "bd92bb0f1a04dc8b0bb0db207c98203ec0116a72"
+        },
+        {
+          "name": "license.ccl",
+          "path": "license/license.ccl",
+          "repository": "daly/axiom",
+          "url": "https://github.com/daly/axiom/blob/351e6e2beb142071a2b01738f09e0fea7586d5e5/license/license.ccl",
+          "blob_sha": "13d04f25c53b11879d2c0f0f79350612defe392d"
+        },
+        {
+          "name": "nvm_ctrl.ccl",
+          "path": "firmware/FPGA/nvm_ctrl.ccl",
+          "repository": "jaromir-sukuba/nvm",
+          "url": "https://github.com/jaromir-sukuba/nvm/blob/7365e55a05b8c2c294afe2d194345400885a05b0/firmware/FPGA/nvm_ctrl.ccl",
+          "blob_sha": "dcf391b6b0b7c46c89ab7bbec6580bd09e4778f1"
+        },
+        {
+          "name": "example.ccl",
+          "path": "example.ccl",
+          "repository": "chshersh/ccl",
+          "url": "https://github.com/chshersh/ccl/blob/9c9ad66545130f35b75cb61fbc4943c1cefe3785/example.ccl",
+          "blob_sha": "cb6390d4d4429fb5438dd0a9fa4be7c75531bcea"
+        },
+        {
+          "name": "Dockerfile.ccl",
+          "path": "Dockerfile.ccl",
+          "repository": "dnaeon/clingon",
+          "url": "https://github.com/dnaeon/clingon/blob/5039780e840568a5354a930741ee1e1c5775a335/Dockerfile.ccl",
+          "blob_sha": "92fb82f0b8a8c4e0aa6b725b3dfe2ce0c787f2a5"
+        }
+      ]
+    },
+    {
+      "extension": ".cclx",
+      "url": "https://api.github.com/search/code?q=extension%3Acclx+-repo%3Ashang0616%2FCCL&per_page=5",
+      "service_error": false,
+      "total_count": 1,
+      "incomplete_results": false,
+      "matches": [
+        {
+          "name": "GitIgnore.CCLX",
+          "path": "ByLetter/C/GitIgnore.CCLX",
+          "repository": "GregTrevellick/FilesForEveryExtension",
+          "url": "https://github.com/GregTrevellick/FilesForEveryExtension/blob/1f489433431c3cd877fa7943ea10101f8669740f/ByLetter/C/GitIgnore.CCLX",
+          "blob_sha": "a9c7f157804e13bd1c564c68b2b1f88a95ea5e2d"
+        }
+      ]
+    },
+    {
+      "extension": ".cclsrc",
+      "url": "https://api.github.com/search/code?q=extension%3Acclsrc+-repo%3Ashang0616%2FCCL&per_page=5",
+      "service_error": false,
+      "total_count": 0,
+      "incomplete_results": false,
+      "matches": []
+    }
+  ],
+  "globally_unique": null,
+  "status": "D13 Recommended; not Accepted",
+  "limits": [
+    "GitHub index coverage is limited and mutable",
+    "No private/unindexed/global file-type uniqueness claim",
+    "GitLab and platform/rights checks remain incomplete",
+    "The cclx hit is a synthetic extension catalog, not proof of an operational format"
+  ]
+}

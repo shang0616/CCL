@@ -1,0 +1,26 @@
+{
+  "decision": "D13",
+  "version": 1,
+  "status": "Recommended baseline",
+  "accepted": false,
+  "globally_unique": null,
+  "source_file": "CCL_文件命名与扩展名规范_v0.1.md",
+  "source_sha256": "AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478",
+  "source_lines": 455,
+  "scope": "P0 experimental design, not production migration",
+  "owner": "CCL工程实施者；接受记录由项目决策流程确认",
+  "gates": [
+    {"id": "P0-D13-01", "source_line": 424, "status": "partial", "reason": "有限公开目录、选定扩展清单和供应商事实已查；全局代码搜索401、macOS实机及完整命名检索未完成"},
+    {"id": "P0-D13-02", "source_line": 425, "status": "partial", "reason": "同后缀+显式locale可运行；生产默认文件类型识别未集成"},
+    {"id": "P0-D13-03", "source_line": 426, "status": "pending", "reason": "候选locale模型通过，项目/文件/CLI优先级生产集成未做"},
+    {"id": "P0-D13-04", "source_line": 427, "status": "partial", "reason": "兼容副本canonical Core IR一致；完整AST投影和工具验收未完成"},
+    {"id": "P0-D13-05", "source_line": 428, "status": "pending", "reason": "当前S0接受未知后缀并默认英文；所需生产诊断未实现"},
+    {"id": "P0-D13-06", "source_line": 429, "status": "pending", "reason": "源码与IR的文件类型分流未实现，已观察到按内容可混用后缀"},
+    {"id": "P0-D13-07", "source_line": 430, "status": "partial", "reason": "Windows只读关联及Unicode路径脚本已检；未注册或验收安装关联"},
+    {"id": "P0-D13-08", "source_line": 431, "status": "partial", "reason": "NFC/大小写候选模型有测试；完整形似数据及跨平台文件系统验收未完成"},
+    {"id": "P0-D13-09", "source_line": 432, "status": "partial", "reason": "编辑器JSON/声明/代表性模式检查通过，未在真实编辑器或LSP运行"},
+    {"id": "P0-D13-10", "source_line": 433, "status": "documented", "reason": "已纳入规范索引、D02/D13、工程说明、矩阵及P0计划；不是接受记录"}
+  ],
+  "evidence": ["docs/evidence/d13/ecosystem-snapshot.json", "docs/evidence/d13/policy-probe.json"],
+  "acceptance_rule": "所有范围阶段门取得证据并记录接受理由后，另行版本化状态决定；不得由局部探针自动Accepted，且不要求或声称全球唯一性证明"
+}

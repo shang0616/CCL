@@ -1,0 +1,6 @@
+#!ccl locale=en
+fn main():
+    let data = 0..10000
+    let copy = clone(data)
+    print(sum(copy))
+    print(sum(data))

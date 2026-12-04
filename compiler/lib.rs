@@ -1,4 +1,5 @@
 pub mod diagnostic;
+pub mod files;
 #[path = "../runtime/interpreter.rs"]
 pub mod interpreter;
 pub mod ir;

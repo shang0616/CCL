@@ -1,0 +1,6095 @@
+{
+  "passed": true,
+  "automatic_core_ir_subset_codegen": true,
+  "full_native_backend": false,
+  "manual_ir": false,
+  "compiler_binary_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "experiment_source_sha256": {
+    "experiments/native-core/v1/emit_c.py": "96ec4c056d7648c564c080d19cc810b311e5bd1461a29f3a77aa822ee68180a2",
+    "experiments/native-core/v1/reference.cpp": "f5d76688a27f4924225eefd5c02b4769f48c1a4b5fccca841aed3b00502991a9",
+    "experiments/native-core/v1/reference.rs": "f5021bca8022f8f22f831c33fbebc8a3d49d507ffc6dca048ea56b56cc35f4c7",
+    "experiments/native-core/v1/runtime.h": "0c44386deb78951dd3bf19caa7d211588dade3f9bea4e25f233d634241010302"
+  },
+  "warmups": 5,
+  "repetitions": 20,
+  "records": [
+    {
+      "workload": "sequential-sum",
+      "size": 1000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000.cclng",
+      "input_sha256": "1fa0aa388cf19d31dd8af0fac15f2cc225b166e36877a1ddba0d45f5b13703a5",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-1000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 27.8101,
+          "peak_working_set_bytes": 5451776,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 32.6317,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.8003,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.2597,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 19.2795,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 20.6733,
+          "peak_working_set_bytes": 5451776,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 67.5309,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.1101,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.0469,
+          "peak_working_set_bytes": 5431296,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.7499,
+          "peak_working_set_bytes": 5431296,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.0034,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.3777,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.9112,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 34.4206,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.122,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 31.2627,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.3282,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.4147,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.9001,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.8246,
+          "peak_working_set_bytes": 5431296,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 26.81245,
+      "iqr_wall_ms": 7.136524999999999,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5433344.0,
+      "runtime_stats": {
+        "steps": 2010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8000",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 1000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000.cclng",
+      "input_sha256": "1fa0aa388cf19d31dd8af0fac15f2cc225b166e36877a1ddba0d45f5b13703a5",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 11.6954,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 17400
+        },
+        {
+          "wall_ms": 13.0144,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 13600
+        },
+        {
+          "wall_ms": 12.8754,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 25400
+        },
+        {
+          "wall_ms": 18.5429,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 24100
+        },
+        {
+          "wall_ms": 12.5524,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 14500
+        },
+        {
+          "wall_ms": 12.2286,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 19700
+        },
+        {
+          "wall_ms": 15.974,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 12300
+        },
+        {
+          "wall_ms": 53.0068,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 19600
+        },
+        {
+          "wall_ms": 18.315,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 29900
+        },
+        {
+          "wall_ms": 22.6961,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 29300
+        },
+        {
+          "wall_ms": 20.9877,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 17700
+        },
+        {
+          "wall_ms": 18.6541,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 14900
+        },
+        {
+          "wall_ms": 16.0448,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 14200
+        },
+        {
+          "wall_ms": 12.1612,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 14200
+        },
+        {
+          "wall_ms": 14.9434,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 20800
+        },
+        {
+          "wall_ms": 19.5189,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 23800
+        },
+        {
+          "wall_ms": 9.6751,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 13000
+        },
+        {
+          "wall_ms": 11.2571,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 10000
+        },
+        {
+          "wall_ms": 15.3771,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 17000
+        },
+        {
+          "wall_ms": 10.9673,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 22600
+        }
+      ],
+      "median_wall_ms": 15.160250000000001,
+      "iqr_wall_ms": 6.358949999999998,
+      "median_kernel_ns": 17550.0,
+      "median_peak_working_set_bytes": 4603904.0,
+      "runtime_stats": {
+        "steps": 2010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 1000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000.cclng",
+      "input_sha256": "1fa0aa388cf19d31dd8af0fac15f2cc225b166e36877a1ddba0d45f5b13703a5",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 12.6,
+          "peak_working_set_bytes": 5103616,
+          "kernel_ns": 11900
+        },
+        {
+          "wall_ms": 12.3462,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 15200
+        },
+        {
+          "wall_ms": 19.0283,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 12000
+        },
+        {
+          "wall_ms": 14.2479,
+          "peak_working_set_bytes": 5074944,
+          "kernel_ns": 10900
+        },
+        {
+          "wall_ms": 10.8778,
+          "peak_working_set_bytes": 5095424,
+          "kernel_ns": 12700
+        },
+        {
+          "wall_ms": 11.1169,
+          "peak_working_set_bytes": 5074944,
+          "kernel_ns": 15900
+        },
+        {
+          "wall_ms": 10.6609,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 11600
+        },
+        {
+          "wall_ms": 11.4735,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 15100
+        },
+        {
+          "wall_ms": 12.4978,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 17100
+        },
+        {
+          "wall_ms": 18.8658,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 12700
+        },
+        {
+          "wall_ms": 13.1722,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 17800
+        },
+        {
+          "wall_ms": 19.9206,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 15000
+        },
+        {
+          "wall_ms": 18.8935,
+          "peak_working_set_bytes": 5103616,
+          "kernel_ns": 18600
+        },
+        {
+          "wall_ms": 23.6067,
+          "peak_working_set_bytes": 5083136,
+          "kernel_ns": 13000
+        },
+        {
+          "wall_ms": 13.9,
+          "peak_working_set_bytes": 5074944,
+          "kernel_ns": 11400
+        },
+        {
+          "wall_ms": 17.5554,
+          "peak_working_set_bytes": 5083136,
+          "kernel_ns": 21600
+        },
+        {
+          "wall_ms": 58.296,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 16200
+        },
+        {
+          "wall_ms": 14.5597,
+          "peak_working_set_bytes": 5074944,
+          "kernel_ns": 13100
+        },
+        {
+          "wall_ms": 22.3777,
+          "peak_working_set_bytes": 5079040,
+          "kernel_ns": 18100
+        },
+        {
+          "wall_ms": 14.8044,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 12200
+        }
+      ],
+      "median_wall_ms": 14.4038,
+      "iqr_wall_ms": 6.467299999999998,
+      "median_kernel_ns": 14050.0,
+      "median_peak_working_set_bytes": 5097472.0,
+      "runtime_stats": {
+        "steps": 2000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 1000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000.cclng",
+      "input_sha256": "1fa0aa388cf19d31dd8af0fac15f2cc225b166e36877a1ddba0d45f5b13703a5",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 43.4609,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 20700
+        },
+        {
+          "wall_ms": 47.1272,
+          "peak_working_set_bytes": 5230592,
+          "kernel_ns": 38000
+        },
+        {
+          "wall_ms": 32.1912,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 8400
+        },
+        {
+          "wall_ms": 33.2186,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 9600
+        },
+        {
+          "wall_ms": 30.5267,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 16900
+        },
+        {
+          "wall_ms": 33.1081,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 9100
+        },
+        {
+          "wall_ms": 30.3841,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 10300
+        },
+        {
+          "wall_ms": 31.6886,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 9300
+        },
+        {
+          "wall_ms": 27.2057,
+          "peak_working_set_bytes": 5230592,
+          "kernel_ns": 9000
+        },
+        {
+          "wall_ms": 36.4434,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 5300
+        },
+        {
+          "wall_ms": 35.3391,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 13600
+        },
+        {
+          "wall_ms": 26.893,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 15200
+        },
+        {
+          "wall_ms": 22.6252,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 8000
+        },
+        {
+          "wall_ms": 29.4182,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 14000
+        },
+        {
+          "wall_ms": 38.5565,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 19500
+        },
+        {
+          "wall_ms": 32.8353,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 8600
+        },
+        {
+          "wall_ms": 61.4684,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 14700
+        },
+        {
+          "wall_ms": 49.0994,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 11200
+        },
+        {
+          "wall_ms": 30.889,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 8000
+        },
+        {
+          "wall_ms": 33.2159,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 12200
+        }
+      ],
+      "median_wall_ms": 32.9717,
+      "iqr_wall_ms": 6.480624999999996,
+      "median_kernel_ns": 10750.0,
+      "median_peak_working_set_bytes": 5222400.0,
+      "runtime_stats": {
+        "steps": 2000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 10000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000.cclng",
+      "input_sha256": "58a50f75a9735e1ba23b0300a28da9d3243204d6be26819a8571121cc61cd277",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-10000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 30.5683,
+          "peak_working_set_bytes": 5414912,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.2546,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 36.5057,
+          "peak_working_set_bytes": 5419008,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 31.0386,
+          "peak_working_set_bytes": 5419008,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.7127,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 38.006,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 37.6513,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 34.3327,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 96.7464,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 43.579,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 47.1191,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 52.7509,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 50.2258,
+          "peak_working_set_bytes": 5419008,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 51.4315,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 45.7693,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 53.1338,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 52.9148,
+          "peak_working_set_bytes": 5419008,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 49.9137,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 51.3858,
+          "peak_working_set_bytes": 5423104,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 46.1504,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 45.95985,
+      "iqr_wall_ms": 15.434774999999995,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5423104.0,
+      "runtime_stats": {
+        "steps": 20010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:80000",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 10000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000.cclng",
+      "input_sha256": "58a50f75a9735e1ba23b0300a28da9d3243204d6be26819a8571121cc61cd277",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 25.4159,
+          "peak_working_set_bytes": 4661248,
+          "kernel_ns": 140300
+        },
+        {
+          "wall_ms": 18.9081,
+          "peak_working_set_bytes": 4673536,
+          "kernel_ns": 108900
+        },
+        {
+          "wall_ms": 22.4169,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 65300
+        },
+        {
+          "wall_ms": 25.8827,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 96700
+        },
+        {
+          "wall_ms": 21.7027,
+          "peak_working_set_bytes": 4673536,
+          "kernel_ns": 76700
+        },
+        {
+          "wall_ms": 23.3922,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 58700
+        },
+        {
+          "wall_ms": 20.4765,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 93200
+        },
+        {
+          "wall_ms": 19.2499,
+          "peak_working_set_bytes": 4665344,
+          "kernel_ns": 73400
+        },
+        {
+          "wall_ms": 27.5349,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 58600
+        },
+        {
+          "wall_ms": 20.0148,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 128400
+        },
+        {
+          "wall_ms": 13.2231,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 49800
+        },
+        {
+          "wall_ms": 38.2181,
+          "peak_working_set_bytes": 4665344,
+          "kernel_ns": 146900
+        },
+        {
+          "wall_ms": 22.5795,
+          "peak_working_set_bytes": 4665344,
+          "kernel_ns": 94100
+        },
+        {
+          "wall_ms": 26.9984,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 56800
+        },
+        {
+          "wall_ms": 32.3746,
+          "peak_working_set_bytes": 4665344,
+          "kernel_ns": 148600
+        },
+        {
+          "wall_ms": 20.6023,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 59300
+        },
+        {
+          "wall_ms": 94.1614,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 67000
+        },
+        {
+          "wall_ms": 18.1038,
+          "peak_working_set_bytes": 4669440,
+          "kernel_ns": 57700
+        },
+        {
+          "wall_ms": 22.512,
+          "peak_working_set_bytes": 4665344,
+          "kernel_ns": 84300
+        },
+        {
+          "wall_ms": 26.6776,
+          "peak_working_set_bytes": 4661248,
+          "kernel_ns": 84100
+        }
+      ],
+      "median_wall_ms": 22.545749999999998,
+      "iqr_wall_ms": 6.3967250000000035,
+      "median_kernel_ns": 80400.0,
+      "median_peak_working_set_bytes": 4669440.0,
+      "runtime_stats": {
+        "steps": 20010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 10000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000.cclng",
+      "input_sha256": "58a50f75a9735e1ba23b0300a28da9d3243204d6be26819a8571121cc61cd277",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 24.9868,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 82400
+        },
+        {
+          "wall_ms": 27.1748,
+          "peak_working_set_bytes": 5136384,
+          "kernel_ns": 71900
+        },
+        {
+          "wall_ms": 23.2081,
+          "peak_working_set_bytes": 5132288,
+          "kernel_ns": 49000
+        },
+        {
+          "wall_ms": 32.1857,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 107500
+        },
+        {
+          "wall_ms": 37.8374,
+          "peak_working_set_bytes": 5128192,
+          "kernel_ns": 55700
+        },
+        {
+          "wall_ms": 31.895,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 44800
+        },
+        {
+          "wall_ms": 39.1582,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 63100
+        },
+        {
+          "wall_ms": 32.1938,
+          "peak_working_set_bytes": 5160960,
+          "kernel_ns": 62900
+        },
+        {
+          "wall_ms": 35.8784,
+          "peak_working_set_bytes": 5128192,
+          "kernel_ns": 52100
+        },
+        {
+          "wall_ms": 25.2277,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 63100
+        },
+        {
+          "wall_ms": 22.0885,
+          "peak_working_set_bytes": 5160960,
+          "kernel_ns": 55800
+        },
+        {
+          "wall_ms": 26.9858,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 90700
+        },
+        {
+          "wall_ms": 32.5485,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 139700
+        },
+        {
+          "wall_ms": 32.0765,
+          "peak_working_set_bytes": 5165056,
+          "kernel_ns": 113800
+        },
+        {
+          "wall_ms": 23.8117,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 65900
+        },
+        {
+          "wall_ms": 44.6387,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 116200
+        },
+        {
+          "wall_ms": 33.4092,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 83800
+        },
+        {
+          "wall_ms": 31.5272,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 117900
+        },
+        {
+          "wall_ms": 34.0493,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 83600
+        },
+        {
+          "wall_ms": 32.7341,
+          "peak_working_set_bytes": 5144576,
+          "kernel_ns": 66400
+        }
+      ],
+      "median_wall_ms": 32.1311,
+      "iqr_wall_ms": 7.022950000000002,
+      "median_kernel_ns": 69150.0,
+      "median_peak_working_set_bytes": 5163008.0,
+      "runtime_stats": {
+        "steps": 20000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 10000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000.cclng",
+      "input_sha256": "58a50f75a9735e1ba23b0300a28da9d3243204d6be26819a8571121cc61cd277",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 61.7821,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 40400
+        },
+        {
+          "wall_ms": 48.8362,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 60700
+        },
+        {
+          "wall_ms": 38.5031,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 41500
+        },
+        {
+          "wall_ms": 47.6448,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 88400
+        },
+        {
+          "wall_ms": 49.0915,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 56700
+        },
+        {
+          "wall_ms": 49.4662,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 52600
+        },
+        {
+          "wall_ms": 51.2866,
+          "peak_working_set_bytes": 5234688,
+          "kernel_ns": 73300
+        },
+        {
+          "wall_ms": 39.2796,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 33800
+        },
+        {
+          "wall_ms": 53.3821,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 57000
+        },
+        {
+          "wall_ms": 49.1328,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 50700
+        },
+        {
+          "wall_ms": 57.7072,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 53000
+        },
+        {
+          "wall_ms": 43.8203,
+          "peak_working_set_bytes": 5226496,
+          "kernel_ns": 122200
+        },
+        {
+          "wall_ms": 43.552,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 43700
+        },
+        {
+          "wall_ms": 46.5191,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 71500
+        },
+        {
+          "wall_ms": 41.1788,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 43800
+        },
+        {
+          "wall_ms": 47.6833,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 36600
+        },
+        {
+          "wall_ms": 46.2349,
+          "peak_working_set_bytes": 5230592,
+          "kernel_ns": 174100
+        },
+        {
+          "wall_ms": 39.9141,
+          "peak_working_set_bytes": 5218304,
+          "kernel_ns": 46600
+        },
+        {
+          "wall_ms": 42.8649,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 45200
+        },
+        {
+          "wall_ms": 38.5325,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 55700
+        }
+      ],
+      "median_wall_ms": 47.08195,
+      "iqr_wall_ms": 6.772775000000003,
+      "median_kernel_ns": 52800.0,
+      "median_peak_working_set_bytes": 5218304.0,
+      "runtime_stats": {
+        "steps": 20000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 100000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000.cclng",
+      "input_sha256": "87230216b32baf7e75ace05ebb99c22ea4fa5140bbea8661411dc0dc4bcaa3bc",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-100000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 25.1727,
+          "peak_working_set_bytes": 6021120,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.5331,
+          "peak_working_set_bytes": 6017024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.306,
+          "peak_working_set_bytes": 6230016,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.6059,
+          "peak_working_set_bytes": 6012928,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.4354,
+          "peak_working_set_bytes": 6017024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 61.3824,
+          "peak_working_set_bytes": 6017024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 21.1817,
+          "peak_working_set_bytes": 6230016,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.4883,
+          "peak_working_set_bytes": 6246400,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 25.5888,
+          "peak_working_set_bytes": 6008832,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.2064,
+          "peak_working_set_bytes": 6017024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.3687,
+          "peak_working_set_bytes": 6234112,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 18.5483,
+          "peak_working_set_bytes": 6205440,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 21.2096,
+          "peak_working_set_bytes": 6012928,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.8094,
+          "peak_working_set_bytes": 6017024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.4334,
+          "peak_working_set_bytes": 6221824,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 25.6251,
+          "peak_working_set_bytes": 6012928,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.5557,
+          "peak_working_set_bytes": 6012928,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.134,
+          "peak_working_set_bytes": 6008832,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 19.8551,
+          "peak_working_set_bytes": 6008832,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 21.1149,
+          "peak_working_set_bytes": 6230016,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 25.606949999999998,
+      "iqr_wall_ms": 6.161400000000004,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 6017024.0,
+      "runtime_stats": {
+        "steps": 200010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800000",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 100000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000.cclng",
+      "input_sha256": "87230216b32baf7e75ace05ebb99c22ea4fa5140bbea8661411dc0dc4bcaa3bc",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 17.3331,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 333300
+        },
+        {
+          "wall_ms": 21.7551,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 2880100
+        },
+        {
+          "wall_ms": 60.4191,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 314900
+        },
+        {
+          "wall_ms": 14.6291,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 332000
+        },
+        {
+          "wall_ms": 19.7263,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 474900
+        },
+        {
+          "wall_ms": 25.8391,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 333700
+        },
+        {
+          "wall_ms": 10.9643,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 340800
+        },
+        {
+          "wall_ms": 15.9651,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 1280500
+        },
+        {
+          "wall_ms": 21.7846,
+          "peak_working_set_bytes": 5394432,
+          "kernel_ns": 638700
+        },
+        {
+          "wall_ms": 16.142,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 303600
+        },
+        {
+          "wall_ms": 22.2034,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 1319900
+        },
+        {
+          "wall_ms": 20.4146,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 1116000
+        },
+        {
+          "wall_ms": 18.6992,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 514400
+        },
+        {
+          "wall_ms": 10.2171,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 314800
+        },
+        {
+          "wall_ms": 16.5278,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 312600
+        },
+        {
+          "wall_ms": 9.6872,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 300300
+        },
+        {
+          "wall_ms": 9.6411,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 292800
+        },
+        {
+          "wall_ms": 16.0856,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 569900
+        },
+        {
+          "wall_ms": 15.0375,
+          "peak_working_set_bytes": 5386240,
+          "kernel_ns": 331900
+        },
+        {
+          "wall_ms": 19.2767,
+          "peak_working_set_bytes": 5390336,
+          "kernel_ns": 1576500
+        }
+      ],
+      "median_wall_ms": 16.93045,
+      "iqr_wall_ms": 5.814324999999998,
+      "median_kernel_ns": 337250.0,
+      "median_peak_working_set_bytes": 5390336.0,
+      "runtime_stats": {
+        "steps": 200010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 100000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000.cclng",
+      "input_sha256": "87230216b32baf7e75ace05ebb99c22ea4fa5140bbea8661411dc0dc4bcaa3bc",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 25.5044,
+          "peak_working_set_bytes": 5885952,
+          "kernel_ns": 286800
+        },
+        {
+          "wall_ms": 23.4585,
+          "peak_working_set_bytes": 5840896,
+          "kernel_ns": 831000
+        },
+        {
+          "wall_ms": 18.042,
+          "peak_working_set_bytes": 5902336,
+          "kernel_ns": 405700
+        },
+        {
+          "wall_ms": 25.7764,
+          "peak_working_set_bytes": 5902336,
+          "kernel_ns": 428700
+        },
+        {
+          "wall_ms": 25.2858,
+          "peak_working_set_bytes": 5849088,
+          "kernel_ns": 374100
+        },
+        {
+          "wall_ms": 15.0123,
+          "peak_working_set_bytes": 5885952,
+          "kernel_ns": 256400
+        },
+        {
+          "wall_ms": 18.7373,
+          "peak_working_set_bytes": 5902336,
+          "kernel_ns": 626000
+        },
+        {
+          "wall_ms": 25.3233,
+          "peak_working_set_bytes": 5885952,
+          "kernel_ns": 650800
+        },
+        {
+          "wall_ms": 24.6569,
+          "peak_working_set_bytes": 5853184,
+          "kernel_ns": 341500
+        },
+        {
+          "wall_ms": 22.7543,
+          "peak_working_set_bytes": 5898240,
+          "kernel_ns": 473800
+        },
+        {
+          "wall_ms": 22.7162,
+          "peak_working_set_bytes": 5857280,
+          "kernel_ns": 1898800
+        },
+        {
+          "wall_ms": 19.5687,
+          "peak_working_set_bytes": 5890048,
+          "kernel_ns": 677100
+        },
+        {
+          "wall_ms": 24.0462,
+          "peak_working_set_bytes": 5902336,
+          "kernel_ns": 509300
+        },
+        {
+          "wall_ms": 17.8143,
+          "peak_working_set_bytes": 5885952,
+          "kernel_ns": 317600
+        },
+        {
+          "wall_ms": 10.7648,
+          "peak_working_set_bytes": 5881856,
+          "kernel_ns": 384600
+        },
+        {
+          "wall_ms": 16.1859,
+          "peak_working_set_bytes": 5877760,
+          "kernel_ns": 326200
+        },
+        {
+          "wall_ms": 15.5773,
+          "peak_working_set_bytes": 5910528,
+          "kernel_ns": 269200
+        },
+        {
+          "wall_ms": 48.9448,
+          "peak_working_set_bytes": 5853184,
+          "kernel_ns": 528500
+        },
+        {
+          "wall_ms": 21.2911,
+          "peak_working_set_bytes": 5890048,
+          "kernel_ns": 618000
+        },
+        {
+          "wall_ms": 23.0203,
+          "peak_working_set_bytes": 5902336,
+          "kernel_ns": 322800
+        }
+      ],
+      "median_wall_ms": 22.73525,
+      "iqr_wall_ms": 6.829049999999995,
+      "median_kernel_ns": 417200.0,
+      "median_peak_working_set_bytes": 5885952.0,
+      "runtime_stats": {
+        "steps": 200000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "sequential-sum",
+      "size": 100000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000.cclng",
+      "input_sha256": "87230216b32baf7e75ace05ebb99c22ea4fa5140bbea8661411dc0dc4bcaa3bc",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 27.6932,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 273800
+        },
+        {
+          "wall_ms": 31.6904,
+          "peak_working_set_bytes": 5668864,
+          "kernel_ns": 381600
+        },
+        {
+          "wall_ms": 32.3546,
+          "peak_working_set_bytes": 5361664,
+          "kernel_ns": 1212200
+        },
+        {
+          "wall_ms": 28.3511,
+          "peak_working_set_bytes": 5353472,
+          "kernel_ns": 293600
+        },
+        {
+          "wall_ms": 28.5452,
+          "peak_working_set_bytes": 5353472,
+          "kernel_ns": 319400
+        },
+        {
+          "wall_ms": 33.563,
+          "peak_working_set_bytes": 5337088,
+          "kernel_ns": 372300
+        },
+        {
+          "wall_ms": 26.7515,
+          "peak_working_set_bytes": 5357568,
+          "kernel_ns": 320900
+        },
+        {
+          "wall_ms": 25.7931,
+          "peak_working_set_bytes": 5353472,
+          "kernel_ns": 301300
+        },
+        {
+          "wall_ms": 34.0175,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 346300
+        },
+        {
+          "wall_ms": 36.6984,
+          "peak_working_set_bytes": 5332992,
+          "kernel_ns": 346300
+        },
+        {
+          "wall_ms": 29.3468,
+          "peak_working_set_bytes": 5353472,
+          "kernel_ns": 300100
+        },
+        {
+          "wall_ms": 25.4351,
+          "peak_working_set_bytes": 5668864,
+          "kernel_ns": 262000
+        },
+        {
+          "wall_ms": 41.7161,
+          "peak_working_set_bytes": 5353472,
+          "kernel_ns": 431800
+        },
+        {
+          "wall_ms": 113.8177,
+          "peak_working_set_bytes": 5357568,
+          "kernel_ns": 746700
+        },
+        {
+          "wall_ms": 52.3717,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 526000
+        },
+        {
+          "wall_ms": 41.5945,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 443900
+        },
+        {
+          "wall_ms": 43.7469,
+          "peak_working_set_bytes": 5357568,
+          "kernel_ns": 248200
+        },
+        {
+          "wall_ms": 45.3228,
+          "peak_working_set_bytes": 5361664,
+          "kernel_ns": 248400
+        },
+        {
+          "wall_ms": 43.0104,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 1519700
+        },
+        {
+          "wall_ms": 30.9194,
+          "peak_working_set_bytes": 5672960,
+          "kernel_ns": 280500
+        }
+      ],
+      "median_wall_ms": 32.9588,
+      "iqr_wall_ms": 13.542999999999992,
+      "median_kernel_ns": 333600.0,
+      "median_peak_working_set_bytes": 5359616.0,
+      "runtime_stats": {
+        "steps": 200000,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 1000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000.cclng",
+      "input_sha256": "b6bc3b774a31a541ae48c65fcf4bccec6703709ba4c5d3c48380c175dd0af609",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-1000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 24.1823,
+          "peak_working_set_bytes": 5525504,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.0494,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.6273,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.3475,
+          "peak_working_set_bytes": 5525504,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.5822,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.202,
+          "peak_working_set_bytes": 5541888,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.0936,
+          "peak_working_set_bytes": 5550080,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.7104,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.9061,
+          "peak_working_set_bytes": 5545984,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.4554,
+          "peak_working_set_bytes": 5541888,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.86,
+          "peak_working_set_bytes": 5541888,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.7434,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.7642,
+          "peak_working_set_bytes": 5533696,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.8449,
+          "peak_working_set_bytes": 5541888,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.5358,
+          "peak_working_set_bytes": 5533696,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 22.5958,
+          "peak_working_set_bytes": 5529600,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 55.4672,
+          "peak_working_set_bytes": 5533696,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 30.606,
+          "peak_working_set_bytes": 5529600,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.9363,
+          "peak_working_set_bytes": 5533696,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 44.7471,
+          "peak_working_set_bytes": 5537792,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 26.7818,
+      "iqr_wall_ms": 6.766100000000002,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5537792.0,
+      "runtime_stats": {
+        "steps": 52708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 1000,
+        "resource_events": [
+          "allocate:1:8000",
+          "allocate:2:8000",
+          "allocate:3:8000",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 1000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000.cclng",
+      "input_sha256": "b6bc3b774a31a541ae48c65fcf4bccec6703709ba4c5d3c48380c175dd0af609",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 19.0496,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 111000
+        },
+        {
+          "wall_ms": 14.0303,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 127300
+        },
+        {
+          "wall_ms": 14.805,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 105100
+        },
+        {
+          "wall_ms": 15.4953,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 94100
+        },
+        {
+          "wall_ms": 19.8501,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 103300
+        },
+        {
+          "wall_ms": 16.9311,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 99500
+        },
+        {
+          "wall_ms": 16.7167,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 105300
+        },
+        {
+          "wall_ms": 27.6892,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 131300
+        },
+        {
+          "wall_ms": 18.3215,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 109000
+        },
+        {
+          "wall_ms": 27.8136,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 133400
+        },
+        {
+          "wall_ms": 22.0584,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 135600
+        },
+        {
+          "wall_ms": 24.713,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 120500
+        },
+        {
+          "wall_ms": 28.0977,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 119400
+        },
+        {
+          "wall_ms": 15.4803,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 105200
+        },
+        {
+          "wall_ms": 19.8133,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 128500
+        },
+        {
+          "wall_ms": 12.8966,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 132400
+        },
+        {
+          "wall_ms": 18.8407,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 93100
+        },
+        {
+          "wall_ms": 12.1419,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 100000
+        },
+        {
+          "wall_ms": 14.242,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 165700
+        },
+        {
+          "wall_ms": 21.8082,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 103500
+        }
+      ],
+      "median_wall_ms": 18.5811,
+      "iqr_wall_ms": 6.559275000000001,
+      "median_kernel_ns": 110000.0,
+      "median_peak_working_set_bytes": 4616192.0,
+      "runtime_stats": {
+        "steps": 52708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 1000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000.cclng",
+      "input_sha256": "b6bc3b774a31a541ae48c65fcf4bccec6703709ba4c5d3c48380c175dd0af609",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 31.6558,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 41600
+        },
+        {
+          "wall_ms": 22.3104,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 32200
+        },
+        {
+          "wall_ms": 19.1865,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 22400
+        },
+        {
+          "wall_ms": 14.3951,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 22400
+        },
+        {
+          "wall_ms": 17.4088,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 21300
+        },
+        {
+          "wall_ms": 13.8837,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 26100
+        },
+        {
+          "wall_ms": 23.9236,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 31400
+        },
+        {
+          "wall_ms": 16.0753,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 26600
+        },
+        {
+          "wall_ms": 28.4876,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 37400
+        },
+        {
+          "wall_ms": 25.2493,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 28800
+        },
+        {
+          "wall_ms": 15.1286,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 30500
+        },
+        {
+          "wall_ms": 15.65,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 31500
+        },
+        {
+          "wall_ms": 10.3272,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 21000
+        },
+        {
+          "wall_ms": 12.1466,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 21200
+        },
+        {
+          "wall_ms": 14.1608,
+          "peak_working_set_bytes": 5103616,
+          "kernel_ns": 26500
+        },
+        {
+          "wall_ms": 12.7321,
+          "peak_working_set_bytes": 5095424,
+          "kernel_ns": 20800
+        },
+        {
+          "wall_ms": 16.0877,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 23400
+        },
+        {
+          "wall_ms": 10.9221,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 22400
+        },
+        {
+          "wall_ms": 11.5779,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 21200
+        },
+        {
+          "wall_ms": 11.429,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 25000
+        }
+      ],
+      "median_wall_ms": 15.3893,
+      "iqr_wall_ms": 7.38175,
+      "median_kernel_ns": 25550.0,
+      "median_peak_working_set_bytes": 5111808.0,
+      "runtime_stats": {
+        "steps": 5333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 1000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "332667",
+        "333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000.cclng",
+      "input_sha256": "b6bc3b774a31a541ae48c65fcf4bccec6703709ba4c5d3c48380c175dd0af609",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 35.8619,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 42000
+        },
+        {
+          "wall_ms": 33.5616,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 17400
+        },
+        {
+          "wall_ms": 64.9513,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 26700
+        },
+        {
+          "wall_ms": 24.1141,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 22700
+        },
+        {
+          "wall_ms": 26.7854,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 17200
+        },
+        {
+          "wall_ms": 28.8187,
+          "peak_working_set_bytes": 5222400,
+          "kernel_ns": 38100
+        },
+        {
+          "wall_ms": 28.818,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 18000
+        },
+        {
+          "wall_ms": 28.8831,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 18000
+        },
+        {
+          "wall_ms": 30.2393,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 15200
+        },
+        {
+          "wall_ms": 34.7729,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 18300
+        },
+        {
+          "wall_ms": 30.625,
+          "peak_working_set_bytes": 5210112,
+          "kernel_ns": 16800
+        },
+        {
+          "wall_ms": 24.3535,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 17200
+        },
+        {
+          "wall_ms": 26.7437,
+          "peak_working_set_bytes": 5210112,
+          "kernel_ns": 18000
+        },
+        {
+          "wall_ms": 41.8049,
+          "peak_working_set_bytes": 5210112,
+          "kernel_ns": 52200
+        },
+        {
+          "wall_ms": 29.2404,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 17500
+        },
+        {
+          "wall_ms": 34.1086,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 15400
+        },
+        {
+          "wall_ms": 35.3246,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 43500
+        },
+        {
+          "wall_ms": 29.9921,
+          "peak_working_set_bytes": 5210112,
+          "kernel_ns": 22000
+        },
+        {
+          "wall_ms": 34.166,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 17400
+        },
+        {
+          "wall_ms": 27.0983,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 28400
+        }
+      ],
+      "median_wall_ms": 30.1157,
+      "iqr_wall_ms": 5.929649999999995,
+      "median_kernel_ns": 18000.0,
+      "median_peak_working_set_bytes": 5208064.0,
+      "runtime_stats": {
+        "steps": 5333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 10000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "33326667",
+        "3333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000.cclng",
+      "input_sha256": "8f3fa9b61dfde5343d6314ab67afe2b2d17fe153da6e4e4957a2170f6c4a9711",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-10000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 40.7961,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 40.5341,
+          "peak_working_set_bytes": 5591040,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 40.0675,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 46.5686,
+          "peak_working_set_bytes": 5599232,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 43.0716,
+          "peak_working_set_bytes": 5496832,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 41.1109,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 46.9352,
+          "peak_working_set_bytes": 5591040,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 45.0002,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 49.3459,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 41.6287,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 47.9569,
+          "peak_working_set_bytes": 5591040,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 43.7613,
+          "peak_working_set_bytes": 5509120,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 40.9574,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 66.1302,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 38.1075,
+          "peak_working_set_bytes": 5603328,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 43.4142,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 48.4457,
+          "peak_working_set_bytes": 5591040,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 39.4725,
+          "peak_working_set_bytes": 5595136,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 38.9287,
+          "peak_working_set_bytes": 5500928,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 38.0437,
+          "peak_working_set_bytes": 5509120,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 42.35015,
+      "iqr_wall_ms": 6.242800000000003,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5595136.0,
+      "runtime_stats": {
+        "steps": 526708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 240000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 10000,
+        "resource_events": [
+          "allocate:1:80000",
+          "allocate:2:80000",
+          "allocate:3:80000",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 10000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "33326667",
+        "3333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000.cclng",
+      "input_sha256": "8f3fa9b61dfde5343d6314ab67afe2b2d17fe153da6e4e4957a2170f6c4a9711",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 11.8692,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 886600
+        },
+        {
+          "wall_ms": 18.128,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 1020200
+        },
+        {
+          "wall_ms": 11.2257,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 822000
+        },
+        {
+          "wall_ms": 11.0216,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 818900
+        },
+        {
+          "wall_ms": 13.9739,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 814300
+        },
+        {
+          "wall_ms": 8.8594,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 820200
+        },
+        {
+          "wall_ms": 11.5454,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 934900
+        },
+        {
+          "wall_ms": 9.158,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 838900
+        },
+        {
+          "wall_ms": 11.1214,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 820100
+        },
+        {
+          "wall_ms": 9.6013,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 810700
+        },
+        {
+          "wall_ms": 21.1225,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 975100
+        },
+        {
+          "wall_ms": 13.4887,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 841700
+        },
+        {
+          "wall_ms": 15.1379,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 916600
+        },
+        {
+          "wall_ms": 8.9668,
+          "peak_working_set_bytes": 4608000,
+          "kernel_ns": 849700
+        },
+        {
+          "wall_ms": 12.2384,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 816900
+        },
+        {
+          "wall_ms": 15.552,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 1036300
+        },
+        {
+          "wall_ms": 17.7901,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 1094400
+        },
+        {
+          "wall_ms": 17.3296,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 790900
+        },
+        {
+          "wall_ms": 13.6698,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 1012300
+        },
+        {
+          "wall_ms": 15.1522,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 932900
+        }
+      ],
+      "median_wall_ms": 12.86355,
+      "iqr_wall_ms": 4.155700000000001,
+      "median_kernel_ns": 845700.0,
+      "median_peak_working_set_bytes": 4603904.0,
+      "runtime_stats": {
+        "steps": 526708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 240000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 10000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "33326667",
+        "3333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000.cclng",
+      "input_sha256": "8f3fa9b61dfde5343d6314ab67afe2b2d17fe153da6e4e4957a2170f6c4a9711",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 20.9763,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 489400
+        },
+        {
+          "wall_ms": 16.8549,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 152000
+        },
+        {
+          "wall_ms": 16.8425,
+          "peak_working_set_bytes": 5128192,
+          "kernel_ns": 196300
+        },
+        {
+          "wall_ms": 16.5583,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 241800
+        },
+        {
+          "wall_ms": 17.2416,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 145000
+        },
+        {
+          "wall_ms": 16.586,
+          "peak_working_set_bytes": 5128192,
+          "kernel_ns": 155000
+        },
+        {
+          "wall_ms": 20.0217,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 195300
+        },
+        {
+          "wall_ms": 21.1617,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 316300
+        },
+        {
+          "wall_ms": 13.4364,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 152100
+        },
+        {
+          "wall_ms": 15.5361,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 195700
+        },
+        {
+          "wall_ms": 16.0901,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 146000
+        },
+        {
+          "wall_ms": 11.7332,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 125700
+        },
+        {
+          "wall_ms": 11.6703,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 206400
+        },
+        {
+          "wall_ms": 12.9099,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 206800
+        },
+        {
+          "wall_ms": 15.5761,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 142900
+        },
+        {
+          "wall_ms": 12.5125,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 135100
+        },
+        {
+          "wall_ms": 10.2223,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 167700
+        },
+        {
+          "wall_ms": 13.2021,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 146500
+        },
+        {
+          "wall_ms": 17.3009,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 224500
+        },
+        {
+          "wall_ms": 13.8638,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 193400
+        }
+      ],
+      "median_wall_ms": 15.8331,
+      "iqr_wall_ms": 3.822524999999999,
+      "median_kernel_ns": 180550.0,
+      "median_peak_working_set_bytes": 5171200.0,
+      "runtime_stats": {
+        "steps": 53333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 240000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 10000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "33326667",
+        "3333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000.cclng",
+      "input_sha256": "8f3fa9b61dfde5343d6314ab67afe2b2d17fe153da6e4e4957a2170f6c4a9711",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 38.4527,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 283200
+        },
+        {
+          "wall_ms": 31.2509,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 189100
+        },
+        {
+          "wall_ms": 32.3221,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 178700
+        },
+        {
+          "wall_ms": 23.8353,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 145500
+        },
+        {
+          "wall_ms": 23.7417,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 141000
+        },
+        {
+          "wall_ms": 28.8119,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 137000
+        },
+        {
+          "wall_ms": 38.6137,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 186100
+        },
+        {
+          "wall_ms": 32.0399,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 138500
+        },
+        {
+          "wall_ms": 38.5196,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 326600
+        },
+        {
+          "wall_ms": 39.536,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 335300
+        },
+        {
+          "wall_ms": 28.6847,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 171500
+        },
+        {
+          "wall_ms": 25.0194,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 135400
+        },
+        {
+          "wall_ms": 31.7867,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 215600
+        },
+        {
+          "wall_ms": 33.1031,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 160200
+        },
+        {
+          "wall_ms": 32.0073,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 159000
+        },
+        {
+          "wall_ms": 36.9901,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 295600
+        },
+        {
+          "wall_ms": 37.7774,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 168500
+        },
+        {
+          "wall_ms": 32.2707,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 120900
+        },
+        {
+          "wall_ms": 28.3587,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 168500
+        },
+        {
+          "wall_ms": 28.5849,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 452700
+        }
+      ],
+      "median_wall_ms": 32.0236,
+      "iqr_wall_ms": 8.527175,
+      "median_kernel_ns": 170000.0,
+      "median_peak_working_set_bytes": 5197824.0,
+      "runtime_stats": {
+        "steps": 53333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 240000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 100000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000.cclng",
+      "input_sha256": "71fbe581572e47dab76a91f675dbb96f2745797bcdd4220fd132bc32ad0b8c55",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-100000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 135.2947,
+          "peak_working_set_bytes": 7716864,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 161.1351,
+          "peak_working_set_bytes": 7929856,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 127.6064,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 136.524,
+          "peak_working_set_bytes": 7716864,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 131.966,
+          "peak_working_set_bytes": 7716864,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 128.8478,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 114.0424,
+          "peak_working_set_bytes": 7938048,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 134.3422,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 132.2126,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 129.2362,
+          "peak_working_set_bytes": 7716864,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 119.8325,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 129.3708,
+          "peak_working_set_bytes": 7921664,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 133.9053,
+          "peak_working_set_bytes": 7925760,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 144.4988,
+          "peak_working_set_bytes": 7933952,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 149.1608,
+          "peak_working_set_bytes": 7938048,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 148.4148,
+          "peak_working_set_bytes": 7933952,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 146.1811,
+          "peak_working_set_bytes": 7929856,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 126.5214,
+          "peak_working_set_bytes": 7933952,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 128.9451,
+          "peak_working_set_bytes": 7921664,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 128.5669,
+          "peak_working_set_bytes": 7716864,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 132.0893,
+      "iqr_wall_ms": 9.740124999999978,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 7925760.0,
+      "runtime_stats": {
+        "steps": 5266708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 2400000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 100000,
+        "resource_events": [
+          "allocate:1:800000",
+          "allocate:2:800000",
+          "allocate:3:800000",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 100000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000.cclng",
+      "input_sha256": "71fbe581572e47dab76a91f675dbb96f2745797bcdd4220fd132bc32ad0b8c55",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 22.3377,
+          "peak_working_set_bytes": 6750208,
+          "kernel_ns": 8385900
+        },
+        {
+          "wall_ms": 18.8794,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 7349200
+        },
+        {
+          "wall_ms": 17.2168,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 7385300
+        },
+        {
+          "wall_ms": 19.1803,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 8672900
+        },
+        {
+          "wall_ms": 20.9403,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 7651400
+        },
+        {
+          "wall_ms": 17.4395,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 7551400
+        },
+        {
+          "wall_ms": 18.1383,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 7224600
+        },
+        {
+          "wall_ms": 20.1529,
+          "peak_working_set_bytes": 6750208,
+          "kernel_ns": 8612300
+        },
+        {
+          "wall_ms": 18.375,
+          "peak_working_set_bytes": 6750208,
+          "kernel_ns": 7748900
+        },
+        {
+          "wall_ms": 18.6467,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 8000500
+        },
+        {
+          "wall_ms": 20.6063,
+          "peak_working_set_bytes": 6750208,
+          "kernel_ns": 9525800
+        },
+        {
+          "wall_ms": 22.4342,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 8080200
+        },
+        {
+          "wall_ms": 21.2467,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 8632300
+        },
+        {
+          "wall_ms": 51.4045,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 8689100
+        },
+        {
+          "wall_ms": 18.9375,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 7986600
+        },
+        {
+          "wall_ms": 17.409,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 7994200
+        },
+        {
+          "wall_ms": 21.5938,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 7945200
+        },
+        {
+          "wall_ms": 18.9437,
+          "peak_working_set_bytes": 6746112,
+          "kernel_ns": 8305800
+        },
+        {
+          "wall_ms": 17.5419,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 7950700
+        },
+        {
+          "wall_ms": 23.3559,
+          "peak_working_set_bytes": 6742016,
+          "kernel_ns": 8213400
+        }
+      ],
+      "median_wall_ms": 19.061999999999998,
+      "iqr_wall_ms": 3.0176499999999997,
+      "median_kernel_ns": 7997350.0,
+      "median_peak_working_set_bytes": 6746112.0,
+      "runtime_stats": {
+        "steps": 5266708,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 2400000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 100000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 100000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000.cclng",
+      "input_sha256": "71fbe581572e47dab76a91f675dbb96f2745797bcdd4220fd132bc32ad0b8c55",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 16.3318,
+          "peak_working_set_bytes": 7499776,
+          "kernel_ns": 1055600
+        },
+        {
+          "wall_ms": 13.0916,
+          "peak_working_set_bytes": 7442432,
+          "kernel_ns": 1110500
+        },
+        {
+          "wall_ms": 24.6679,
+          "peak_working_set_bytes": 7512064,
+          "kernel_ns": 1341100
+        },
+        {
+          "wall_ms": 15.4184,
+          "peak_working_set_bytes": 7512064,
+          "kernel_ns": 1294000
+        },
+        {
+          "wall_ms": 19.2318,
+          "peak_working_set_bytes": 7516160,
+          "kernel_ns": 1597000
+        },
+        {
+          "wall_ms": 16.143,
+          "peak_working_set_bytes": 7467008,
+          "kernel_ns": 1015700
+        },
+        {
+          "wall_ms": 13.8061,
+          "peak_working_set_bytes": 7524352,
+          "kernel_ns": 1003500
+        },
+        {
+          "wall_ms": 14.1412,
+          "peak_working_set_bytes": 7516160,
+          "kernel_ns": 932700
+        },
+        {
+          "wall_ms": 14.3134,
+          "peak_working_set_bytes": 7520256,
+          "kernel_ns": 1445100
+        },
+        {
+          "wall_ms": 18.0573,
+          "peak_working_set_bytes": 7495680,
+          "kernel_ns": 1089100
+        },
+        {
+          "wall_ms": 11.8619,
+          "peak_working_set_bytes": 7516160,
+          "kernel_ns": 900300
+        },
+        {
+          "wall_ms": 18.8813,
+          "peak_working_set_bytes": 7512064,
+          "kernel_ns": 1109000
+        },
+        {
+          "wall_ms": 16.8581,
+          "peak_working_set_bytes": 7503872,
+          "kernel_ns": 1658100
+        },
+        {
+          "wall_ms": 19.3554,
+          "peak_working_set_bytes": 7458816,
+          "kernel_ns": 1271700
+        },
+        {
+          "wall_ms": 18.1221,
+          "peak_working_set_bytes": 7512064,
+          "kernel_ns": 1240500
+        },
+        {
+          "wall_ms": 18.2215,
+          "peak_working_set_bytes": 7467008,
+          "kernel_ns": 1989800
+        },
+        {
+          "wall_ms": 17.3825,
+          "peak_working_set_bytes": 7450624,
+          "kernel_ns": 1264600
+        },
+        {
+          "wall_ms": 17.5498,
+          "peak_working_set_bytes": 7512064,
+          "kernel_ns": 1119800
+        },
+        {
+          "wall_ms": 20.6556,
+          "peak_working_set_bytes": 7520256,
+          "kernel_ns": 1605000
+        },
+        {
+          "wall_ms": 16.7317,
+          "peak_working_set_bytes": 7458816,
+          "kernel_ns": 1092700
+        }
+      ],
+      "median_wall_ms": 17.1203,
+      "iqr_wall_ms": 3.244299999999999,
+      "median_kernel_ns": 1180150.0,
+      "median_peak_working_set_bytes": 7512064.0,
+      "runtime_stats": {
+        "steps": 533333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 2400000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 100000
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 100000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "3333266667",
+        "33333"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000.cclng",
+      "input_sha256": "71fbe581572e47dab76a91f675dbb96f2745797bcdd4220fd132bc32ad0b8c55",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 46.5292,
+          "peak_working_set_bytes": 7278592,
+          "kernel_ns": 2678600
+        },
+        {
+          "wall_ms": 34.5846,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1236300
+        },
+        {
+          "wall_ms": 34.7919,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1309500
+        },
+        {
+          "wall_ms": 28.8283,
+          "peak_working_set_bytes": 7278592,
+          "kernel_ns": 1301000
+        },
+        {
+          "wall_ms": 25.5968,
+          "peak_working_set_bytes": 6950912,
+          "kernel_ns": 1389500
+        },
+        {
+          "wall_ms": 25.3076,
+          "peak_working_set_bytes": 6963200,
+          "kernel_ns": 961100
+        },
+        {
+          "wall_ms": 29.6172,
+          "peak_working_set_bytes": 7270400,
+          "kernel_ns": 1076900
+        },
+        {
+          "wall_ms": 32.2917,
+          "peak_working_set_bytes": 7270400,
+          "kernel_ns": 1028800
+        },
+        {
+          "wall_ms": 36.32,
+          "peak_working_set_bytes": 6955008,
+          "kernel_ns": 1189400
+        },
+        {
+          "wall_ms": 31.0899,
+          "peak_working_set_bytes": 7274496,
+          "kernel_ns": 1067900
+        },
+        {
+          "wall_ms": 23.7648,
+          "peak_working_set_bytes": 6963200,
+          "kernel_ns": 934300
+        },
+        {
+          "wall_ms": 23.8347,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 914600
+        },
+        {
+          "wall_ms": 24.8517,
+          "peak_working_set_bytes": 6955008,
+          "kernel_ns": 1184800
+        },
+        {
+          "wall_ms": 29.2256,
+          "peak_working_set_bytes": 7270400,
+          "kernel_ns": 1112800
+        },
+        {
+          "wall_ms": 31.0407,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1233100
+        },
+        {
+          "wall_ms": 30.202,
+          "peak_working_set_bytes": 6963200,
+          "kernel_ns": 1035400
+        },
+        {
+          "wall_ms": 30.1249,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 952100
+        },
+        {
+          "wall_ms": 27.0745,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1086400
+        },
+        {
+          "wall_ms": 32.3137,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1054200
+        },
+        {
+          "wall_ms": 27.3109,
+          "peak_working_set_bytes": 6959104,
+          "kernel_ns": 1276100
+        }
+      ],
+      "median_wall_ms": 29.87105,
+      "iqr_wall_ms": 5.592125000000003,
+      "median_kernel_ns": 1099600.0,
+      "median_peak_working_set_bytes": 6959104.0,
+      "runtime_stats": {
+        "steps": 533333,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 2400000,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 100000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 1000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "499500",
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000.cclng",
+      "input_sha256": "088e0fa63c4cc61d2f4d5a6beb43b2aa13924ffcb40a7435cf51f308ee04bcd8",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-1000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 26.9583,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.4112,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.7583,
+          "peak_working_set_bytes": 5459968,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 25.8988,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.2537,
+          "peak_working_set_bytes": 5451776,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.935,
+          "peak_working_set_bytes": 5451776,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.8823,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.3347,
+          "peak_working_set_bytes": 5464064,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.3745,
+          "peak_working_set_bytes": 5459968,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.0429,
+          "peak_working_set_bytes": 5468160,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.8608,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.9487,
+          "peak_working_set_bytes": 5459968,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 21.8205,
+          "peak_working_set_bytes": 5476352,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 25.6648,
+          "peak_working_set_bytes": 5464064,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 26.7821,
+          "peak_working_set_bytes": 5476352,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 107.2086,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.4575,
+          "peak_working_set_bytes": 5451776,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 34.8394,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 36.9047,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 24.1845,
+          "peak_working_set_bytes": 5455872,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 26.94185,
+      "iqr_wall_ms": 2.6259249999999987,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5455872.0,
+      "runtime_stats": {
+        "steps": 4017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 16000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 1000,
+        "resource_events": [
+          "allocate:1:8000",
+          "allocate:2:8000",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 1000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "499500",
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000.cclng",
+      "input_sha256": "088e0fa63c4cc61d2f4d5a6beb43b2aa13924ffcb40a7435cf51f308ee04bcd8",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 28.0209,
+          "peak_working_set_bytes": 4603904,
+          "kernel_ns": 32000
+        },
+        {
+          "wall_ms": 16.4865,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 31800
+        },
+        {
+          "wall_ms": 22.523,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 22800
+        },
+        {
+          "wall_ms": 27.1516,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 53100
+        },
+        {
+          "wall_ms": 21.4679,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 163500
+        },
+        {
+          "wall_ms": 14.6411,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 22000
+        },
+        {
+          "wall_ms": 19.547,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 31100
+        },
+        {
+          "wall_ms": 18.6348,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 33200
+        },
+        {
+          "wall_ms": 18.089,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 49600
+        },
+        {
+          "wall_ms": 14.688,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 26900
+        },
+        {
+          "wall_ms": 18.8002,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 26800
+        },
+        {
+          "wall_ms": 20.2157,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 25400
+        },
+        {
+          "wall_ms": 18.5169,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 25000
+        },
+        {
+          "wall_ms": 19.4893,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 28500
+        },
+        {
+          "wall_ms": 73.8883,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 65800
+        },
+        {
+          "wall_ms": 16.2447,
+          "peak_working_set_bytes": 4612096,
+          "kernel_ns": 23300
+        },
+        {
+          "wall_ms": 11.7896,
+          "peak_working_set_bytes": 4620288,
+          "kernel_ns": 28100
+        },
+        {
+          "wall_ms": 21.8841,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 85900
+        },
+        {
+          "wall_ms": 12.3506,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 35000
+        },
+        {
+          "wall_ms": 13.1511,
+          "peak_working_set_bytes": 4616192,
+          "kernel_ns": 36600
+        }
+      ],
+      "median_wall_ms": 18.7175,
+      "iqr_wall_ms": 5.716424999999999,
+      "median_kernel_ns": 31450.0,
+      "median_peak_working_set_bytes": 4616192.0,
+      "runtime_stats": {
+        "steps": 4017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 16000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 1000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "499500",
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000.cclng",
+      "input_sha256": "088e0fa63c4cc61d2f4d5a6beb43b2aa13924ffcb40a7435cf51f308ee04bcd8",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 35.8448,
+          "peak_working_set_bytes": 5087232,
+          "kernel_ns": 26000
+        },
+        {
+          "wall_ms": 22.5718,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 25100
+        },
+        {
+          "wall_ms": 24.9999,
+          "peak_working_set_bytes": 5103616,
+          "kernel_ns": 25400
+        },
+        {
+          "wall_ms": 32.247,
+          "peak_working_set_bytes": 5095424,
+          "kernel_ns": 38800
+        },
+        {
+          "wall_ms": 30.965,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 26900
+        },
+        {
+          "wall_ms": 24.5864,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 53500
+        },
+        {
+          "wall_ms": 30.2289,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 47500
+        },
+        {
+          "wall_ms": 32.6951,
+          "peak_working_set_bytes": 5087232,
+          "kernel_ns": 60400
+        },
+        {
+          "wall_ms": 34.7725,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 87500
+        },
+        {
+          "wall_ms": 115.9172,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 58100
+        },
+        {
+          "wall_ms": 23.7765,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 17300
+        },
+        {
+          "wall_ms": 24.2268,
+          "peak_working_set_bytes": 5079040,
+          "kernel_ns": 61200
+        },
+        {
+          "wall_ms": 32.903,
+          "peak_working_set_bytes": 5107712,
+          "kernel_ns": 41900
+        },
+        {
+          "wall_ms": 22.7795,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 30200
+        },
+        {
+          "wall_ms": 29.1994,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 36000
+        },
+        {
+          "wall_ms": 26.1859,
+          "peak_working_set_bytes": 5087232,
+          "kernel_ns": 62800
+        },
+        {
+          "wall_ms": 26.2964,
+          "peak_working_set_bytes": 5091328,
+          "kernel_ns": 20600
+        },
+        {
+          "wall_ms": 29.6686,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 32100
+        },
+        {
+          "wall_ms": 28.3622,
+          "peak_working_set_bytes": 5103616,
+          "kernel_ns": 28000
+        },
+        {
+          "wall_ms": 19.7393,
+          "peak_working_set_bytes": 5099520,
+          "kernel_ns": 17500
+        }
+      ],
+      "median_wall_ms": 28.7808,
+      "iqr_wall_ms": 7.8625250000000015,
+      "median_kernel_ns": 34050.0,
+      "median_peak_working_set_bytes": 5099520.0,
+      "runtime_stats": {
+        "steps": 4000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 16000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 1000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "499500",
+        "499500"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000.cclng",
+      "input_sha256": "088e0fa63c4cc61d2f4d5a6beb43b2aa13924ffcb40a7435cf51f308ee04bcd8",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-1000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 41.2717,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 27000
+        },
+        {
+          "wall_ms": 39.2419,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 17300
+        },
+        {
+          "wall_ms": 44.7409,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 20600
+        },
+        {
+          "wall_ms": 101.3892,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 33100
+        },
+        {
+          "wall_ms": 48.8455,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 77400
+        },
+        {
+          "wall_ms": 38.0151,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 19700
+        },
+        {
+          "wall_ms": 30.9799,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 14200
+        },
+        {
+          "wall_ms": 38.6477,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 23100
+        },
+        {
+          "wall_ms": 45.4398,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 27500
+        },
+        {
+          "wall_ms": 55.5936,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 28500
+        },
+        {
+          "wall_ms": 50.7353,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 46200
+        },
+        {
+          "wall_ms": 48.9382,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 18000
+        },
+        {
+          "wall_ms": 58.2851,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 46300
+        },
+        {
+          "wall_ms": 51.6444,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 25200
+        },
+        {
+          "wall_ms": 57.9594,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 27800
+        },
+        {
+          "wall_ms": 58.2856,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 32800
+        },
+        {
+          "wall_ms": 60.4723,
+          "peak_working_set_bytes": 5214208,
+          "kernel_ns": 62000
+        },
+        {
+          "wall_ms": 57.5673,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 73200
+        },
+        {
+          "wall_ms": 152.1909,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 25100
+        },
+        {
+          "wall_ms": 44.0694,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 16100
+        }
+      ],
+      "median_wall_ms": 49.83675,
+      "iqr_wall_ms": 14.670849999999994,
+      "median_kernel_ns": 27250.0,
+      "median_peak_working_set_bytes": 5189632.0,
+      "runtime_stats": {
+        "steps": 4000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 16000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 1000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 10000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "49995000",
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000.cclng",
+      "input_sha256": "9880c130d598cc57bda36a5da85766d9d8c6e6f8a0f2d4ad1c025d0c539d7e1e",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-10000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 64.2065,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.8262,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 36.3804,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 35.977,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 34.9035,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 50.8849,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 44.4078,
+          "peak_working_set_bytes": 5427200,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 35.3505,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.2627,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.949,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 32.676,
+          "peak_working_set_bytes": 5607424,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 40.5862,
+          "peak_working_set_bytes": 5435392,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 42.6761,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 37.0305,
+          "peak_working_set_bytes": 5599232,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 73.5928,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.5775,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 44.6208,
+          "peak_working_set_bytes": 5603328,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 39.9259,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 31.4467,
+          "peak_working_set_bytes": 5439488,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 23.5258,
+          "peak_working_set_bytes": 5443584,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 36.1787,
+      "iqr_wall_ms": 9.992999999999995,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 5439488.0,
+      "runtime_stats": {
+        "steps": 40017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 160000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 10000,
+        "resource_events": [
+          "allocate:1:80000",
+          "allocate:2:80000",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 10000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "49995000",
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000.cclng",
+      "input_sha256": "9880c130d598cc57bda36a5da85766d9d8c6e6f8a0f2d4ad1c025d0c539d7e1e",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 14.1105,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 327100
+        },
+        {
+          "wall_ms": 14.0258,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 130700
+        },
+        {
+          "wall_ms": 11.474,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 192300
+        },
+        {
+          "wall_ms": 10.392,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 139400
+        },
+        {
+          "wall_ms": 51.699,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 131200
+        },
+        {
+          "wall_ms": 13.5842,
+          "peak_working_set_bytes": 4599808,
+          "kernel_ns": 154200
+        },
+        {
+          "wall_ms": 11.5707,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 133900
+        },
+        {
+          "wall_ms": 9.5698,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 95700
+        },
+        {
+          "wall_ms": 12.5291,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 134200
+        },
+        {
+          "wall_ms": 12.0365,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 158100
+        },
+        {
+          "wall_ms": 12.8464,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 140400
+        },
+        {
+          "wall_ms": 12.4081,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 148200
+        },
+        {
+          "wall_ms": 11.5201,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 159000
+        },
+        {
+          "wall_ms": 13.2013,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 143100
+        },
+        {
+          "wall_ms": 13.3148,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 137300
+        },
+        {
+          "wall_ms": 12.932,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 126900
+        },
+        {
+          "wall_ms": 12.309,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 139700
+        },
+        {
+          "wall_ms": 11.1604,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 120700
+        },
+        {
+          "wall_ms": 10.5568,
+          "peak_working_set_bytes": 4595712,
+          "kernel_ns": 94900
+        },
+        {
+          "wall_ms": 16.8101,
+          "peak_working_set_bytes": 4591616,
+          "kernel_ns": 218800
+        }
+      ],
+      "median_wall_ms": 12.468599999999999,
+      "iqr_wall_ms": 1.8735749999999989,
+      "median_kernel_ns": 139550.0,
+      "median_peak_working_set_bytes": 4595712.0,
+      "runtime_stats": {
+        "steps": 40017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 160000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 10000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "49995000",
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000.cclng",
+      "input_sha256": "9880c130d598cc57bda36a5da85766d9d8c6e6f8a0f2d4ad1c025d0c539d7e1e",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 15.1149,
+          "peak_working_set_bytes": 5120000,
+          "kernel_ns": 149200
+        },
+        {
+          "wall_ms": 56.8906,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 104900
+        },
+        {
+          "wall_ms": 14.8903,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 119000
+        },
+        {
+          "wall_ms": 18.0344,
+          "peak_working_set_bytes": 5111808,
+          "kernel_ns": 147200
+        },
+        {
+          "wall_ms": 24.4402,
+          "peak_working_set_bytes": 5251072,
+          "kernel_ns": 89900
+        },
+        {
+          "wall_ms": 15.3154,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 96900
+        },
+        {
+          "wall_ms": 14.0876,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 278500
+        },
+        {
+          "wall_ms": 18.8861,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 141900
+        },
+        {
+          "wall_ms": 12.6201,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 107600
+        },
+        {
+          "wall_ms": 13.3222,
+          "peak_working_set_bytes": 5259264,
+          "kernel_ns": 136600
+        },
+        {
+          "wall_ms": 14.0708,
+          "peak_working_set_bytes": 5206016,
+          "kernel_ns": 97600
+        },
+        {
+          "wall_ms": 12.116,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 166600
+        },
+        {
+          "wall_ms": 19.2195,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 260900
+        },
+        {
+          "wall_ms": 18.9595,
+          "peak_working_set_bytes": 5124096,
+          "kernel_ns": 127900
+        },
+        {
+          "wall_ms": 15.7116,
+          "peak_working_set_bytes": 5201920,
+          "kernel_ns": 106200
+        },
+        {
+          "wall_ms": 13.3302,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 108200
+        },
+        {
+          "wall_ms": 21.5305,
+          "peak_working_set_bytes": 5115904,
+          "kernel_ns": 136900
+        },
+        {
+          "wall_ms": 41.2547,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 104500
+        },
+        {
+          "wall_ms": 11.851,
+          "peak_working_set_bytes": 5271552,
+          "kernel_ns": 128100
+        },
+        {
+          "wall_ms": 16.153,
+          "peak_working_set_bytes": 5230592,
+          "kernel_ns": 111900
+        }
+      ],
+      "median_wall_ms": 15.5135,
+      "iqr_wall_ms": 5.13885,
+      "median_kernel_ns": 123450.0,
+      "median_peak_working_set_bytes": 5183488.0,
+      "runtime_stats": {
+        "steps": 40000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 160000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 10000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "49995000",
+        "49995000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000.cclng",
+      "input_sha256": "9880c130d598cc57bda36a5da85766d9d8c6e6f8a0f2d4ad1c025d0c539d7e1e",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-10000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 37.8667,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 81500
+        },
+        {
+          "wall_ms": 40.5417,
+          "peak_working_set_bytes": 5193728,
+          "kernel_ns": 162800
+        },
+        {
+          "wall_ms": 30.1744,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 98000
+        },
+        {
+          "wall_ms": 37.1005,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 106700
+        },
+        {
+          "wall_ms": 26.0029,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 118300
+        },
+        {
+          "wall_ms": 30.2388,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 82000
+        },
+        {
+          "wall_ms": 27.6071,
+          "peak_working_set_bytes": 5185536,
+          "kernel_ns": 79500
+        },
+        {
+          "wall_ms": 27.0865,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 78000
+        },
+        {
+          "wall_ms": 34.9576,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 85800
+        },
+        {
+          "wall_ms": 36.4904,
+          "peak_working_set_bytes": 5197824,
+          "kernel_ns": 85900
+        },
+        {
+          "wall_ms": 29.2494,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 193300
+        },
+        {
+          "wall_ms": 30.508,
+          "peak_working_set_bytes": 5189632,
+          "kernel_ns": 75500
+        },
+        {
+          "wall_ms": 31.0862,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 85900
+        },
+        {
+          "wall_ms": 53.4996,
+          "peak_working_set_bytes": 5177344,
+          "kernel_ns": 83400
+        },
+        {
+          "wall_ms": 41.9649,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 94700
+        },
+        {
+          "wall_ms": 32.1282,
+          "peak_working_set_bytes": 5181440,
+          "kernel_ns": 112300
+        },
+        {
+          "wall_ms": 26.1074,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 107500
+        },
+        {
+          "wall_ms": 30.0927,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 76800
+        },
+        {
+          "wall_ms": 37.0725,
+          "peak_working_set_bytes": 5169152,
+          "kernel_ns": 133300
+        },
+        {
+          "wall_ms": 34.9938,
+          "peak_working_set_bytes": 5173248,
+          "kernel_ns": 80000
+        }
+      ],
+      "median_wall_ms": 31.6072,
+      "iqr_wall_ms": 7.197624999999995,
+      "median_kernel_ns": 85900.0,
+      "median_peak_working_set_bytes": 5177344.0,
+      "runtime_stats": {
+        "steps": 40000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 160000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 10000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 100000,
+      "backend": "CCL-interpreter",
+      "profile": "strict-s0 + IR budget + event observation",
+      "expected_output": [
+        "4999950000",
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000.cclng",
+      "input_sha256": "a37dacb0dd2be73e8a135ea26a9d92859cc3ab76c51e264b63d4fbb3af26b8c7",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-100000.cclng",
+        "--json",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 25.2782,
+          "peak_working_set_bytes": 6832128,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 39.0523,
+          "peak_working_set_bytes": 6844416,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 34.2714,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 36.0279,
+          "peak_working_set_bytes": 6828032,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 38.5839,
+          "peak_working_set_bytes": 7053312,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.98,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.6598,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.9112,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 32.7259,
+          "peak_working_set_bytes": 6832128,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 25.3232,
+          "peak_working_set_bytes": 7041024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 32.1754,
+          "peak_working_set_bytes": 6844416,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 79.0458,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.518,
+          "peak_working_set_bytes": 6832128,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 36.0909,
+          "peak_working_set_bytes": 7041024,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 32.0091,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 29.9527,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 33.4162,
+          "peak_working_set_bytes": 6832128,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 28.8199,
+          "peak_working_set_bytes": 6836224,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 27.5488,
+          "peak_working_set_bytes": 6828032,
+          "kernel_ns": null
+        },
+        {
+          "wall_ms": 31.4037,
+          "peak_working_set_bytes": 6832128,
+          "kernel_ns": null
+        }
+      ],
+      "median_wall_ms": 31.7064,
+      "iqr_wall_ms": 6.100600000000004,
+      "median_kernel_ns": null,
+      "median_peak_working_set_bytes": 6836224.0,
+      "runtime_stats": {
+        "steps": 400017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 1600000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 100000,
+        "resource_events": [
+          "allocate:1:800000",
+          "allocate:2:800000",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 100000,
+      "backend": "CCL-native-subset",
+      "profile": "strict-s0 + IR budget, no resource event strings",
+      "expected_output": [
+        "4999950000",
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000.cclng",
+      "input_sha256": "a37dacb0dd2be73e8a135ea26a9d92859cc3ab76c51e264b63d4fbb3af26b8c7",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 29.5259,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1942900
+        },
+        {
+          "wall_ms": 32.1194,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1720600
+        },
+        {
+          "wall_ms": 31.529,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1785000
+        },
+        {
+          "wall_ms": 150.9398,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1296700
+        },
+        {
+          "wall_ms": 28.6246,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1467200
+        },
+        {
+          "wall_ms": 24.4349,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1491900
+        },
+        {
+          "wall_ms": 25.0376,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1835500
+        },
+        {
+          "wall_ms": 28.4403,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1661800
+        },
+        {
+          "wall_ms": 26.3433,
+          "peak_working_set_bytes": 5935104,
+          "kernel_ns": 1028600
+        },
+        {
+          "wall_ms": 26.8106,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1912500
+        },
+        {
+          "wall_ms": 30.6643,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 2557200
+        },
+        {
+          "wall_ms": 26.6627,
+          "peak_working_set_bytes": 5935104,
+          "kernel_ns": 1306200
+        },
+        {
+          "wall_ms": 26.2566,
+          "peak_working_set_bytes": 5935104,
+          "kernel_ns": 1420400
+        },
+        {
+          "wall_ms": 31.1575,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1359400
+        },
+        {
+          "wall_ms": 29.1036,
+          "peak_working_set_bytes": 5935104,
+          "kernel_ns": 2238700
+        },
+        {
+          "wall_ms": 26.506,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1393900
+        },
+        {
+          "wall_ms": 26.426,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1366300
+        },
+        {
+          "wall_ms": 24.7433,
+          "peak_working_set_bytes": 5935104,
+          "kernel_ns": 1511500
+        },
+        {
+          "wall_ms": 25.3381,
+          "peak_working_set_bytes": 5931008,
+          "kernel_ns": 1058100
+        },
+        {
+          "wall_ms": 22.8336,
+          "peak_working_set_bytes": 5926912,
+          "kernel_ns": 1416800
+        }
+      ],
+      "median_wall_ms": 26.73665,
+      "iqr_wall_ms": 3.7835249999999974,
+      "median_kernel_ns": 1479550.0,
+      "median_peak_working_set_bytes": 5931008.0,
+      "runtime_stats": {
+        "steps": 400017,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 1600000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 100000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 100000,
+      "backend": "C++-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "4999950000",
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000.cclng",
+      "input_sha256": "a37dacb0dd2be73e8a135ea26a9d92859cc3ab76c51e264b63d4fbb3af26b8c7",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 25.4971,
+          "peak_working_set_bytes": 6713344,
+          "kernel_ns": 1116400
+        },
+        {
+          "wall_ms": 17.3293,
+          "peak_working_set_bytes": 6656000,
+          "kernel_ns": 941600
+        },
+        {
+          "wall_ms": 18.585,
+          "peak_working_set_bytes": 6656000,
+          "kernel_ns": 1177400
+        },
+        {
+          "wall_ms": 61.857,
+          "peak_working_set_bytes": 6701056,
+          "kernel_ns": 879400
+        },
+        {
+          "wall_ms": 25.957,
+          "peak_working_set_bytes": 6701056,
+          "kernel_ns": 3929700
+        },
+        {
+          "wall_ms": 17.1349,
+          "peak_working_set_bytes": 6709248,
+          "kernel_ns": 1082500
+        },
+        {
+          "wall_ms": 20.0867,
+          "peak_working_set_bytes": 6705152,
+          "kernel_ns": 933300
+        },
+        {
+          "wall_ms": 16.2191,
+          "peak_working_set_bytes": 6664192,
+          "kernel_ns": 901100
+        },
+        {
+          "wall_ms": 15.9505,
+          "peak_working_set_bytes": 6705152,
+          "kernel_ns": 1766300
+        },
+        {
+          "wall_ms": 24.4598,
+          "peak_working_set_bytes": 6709248,
+          "kernel_ns": 1265300
+        },
+        {
+          "wall_ms": 20.8759,
+          "peak_working_set_bytes": 6643712,
+          "kernel_ns": 1098900
+        },
+        {
+          "wall_ms": 27.947,
+          "peak_working_set_bytes": 6709248,
+          "kernel_ns": 1630000
+        },
+        {
+          "wall_ms": 27.4348,
+          "peak_working_set_bytes": 6705152,
+          "kernel_ns": 1231700
+        },
+        {
+          "wall_ms": 22.5407,
+          "peak_working_set_bytes": 6696960,
+          "kernel_ns": 1352800
+        },
+        {
+          "wall_ms": 25.6492,
+          "peak_working_set_bytes": 6705152,
+          "kernel_ns": 1285600
+        },
+        {
+          "wall_ms": 21.9697,
+          "peak_working_set_bytes": 6696960,
+          "kernel_ns": 1189800
+        },
+        {
+          "wall_ms": 18.0508,
+          "peak_working_set_bytes": 6709248,
+          "kernel_ns": 1083500
+        },
+        {
+          "wall_ms": 15.0517,
+          "peak_working_set_bytes": 6647808,
+          "kernel_ns": 1066400
+        },
+        {
+          "wall_ms": 15.45,
+          "peak_working_set_bytes": 6639616,
+          "kernel_ns": 1114800
+        },
+        {
+          "wall_ms": 25.5764,
+          "peak_working_set_bytes": 6651904,
+          "kernel_ns": 3995100
+        }
+      ],
+      "median_wall_ms": 21.422800000000002,
+      "iqr_wall_ms": 8.3139,
+      "median_kernel_ns": 1146900.0,
+      "median_peak_working_set_bytes": 6701056.0,
+      "runtime_stats": {
+        "steps": 400000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 1600000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 100000
+      }
+    },
+    {
+      "workload": "allocation-copy",
+      "size": 100000,
+      "backend": "Rust-reference",
+      "profile": "strict-common + algorithm step budget",
+      "expected_output": [
+        "4999950000",
+        "4999950000"
+      ],
+      "source": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000.cclng",
+      "input_sha256": "a37dacb0dd2be73e8a135ea26a9d92859cc3ab76c51e264b63d4fbb3af26b8c7",
+      "command": [
+        "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-100000.exe",
+        "--steps",
+        "100000000"
+      ],
+      "samples": [
+        {
+          "wall_ms": 42.1402,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 3568700
+        },
+        {
+          "wall_ms": 33.2248,
+          "peak_working_set_bytes": 6451200,
+          "kernel_ns": 891000
+        },
+        {
+          "wall_ms": 41.0465,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 1071900
+        },
+        {
+          "wall_ms": 41.7326,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 1206600
+        },
+        {
+          "wall_ms": 45.7565,
+          "peak_working_set_bytes": 6148096,
+          "kernel_ns": 1645300
+        },
+        {
+          "wall_ms": 55.8314,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 1576700
+        },
+        {
+          "wall_ms": 66.3108,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 1156100
+        },
+        {
+          "wall_ms": 51.5408,
+          "peak_working_set_bytes": 6451200,
+          "kernel_ns": 1362500
+        },
+        {
+          "wall_ms": 43.7585,
+          "peak_working_set_bytes": 6447104,
+          "kernel_ns": 1290200
+        },
+        {
+          "wall_ms": 52.0717,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 1419200
+        },
+        {
+          "wall_ms": 39.4419,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 987700
+        },
+        {
+          "wall_ms": 89.7314,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 1156600
+        },
+        {
+          "wall_ms": 42.4519,
+          "peak_working_set_bytes": 6144000,
+          "kernel_ns": 1306000
+        },
+        {
+          "wall_ms": 55.2449,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 2250700
+        },
+        {
+          "wall_ms": 43.1553,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 984000
+        },
+        {
+          "wall_ms": 44.8816,
+          "peak_working_set_bytes": 6139904,
+          "kernel_ns": 2355700
+        },
+        {
+          "wall_ms": 51.2284,
+          "peak_working_set_bytes": 6451200,
+          "kernel_ns": 1174200
+        },
+        {
+          "wall_ms": 42.5336,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 961500
+        },
+        {
+          "wall_ms": 37.8826,
+          "peak_working_set_bytes": 6144000,
+          "kernel_ns": 1015000
+        },
+        {
+          "wall_ms": 31.7068,
+          "peak_working_set_bytes": 6135808,
+          "kernel_ns": 1006900
+        }
+      ],
+      "median_wall_ms": 43.4569,
+      "iqr_wall_ms": 10.112449999999995,
+      "median_kernel_ns": 1190400.0,
+      "median_peak_working_set_bytes": 6139904.0,
+      "runtime_stats": {
+        "steps": 400000,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 1600000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 100000
+      }
+    }
+  ],
+  "builds": [
+    {
+      "name": "sequential-sum-1000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 2046.3291,
+      "binary_bytes": 71297,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-1000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 24.2013,
+        "peak_working_set_bytes": 5476352,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-1000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2008.2996,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-1000-gcc.stderr.log"
+      },
+      "input_sha256": "1fa0aa388cf19d31dd8af0fac15f2cc225b166e36877a1ddba0d45f5b13703a5",
+      "generated_sha256": "482568ec4bcafba71ba651838b77cf73cc067c72e4aded63e74d06959530198a"
+    },
+    {
+      "name": "cpp-0-1000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 2902.2014,
+      "binary_bytes": 80386,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=1000",
+          "-DCCL_BENCH_TASK=0",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2902.2014,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-0-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-0-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-0-1000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 890.1765,
+      "binary_bytes": 5083766,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-0-1000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-1000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 890.1765,
+        "peak_working_set_bytes": 12726272,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-0-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-0-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "cross-overflow",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1753.8833,
+      "binary_bytes": 71285,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-overflow.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 37.3356,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-overflow-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-overflow-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-overflow.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-overflow.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1693.1375,
+        "peak_working_set_bytes": 6025216,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-overflow-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-overflow-gcc.stderr.log"
+      },
+      "input_sha256": "514d1f738cfedc0b5e4bed4752f195267879277117531f5d979a6806e06eea1a",
+      "generated_sha256": "a0c97fbe3b32c6dfecc7118beb55f80d9456cd43cbf61b71353586ee2791d511"
+    },
+    {
+      "name": "cross-divzero",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1645.6052,
+      "binary_bytes": 71285,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-divzero.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 24.8445,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-divzero-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-divzero-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-divzero.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-divzero.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1610.1022,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-divzero-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-divzero-gcc.stderr.log"
+      },
+      "input_sha256": "0e84af132156ffbd148e86b67306dbd80b3c69b3b5857605ba3c712e041ed64a",
+      "generated_sha256": "5e4a9f43eba9ed56bcbff16111f4b74e1a2af6b7d0698b04db4a4364745001a0"
+    },
+    {
+      "name": "cross-bounds",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1564.5084,
+      "binary_bytes": 71815,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-bounds.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 23.3012,
+        "peak_working_set_bytes": 5480448,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-bounds-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-bounds-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-bounds.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-bounds.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1523.4849,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-bounds-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-bounds-gcc.stderr.log"
+      },
+      "input_sha256": "3b9e95e9c6679be9fa1249dceab1260382ff168b172edbf4a0c79a4a9ebff701",
+      "generated_sha256": "41acc1d2929260d4de9d7bf9210f8558db3d5b9702854e9c5f5deba7476aa2ff"
+    },
+    {
+      "name": "cross-allocate-first",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1677.9064,
+      "binary_bytes": 72893,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-allocate-first.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 35.9404,
+        "peak_working_set_bytes": 5505024,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-allocate-first.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-allocate-first.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1624.2453,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-gcc.stderr.log"
+      },
+      "input_sha256": "9a22c78c2782ca04633b0b18fd0dee0b04374510b876ee6d759a88ccd38c3392",
+      "generated_sha256": "aee73f3b379f2be604e4a9a64a42567743ed6f2430fd66bd12dc315d8139d094"
+    },
+    {
+      "name": "cross-allocate-second",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1704.1258,
+      "binary_bytes": 72894,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-allocate-second.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.5597,
+        "peak_working_set_bytes": 5488640,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-allocate-second.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-allocate-second.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1671.1231,
+        "peak_working_set_bytes": 6037504,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-gcc.stderr.log"
+      },
+      "input_sha256": "9a22c78c2782ca04633b0b18fd0dee0b04374510b876ee6d759a88ccd38c3392",
+      "generated_sha256": "aee73f3b379f2be604e4a9a64a42567743ed6f2430fd66bd12dc315d8139d094"
+    },
+    {
+      "name": "cross-quota",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1814.1159,
+      "binary_bytes": 72870,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-quota.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 27.2868,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-quota-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-quota-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-quota.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-quota.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1768.3197,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-quota-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-quota-gcc.stderr.log"
+      },
+      "input_sha256": "9a22c78c2782ca04633b0b18fd0dee0b04374510b876ee6d759a88ccd38c3392",
+      "generated_sha256": "aee73f3b379f2be604e4a9a64a42567743ed6f2430fd66bd12dc315d8139d094"
+    },
+    {
+      "name": "cross-strict-f64",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1661.5125,
+      "binary_bytes": 71215,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-strict-f64.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 71.0135,
+        "peak_working_set_bytes": 5562368,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\cross-strict-f64.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cross-strict-f64.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1580.1627,
+        "peak_working_set_bytes": 6049792,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-gcc.stderr.log"
+      },
+      "input_sha256": "322b15665ba773e2683676a16684def5d3285d9792f8fd5d0114657223e7c35c",
+      "generated_sha256": "1a432ed3e213a7fc9992f2e1d9ef143a2f2df2f6276fc32733d14cc0d63ed0ba"
+    },
+    {
+      "name": "sequential-sum-10000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1718.3818,
+      "binary_bytes": 71298,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-10000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 31.0035,
+        "peak_working_set_bytes": 5451776,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-10000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1678.3929,
+        "peak_working_set_bytes": 5992448,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-10000-gcc.stderr.log"
+      },
+      "input_sha256": "58a50f75a9735e1ba23b0300a28da9d3243204d6be26819a8571121cc61cd277",
+      "generated_sha256": "d8697e058799869fce664305e33713972f5626424551defcede49c645b31a54c"
+    },
+    {
+      "name": "cpp-0-10000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 2765.5306,
+      "binary_bytes": 80386,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=10000",
+          "-DCCL_BENCH_TASK=0",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2765.5306,
+        "peak_working_set_bytes": 6033408,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-0-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-0-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-0-10000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 984.1426,
+      "binary_bytes": 5083766,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-0-10000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-10000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 984.1426,
+        "peak_working_set_bytes": 12681216,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-0-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-0-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "sequential-sum-100000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 2806.3776,
+      "binary_bytes": 71299,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-100000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 37.0281,
+        "peak_working_set_bytes": 5459968,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\sequential-sum-100000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\sequential-sum-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2751.5331,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/sequential-sum-100000-gcc.stderr.log"
+      },
+      "input_sha256": "87230216b32baf7e75ace05ebb99c22ea4fa5140bbea8661411dc0dc4bcaa3bc",
+      "generated_sha256": "f2fc80176f974e5b7d67cf16a4b8bc608c47efd06a0ccdf4578aac43a6d7cec6"
+    },
+    {
+      "name": "cpp-0-100000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 3270.4975,
+      "binary_bytes": 80386,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=100000",
+          "-DCCL_BENCH_TASK=0",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-0-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 3270.4975,
+        "peak_working_set_bytes": 6033408,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-0-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-0-100000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-0-100000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 937.0424,
+      "binary_bytes": 5083766,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-0-100000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-0-100000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 937.0424,
+        "peak_working_set_bytes": 12709888,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-0-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-0-100000-build.stderr.log"
+      }
+    },
+    {
+      "name": "map-filter-reduce-1000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1787.3148,
+      "binary_bytes": 82656,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-1000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 23.1215,
+        "peak_working_set_bytes": 5738496,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-1000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1755.8498,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-1000-gcc.stderr.log"
+      },
+      "input_sha256": "b6bc3b774a31a541ae48c65fcf4bccec6703709ba4c5d3c48380c175dd0af609",
+      "generated_sha256": "81c3f8e1b67a45087fb4ae8f47d39c81f0418a10883abb11ff11ea6f3afea2f5"
+    },
+    {
+      "name": "cpp-1-1000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 2876.0125,
+      "binary_bytes": 81829,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=1000",
+          "-DCCL_BENCH_TASK=1",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2876.0125,
+        "peak_working_set_bytes": 6017024,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-1-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-1-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-1-1000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 915.5482,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-1-1000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-1000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 915.5482,
+        "peak_working_set_bytes": 12730368,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-1-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-1-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "map-filter-reduce-10000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1773.2188,
+      "binary_bytes": 82657,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-10000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 26.9317,
+        "peak_working_set_bytes": 5754880,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-10000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1739.7875,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-10000-gcc.stderr.log"
+      },
+      "input_sha256": "8f3fa9b61dfde5343d6314ab67afe2b2d17fe153da6e4e4957a2170f6c4a9711",
+      "generated_sha256": "df6e2c880e770591c261d42409c468a031e202f50b164d107e9e3733b2204d0d"
+    },
+    {
+      "name": "cpp-1-10000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 3205.0447,
+      "binary_bytes": 81829,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=10000",
+          "-DCCL_BENCH_TASK=1",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 3205.0447,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-1-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-1-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-1-10000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 880.8552,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-1-10000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-10000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 880.8552,
+        "peak_working_set_bytes": 12734464,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-1-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-1-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "map-filter-reduce-100000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 1787.8477,
+      "binary_bytes": 82658,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-100000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.4984,
+        "peak_working_set_bytes": 5726208,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\map-filter-reduce-100000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\map-filter-reduce-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1756.7929,
+        "peak_working_set_bytes": 6283264,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/map-filter-reduce-100000-gcc.stderr.log"
+      },
+      "input_sha256": "71fbe581572e47dab76a91f675dbb96f2745797bcdd4220fd132bc32ad0b8c55",
+      "generated_sha256": "94f365f95ca2a1037b353ef1eca7c80c718d45f9e3044853da4ac1e5ea03f0a7"
+    },
+    {
+      "name": "cpp-1-100000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 2782.4203,
+      "binary_bytes": 81829,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=100000",
+          "-DCCL_BENCH_TASK=1",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-1-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2782.4203,
+        "peak_working_set_bytes": 5988352,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-1-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-1-100000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-1-100000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 845.8111,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-1-100000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-1-100000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 845.8111,
+        "peak_working_set_bytes": 12640256,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-1-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-1-100000-build.stderr.log"
+      }
+    },
+    {
+      "name": "allocation-copy-1000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 2112.6082,
+      "binary_bytes": 72926,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-1000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 29.27,
+        "peak_working_set_bytes": 5505024,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-1000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2071.1348,
+        "peak_working_set_bytes": 6017024,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-1000-gcc.stderr.log"
+      },
+      "input_sha256": "088e0fa63c4cc61d2f4d5a6beb43b2aa13924ffcb40a7435cf51f308ee04bcd8",
+      "generated_sha256": "8f994f637e6ac6e7cf3a4a5640c49a0af7033e7850e552c6a8c3d1562e664674"
+    },
+    {
+      "name": "cpp-2-1000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 3353.8862,
+      "binary_bytes": 80898,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=1000",
+          "-DCCL_BENCH_TASK=2",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-1000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 3353.8862,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-2-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-2-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-2-1000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 1033.6659,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-2-1000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-1000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1033.6659,
+        "peak_working_set_bytes": 12709888,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-2-1000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-2-1000-build.stderr.log"
+      }
+    },
+    {
+      "name": "allocation-copy-10000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 3289.2643,
+      "binary_bytes": 72927,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-10000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 43.2751,
+        "peak_working_set_bytes": 5509120,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-10000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 3231.6889,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-10000-gcc.stderr.log"
+      },
+      "input_sha256": "9880c130d598cc57bda36a5da85766d9d8c6e6f8a0f2d4ad1c025d0c539d7e1e",
+      "generated_sha256": "a66d40d68cc144ee6ef2be7cc3d239ebbc66c27f12fc72d22c57962aab912eb0"
+    },
+    {
+      "name": "cpp-2-10000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 5107.5359,
+      "binary_bytes": 80898,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=10000",
+          "-DCCL_BENCH_TASK=2",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-10000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 5107.5359,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-2-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-2-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-2-10000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 1374.2476,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-2-10000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-10000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1374.2476,
+        "peak_working_set_bytes": 12644352,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-2-10000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-2-10000-build.stderr.log"
+      }
+    },
+    {
+      "name": "allocation-copy-100000",
+      "backend": "CCL automatic Core IR subset -> C -> GCC",
+      "wall_ms": 2648.8594,
+      "binary_bytes": 72928,
+      "source_compile": {
+        "command": [
+          "D:\\ccl\\target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-100000.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 39.5821,
+        "peak_working_set_bytes": 5529600,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000-emit-ir.stderr.log"
+      },
+      "native_compile": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-fexcess-precision=standard",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\allocation-copy-100000.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\allocation-copy-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 2595.1894,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000-gcc.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/allocation-copy-100000-gcc.stderr.log"
+      },
+      "input_sha256": "a37dacb0dd2be73e8a135ea26a9d92859cc3ab76c51e264b63d4fbb3af26b8c7",
+      "generated_sha256": "a39691dd08a9738641a2ea9843cce132b3932e9044d20d39a8ac989f843e21b2"
+    },
+    {
+      "name": "cpp-2-100000",
+      "backend": "C++ checked std::vector reference",
+      "wall_ms": 4052.7706,
+      "binary_bytes": 80898,
+      "command": {
+        "command": [
+          "g++",
+          "-std=c++17",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "-DCCL_BENCH_N=100000",
+          "-DCCL_BENCH_TASK=2",
+          "D:\\ccl\\experiments\\native-core\\v1\\reference.cpp",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\cpp-2-100000.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 4052.7706,
+        "peak_working_set_bytes": 6041600,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/cpp-2-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/cpp-2-100000-build.stderr.log"
+      }
+    },
+    {
+      "name": "rust-2-100000",
+      "backend": "Rust checked Vec reference",
+      "wall_ms": 1069.6808,
+      "binary_bytes": 5085302,
+      "command": {
+        "command": [
+          "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+          "--edition=2024",
+          "--crate-name",
+          "ccl_reference",
+          "-C",
+          "opt-level=2",
+          "-C",
+          "overflow-checks=yes",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\benchmark-03\\rust-2-100000.rs",
+          "-o",
+          "D:\\ccl\\target\\native-core\\benchmark-03\\rust-2-100000.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1069.6808,
+        "peak_working_set_bytes": 12857344,
+        "stdout_log": "docs/evidence/s1/native/benchmark-03/rust-2-100000-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/benchmark-03/rust-2-100000-build.stderr.log"
+      }
+    }
+  ],
+  "errors": [],
+  "versions": {
+    "gcc": "gcc (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0\r\nCopyright (C) 2024 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+    "g++": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0\r\nCopyright (C) 2024 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\r\n\r\n",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "profiles_are_not_interchangeable": true,
+  "ranking_claim": null,
+  "precision": "checked I64 and separate strict binary64 correctness cases",
+  "overflow_checks": true,
+  "bounds_checks": true,
+  "reduction": "input order, left to right",
+  "faults": "common numeric/index/quota/detectable allocation failure codes and cleanup tested on all four paths",
+  "native_compilation_scope": "CCL emit-ir process + in-process Python lowering/file write + GCC process; Python interpreter startup excluded",
+  "interpreter_time_scope": "process startup + file/config + parse/check/IR verification + execution + output JSON; no isolated kernel timer",
+  "native_kernel_scope": "array allocation/initialization/copy/compute/output preparation/cleanup; excludes process startup and final JSON I/O",
+  "memory_scope": "Windows PeakWorkingSetSize per measured process, payload peak separately; working set is not allocation bytes; compiler driver peaks exclude child cc1/linker processes",
+  "build_parallelism": "sequential per artifact; no LTO or target-cpu=native",
+  "battery_thermal_control": "not controlled; finite feasibility measurements only",
+  "cpp_rust_budget_difference": "algorithm-element step budget differs from CCL IR instruction steps; reported in separate profiles",
+  "limitations": [
+    "no native user calls or GPU",
+    "not a whole-language performance ranking",
+    "CCL interpreter event log overhead retained",
+    "strict floating correctness checked, no floating throughput benchmark"
+  ]
+}

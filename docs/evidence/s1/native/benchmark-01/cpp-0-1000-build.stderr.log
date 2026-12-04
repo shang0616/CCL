@@ -1,0 +1,128 @@
+In file included from D:/gcc/mingw64/x86_64-w64-mingw32/include/windows.h:69,
+                 from D:\ccl\experiments\native-core\v1\runtime.h:16,
+                 from D:\ccl\experiments\native-core\v1\reference.cpp:2:
+D:/gcc/mingw64/x86_64-w64-mingw32/include/windef.h:104:2: error: expected ';' after struct definition
+  104 | } SIZE,*PSIZE,*LPSIZE;
+      |  ^
+      |  ;
+<command-line>: error: expected unqualified-id before numeric constant
+<command-line>: error: expected unqualified-id before numeric constant
+<command-line>: error: expected unqualified-id before numeric constant
+In file included from D:/gcc/mingw64/x86_64-w64-mingw32/include/windows.h:71:
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:789:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+  789 |     SIZEL szlDevice;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:790:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+  790 |     SIZEL szlMillimeters;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:794:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+  794 |     SIZEL szlMicrometers;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:2934:59: error: 'LPSIZE' has not been declared
+ 2934 |   WINGDIAPI WINBOOL WINAPI GetAspectRatioFilterEx(HDC hdc,LPSIZE lpsize);
+      |                                                           ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:2940:62: error: 'LPSIZE' has not been declared
+ 2940 |   WINGDIAPI WINBOOL WINAPI GetBitmapDimensionEx(HBITMAP hbit,LPSIZE lpsize);
+      |                                                              ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3000:78: error: 'LPSIZE' has not been declared
+ 3000 |   WINGDIAPI WINBOOL WINAPI GetTextExtentPointA(HDC hdc,LPCSTR lpString,int c,LPSIZE lpsz);
+      |                                                                              ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3001:79: error: 'LPSIZE' has not been declared
+ 3001 |   WINGDIAPI WINBOOL WINAPI GetTextExtentPointW(HDC hdc,LPCWSTR lpString,int c,LPSIZE lpsz);
+      |                                                                               ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3002:80: error: 'LPSIZE' has not been declared
+ 3002 |   WINGDIAPI WINBOOL WINAPI GetTextExtentPoint32A(HDC hdc,LPCSTR lpString,int c,LPSIZE psizl);
+      |                                                                                ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3003:81: error: 'LPSIZE' has not been declared
+ 3003 |   WINGDIAPI WINBOOL WINAPI GetTextExtentPoint32W(HDC hdc,LPCWSTR lpString,int c,LPSIZE psizl);
+      |                                                                                 ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3004:130: error: 'LPSIZE' has not been declared
+ 3004 |   WINGDIAPI WINBOOL WINAPI GetTextExtentExPointA(HDC hdc,LPCSTR lpszString,int cchString,int nMaxExtent,LPINT lpnFit,LPINT lpnDx,LPSIZE lpSize);
+      |                                                                                                                                  ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3005:131: error: 'LPSIZE' has not been declared
+ 3005 |   WINGDIAPI WINBOOL WINAPI GetTextExtentExPointW(HDC hdc,LPCWSTR lpszString,int cchString,int nMaxExtent,LPINT lpnFit,LPINT lpnDx,LPSIZE lpSize);
+      |                                                                                                                                   ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3035:77: error: 'LPSIZE' has not been declared
+ 3035 |   WINGDIAPI WINBOOL WINAPI GetTextExtentPointI(HDC hdc,LPWORD pgiIn,int cgi,LPSIZE psize);
+      |                                                                             ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3036:133: error: 'LPSIZE' has not been declared
+ 3036 |   WINGDIAPI WINBOOL WINAPI GetTextExtentExPointI (HDC hdc,LPWORD lpwszString,int cwchString,int nMaxExtent,LPINT lpnFit,LPINT lpnDx,LPSIZE lpSize);
+      |                                                                                                                                     ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3137:53: error: 'LPSIZE' has not been declared
+ 3137 |   WINGDIAPI WINBOOL WINAPI GetViewportExtEx(HDC hdc,LPSIZE lpsize);
+      |                                                     ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3139:51: error: 'LPSIZE' has not been declared
+ 3139 |   WINGDIAPI WINBOOL WINAPI GetWindowExtEx(HDC hdc,LPSIZE lpsize);
+      |                                                   ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3472:65: error: 'LPSIZE' has not been declared
+ 3472 |   WINGDIAPI WINBOOL WINAPI SetViewportExtEx(HDC hdc,int x,int y,LPSIZE lpsz);
+      |                                                                 ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3474:63: error: 'LPSIZE' has not been declared
+ 3474 |   WINGDIAPI WINBOOL WINAPI SetWindowExtEx(HDC hdc,int x,int y,LPSIZE lpsz);
+      |                                                               ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3478:83: error: 'LPSIZE' has not been declared
+ 3478 |   WINGDIAPI WINBOOL WINAPI ScaleViewportExtEx(HDC hdc,int xn,int dx,int yn,int yd,LPSIZE lpsz);
+      |                                                                                   ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3479:81: error: 'LPSIZE' has not been declared
+ 3479 |   WINGDIAPI WINBOOL WINAPI ScaleWindowExtEx(HDC hdc,int xn,int xd,int yn,int yd,LPSIZE lpsz);
+      |                                                                                 ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3480:73: error: 'LPSIZE' has not been declared
+ 3480 |   WINGDIAPI WINBOOL WINAPI SetBitmapDimensionEx(HBITMAP hbm,int w,int h,LPSIZE lpsz);
+      |                                                                         ^~~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3795:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 3795 |     SIZEL szlExtent;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3838:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 3838 |     SIZEL szlCorner;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/wingdi.h:3924:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 3924 |     SIZEL szlStroke;
+      |     ^~~~~
+      |     SIZE
+<command-line>: error: expected identifier before numeric constant
+<command-line>: error: expected ',' or '...' before numeric constant
+<command-line>: error: expected unqualified-id before numeric constant
+<command-line>: error: expected ',' or '...' before numeric constant
+In file included from D:/gcc/mingw64/x86_64-w64-mingw32/include/urlmon.h:456,
+                 from D:/gcc/mingw64/x86_64-w64-mingw32/include/objbase.h:163,
+                 from D:/gcc/mingw64/x86_64-w64-mingw32/include/ole2.h:17,
+                 from D:/gcc/mingw64/x86_64-w64-mingw32/include/wtypes.h:13,
+                 from D:/gcc/mingw64/x86_64-w64-mingw32/include/winscard.h:10,
+                 from D:/gcc/mingw64/x86_64-w64-mingw32/include/windows.h:97:
+D:/gcc/mingw64/x86_64-w64-mingw32/include/oleidl.h:1242:9: error: 'SIZEL' has not been declared
+ 1242 |         SIZEL *psizel) = 0;
+      |         ^~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/oleidl.h:1246:9: error: 'SIZEL' has not been declared
+ 1246 |         SIZEL *psizel) = 0;
+      |         ^~~~~
+D:/gcc/mingw64/x86_64-w64-mingw32/include/oleidl.h:1525:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 1525 |     SIZEL sizel;
+      |     ^~~~~
+      |     SIZE
+<command-line>: error: expected identifier before numeric constant
+<command-line>: error: expected ',' or '...' before numeric constant
+D:/gcc/mingw64/x86_64-w64-mingw32/include/oleidl.h:3244:9: error: 'LPSIZEL' has not been declared
+ 3244 |         LPSIZEL lpsizel) = 0;
+      |         ^~~~~~~
+In file included from D:/gcc/mingw64/x86_64-w64-mingw32/include/windows.h:102:
+D:/gcc/mingw64/x86_64-w64-mingw32/include/winspool.h:568:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+  568 |     SIZEL Size;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/winspool.h:575:5: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+  575 |     SIZEL Size;
+      |     ^~~~~
+      |     SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/winspool.h:1482:3: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 1482 |   SIZEL   Size;
+      |   ^~~~~
+      |   SIZE
+D:/gcc/mingw64/x86_64-w64-mingw32/include/winspool.h:1495:3: error: 'SIZEL' does not name a type; did you mean 'SIZE'?
+ 1495 |   SIZEL   Size;
+      |   ^~~~~
+      |   SIZE

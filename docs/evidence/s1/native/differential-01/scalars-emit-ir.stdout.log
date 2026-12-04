@@ -1,0 +1,283 @@
+{
+  "entry": 0,
+  "functions": [
+    {
+      "blocks": [
+        {
+          "instructions": [
+            {
+              "op": {
+                "Constant": {
+                  "dst": 0,
+                  "value": {
+                    "I64": 7
+                  }
+                }
+              },
+              "span": {
+                "end": 40,
+                "start": 39
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 1,
+                  "value": {
+                    "I64": 6
+                  }
+                }
+              },
+              "span": {
+                "end": 44,
+                "start": 43
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 2,
+                  "left": 0,
+                  "operator": "*",
+                  "right": 1
+                }
+              },
+              "span": {
+                "end": 40,
+                "start": 39
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    2
+                  ],
+                  "dst": 3,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              },
+              "span": {
+                "end": 38,
+                "start": 33
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 3
+                }
+              },
+              "span": {
+                "end": 38,
+                "start": 33
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 4,
+                  "value": {
+                    "I64": -7
+                  }
+                }
+              },
+              "span": {
+                "end": 58,
+                "start": 57
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 5,
+                  "value": {
+                    "I64": 3
+                  }
+                }
+              },
+              "span": {
+                "end": 63,
+                "start": 62
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 6,
+                  "left": 4,
+                  "operator": "/",
+                  "right": 5
+                }
+              },
+              "span": {
+                "end": 58,
+                "start": 57
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    6
+                  ],
+                  "dst": 7,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              },
+              "span": {
+                "end": 56,
+                "start": 51
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 7
+                }
+              },
+              "span": {
+                "end": 56,
+                "start": 51
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 8,
+                  "value": {
+                    "I64": -7
+                  }
+                }
+              },
+              "span": {
+                "end": 77,
+                "start": 76
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 9,
+                  "value": {
+                    "I64": 3
+                  }
+                }
+              },
+              "span": {
+                "end": 82,
+                "start": 81
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 10,
+                  "left": 8,
+                  "operator": "%",
+                  "right": 9
+                }
+              },
+              "span": {
+                "end": 77,
+                "start": 76
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    10
+                  ],
+                  "dst": 11,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              },
+              "span": {
+                "end": 75,
+                "start": 70
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 11
+                }
+              },
+              "span": {
+                "end": 75,
+                "start": 70
+              }
+            }
+          ],
+          "terminator": {
+            "Return": null
+          }
+        }
+      ],
+      "display": "main",
+      "fault_cleanup": "reverse_resource_creation",
+      "params": [],
+      "registers": [
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        }
+      ],
+      "result": "Unit",
+      "slots": []
+    }
+  ],
+  "registry_version": "s0-v1",
+  "schema": "ccl.core.s0.v1"
+}

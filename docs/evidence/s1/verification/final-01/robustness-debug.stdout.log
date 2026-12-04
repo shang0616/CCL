@@ -1,0 +1,18 @@
+left-32 exit 0 diagnostic None
+left-1000 exit 1 diagnostic E_AST_DEPTH
+left-10000 exit 1 diagnostic E_AST_DEPTH
+left-30000 exit 1 diagnostic E_AST_DEPTH
+nested-16 exit 0 diagnostic None
+nested-500 exit 1 diagnostic E_PARSE
+large-literal exit 0 diagnostic None
+large-range-quota exit 1 diagnostic E_QUOTA
+calls-default exit 1 diagnostic E_DEPTH
+calls-unbounded-request exit 1 diagnostic E_LIMIT_CONFIG
+steps-exhausted exit 1 diagnostic E_STEPS
+bad-input exit 1 diagnostic E_PARSE
+deep-block exit 1 diagnostic E_DEPTH
+check-long-left exit 1 diagnostic E_AST_DEPTH
+emit-ir-long-left exit 1 diagnostic E_AST_DEPTH
+deep-ir exit 1 diagnostic E_IR
+deep-manifest exit 1 diagnostic E_MANIFEST_SYNTAX
+{"phase": "after", "configuration": "debug", "compiler_binary_sha256": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485", "commit_at_execution": "6f95d041a4186c511f05798c1caddba96f543018903ffab632c7c7b89e080861", "independent_processes": true, "timeout_seconds": 12, "scope": "finite adversarial cases, not a stack-safety proof", "crashes": 0, "all_after_repair_expectations_pass": true}

@@ -1,6 +1,6 @@
 # CCL 验证项与证据要求
 
-修订 v0.3。本文件是需求矩阵引用的验证目录，下面长期检查范围不因 S0 完成而全部通过。S0 与 D13 已执行部分及精确证据见末节；每条需求按其具体条款增加用例，不能用一个泛化“通过”覆盖整个章节。
+修订 v0.4，2026-12-04。本文件是需求矩阵引用的验证目录，下面长期范围不因S0或局部实验而全部通过。当前文件/健壮性/native/真实试点证据见末节；历史结果单列，每条需求按具体条款验收。
 
 | 编号 | 验证范围 | 必须提供的证据 | 阶段 |
 |---|---|---|---|
@@ -25,6 +25,8 @@
 | V-SEC | 权限、隔离、供应链及恢复 | 文件/网络越权攻击、prompt 注入、耗尽预算、评价器/恢复根篡改、更新中断；OS 强制与语言检查各自实测 | P1 子集/P7 完整 |
 | V-HW | 自举、局部可塑性、专用硬件 | 自举前后产物/功能对照；先软件 profiling，再比较功耗/成本/延迟/吞吐；无收益也保留结论 | P8 研究 |
 | V-FILE | D13文件名/后缀与D02 locale/编辑器 | 有限生态冲突证据、输入种类、首行/项目/CLI优先级、Unicode路径、IR/schema分离、错误诊断、配置/锁及迁移；候选模型与真实集成分别记录 | P0检查/P1接入/P2完整工具 |
+| V-ROB | 编译器结构及宿主栈边界 | 独立进程长左链/嵌套、语义独立入口、IR/配置坏输入、调用/执行预算；保留崩溃及修复前后输出；同时检查后续阶段和清理 | 本轮P1；持续 |
+| V-NATIVE | 有限自动Core IR生成 | 真实源码经IR再自动lowering、生成C/产物哈希、严格差分/Fault/清理、能力拒绝及构建/内存成本；手工/有限/正式后端分开 | 原规范P3探针；本轮P2 |
 
 ## 基准执行约定
 
@@ -38,7 +40,7 @@ C++/Rust 采用相同算法、数据表示、精度与合理优化；另报各�
 
 矩阵每一行有来源行号、阶段、拟定模块及 V 编号。正式实施时以需求 ID 命名或标记用例，记录 `test_id → requirement_id → commit/toolchain → result/log`。一个用例可覆盖多条需求，但每条已实现能力至少有一条实际执行证据；人工设计评审也注明参与者/时间/结论，不能填成自动测试。理论开放项允许阶段性实验失败，不以删除该项作为通过条件。
 
-## S0 已执行检查与明确缺口
+## 首个S0交付检查（历史）
 
 | 验证项目 | 实际执行 | 证据 | 尚未覆盖 |
 |---|---|---|---|
@@ -52,8 +54,21 @@ C++/Rust 采用相同算法、数据表示、精度与合理优化；另报各�
 
 原规范 P7 可以以明确失败结果结束一次工程实验；对应“自改带来可重复收益”的能力目标仍未验证。CSV 的 experiment_status 与 goal_validation_status 分开表达。
 
-## V-FILE 本轮检查及接受限制
+## 首次D13候选检查（历史）
 
 `python tools/verify_file_policy.py`实际执行56项候选检查、3项实际输出/IR等价断言及19次S0 CLI观察；[policy-probe.json](../evidence/d13/policy-probe.json)将9项当前生产差距单独标记。候选规则通过不等于生产规则满足；不以源码在ccir后缀下能运行当兼容成功。语言/运行时Rust源码未改变，既有S0证据通过代码哈希复核沿用，本轮未声称重跑全套S0。
 
 `python tools/audit_file_extensions.py`只读有限公共目录/选定插件清单和本机Windows关联，[快照](../evidence/d13/ecosystem-snapshot.json)保留无命中、已有冲突和401缺口。真实编辑器/Oniguruma/LSP、完整形似/跨文件系统、项目配置和锁生成尚未验收；所有范围门见[d13-acceptance.json](d13-acceptance.json)。保留D13为Recommended，globally_unique=null。
+
+## 当前S0增量检查
+
+|范围|真实结果|证据|未完成/限制|
+|---|---|---|---|
+|V-FILE|9项生产集成测试，31条当前命令/17断言；新中英样例、输出IR/互斥输入/Unicode脚本；Debug/Release都跑|[verification.json](../evidence/s1/verification.json)、[files.rs](../../tests/files.rs)|完整AST/多文件Unicode/编辑器/其他OS及锁/包管理未完成；D13未Accepted|
+|V-ROB|旧4次栈溢出保留；两构建各17例独立进程通过，语义入口额外检验|[修复前](../evidence/s1/robustness-before/results.json)、[Debug](../evidence/s1/robustness-after-debug/results.json)、[Release](../evidence/s1/robustness-after-release/results.json)|表达式/调用暂有限额；不是所有恶意IR成本或宿主失败证明|
+|S0与增量回归|原49 + 文件9 + 深度4 + 实际困难诊断3 = 65项，各构建通过；研究工具3项Python回归|verification内test日志；[研究工具测试](../../tests/test_study_criteria.py)|200固定坏输入仍非覆盖引导fuzzer；完整IR拥有权未实现|
+|V-NATIVE/PERF|自动IR子集18差分、28跨路径数值/错误检查、36配置720测量；第一构建失败保留|[性能报告](../reports/s1-performance.md)、native/下各批次原始记录|不是完整后端；预算/观测profile不同，不合并排名，FP只有正确性检查|
+|V-UX|1名真实中文初学者，27次运行8次诊断；T4误判纠正、T7未完成，有强帮助|[体验报告](../reports/s1-learnability.md)、[实际记录](../evidence/s1/learnability/results.json)|经过时间不等于纯操作时间；诊断/工具修复尚未真实复测；目标未验证|
+|V-COG/STATE/SELF/HW|保留全部目标/阶段，本轮没有相应产品能力实现|矩阵D09/P6及后续阶段|语言开发中的Agent操作不是CCL自改机制实现|
+
+`tools/verify_s1.py`生成新批次并核对当前代码哈希；历史S0/D13工具拒绝覆盖已存证据。原S0源码从已验证Git对象另存快照，当前源码用新manifest对齐，不能拿旧测试哈希证明新代码。

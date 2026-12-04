@@ -1,0 +1,719 @@
+{
+  "client_date": "2026-12-04",
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "-vV"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 144.5127,
+      "peak_working_set_bytes": 12685312,
+      "stdout_log": "docs/evidence/s1/verification/final-01/rust-version.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/rust-version.stderr.log",
+      "name": "rust-version",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 764.9322,
+      "peak_working_set_bytes": 12836864,
+      "stdout_log": "docs/evidence/s1/verification/final-01/format.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/format.stderr.log",
+      "name": "format",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "build",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 515.1271,
+      "peak_working_set_bytes": 12877824,
+      "stdout_log": "docs/evidence/s1/verification/final-01/build-debug.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/build-debug.stderr.log",
+      "name": "build-debug",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "test",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 12240.899,
+      "peak_working_set_bytes": 12750848,
+      "stdout_log": "docs/evidence/s1/verification/final-01/tests-debug.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/tests-debug.stderr.log",
+      "name": "tests-debug",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "tools/robustness_probe.py",
+        "--phase",
+        "after",
+        "--configuration",
+        "debug",
+        "--binary",
+        "D:\\ccl\\target\\debug\\ccl.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1536.0767,
+      "peak_working_set_bytes": 43024384,
+      "stdout_log": "docs/evidence/s1/verification/final-01/robustness-debug.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/robustness-debug.stderr.log",
+      "name": "robustness-debug",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "build",
+        "--locked",
+        "--release"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 11254.2896,
+      "peak_working_set_bytes": 12812288,
+      "stdout_log": "docs/evidence/s1/verification/final-01/build-release.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/build-release.stderr.log",
+      "name": "build-release",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "test",
+        "--locked",
+        "--release"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 9193.5261,
+      "peak_working_set_bytes": 12673024,
+      "stdout_log": "docs/evidence/s1/verification/final-01/tests-release.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/tests-release.stderr.log",
+      "name": "tests-release",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "tools/robustness_probe.py",
+        "--phase",
+        "after",
+        "--configuration",
+        "release",
+        "--binary",
+        "D:\\ccl\\target\\release\\ccl.exe"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 858.3143,
+      "peak_working_set_bytes": 23314432,
+      "stdout_log": "docs/evidence/s1/verification/final-01/robustness-release.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/robustness-release.stderr.log",
+      "name": "robustness-release",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_study_criteria.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 632.0347,
+      "peak_working_set_bytes": 21356544,
+      "stdout_log": "docs/evidence/s1/verification/final-01/study-harness-tests.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/study-harness-tests.stderr.log",
+      "name": "study-harness-tests",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 287.1632,
+      "peak_working_set_bytes": 12787712,
+      "stdout_log": "docs/evidence/s1/verification/final-01/dependency-metadata.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/dependency-metadata.stderr.log",
+      "name": "dependency-metadata",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "tree",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 250.2427,
+      "peak_working_set_bytes": 12783616,
+      "stdout_log": "docs/evidence/s1/verification/final-01/dependency-tree.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/dependency-tree.stderr.log",
+      "name": "dependency-tree",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "D:\\ccl\\examples\\d13\\statistics.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 38.8264,
+      "peak_working_set_bytes": 6959104,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-check-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-check-en.stderr.log",
+      "name": "new-check-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\examples\\d13\\statistics.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.124,
+      "peak_working_set_bytes": 6995968,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-run-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-run-en.stderr.log",
+      "name": "new-run-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\examples\\d13\\statistics.cclng",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 20.8625,
+      "peak_working_set_bytes": 7069696,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-canonical-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-canonical-en.stderr.log",
+      "name": "new-canonical-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\examples\\d13\\statistics.cclng",
+        "--output",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\en.ccir",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 21.9879,
+      "peak_working_set_bytes": 7102464,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-export-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-export-en.stderr.log",
+      "name": "new-export-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\en.ccir",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.1536,
+      "peak_working_set_bytes": 6160384,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-check-ir-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-check-ir-en.stderr.log",
+      "name": "new-check-ir-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\en.ccir",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 20.8259,
+      "peak_working_set_bytes": 5259264,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-reject-ir-run-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-reject-ir-run-en.stderr.log",
+      "name": "new-reject-ir-run-en",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\examples\\d13\\statistics.cclng",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 39.7173,
+      "peak_working_set_bytes": 5255168,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-reject-source-check-ir-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-reject-source-check-ir-en.stderr.log",
+      "name": "new-reject-source-check-ir-en",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.1079,
+      "peak_working_set_bytes": 6991872,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-check-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-check-zh-CN.stderr.log",
+      "name": "new-check-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.6837,
+      "peak_working_set_bytes": 7053312,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-run-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-run-zh-CN.stderr.log",
+      "name": "new-run-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 28.0458,
+      "peak_working_set_bytes": 7081984,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-canonical-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-canonical-zh-CN.stderr.log",
+      "name": "new-canonical-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--output",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\zh-CN.ccir",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.0286,
+      "peak_working_set_bytes": 7139328,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-export-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-export-zh-CN.stderr.log",
+      "name": "new-export-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\zh-CN.ccir",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 23.0982,
+      "peak_working_set_bytes": 6172672,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-check-ir-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-check-ir-zh-CN.stderr.log",
+      "name": "new-check-ir-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\s1\\verification\\final-01\\zh-CN.ccir",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 18.8014,
+      "peak_working_set_bytes": 5259264,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-reject-ir-run-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-reject-ir-run-zh-CN.stderr.log",
+      "name": "new-reject-ir-run-zh-CN",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 19.205,
+      "peak_working_set_bytes": 5271552,
+      "stdout_log": "docs/evidence/s1/verification/final-01/new-reject-source-check-ir-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/new-reject-source-check-ir-zh-CN.stderr.log",
+      "name": "new-reject-source-check-ir-zh-CN",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\examples\\en\\statistics.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 34.5409,
+      "peak_working_set_bytes": 6569984,
+      "stdout_log": "docs/evidence/s1/verification/final-01/historical-source-en.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/historical-source-en.stderr.log",
+      "name": "historical-source-en",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "D:\\ccl\\examples\\zh-CN\\statistics.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 33.5801,
+      "peak_working_set_bytes": 6615040,
+      "stdout_log": "docs/evidence/s1/verification/final-01/historical-source-zh-CN.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/historical-source-zh-CN.stderr.log",
+      "name": "historical-source-zh-CN",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-File",
+        "D:\\ccl\\tools\\ccl.ps1",
+        "run",
+        "D:\\ccl\\examples\\d13\\统计.cclng",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 547.7644,
+      "peak_working_set_bytes": 79474688,
+      "stdout_log": "docs/evidence/s1/verification/final-01/powershell-unicode.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/powershell-unicode.stderr.log",
+      "name": "powershell-unicode",
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "experiments/native-core/v1/emit_c.py",
+        "D:\\ccl\\target\\verification-s1\\final-01\\user-function.cclng",
+        "--compiler",
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "--output",
+        "D:\\ccl\\target\\verification-s1\\final-01\\user-function.c"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 86.4192,
+      "peak_working_set_bytes": 16060416,
+      "stdout_log": "docs/evidence/s1/verification/final-01/native-unsupported-user-function.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/native-unsupported-user-function.stderr.log",
+      "name": "native-unsupported-user-function",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "experiments/native-core/v1/emit_c.py",
+        "D:\\ccl\\target\\verification-s1\\final-01\\float-output.cclng",
+        "--compiler",
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "--output",
+        "D:\\ccl\\target\\verification-s1\\final-01\\float-output.c"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 87.0305,
+      "peak_working_set_bytes": 15998976,
+      "stdout_log": "docs/evidence/s1/verification/final-01/native-unsupported-float-output.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/native-unsupported-float-output.stderr.log",
+      "name": "native-unsupported-float-output",
+      "expected_exit": 1,
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "experiments/native-core/v1/emit_c.py",
+        "D:\\ccl\\target\\verification-s1\\final-01\\text-output.cclng",
+        "--compiler",
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "--output",
+        "D:\\ccl\\target\\verification-s1\\final-01\\text-output.c"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 75.8976,
+      "peak_working_set_bytes": 15785984,
+      "stdout_log": "docs/evidence/s1/verification/final-01/native-unsupported-text-output.stdout.log",
+      "stderr_log": "docs/evidence/s1/verification/final-01/native-unsupported-text-output.stderr.log",
+      "name": "native-unsupported-text-output",
+      "expected_exit": 1,
+      "passed": true
+    }
+  ],
+  "assertions": [
+    {
+      "name": "original49-debug",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "file9-debug",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "depth4-debug",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guidance3-debug",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original49-release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "file9-release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "depth4-release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guidance3-release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-output-en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-output-zh-CN",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new-bilingual-canonical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "legacy-output-en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "legacy-output-zh-CN",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unsupported-no-output-user-function",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unsupported-no-output-float-output",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unsupported-no-output-text-output",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tested-inputs-unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "rust_integration_tests_per_configuration": 65,
+  "python_study_regressions": 3,
+  "configurations": [
+    "debug",
+    "release"
+  ],
+  "human_participants": 1,
+  "learnability_validated": false,
+  "source_manifest": {
+    ".cargo/config.toml": "645f6d618464287e9165711e41f88ed10988a11f16ef1df3d7746be508cb059a",
+    "Cargo.lock": "8b3dff78675cd07448c921990c6a79a0266ee1dcf2219d904a774aedd2f5c98e",
+    "Cargo.toml": "2727dee5c944ee471d46ef9bd9994719e92c670dbd927f5e82e0b29f8401bc02",
+    "compiler/diagnostic.rs": "686762e4671180837aaa9c6ec23aa22c0cd19572f1bb8d501719506b96fe747e",
+    "compiler/files.rs": "888242e136b9e6b6b36321aa7753a79a00857514f59ebc471b47436b79095e74",
+    "compiler/ir.rs": "4d2ebf0d39bb2d4646c1d19adc1667f8a9d923a87c83c2c0fadafd6b79786277",
+    "compiler/lib.rs": "5a7e6b3a07efc43128ac2a0d84853703b79d68f6ab5033a71cd4d82c6f29af0a",
+    "compiler/main.rs": "ad47f5071e491b28c76d86c9cc043281abd41867e74bc86eb83c8141c7854f3d",
+    "compiler/semantic.rs": "af63af1c1c67787c6d88d751138a171a2660217c0cf3a82cb93da75cb434b294",
+    "compiler/syntax.rs": "a7bdc3fbf3c21b6ed6cacf62e0888ba8e04e01781567eb6e677e616a1b22d0e7",
+    "examples/d13/ccl.toml": "9892a9490e6689f9cf8386de4eed059df63e453196ef3f0af1b0efc82a42cf1d",
+    "examples/d13/statistics.cclng": "624d92336980a341f611ae473bd6b16936f53de6b3671ac56b71f2787a66c70c",
+    "examples/d13/统计.cclng": "c89874d9c374fcab410321f0bd956d9f8eb173af4f942b786975d4c548a4ede9",
+    "examples/en/alias-error.ccl": "821a372e004d42728689ed6b3f20b4a6b524d85852c27438339272a417f5a7d0",
+    "examples/en/borrow-error.ccl": "fcc4968ebe7b8fca081775bd2f1cc91115f1c23763b01de0c5f4380639172d7c",
+    "examples/en/consumption.ccl": "5fe385fd44388230ffdaf807237bf5432a05b93b901e8d33b0e11e8ea82f190a",
+    "examples/en/fault.ccl": "f4278c54bba9146a5c7d06a319a992dfc37bb78eb5a5d1ca752b4c6c1cf94c87",
+    "examples/en/gcd.ccl": "3832dc0adf7ad4371c6b36ec49d589e8bc1880ef0c663bf7a04dcdc756bc880c",
+    "examples/en/mutation.ccl": "3f959fee6cc4079065e57fa00486b5ea6ffb7ee29fb9e898719693697698ea3b",
+    "examples/en/new-data.ccl": "f1ff130cd855b2b23c527c9d81de276aa27d0ddb00c1f2d98122b4f565411e27",
+    "examples/en/pipeline.ccl": "114cb292fca00341867c36f31afbb31fc8622dec6aff0199f054e7211a5d9b46",
+    "examples/en/ranges.ccl": "bbf692a68808a5143220718667daa6baec9d5b617461c1ffa0f7374cb48dced6",
+    "examples/en/repair.ccl": "3ac74659de25d93412c9ec2d79651ed44a75c6ee564484fefde5b2874d110c31",
+    "examples/en/reuse.ccl": "97d99db5d2e9f6c4f285ae8449981786acfbee6b3a96cfdc15355f4e88c4922f",
+    "examples/en/statistics.ccl": "7d1d52e8af849db69c64b4cd9d7d58693590864fdc85e04dbe1f4e7b65535758",
+    "examples/zh-CN/alias-error.ccl": "f9e9172a9b5e70dc7c3b7944427bf4f1fa307df307d563c1b8117d35185feec3",
+    "examples/zh-CN/borrow-error.ccl": "afe08823b1bc4e48b68341bca2121fe7cd25ab7629c2cbea899bf1c05cf05920",
+    "examples/zh-CN/consumption.ccl": "d288a06b497bd33c29f8732dabadc0596e3f93f3d4f08c413c14dad91254b0e9",
+    "examples/zh-CN/fault.ccl": "67c4966d248b05b2201a1ed945eb1fc08cb87396e5871ea4e66bd8a86b065d1f",
+    "examples/zh-CN/gcd.ccl": "110b31ea55bad0dbe9d4421e6c08a229352031ce8ba8e2b981aeb6dc9c18e121",
+    "examples/zh-CN/mutation.ccl": "1309f3f1a99ea884e59308b812d219f1f6614cf6297ca56c9d3478f1d96c389d",
+    "examples/zh-CN/new-data.ccl": "c493c1f32cdbd857cb19982c068587cf482d16d461d27a56771298760500aef2",
+    "examples/zh-CN/pipeline.ccl": "ae52b6c6e27b4266af0494cfcfb820fd2ea0488e298ac8a95c79dc060cb22148",
+    "examples/zh-CN/ranges.ccl": "1369675039d013d9334151c615847aecebd98e84dc8e4c65e0ffc60505f9cd67",
+    "examples/zh-CN/repair.ccl": "78137b5635edc7984e7ade37c6f924ecb7ab8435c6efe48042b9c8baec11ba11",
+    "examples/zh-CN/reuse.ccl": "1213c38817eddde8250229f46987a15abb45c17623213fb478ed2fecba101984",
+    "examples/zh-CN/statistics.ccl": "c89874d9c374fcab410321f0bd956d9f8eb173af4f942b786975d4c548a4ede9",
+    "locales/registry.json": "3a179272bac3c68cf5e5a10a515b4ab08183c3f3529c78634948875fd59c1f6a",
+    "runtime/interpreter.rs": "dbc2c8cbaff5fae163649730b19c766b6e95a4d47b2689fa1128249325e187f5",
+    "rust-toolchain.toml": "0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b",
+    "tests/diagnostic_guidance.rs": "babd67328343e8b9906ff7423abc702229ee8daf96e73d237f98d3562b490d73",
+    "tests/files.rs": "f13d4aa76aedd22c0ae7a040488a16c7360b4b9ca8fd1fa175f55d97ad2d8c90",
+    "tests/robustness.rs": "5a876d68b04d0f60ee6935ec2778d409ee31fe6a1936d740c7d39e79e27a3834",
+    "tests/s0.rs": "d95853219c7949450931cd5bf9e7f7d78849ac44805c670920c09af97b51b6e3",
+    "tests/test_study_criteria.py": "2c171841f9140e43be401a3927261a7dfe3047a77e5b5b5e47c993a46dd042eb",
+    "tools/cargo.ps1": "aa0179424c2850b5a7398103fcdaa6315b41458546adf751ea03a4f2b97ebf60",
+    "tools/ccl.ps1": "5b583f491ecc8624de57f454a98679c16f56a19fa82df1133b9a40eb12ef08e4",
+    "tools/learnability_session.py": "94aa0b3fcc674a04b2387d0a481a47fe58bbd32bdba88cc77d34121ad24a2e1c"
+  },
+  "compiler_binary_sha256": {
+    "debug": "fd4f822afd41f344ad7553b90a8abb54651d3ab96f5deb2e2df0d36b85c58485",
+    "release": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc"
+  },
+  "evidence_directory": "docs/evidence/s1/verification/final-01",
+  "scope": "current compiler/files/depth/guidance checks; native performance and actual human session have separate versioned evidence",
+  "limitations": [
+    "D13 not Accepted",
+    "no full native backend or GPU/cognitive runtime",
+    "one assisted participant is not mastery evidence",
+    "finite robustness cases are not a universal proof"
+  ]
+}

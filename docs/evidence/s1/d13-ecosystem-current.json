@@ -1,0 +1,385 @@
+{
+  "client_date": "2026-12-03",
+  "captured_at_utc": "2026-12-04T08:17:15.350701+00:00",
+  "decision_status": "Recommended baseline; not Accepted",
+  "globally_unique": null,
+  "registry_snapshots": {
+    "linguist": {
+      "url": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
+      "final_url": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
+      "status": 200,
+      "bytes": 171846,
+      "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
+      "matches": [],
+      "scope": "literal extension entries in this single languages.yml snapshot"
+    },
+    "shared_mime_info": {
+      "url": "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/raw/master/data/freedesktop.org.xml.in",
+      "final_url": "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/raw/master/data/freedesktop.org.xml.in",
+      "status": 200,
+      "bytes": 414733,
+      "sha256": "61df87d6bf837d4d1253f6ec31d8c0c13dec48176582858bd545486584913a7f",
+      "matches": [],
+      "scope": "literal glob entries; not all Linux installations"
+    },
+    "iana_media_types": {
+      "url": "https://www.iana.org/assignments/media-types/media-types.xml",
+      "final_url": "https://www.iana.org/assignments/media-types/media-types.xml",
+      "status": 200,
+      "bytes": 622058,
+      "sha256": "0ffbac08ad0a1658728c4d53c0824deef0252c5d2fb58c8c0f8fa1ef25dbef9a",
+      "matches": [],
+      "scope": "registered MIME names only; IANA is not a file-extension uniqueness registry"
+    },
+    "github_code_search": {
+      "url": "https://api.github.com/search/code?q=extension%3Acclng+-repo%3Ashang0616%2FCCL&per_page=5",
+      "status": 401,
+      "error": "HTTP Error 401: Unauthorized",
+      "coverage": "not completed"
+    },
+    "gitlab_code_search": {
+      "url": "https://gitlab.com/api/v4/search?scope=blobs&search=cclng",
+      "status": 401,
+      "error": "HTTP Error 401: Unauthorized",
+      "coverage": "not completed"
+    }
+  },
+  "marketplace": [
+    {
+      "query": "cclng",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      "status": 200,
+      "matches": [],
+      "response_sha256": "11b8ce7b83cdaf7e097c84f656f998284783bedc4a25b5712da45684c8a09bf9",
+      "scope": "first 100 catalog search matches; not extension manifest glob enumeration"
+    },
+    {
+      "query": "ccir",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      "status": 200,
+      "matches": [
+        {
+          "publisher": "ccirello",
+          "extension": "go-no-syntax-highlight"
+        },
+        {
+          "publisher": "ccirello",
+          "extension": "override-go"
+        }
+      ],
+      "response_sha256": "d45caf972e93bbc24780dd0cfb0dbf743157529db7acb63a447aaaef5ae7ffe9",
+      "scope": "first 100 catalog search matches; not extension manifest glob enumeration"
+    },
+    {
+      "query": "ccl",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      "status": 200,
+      "matches": [
+        {
+          "publisher": "DSHICS",
+          "extension": "ccl-tools"
+        },
+        {
+          "publisher": "jaredready",
+          "extension": "ccl-language-support"
+        },
+        {
+          "publisher": "cclsoftware",
+          "extension": "ccl-skin-language"
+        },
+        {
+          "publisher": "jason-whittle",
+          "extension": "cerner-ccl-language-support"
+        },
+        {
+          "publisher": "dkjelf",
+          "extension": "ccl-language-support"
+        },
+        {
+          "publisher": "u2berggeist",
+          "extension": "cfxlanguage"
+        },
+        {
+          "publisher": "peptz7",
+          "extension": "ccl-language-support"
+        },
+        {
+          "publisher": "ALiwoto",
+          "extension": "ccl-common-code-language"
+        },
+        {
+          "publisher": "ccls-project",
+          "extension": "ccls"
+        },
+        {
+          "publisher": "flywine",
+          "extension": "cclsext"
+        },
+        {
+          "publisher": "arqawa",
+          "extension": "ccli"
+        },
+        {
+          "publisher": "wallenwang",
+          "extension": "ccls-plus"
+        },
+        {
+          "publisher": "DKillerJ",
+          "extension": "BEST-Ccleaner-Code-Activation"
+        },
+        {
+          "publisher": "lenajin",
+          "extension": "patchbuild-ccls"
+        },
+        {
+          "publisher": "losteral",
+          "extension": "LINK-CCleaner-Pro-5637540-Crack-License-Key-2020-Lifeti"
+        },
+        {
+          "publisher": "9bueprosinmu",
+          "extension": "FREE-CCleaner-Pro-559-Crack-With-Serial-Key-Free-Downlo"
+        },
+        {
+          "publisher": "imocpiso",
+          "extension": "PATCHED-CCleaner-Professional-6436326-Slim-Keygen--Fixed"
+        },
+        {
+          "publisher": "matrix",
+          "extension": "ccloud-toolkit"
+        },
+        {
+          "publisher": "ccl",
+          "extension": "so-code-web"
+        },
+        {
+          "publisher": "ccl",
+          "extension": "react-hooks-js-snippets"
+        },
+        {
+          "publisher": "ccl",
+          "extension": "so-code"
+        },
+        {
+          "publisher": "heterophyllus",
+          "extension": "vscode-oslo"
+        },
+        {
+          "publisher": "BjornBEs",
+          "extension": "compiledcpulanguage"
+        },
+        {
+          "publisher": "HaloScript",
+          "extension": "astyle-lsp-vscode"
+        },
+        {
+          "publisher": "dorukkdev",
+          "extension": "cicekliscript"
+        },
+        {
+          "publisher": "NathanHornby",
+          "extension": "chance-language-support"
+        },
+        {
+          "publisher": "nicolasAguero99",
+          "extension": "clear-all-console-log"
+        },
+        {
+          "publisher": "gabrielsule",
+          "extension": "cleaner"
+        },
+        {
+          "publisher": "CclaUus",
+          "extension": "Dancing-F-Nami-Extreme-English-Download-INSTALL"
+        },
+        {
+          "publisher": "CclaUus",
+          "extension": "Steamapi-Restartappifnecessarydll"
+        },
+        {
+          "publisher": "CclaUus",
+          "extension": "BETTER-HD-Online-Player-Fear-And-Loathing-In-Las-Vegas-19"
+        },
+        {
+          "publisher": "cclevenger",
+          "extension": "myhelo-lsp"
+        },
+        {
+          "publisher": "cclmal",
+          "extension": "prjextension"
+        },
+        {
+          "publisher": "CclaUus",
+          "extension": "Windows-Xp-Sp4-Free-Download-Full-Version-Iso-Os-LINK"
+        },
+        {
+          "publisher": "CCLI0",
+          "extension": "happysheep"
+        }
+      ],
+      "response_sha256": "0f96e171ec31f19ad276c6becafbf48ca598cf50e01fb5930c7c77f6d2f34e40",
+      "scope": "first 100 catalog search matches; not extension manifest glob enumeration"
+    },
+    {
+      "query": "cclx",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      "status": 200,
+      "matches": [],
+      "response_sha256": "11b8ce7b83cdaf7e097c84f656f998284783bedc4a25b5712da45684c8a09bf9",
+      "scope": "first 100 catalog search matches; not extension manifest glob enumeration"
+    },
+    {
+      "query": "cclsrc",
+      "url": "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery",
+      "status": 200,
+      "matches": [],
+      "response_sha256": "11b8ce7b83cdaf7e097c84f656f998284783bedc4a25b5712da45684c8a09bf9",
+      "scope": "first 100 catalog search matches; not extension manifest glob enumeration"
+    }
+  ],
+  "selected_marketplace_manifests": [
+    {
+      "extension": "jaredready.ccl-language-support",
+      "url": "https://jaredready.gallery.vsassets.io/_apis/public/gallery/publisher/jaredready/extension/ccl-language-support/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "f242d28cbf1b2e521723b345442a48ae177ef0e05b09f407ee4fed8cb97a703b",
+      "version": "0.1.0",
+      "languages": [
+        {
+          "id": "prg",
+          "aliases": [
+            "CCL",
+            "prg"
+          ],
+          "extensions": [
+            ".prg",
+            ".tst",
+            ".inc"
+          ],
+          "configuration": "./language-configuration.json"
+        }
+      ]
+    },
+    {
+      "extension": "DSHICS.ccl-tools",
+      "url": "https://DSHICS.gallery.vsassets.io/_apis/public/gallery/publisher/DSHICS/extension/ccl-tools/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "cea2edaef35930ba4b895fe00b067ffc558aad9c6fc1c4a7d408a5bf927f632b",
+      "version": "0.0.11",
+      "languages": [
+        {
+          "id": "ccl",
+          "aliases": [
+            "ccl",
+            "ccl"
+          ],
+          "extensions": [
+            ".prg",
+            ".inc",
+            ".ccl"
+          ],
+          "configuration": "language-configuration.json"
+        }
+      ]
+    },
+    {
+      "extension": "u2berggeist.cfxlanguage",
+      "url": "https://u2berggeist.gallery.vsassets.io/_apis/public/gallery/publisher/u2berggeist/extension/cfxlanguage/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "e931290cba55cb0ddd5e571ed03a71d495d809b0bee0707ae9d230913b710ee0",
+      "version": "1.1.1",
+      "languages": [
+        {
+          "id": "ccl",
+          "aliases": [
+            "CCL",
+            "CEL",
+            "CFX Command Language"
+          ],
+          "extensions": [
+            ".ccl",
+            ".cst"
+          ],
+          "configuration": "./language-configuration.json"
+        }
+      ]
+    },
+    {
+      "extension": "jason-whittle.cerner-ccl-language-support",
+      "url": "https://jason-whittle.gallery.vsassets.io/_apis/public/gallery/publisher/jason-whittle/extension/cerner-ccl-language-support/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "48166b6e9a83df8ed884819094a75bc606f92237d1be787f73048f3ac0ce426f",
+      "version": "0.0.7",
+      "languages": [
+        {
+          "id": "ccl",
+          "aliases": [
+            "CCL",
+            "ccl"
+          ],
+          "extensions": [
+            ".prg",
+            ".inc",
+            ".ccl"
+          ],
+          "configuration": "./language-configuration.json"
+        }
+      ]
+    },
+    {
+      "extension": "ccirello.go-no-syntax-highlight",
+      "url": "https://ccirello.gallery.vsassets.io/_apis/public/gallery/publisher/ccirello/extension/go-no-syntax-highlight/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "f7153379726a0eb69724a9b354d644af2e2dec79dacdcec19585f0a6171ea842",
+      "version": "0.0.1",
+      "languages": []
+    },
+    {
+      "extension": "ccirello.override-go",
+      "url": "https://ccirello.gallery.vsassets.io/_apis/public/gallery/publisher/ccirello/extension/override-go/latest/assetbyname/Microsoft.VisualStudio.Code.Manifest",
+      "scope": "selected public extension manifests only, never installed",
+      "status": 200,
+      "manifest_sha256": "f639f7198e87563f795d6a8bfe61a78534945864c27cf7bac5dc1a4590c71074",
+      "version": "0.0.1",
+      "languages": []
+    }
+  ],
+  "local_windows_associations": [
+    {
+      "extension": ".cclng",
+      "scope": "read-only HKEY_CLASSES_ROOT on this Windows installation",
+      "present": false
+    },
+    {
+      "extension": ".ccir",
+      "scope": "read-only HKEY_CLASSES_ROOT on this Windows installation",
+      "present": false
+    },
+    {
+      "extension": ".ccl",
+      "scope": "read-only HKEY_CLASSES_ROOT on this Windows installation",
+      "present": false
+    },
+    {
+      "extension": ".cclx",
+      "scope": "read-only HKEY_CLASSES_ROOT on this Windows installation",
+      "present": false
+    },
+    {
+      "extension": ".cclsrc",
+      "scope": "read-only HKEY_CLASSES_ROOT on this Windows installation",
+      "present": false
+    }
+  ],
+  "limits": [
+    "No global code-search, trademark or legal clearance claim",
+    "No macOS installation tested",
+    "Marketplace search is not a complete manifest association scan",
+    "No registry or editor settings modified",
+    "Public search can miss unindexed/private uses; project self-hits must be excluded"
+  ]
+}

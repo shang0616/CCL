@@ -1,0 +1,29 @@
+{
+  "participant": "U001",
+  "scope": "actual chat assistance; separate from UI button help counters",
+  "records": [
+    {
+      "task": "onboarding",
+      "evidence": "participant explicitly said entire flow unclear",
+      "assistance": "replaced multi-tool CLI setup with a local study window and a single run-button instruction"
+    },
+    {
+      "task": "T3",
+      "evidence": "participant screenshot showed multiple arrays on one binding line; then requested explanation of logic",
+      "assistance": "provided full working source, explained repeated readonly calls and length; not independent completion"
+    },
+    {
+      "task": "T5",
+      "evidence": "participant screenshot showed initial data edited to [12,2,18] and two unchanged sum calls",
+      "assistance": "provided full source and explained runtime mutation, var binding, explicit mut and zero-based indexing"
+    },
+    {
+      "task": "T7",
+      "evidence": "participant shared unchanged consuming-call exercise screenshot",
+      "assistance": "explained consumption and provided the two exact edits to use a readonly parameter and call"
+    }
+  ],
+  "completion_inferred": false,
+  "participant_cognitive_load_report": "有点烧脑",
+  "interpreter_assessment": "assistance was substantial; consumption/function concepts need staged teaching; one assisted session does not establish mastery"
+}

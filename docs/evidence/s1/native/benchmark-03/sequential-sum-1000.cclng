@@ -1,0 +1,4 @@
+#!ccl locale=en
+fn main():
+    let data = 0..1000
+    print(sum(data))

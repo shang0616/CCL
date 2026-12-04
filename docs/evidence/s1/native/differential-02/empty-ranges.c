@@ -1,0 +1,73 @@
+/* AUTOMATIC Core IR subset lowering; runtime helpers are handwritten. */
+#include "runtime.h"
+static void entry(Context *c) {
+    int64_t r0 = 0;
+    int64_t r1 = 0;
+    Ref r2 = {NULL,false};
+    Ref r3 = {NULL,false};
+    Ref r4 = {NULL,false};
+    int64_t r5 = 0;
+    uint8_t r6 = 0;
+    Ref r7 = {NULL,false};
+    int64_t r8 = 0;
+    uint8_t r9 = 0;
+    Ref s0 = {NULL,false};
+    Ref s1 = {NULL,false};
+    goto b0;
+b0: ;
+    c->span_start=41; c->span_end=42; if(!tick(c)) goto cleanup;
+    r0 = from_i64_bits(UINT64_C(3));
+    if(c->fault) goto cleanup;
+    c->span_start=44; c->span_end=45; if(!tick(c)) goto cleanup;
+    r1 = from_i64_bits(UINT64_C(1));
+    if(c->fault) goto cleanup;
+    c->span_start=41; c->span_end=42; if(!tick(c)) goto cleanup;
+    put_ref(c,&r2,allocate_ref(c,r0>=r1 ? 0 : (uint64_t)r1-(uint64_t)r0));
+    if(c->fault) goto cleanup;
+    for(size_t i=0;i<r2.buffer->len;++i) { if(!tick(c)) goto cleanup; r2.buffer->data[i]=from_i64_bits((uint64_t)r0+i); }
+    if(c->fault) goto cleanup;
+    c->span_start=33; c->span_end=36; if(!tick(c)) goto cleanup;
+    put_ref(c,&s0,move_ref(&r2));
+    if(c->fault) goto cleanup;
+    c->span_start=59; c->span_end=60; if(!tick(c)) goto cleanup;
+    put_ref(c,&r3,allocate_ref(c,0));
+    if(c->fault) goto cleanup;
+    if(c->fault) goto cleanup;
+    c->span_start=51; c->span_end=54; if(!tick(c)) goto cleanup;
+    put_ref(c,&s1,move_ref(&r3));
+    if(c->fault) goto cleanup;
+    c->span_start=77; c->span_end=78; if(!tick(c)) goto cleanup;
+    put_ref(c,&r4,borrow_ref(s0));
+    if(c->fault) goto cleanup;
+    c->span_start=73; c->span_end=76; if(!tick(c)) goto cleanup;
+    r5 = sum_ref(c,r4);
+    drop_ref(c,&r4);
+    if(c->fault) goto cleanup;
+    c->span_start=67; c->span_end=72; if(!tick(c)) goto cleanup;
+    print_i64(c,r5);
+    if(c->fault) goto cleanup;
+    c->span_start=67; c->span_end=72; if(!tick(c)) goto cleanup;
+    if(c->fault) goto cleanup;
+    c->span_start=96; c->span_end=97; if(!tick(c)) goto cleanup;
+    put_ref(c,&r7,borrow_ref(s1));
+    if(c->fault) goto cleanup;
+    c->span_start=92; c->span_end=95; if(!tick(c)) goto cleanup;
+    r8 = sum_ref(c,r7);
+    drop_ref(c,&r7);
+    if(c->fault) goto cleanup;
+    c->span_start=86; c->span_end=91; if(!tick(c)) goto cleanup;
+    print_i64(c,r8);
+    if(c->fault) goto cleanup;
+    c->span_start=86; c->span_end=91; if(!tick(c)) goto cleanup;
+    if(c->fault) goto cleanup;
+    c->span_start=86; c->span_end=91; if(!tick(c)) goto cleanup;
+    clear_refs(c,(Ref*[]){&s1,&s0},2);
+    if(c->fault) goto cleanup;
+    c->span_start=0; c->span_end=0; if(!tick(c)) goto cleanup;
+    goto cleanup;
+cleanup: ;
+    clear_refs(c,(Ref*[]){&r2,&r3,&r4,&r7,&s0,&s1},6);
+}
+int main(int argc,char **argv) { Context c=new_context(); if(!options(&c,argc,argv)) return 2;
+fesetround(FE_TONEAREST); double start=now_ns(); entry(&c); double elapsed=now_ns()-start;
+emit_result(&c,elapsed); return c.fault ? 1 : 0; }

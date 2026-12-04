@@ -11,6 +11,8 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[1]
 EXPERIMENT = ROOT / "experiments/file-types/v1"
 OUT = ROOT / "docs/evidence/d13"
+if (OUT / "policy-probe.json").exists():
+    raise SystemExit("Historical D13 candidate/S0 observations are preserved. Current production integration is tested by tools/verify_s1.py and tests/files.rs.")
 LOGS = OUT / "logs"
 WORK = ROOT / "target/d13-probe"
 for path in [LOGS, WORK]:

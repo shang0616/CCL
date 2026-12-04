@@ -4,6 +4,8 @@ use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
+pub const MAX_CALL_DEPTH: usize = 64;
+
 #[derive(Clone, Debug)]
 pub struct Limits {
     pub steps: u64,
@@ -67,6 +69,19 @@ struct Engine<'a> {
 /// Execute compiler-produced IR. Structural verification is repeated here, but
 /// importing adversarial IR is not a supported S0 execution interface.
 pub fn execute(program: &Program, limits: Limits) -> Outcome {
+    if limits.depth > MAX_CALL_DEPTH {
+        return Outcome {
+            output: vec![],
+            stats: Stats::default(),
+            fault: Some(Diagnostic::new(
+                "E_LIMIT_CONFIG",
+                format!(
+                    "call depth must be <= {MAX_CALL_DEPTH} in this interpreter / 当前解释器的调用深度上限为{MAX_CALL_DEPTH}"
+                ),
+                Span::default(),
+            )),
+        };
+    }
     if let Err(fault) = ir::verify(program) {
         return Outcome {
             output: vec![],

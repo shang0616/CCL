@@ -114,6 +114,89 @@ pub enum StmtKind {
     },
 }
 
+pub const AST_EXPR_DEPTH: usize = 64;
+pub const AST_BLOCK_DEPTH: usize = 64;
+pub const AST_NODES: usize = 65_536;
+
+// Iterative validation is independent of parser recursion. In particular, a
+// Pratt parser can build an arbitrarily tall left spine with shallow recursion.
+pub fn validate_expression(root: &Expr) -> Result<usize, Diagnostic> {
+    let mut work = vec![(root, 1usize)];
+    let mut nodes = 0;
+    while let Some((e, depth)) = work.pop() {
+        nodes += 1;
+        if depth > AST_EXPR_DEPTH || nodes > AST_NODES {
+            return Err(Diagnostic::new(
+                "E_AST_DEPTH",
+                "expression structure limit; split into variables or a loop / 表达式结构过深或过大，请拆成中间变量或循环",
+                e.span,
+            ));
+        }
+        match &e.kind {
+            ExprKind::Unary(_, a) | ExprKind::Group(a) => work.push((a, depth + 1)),
+            ExprKind::Binary(_, a, b) | ExprKind::Index(a, b) | ExprKind::Range(a, b) => {
+                work.push((a, depth + 1));
+                work.push((b, depth + 1));
+            }
+            ExprKind::Call(_, args) | ExprKind::Array(args) => {
+                work.extend(args.iter().map(|a| (a, depth + 1)))
+            }
+            _ => {}
+        }
+    }
+    Ok(nodes)
+}
+pub fn validate_ast(ast: &Ast) -> Result<(), Diagnostic> {
+    let mut nodes = 0;
+    let mut work = Vec::new();
+    for f in &ast.functions {
+        work.extend(f.body.iter().map(|s| (s, 1usize)));
+    }
+    while let Some((s, depth)) = work.pop() {
+        nodes += 1;
+        if depth > AST_BLOCK_DEPTH || nodes > AST_NODES {
+            return Err(Diagnostic::new(
+                "E_AST_DEPTH",
+                "AST block/node limit / 语句块结构超过当前实现上限",
+                s.span,
+            ));
+        }
+        let mut expressions = Vec::new();
+        match &s.kind {
+            StmtKind::Bind { value, .. } | StmtKind::Assign(_, value) | StmtKind::Expr(value) => {
+                expressions.push(value)
+            }
+            StmtKind::Return(Some(value)) => expressions.push(value),
+            StmtKind::If { condition, yes, no } => {
+                expressions.push(condition);
+                work.extend(yes.iter().chain(no).map(|s| (s, depth + 1)));
+            }
+            StmtKind::While { condition, body } => {
+                expressions.push(condition);
+                work.extend(body.iter().map(|s| (s, depth + 1)));
+            }
+            StmtKind::For {
+                start, end, body, ..
+            } => {
+                expressions.extend([start, end]);
+                work.extend(body.iter().map(|s| (s, depth + 1)));
+            }
+            StmtKind::Return(None) => {}
+        }
+        for e in expressions {
+            nodes += validate_expression(e)?;
+        }
+        if nodes > AST_NODES {
+            return Err(Diagnostic::new(
+                "E_AST_DEPTH",
+                "AST node limit / 程序结构超过当前实现上限",
+                s.span,
+            ));
+        }
+    }
+    Ok(())
+}
+
 fn lex(source: &str, registry: &Registry) -> Result<Vec<Token>, Diagnostic> {
     if source.len() > 1_048_576 {
         return Err(Diagnostic::new(
@@ -124,8 +207,10 @@ fn lex(source: &str, registry: &Registry) -> Result<Vec<Token>, Diagnostic> {
     }
     let mut out = Vec::new();
     let mut indents = vec![0usize];
-    let mut base = 0;
-    for raw in source.split_inclusive('\n') {
+    let (view, mut base) = source
+        .strip_prefix('\u{feff}')
+        .map_or((source, 0), |s| (s, 3));
+    for raw in view.split_inclusive('\n') {
         let line = raw.trim_end_matches(['\n', '\r']);
         let indent = line.bytes().take_while(|b| *b == b' ').count();
         let span = Span {
@@ -157,6 +242,7 @@ fn lex(source: &str, registry: &Registry) -> Result<Vec<Token>, Diagnostic> {
                 span,
             });
         } else {
+            let previous_indent = *indents.last().unwrap();
             while indent < *indents.last().unwrap() {
                 indents.pop();
                 out.push(Token {
@@ -167,7 +253,10 @@ fn lex(source: &str, registry: &Registry) -> Result<Vec<Token>, Diagnostic> {
             if indent != *indents.last().unwrap() {
                 return Err(Diagnostic::new(
                     "E_INDENT",
-                    "inconsistent indentation / 缩进未对齐",
+                    format!(
+                        "inconsistent indentation / 本行开头有{indent}个空格，请与同层语句对齐；附近的有效层级是{}或{previous_indent}个空格",
+                        indents.last().unwrap()
+                    ),
                     span,
                 ));
             }
@@ -387,7 +476,12 @@ impl Parser {
             self.pos += 1;
             Ok(())
         } else {
-            Err(self.error("one statement per line / 每行一条语句"))
+            let message = if self.at(",") {
+                "one value per statement in S0 / 此处请只写一个值，例如一组数组[2, 4, 6]；多次输出请另起行写输出(...)"
+            } else {
+                "one statement per line / 每行写一条语句；请检查本行多余的内容"
+            };
+            Err(self.error(message))
         }
     }
     fn ty(&mut self) -> Result<Type, Diagnostic> {
@@ -657,6 +751,7 @@ impl Parser {
                     kind: ExprKind::Call(name, args),
                     span,
                 };
+                validate_expression(&left)?;
                 continue;
             }
             if self.eat("[") {
@@ -666,6 +761,7 @@ impl Parser {
                     kind: ExprKind::Index(Box::new(left), Box::new(index)),
                     span,
                 };
+                validate_expression(&left)?;
                 continue;
             }
             let op = match &self.token().kind {
@@ -699,7 +795,9 @@ impl Parser {
                 },
                 span,
             };
+            validate_expression(&left)?;
         }
+        validate_expression(&left)?;
         self.depth -= 1;
         Ok(left)
     }

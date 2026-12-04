@@ -1,0 +1,29 @@
+ccl v0.1.0 (D:\ccl)
+├── serde v1.0.228
+│   ├── serde_core v1.0.228
+│   └── serde_derive v1.0.228 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.22
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v2.0.119
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.22
+├── serde_json v1.0.145
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.3
+│   ├── ryu v1.0.23
+│   └── serde_core v1.0.228
+├── toml v0.9.8
+│   ├── serde_core v1.0.228
+│   ├── serde_spanned v1.1.3
+│   │   └── serde_core v1.0.228
+│   ├── toml_datetime v0.7.5+spec-1.1.0
+│   │   └── serde_core v1.0.228
+│   ├── toml_parser v1.1.7+spec-1.1.0
+│   │   └── winnow v1.0.5
+│   └── winnow v0.7.15
+├── unicode-ident v1.0.22
+└── unicode-normalization v0.1.25
+    └── tinyvec v1.13.3

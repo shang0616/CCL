@@ -29,8 +29,19 @@ impl Diagnostic {
         let prefix = source.get(..offset).unwrap_or("");
         let line = prefix.bytes().filter(|b| *b == b'\n').count() + 1;
         let start = prefix.rfind('\n').map_or(0, |n| n + 1);
-        let col = source.get(start..offset).unwrap_or("").chars().count() + 1;
+        let column_text = source.get(start..offset).unwrap_or("");
+        let column_text = if start == 0 {
+            column_text.strip_prefix('\u{feff}').unwrap_or(column_text)
+        } else {
+            column_text
+        };
+        let col = column_text.chars().count() + 1;
         let text = source.lines().nth(line - 1).unwrap_or("");
+        let text = if line == 1 {
+            text.strip_prefix('\u{feff}').unwrap_or(text)
+        } else {
+            text
+        };
         let mut result = format!(
             "{path}:{line}:{col}: error[{}]: {}\n  {text}\n  {}^",
             self.code,

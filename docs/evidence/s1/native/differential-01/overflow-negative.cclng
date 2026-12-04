@@ -1,0 +1,4 @@
+#!ccl locale=en
+fn main():
+    let a = -9223372036854775808
+    print(-a)

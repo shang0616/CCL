@@ -1,0 +1,490 @@
+{
+  "participant": "U001",
+  "human_participants": 1,
+  "experience": "self-reported almost no programming",
+  "locale": "zh-CN",
+  "compiler_commit": "6f95d041a4186c511f05798c1caddba96f543018903ffab632c7c7b89e080861",
+  "binary_sha256": "030b243fba6bd01b9d5ae4492c7edf39397ab359ab09f8d0e74145569ecce328",
+  "interface": "local study UI; not CCL CLI-only usability",
+  "actual_tasks": [
+    {
+      "task": "T1",
+      "elapsed_wall_seconds": 25.281000000002678,
+      "attempts": 2,
+      "diagnostic_attempts": 0,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:42:39.402037+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.04177710000658408
+        },
+        {
+          "at_utc": "2026-12-04T07:42:57.601173+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.028649500003666617
+        }
+      ],
+      "task_requirement_met": true,
+      "review": "Finite task result, not general mastery; chat assistance recorded separately."
+    },
+    {
+      "task": "T2",
+      "elapsed_wall_seconds": 83.53099999998813,
+      "attempts": 8,
+      "diagnostic_attempts": 3,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:43:08.332396+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.062314100010553375
+        },
+        {
+          "at_utc": "2026-12-04T07:43:15.210461+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.028580400001374073
+        },
+        {
+          "at_utc": "2026-12-04T07:43:15.875908+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.030089499996392988
+        },
+        {
+          "at_utc": "2026-12-04T07:43:16.394519+00:00",
+          "exit_code": 0,
+          "output": [
+            "6"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "583c5a368867c528385bcf015d4c7abf7b72b3661735b61397df638be72471df",
+          "cli_wall_seconds": 0.05763199999637436
+        },
+        {
+          "at_utc": "2026-12-04T07:43:31.675206+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_PARSE",
+            "message": "expected / 需要 ']'",
+            "span": {
+              "end": 62,
+              "start": 61
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "a670a6ee479981d5b39dc3a0f0aeb615b43946ec26856fbcbee88e08c0696b1d",
+          "cli_wall_seconds": 0.036883000007946976
+        },
+        {
+          "at_utc": "2026-12-04T07:43:52.595436+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_CHARACTER",
+            "message": "unexpected character; use ASCII punctuation / 请检查全角标点或不可见字符",
+            "span": {
+              "end": 61,
+              "start": 58
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "31fa1c791048bb4bc1af9abaaed888791b2a061f63d6b8effd1ac1b63d68586c",
+          "cli_wall_seconds": 0.056885400001192465
+        },
+        {
+          "at_utc": "2026-12-04T07:44:05.584623+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_CHARACTER",
+            "message": "unexpected character; use ASCII punctuation / 请检查全角标点或不可见字符",
+            "span": {
+              "end": 59,
+              "start": 58
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "21c05ce575d227ddbaceeb3b5796136ec58f0222770aabee043cc3ec9e35e9db",
+          "cli_wall_seconds": 0.028604200007976033
+        },
+        {
+          "at_utc": "2026-12-04T07:44:23.694650+00:00",
+          "exit_code": 0,
+          "output": [
+            "12"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "7aa4c437a44562142e15a262d87c37989f9e0cbf005d8b9f78a80c44c168271e",
+          "cli_wall_seconds": 0.038292199998977594
+        }
+      ],
+      "task_requirement_met": true,
+      "review": "Finite task result, not general mastery; chat assistance recorded separately."
+    },
+    {
+      "task": "T3",
+      "elapsed_wall_seconds": 220.46900000001187,
+      "attempts": 8,
+      "diagnostic_attempts": 2,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:44:46.623586+00:00",
+          "exit_code": 0,
+          "output": [
+            "12"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "7aa4c437a44562142e15a262d87c37989f9e0cbf005d8b9f78a80c44c168271e",
+          "cli_wall_seconds": 0.030526700007612817
+        },
+        {
+          "at_utc": "2026-12-04T07:45:18.200676+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_PARSE",
+            "message": "expected / 需要 ']'",
+            "span": {
+              "end": 72,
+              "start": 71
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "59d282549e5f07bea334f3fd95ebafe22bd8fc04139240410f2e39954b09a811",
+          "cli_wall_seconds": 0.03375440000672825
+        },
+        {
+          "at_utc": "2026-12-04T07:45:25.832145+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_PARSE",
+            "message": "one statement per line / 每行一条语句",
+            "span": {
+              "end": 69,
+              "start": 68
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "8a6af5b4980aeac59906cf0d70366f745eddd1b804a09f87d4833d02dca2e5ac",
+          "cli_wall_seconds": 0.027891299992916174
+        },
+        {
+          "at_utc": "2026-12-04T07:46:40.292955+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.07160370000929106
+        },
+        {
+          "at_utc": "2026-12-04T07:48:05.287950+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.030029499990632758
+        },
+        {
+          "at_utc": "2026-12-04T07:48:06.108510+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.03430590000061784
+        },
+        {
+          "at_utc": "2026-12-04T07:48:06.468800+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.04233300000487361
+        },
+        {
+          "at_utc": "2026-12-04T07:48:06.634317+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.0378544000122929
+        }
+      ],
+      "task_requirement_met": true,
+      "review": "Finite task result, not general mastery; chat assistance recorded separately."
+    },
+    {
+      "task": "T4",
+      "elapsed_wall_seconds": 8.405999999988126,
+      "attempts": 2,
+      "diagnostic_attempts": 0,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:48:13.898408+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.07364690001122653
+        },
+        {
+          "at_utc": "2026-12-04T07:48:15.073128+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "12",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "f3c68ef787e9d9d66d732dced92342d58a7eb9046cb949d95372005ef6dfa2fc",
+          "cli_wall_seconds": 0.06332539999857545
+        }
+      ],
+      "task_requirement_met": false,
+      "review": "Output matched, but source contains only main; function decomposition not performed. Original UI checked output only, a harness defect."
+    },
+    {
+      "task": "T5",
+      "elapsed_wall_seconds": 194.70300000000861,
+      "attempts": 3,
+      "diagnostic_attempts": 0,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [
+        {
+          "at_utc": "2026-12-04T07:49:26.951310+00:00",
+          "question": "没看懂"
+        }
+      ],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:48:53.691036+00:00",
+          "exit_code": 0,
+          "output": [
+            "30",
+            "30",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "52b99ee162d6507a9e738c57c499ce651640d2b107a26e5bc78d296d3cc719bb",
+          "cli_wall_seconds": 0.029825600009644404
+        },
+        {
+          "at_utc": "2026-12-04T07:50:02.377324+00:00",
+          "exit_code": 0,
+          "output": [
+            "32",
+            "32",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": false,
+          "source_sha256": "f30373dd274b6e7a2bda9d97a9ca3d60436e27e5dc98dad4c15c493a671b7d76",
+          "cli_wall_seconds": 0.029789899999741465
+        },
+        {
+          "at_utc": "2026-12-04T07:51:24.841061+00:00",
+          "exit_code": 0,
+          "output": [
+            "12",
+            "20",
+            "3"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "ce7d7f65a0948141e0cfb80e4a8273b2e48113f4b12c162a37cdd549fec17c94",
+          "cli_wall_seconds": 0.03142799998749979
+        }
+      ],
+      "task_requirement_met": true,
+      "review": "Finite task result, not general mastery; chat assistance recorded separately."
+    },
+    {
+      "task": "T6",
+      "elapsed_wall_seconds": 76.0789999999979,
+      "attempts": 2,
+      "diagnostic_attempts": 1,
+      "output_match_only": true,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:52:03.444877+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_CALL_MODE",
+            "message": "mutable parameter requires mut data / 可变参数需要显式标记",
+            "span": {
+              "end": 92,
+              "start": 86
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "d0d899c0ff0b4972bc0c6c50bf97475108daa84e4a04244f1d652778130b385d",
+          "cli_wall_seconds": 0.028845900000305846
+        },
+        {
+          "at_utc": "2026-12-04T07:52:44.030347+00:00",
+          "exit_code": 0,
+          "output": [
+            "15"
+          ],
+          "diagnostic": null,
+          "expected_output_matches": true,
+          "source_sha256": "001f288753032c45f7aa94283e13f57cbdcb4d3eeaced0476ff6f0044501f782",
+          "cli_wall_seconds": 0.027038200001697987
+        }
+      ],
+      "task_requirement_met": true,
+      "review": "Finite task result, not general mastery; chat assistance recorded separately."
+    },
+    {
+      "task": "T7",
+      "elapsed_wall_seconds": 181.76600000000326,
+      "attempts": 2,
+      "diagnostic_attempts": 2,
+      "output_match_only": false,
+      "participant_note": null,
+      "ui_help_events": [],
+      "actual_attempts": [
+        {
+          "at_utc": "2026-12-04T07:53:53.564834+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_MOVED",
+            "message": "'数据' was consumed; reassign var or use clone before moving / 数据已消费；可变绑定可重新赋值",
+            "span": {
+              "end": 226,
+              "start": 220
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "c7d6706729fbd6a218f36b5d1e0c422e624f4c229d9eb9aec7f698fe6ee2073c",
+          "cli_wall_seconds": 0.042814499989617616
+        },
+        {
+          "at_utc": "2026-12-04T07:55:26.100121+00:00",
+          "exit_code": 1,
+          "output": null,
+          "diagnostic": {
+            "code": "E_INDENT",
+            "message": "inconsistent indentation / 缩进未对齐",
+            "span": {
+              "end": 197,
+              "start": 195
+            },
+            "trace": []
+          },
+          "expected_output_matches": false,
+          "source_sha256": "48be8b1edb54d49626b080a08c7ca94ec027f1f47d6a625a6dbd96b8bca9fe51",
+          "cli_wall_seconds": 0.028229400006239302
+        }
+      ],
+      "task_requirement_met": false,
+      "review": "Last attempt has inconsistent indentation; ownership/call repair not completed."
+    }
+  ],
+  "attempts": 27,
+  "diagnostic_attempts": 8,
+  "elapsed_wall_seconds": 790.2350000000006,
+  "independent_completion_claimed": false,
+  "learnability_goal_validated": false,
+  "cognitive_load_self_report": "有点烧脑",
+  "limits": [
+    "one self-selected participant",
+    "substantial chat assistance",
+    "initial CLI onboarding failed",
+    "timing is wall time including possible idle; initial setup not timed",
+    "T4 output-only false positive manually corrected against original task",
+    "no long-term retention or days-to-mastery evidence"
+  ],
+  "frozen_study_code_sha256": {
+    "ui-v1-launcher.py": "cac991836a3b06c620a3fe3a12beb4a61ecee418f23580cf6697bd84e23e4eff",
+    "recorder-v1.py": "83fb8b070674eba37c8f722a29ca9bb2ba602108065b379c1e03e9fde53fa405"
+  }
+}

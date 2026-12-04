@@ -9,6 +9,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/evidence/s0"
+if (OUT / "benchmark.json").exists():
+    raise SystemExit("Historical S0 measurements are preserved. Use tools/native_core_benchmark.py for a new, uniquely named run.")
 INPUTS = ROOT / "benchmarks/s0"
 INPUTS.mkdir(parents=True, exist_ok=True)
 EXE = ROOT / "target/release/ccl.exe"

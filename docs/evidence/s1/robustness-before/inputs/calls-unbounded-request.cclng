@@ -1,0 +1,4 @@
+fn recur(n: I64) -> I64:
+    return recur(n + 1)
+fn main():
+    print(recur(0))

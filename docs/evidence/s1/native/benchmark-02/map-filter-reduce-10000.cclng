@@ -1,0 +1,19 @@
+#!ccl locale=en
+fn main():
+    let data = 0..10000
+    var mapped = clone(data)
+    for i in 0..len(mapped):
+        let value = mapped[i] * 2 + 1
+        set(mut mapped, i, value)
+    var filtered = 0..10000
+    var count = 0
+    for i in 0..len(mapped):
+        let value = mapped[i]
+        if value % 3 == 0:
+            set(mut filtered, count, value)
+            count = count + 1
+    var total = 0
+    for i in 0..count:
+        total = total + filtered[i]
+    print(total)
+    print(count)

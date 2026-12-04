@@ -2,9 +2,9 @@
 
 CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能数据与并行计算、GPU、证据驱动认知、持续学习和连续递归自改。技术借鉴与研究目标见 [有效规范索引](SPEC.md)及[差异化设计增补](docs/spec/25-differentiation-v1.md)。
 
-[D13文件命名推荐](docs/adr/0013-file-naming-v1.md)已纳入：未来统一`.cclng`源码、`.ccir` IR、`ccl.toml`及`ccl.lock`。D13尚未Accepted；当前S0仍按以下历史`.ccl`样例运行，不自动读取项目/文件locale。有限公开检索不构成扩展名全球唯一性证明，见[冲突检查及剩余验收](docs/audit/d13-extension-ecosystem.md)。
+[D13文件命名推荐 v2](docs/adr/0013-file-naming-v2.md)保持Recommended，未Accepted。当前已接入`.cclng`源码、`.ccir` IR、最小`ccl.toml`、项目/文件/CLI locale选择及类型分流；`ccl.lock`生成、TOML语言包和缓存尚未实现。历史`.ccl`保留兼容。有限检索不是全球唯一性证明，见[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)。
 
-当前交付是 **Rust 实现的中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。包含真实程序、错误诊断、IR 导出及自动测试。它还不是完整语言，也没有 CCL 自动本机/GPU 后端或认知运行时；易学性尚无实际用户研究证据。
+当前正式入口是 **Rust 中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。另有单函数Core IR子集自动经C/GCC生成本机程序的隔离实验，尚无完整本机/GPU后端或认知运行时。一次真实初学者辅助试点已记录困难及未完成题，易学性目标仍未验证。
 
 ## 构建与运行
 
@@ -13,22 +13,26 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 ```powershell
 .\tools\bootstrap.ps1
 .\tools\cargo.ps1 build --locked
-.\tools\ccl.ps1 check examples/zh-CN/statistics.ccl --locale zh-CN
-.\tools\ccl.ps1 run examples/zh-CN/statistics.ccl --locale zh-CN
-.\tools\ccl.ps1 run examples/en/statistics.ccl --locale en
-.\tools\ccl.ps1 emit-ir examples/en/statistics.ccl --canonical
+.\tools\ccl.ps1 check examples/d13/统计.cclng
+.\tools\ccl.ps1 run examples/d13/统计.cclng
+.\tools\ccl.ps1 run examples/d13/statistics.cclng
+.\tools\ccl.ps1 emit-ir examples/d13/statistics.cclng --output target/statistics.ccir
+.\tools\ccl.ps1 check-ir target/statistics.ccir
 ```
 
 两份统计程序均输出 `5050`、`2550`、`100`。它们使用 `1..101`，范围左闭右开。最初的 `1..100` 验收样例已修正；它实际对应总和 4950、偶数和 2450。
 
+中文样例从同目录`ccl.toml`选择语言，英文文件首行声明`#!ccl locale=en`。显式CLI与文件声明冲突会诊断；独立新源码没有任何locale来源会报缺配置。IR输出不覆盖已有文件，重复导出请换新路径。历史`.ccl`样例仍可使用显式`--locale`运行，未批量迁移；源码与IR命令不能混用文件类型。
+
 ```powershell
 .\tools\cargo.ps1 test --locked
 .\tools\cargo.ps1 test --release --locked
-python tools/verify.py
-python tools/benchmark.py
+python tools/verify_s1.py
+python tools/native_core_probe.py --compiler target/release/ccl.exe
+python tools/native_core_benchmark.py
 ```
 
-`verify.py` 还需 PATH 中 Clang 和 GCC，用于独立手工 native 探针；只运行 CCL 基础程序不需要 Clang、LLVM SDK、Python、LLM 或 GPU。Python 仅用于复现验证/报告。完整工具版本和实际结果保存于 [S0 验证证据](docs/evidence/s0/verification.json)。离线构建还需要预先取得 Cargo.lock 中固定的 crate 缓存；锁文件本身不等于所有依赖已经离线分发。
+后两条是有限本机实验，需PATH中的GCC/G++及本地Rust；基础CCL程序不需要Python、Clang、LLVM SDK、LLM或GPU。Python仅用于实验/验证及研究界面。新验证见[S0增量证据](docs/evidence/s1/verification.json)，[历史S0](docs/evidence/s0/verification.json)及D13首次观察保留，不用新结果覆盖。离线构建还需要Cargo.lock固定crate缓存，锁文件本身不等于离线分发完成。
 
 ## 从样例理解规则
 
@@ -41,9 +45,12 @@ python tools/benchmark.py
 
 S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。后续语法及完整借用模型没有全部冻结。
 
+文件策略见[RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)，结构限制见[RFC0003](docs/rfc/0003-s0-resource-depth-v1.md)。当前表达式AST高度和解释器调用深度均有限制，超限明确诊断；不通过改变结合顺序绕过检查。
+
 ## 评审与证据
 
-- [D13 纳入报告](docs/reports/d13-integration.md)：推荐命名、D02 补充、需求追踪、实测差距及剩余验收。
+- [本轮分阶段交付](docs/reports/s1-delivery.md)、[真实性能数据](docs/reports/s1-performance.md)、[初学者观察](docs/reports/s1-learnability.md)。S1是工程批次名，语言仍为S0子集。
+- [历史D13纳入报告](docs/reports/d13-integration.md)：首次推荐及当时差距，当前进展见v2决策。
 - [S0 交付报告](docs/reports/s0-delivery.md)：首个运行子集、命令结果、未完成能力及后续计划。
 - [总体方案](docs/design/technical-proposal.md)与[P0/P1 当前实施表](docs/planning/p0-p1-plan.md)。
 - [完整需求 CSV](docs/traceability/requirements.csv)、[阅读视图](docs/traceability/requirements.md)、[来源映射](docs/traceability/source-map.json)、[状态统计](docs/traceability/matrix-summary.json)。原有需求 ID 保持不变。

@@ -10,6 +10,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/evidence/s0"
+if (EVIDENCE / "verification.json").exists():
+    raise SystemExit("Historical S0 evidence is immutable here. Use tools/verify_s1.py for current code; reproduce S0 in its recorded Git revision.")
 LOGS = EVIDENCE / "logs"
 LOGS.mkdir(parents=True, exist_ok=True)
 ENV = dict(os.environ)

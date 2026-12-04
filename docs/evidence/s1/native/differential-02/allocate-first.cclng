@@ -1,0 +1,4 @@
+#!ccl locale=en
+fn main():
+    let a = 0..10
+    print(sum(a))

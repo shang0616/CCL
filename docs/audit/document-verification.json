@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 878
+      "details": 884
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 123,
+        "links": 196,
         "errors": []
       }
     },
@@ -85,12 +85,12 @@
       }
     },
     {
-      "check": "交付Rust代码与测试时哈希一致",
+      "check": "历史S0测试代码字节与原哈希一致",
       "passed": true,
       "details": []
     },
     {
-      "check": "真实用户证据未伪造",
+      "check": "历史S0无人类试验记录保持原样",
       "passed": true,
       "details": ""
     },
@@ -146,6 +146,72 @@
     },
     {
       "check": "D13冲突记录保留检索边界",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "本轮前878条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "当前交付代码输入与实际测试哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "当前Debug Release及研究工具回归实际通过",
+      "passed": true,
+      "details": {
+        "commands": 31,
+        "assertions": 17
+      }
+    },
+    {
+      "check": "深度失败保留且两构建独立进程回归",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "自动native仅声明已验证子集且差分通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同任务数值与错误跨路径实跑通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "native真实样本 配置与当前镜像一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "失败本机实验未删除或冒充通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实用户试点不高估目标或T4误判",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "研究文本哈希与文件字节哈希明确绑定",
+      "passed": true,
+      "details": {
+        "records": 99,
+        "errors": []
+      }
+    },
+    {
+      "check": "232份历史S0及D13证据字节保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "日志表示保留且新写入器字节检查通过",
       "passed": true,
       "details": ""
     }

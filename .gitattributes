@@ -4,3 +4,6 @@
 # Raw command output can legitimately finish with blank lines.
 docs/evidence/s0/logs/** whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
 docs/evidence/d13/logs/** whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
+# Recorded stdout/stderr may contain original trailing spaces or repeated CR.
+# Preserve log artifacts; source code keeps the default whitespace checks above.
+docs/evidence/s1/**/*.log whitespace=-blank-at-eof,-blank-at-eol,space-before-tab,cr-at-eol

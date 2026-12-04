@@ -1,5 +1,6 @@
 """Read-only, bounded D13 ecosystem snapshot. Absence is never a uniqueness proof."""
 from pathlib import Path
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime
 import hashlib
@@ -11,8 +12,14 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "docs/evidence/d13"
-DEST.mkdir(parents=True, exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output",type=Path,default=ROOT/"target"/("ecosystem-"+datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")+".json"))
+parser.add_argument("--client-date",help="Explicit client-local date; UTC capture time is always recorded")
+options=parser.parse_args()
+destination=options.output
+if destination.exists():
+    raise SystemExit("Refusing to overwrite an existing audit snapshot; choose a new --output path")
+destination.parent.mkdir(parents=True,exist_ok=True)
 EXTENSIONS = [".cclng", ".ccir", ".ccl", ".cclx", ".cclsrc"]
 HEADERS = {"User-Agent": "CCL-D13-P0-read-only-audit", "Accept": "application/json"}
 SOURCES = {
@@ -132,13 +139,13 @@ selected = [("jaredready", "ccl-language-support"), ("DSHICS", "ccl-tools"), ("u
 with ThreadPoolExecutor(max_workers=6) as pool:
     manifests = list(pool.map(inspect_manifest, selected))
 
-report = dict(client_date="2026-12-03", captured_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+report = dict(client_date=options.client_date, captured_at_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
               decision_status="Recommended baseline; not Accepted", globally_unique=None,
               registry_snapshots=results, marketplace=marketplace, selected_marketplace_manifests=manifests, local_windows_associations=local,
               limits=["No global code-search, trademark or legal clearance claim", "No macOS installation tested",
                       "Marketplace search is not a complete manifest association scan", "No registry or editor settings modified",
                       "Public search can miss unindexed/private uses; project self-hits must be excluded"])
-(DEST / "ecosystem-snapshot.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+destination.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 print(json.dumps(dict(decision_status=report["decision_status"],globally_unique=None,
     registries={k:dict(status=v.get("status"),matches=len(v.get("matches",[])),coverage=v.get("coverage",v.get("scope"))) for k,v in results.items()},
     marketplace=[dict(query=m["query"],status=m["status"],matches=len(m.get("matches",[]))) for m in marketplace],

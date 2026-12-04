@@ -1,0 +1,451 @@
+{
+  "scope": "Stored text-log representation, not measured result changes",
+  "finding": "Old save_record used Windows text newline conversion on decoded child output; existing C stdout can contain CRCRLF",
+  "old_logs_preserved": true,
+  "measurement_values_changed": false,
+  "existing_log_artifacts": [
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-allocate-first-C++-reference.stdout.log",
+      "saved_artifact_sha256": "6e5f1177277499a30d2d203a6c88548ba049131f379f50df3d50bfeaec5fb9ec",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "ff6009e7b3864acdd38f2663d98fe9485869808682bb7eb9255824743dcd6873"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-allocate-first-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "05abc299132980c90335b8a2f04655e92779cd2b0476f57a1da5a8d81c84098c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "08c62119e0aa40df7f7c7df1496e790831bee4ec278cd527b1f054916a6184df"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-allocate-second-C++-reference.stdout.log",
+      "saved_artifact_sha256": "b17a5f90693cca1de9c4bd4cb1e773345210a1e0a1378e61ed246fcf3e8eea92",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4d6ac39a3c0ce94b1af37499670595620fcf79bded450c5242f2f17f23812028"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-allocate-second-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "b9da91875a3f2965a912506b12f66a411700a9e40ce9879a056a658ff832a975",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4dae8160dee67397f21f895bf124ad9aeb9b6ef2370ec9433dcf01dd4c61c926"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-bounds-C++-reference.stdout.log",
+      "saved_artifact_sha256": "8c1de8849fc27ea72ad1962c8cb22afa3aa2ff833d408590255f5ce96e0abb14",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "92dc5c7998f11247c10d8ea9785a03c7b1e966592246d77bd5719a17ca03c9e6"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-bounds-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "a5f4217c338673a9aac0df27390195df9d48e6fe2a33332a4355a2a817599f0a",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "13003e874f55210d9839d1e25d85aae6082c7bc645837c339d02137675b043b5"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-divzero-C++-reference.stdout.log",
+      "saved_artifact_sha256": "aeaba43236d97daeffe2b2e6e1e21e8adbcf1a5015191d900c94096520ae0c13",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "6166ce070ef6630547c31b0f78b8e6f798cc3e688c9b23958330503d61e747c7"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-divzero-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "ce02e9bb56c84b831c6665abc53d2473adea476b0bb0091e300ab331addbb9f5",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "27c49abad18d7dfa6ff897a80a2961d78e81382b7ebc372171b8c71fd712de20"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-overflow-C++-reference.stdout.log",
+      "saved_artifact_sha256": "9ad0b021a1c9137b7b9d2c43d59144effb5e27b0108222b9a1459c3f9ec329fe",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "69391ea0b79a844b4f8c3cde7b632000c7a31d3d38c20974c3a1b5ac839166a0"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-overflow-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "b5e0b404bc42e5bb4e63dfdd0400bd7bfa412e93502927ab0d661210f7ca6546",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "fdff36c24a8ce680273107900d96f19eb5681a5f696aa1e4aff567c4268de152"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-quota-C++-reference.stdout.log",
+      "saved_artifact_sha256": "87db46f3b29b9f703dd97f47d8d306367b75a96a06301b508e8e9a910c058dc0",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "b5d04f33231d4d86b0f999e2fe430f84385beeb083043b2f29e678f7ba5f22fb"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-quota-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "8be6c47e6115d3bdb1a46099b331854d58512108063e542dda3e70c9d83cf5a3",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "35d5bd92ed59772a07f0c2366a94e9eaeda52bd2bb7f40f6791fd428ef611fc5"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-strict-f64-C++-reference.stdout.log",
+      "saved_artifact_sha256": "e75dc865ed2b8cab7ca1cd3f248bc027bb07415065cd22849d15c53dbc14bf88",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "04cb2bc1fb6710cbeb31702058adc3dfb56b22b6adc67777f30f42fd0931a511"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-02/cross-strict-f64-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "d34998b345819b785d846d514305c627d94e600ae5e0868edc5bc9622f651a3c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "8c91bea52dde10cccbfa68cd8d34c3a4adffd8a97746982d1c79e22d966a0c21"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-C++-reference.stdout.log",
+      "saved_artifact_sha256": "d45237ce151c437e61d25e4624fe08e19d7c8bbab33bec928fa7bb25280354f5",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "bb6f14e8866a7baaa7d80868507ba0f20fa98b516c9ba9cad49eece3846ff021"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-allocate-first-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "839b6a8faf43ea6a0f0cd5a837526c9841d8340fae04808f81e9599a053dc50d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "48328b07a9716612978c29b6a79668bc18ea18ec01b77708e02e2d5bb02eee4a"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-C++-reference.stdout.log",
+      "saved_artifact_sha256": "62a32c447926cb8a42b7e2299fac5f710267ee80c7fc2eb01c779a475ccc3e5d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "83e4a57c75fe50b7d8b1a48ec45a5b193fcd2d37c96ce808db27015ed9cafb64"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-allocate-second-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "44fc71524b96fcdb0b670c9f650219d1df58980794f760ac8846d2ff0ebfa7a3",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "633ef9e2504665620bdf776ec2aa8b88831863c2e8767659cb6ff7ba94af3e75"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-bounds-C++-reference.stdout.log",
+      "saved_artifact_sha256": "772e22c68b8f541b2dfa377ece51ee97aa9599d8e308537b67ce619611a3c76e",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4f158e6dddd24f705eec6ed90b93714063e68eb83a70e6ed8c26175eb5211256"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-bounds-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "89db47450c4dd47123b7afde4c361b140f4e5193af5f310631fd01aef581e2a0",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "9bc5a3e88f8b6aa19aa24a92f5f8952d6893860c800a569992573fdb8fd98d71"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-divzero-C++-reference.stdout.log",
+      "saved_artifact_sha256": "58ab84cc7cb76b81f298d17520480c0a438230078ad9ed329606333924e669b4",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "ab1d27503d2e1f9bda4b20faa421c756e240cad95cdb2b378fe223138a4546f3"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-divzero-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "1d021050a2b922e5d50714d5584ca5cc448230493dd7d7341a660ca1e0bf6067",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "8d17054c195a4dc9939c91abff436683e9a1bcf9792e0849d7ae5f06cd72d35e"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-overflow-C++-reference.stdout.log",
+      "saved_artifact_sha256": "77a9f479b1e7c993ccabdb610326a4cc8c799db67f456c70d5fb7c98fbbd93be",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "205672fd151b153342f3ed174f8e766d0279569bdd276187b1ec35ebe646d9d9"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-overflow-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "a107e92c73ce787f87fb162e1066222d21b7901ce1c6f519bcac050cdb630911",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "cbaeda41e2f1e7942d46ab80ba5db4f39014890f4e6f49b00dc99ea0c82cd206"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-quota-C++-reference.stdout.log",
+      "saved_artifact_sha256": "6e3cf1d698d26809ffa441f91d6548a8b1493811e6c876381a0859a5ca3a0c2f",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "5d35562421323f7a98bfcb03b620f54698a708ae717a8707b82b1519e61fac89"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-quota-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "03310a440422b536f52ee89900d6ba66be2955f32f7507fc401b876b878e6b21",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "8f8897f3b874250d9cb8e1dde946cca43eaec6769766793481356159c53a8739"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-C++-reference.stdout.log",
+      "saved_artifact_sha256": "b65d02b210d0efad3831f2e5f6b7ef18e55d651d234b1996ef4832c5b42ce35c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "129d36fe8a8a1316e73093cc9c37de2bd86c72bb506fbf6b4c3807911c79b431"
+    },
+    {
+      "path": "docs/evidence/s1/native/benchmark-03/cross-strict-f64-CCL-native-subset.stdout.log",
+      "saved_artifact_sha256": "d41a472b403483208e24d7cda18c192dd48a161836a7cadfd47029f6169af475",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "a1041b2939a0f2489a4d273af770fc7280bfef3d655b7e4272d7bcf81247dd77"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/allocate-first-native.stdout.log",
+      "saved_artifact_sha256": "db15cf795e93a68aceee9fdaef769f8d0370adf32a6ab0371463753b33af941d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "9d3709870225fef9340514e710df24f71efc9f6eb8265e5871fdc0b5e4e383aa"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/allocate-second-native.stdout.log",
+      "saved_artifact_sha256": "06a21c513e1c5fa8c186987836eda17b307f7137a6f89909bdb18dcd27e5628a",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "ba0809b0605d465a3c90ff74187d4cf5edf5252780c2cdcd66f9afc8aeda332b"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/bounds-negative-native.stdout.log",
+      "saved_artifact_sha256": "5618f923c638f3b5d20b49fcff81a8d12285abcecbc29c111b2c1ac8ebaae48d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "7634ff32ef92843c49f717c7055f67fd204aa2c18f70aeb9abc7bac30cadf522"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/bounds-write-native.stdout.log",
+      "saved_artifact_sha256": "4942db2209f3ac1bdacf5dc649df9ad9339b1f33bea784d4bac13250c7877b76",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "0fdeb60495a367af33e7f0ff901f562db8411e9b20b2955547cf681ebda6408a"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/clone-mutate-native.stdout.log",
+      "saved_artifact_sha256": "47326c71c7d86a6ee328c831518ef0120c240df6de8b068954967760adba2629",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "1d02c2730c64fec84e93f17eef975e0770d21143359455e5ef41a2e7f1c5dd4c"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/clone-steps-native.stdout.log",
+      "saved_artifact_sha256": "d4af9f6bc20ea2f8f70bb93cc561be683b75cb04364aced1ca69cff0f444edb2",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "57d96c191a36339ce7261b8d8abe49b05614618e1c186f214f6bc7b5371a4b5f"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/divide-zero-native.stdout.log",
+      "saved_artifact_sha256": "2afbfbbc20801c3a3222a6d3f63deba6ea99736d3f7bc022ed93e044080a511c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "0edec7cd93e76619b24bb236f8e0dc94e3a26a9b4f882703ae9f47c14eb4a2e2"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/empty-ranges-native.stdout.log",
+      "saved_artifact_sha256": "391c066759ae3d145ba624501649772f7da6067f05c8ca0468a2c95264bd00d8",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "ad1b6be01d2fb2a342b16312d7ffcff0f2b1aa06bc39f2b1aba3e11c8f26573c"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/i64-max-range-native.stdout.log",
+      "saved_artifact_sha256": "4720fab072d17a64570bc1fa654577dd681f515852955e0dec7208184d56f85f",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "2d03d91f9ba28606e0316976bf7bb14bcb42af44a9b2957ab87a8a7eb246af1c"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/output-budget-native.stdout.log",
+      "saved_artifact_sha256": "f68c70f80e4e46ad12cbe0dde772fded94c5865aa4b135f68a8327eac024cb38",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "bcbf5f0bf6dcbe670723d4c302d8d1615da7ed298642a4e549c3a9694e197fc8"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/overflow-division-native.stdout.log",
+      "saved_artifact_sha256": "cfe3ace862e4fe293d5200834b72da78312f86da10f60b17b194661e4910b975",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4f8c8fc7532fa41bf9cd9794912e59c55adebeda8a4daaa27d29819afc36bb17"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/overflow-negative-native.stdout.log",
+      "saved_artifact_sha256": "c57e3811e542e6c62dbe3aad68e4f77ebd6f461347699a8fab7c3e22a89237f6",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "3acfa652a0a65e13f46b8dead3c0b04c2b0a08ceb8a29f24dab12eed899774d9"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/overflow-order-native.stdout.log",
+      "saved_artifact_sha256": "79804d094c3a3716ddd8fa9c4a20238159f3d9cbd2cc339771c9158e2995ad36",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "8771aa93e4b97b31ee4b1e5cb2ed93932f751640ee68eb0cd771f22ff14d22ab"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/overflow-remainder-native.stdout.log",
+      "saved_artifact_sha256": "8fb7a17b621682673e5f5226d2a29b16e00208d6185316f1363097d01cc900b9",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "81f359a25fab78c1116bb0a60437cc090fd2759ac034ebc0221aaf8ae3e7c1ea"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/quota-native.stdout.log",
+      "saved_artifact_sha256": "109fd34f1e9308f3a67fd5b1de9e4d65828731c9b21feb29cb11512f57cb61c0",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "7f201c4ab46eeeaef99d5f07eefb51ee6512b28dd380c8b1160f7aaf12ff5dcf"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/range-sum-reuse-native.stdout.log",
+      "saved_artifact_sha256": "fbde840b599227cf7225e5556d259903ddb0660b6690b21611d009bac0579f1d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "8d50c0a37001312d541c93196a4ff8898b70441cacf2aede6f6b6498d346069e"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/scalars-native.stdout.log",
+      "saved_artifact_sha256": "63f9cede5a312c0649173b34812ed76a707c368dcdad39e2716778a4ab5b777b",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "6ee2dd6a505012ee3058cdcf90ef28134b24b0b7b12ca1a684a0f2e19d77686e"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-01/strict-f64-native.stdout.log",
+      "saved_artifact_sha256": "d41a472b403483208e24d7cda18c192dd48a161836a7cadfd47029f6169af475",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "a1041b2939a0f2489a4d273af770fc7280bfef3d655b7e4272d7bcf81247dd77"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/allocate-first-native.stdout.log",
+      "saved_artifact_sha256": "95febd58796bbf1b89b0b74664831c36d619f7035bc6a9b91b1bf2e0ab1cd56b",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "382364e8af0a39513a5aa87d4072d0b342acae827d606f91981c2797e0dc2246"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/allocate-second-native.stdout.log",
+      "saved_artifact_sha256": "f63ea325ca532a5f986091e9508b24899ed084770535167ea6ac7e7f332fa685",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "3f141498c41586b9fc983aeb082e95101f822128499d67143c5cd3fc8f7ec068"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/bounds-negative-native.stdout.log",
+      "saved_artifact_sha256": "2bfdfa0ce8b3074874d835a8cad09ebdf3099e4b609a964e93371a807eae358d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "0c0fc8c261d85cd3deaba49f376621977e7e2241a207e7c6f0fe852837d089af"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/bounds-write-native.stdout.log",
+      "saved_artifact_sha256": "4942db2209f3ac1bdacf5dc649df9ad9339b1f33bea784d4bac13250c7877b76",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "0fdeb60495a367af33e7f0ff901f562db8411e9b20b2955547cf681ebda6408a"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/clone-mutate-native.stdout.log",
+      "saved_artifact_sha256": "db41702336046654ba322ba19e579f15de9511a18cd27de9cd139ece8dda85fe",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "f043f872824d04cc53e3a779331bb7ecd288f1f614fd5ac994e2e2bae2b1c990"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/clone-steps-native.stdout.log",
+      "saved_artifact_sha256": "ed4cead76a977fc6d9fac631f1e7fb0e6bb77ed39a1fb28e6f2e6fb6a7a7f83b",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "a15416daa75d0c680f5999078d5599b2dc8c3fcd15046cec676719933357f174"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/divide-zero-native.stdout.log",
+      "saved_artifact_sha256": "2afbfbbc20801c3a3222a6d3f63deba6ea99736d3f7bc022ed93e044080a511c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "0edec7cd93e76619b24bb236f8e0dc94e3a26a9b4f882703ae9f47c14eb4a2e2"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/empty-ranges-native.stdout.log",
+      "saved_artifact_sha256": "d11522c6935e019e4c7462688015b20678ac153043886c26c7c2698097606ea6",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "bb547cfaa4f698eb87ebb8477d658d8f8ca5d3dbafd7f2367db97d39528b8dd7"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/i64-max-range-native.stdout.log",
+      "saved_artifact_sha256": "7cd5ad9424ee6c2fbf1e3d6d4f5dee4615bc7f27b5b713a7d5af774ed7e59640",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "b540523f15d3a6e6d343c033d9a9c06b37f49803d0c4ac05b64daeffb7fe18ca"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/output-budget-native.stdout.log",
+      "saved_artifact_sha256": "e988785c78784f8e02bb36e0e69e71d2d7186c36e3b62c4e61b38740918a4380",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "07abeabeab94d9e5e13cb73fbfefd810ed0d8060d6f01372411c441d95f0b346"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/overflow-division-native.stdout.log",
+      "saved_artifact_sha256": "316e2c951fe4b58e8d0c20a2cf7f6ad51e79068dc4c80658c3e193df14a6ff25",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "07e92ccf163fade5ccb39bf3647d9cd49adc32cc938b4dd8bd18baf99f688b4c"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/overflow-negative-native.stdout.log",
+      "saved_artifact_sha256": "f003e7664d875aa6e892dec29875695312a772fb0278f299e6f8561075b722dc",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "5b98bd26cd02cbaddb82f36843e77e805f6f7e80f3010fa76df879041324d46a"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/overflow-order-native.stdout.log",
+      "saved_artifact_sha256": "ea724389e4ddf8efc964ede0c9bfa9db20321ba3c6b4fca02e55ed0e6b53256d",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "3bf801cbfdbebf29d6bc436ed0cc2ccc834c3ac2eb20099b94e90b1c1a30f363"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/overflow-remainder-native.stdout.log",
+      "saved_artifact_sha256": "cfe3ace862e4fe293d5200834b72da78312f86da10f60b17b194661e4910b975",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4f8c8fc7532fa41bf9cd9794912e59c55adebeda8a4daaa27d29819afc36bb17"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/quota-native.stdout.log",
+      "saved_artifact_sha256": "e10df1b784b7fd672bae19b080350ffdc26a354cab9216f9e27d1854497a4d58",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "80e00e398bb2e73792679d4fda7afa5a82679b08a696d8a966668035bb4698aa"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/range-sum-reuse-native.stdout.log",
+      "saved_artifact_sha256": "750f1c0eaa71e9359cce6b3ec491d1d72a3bf7570389e07006d48cb775dbf79a",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "ca0d1610aaef9626397956a0b4688c99be63c3ee134c5e3e0d8b5ade0c9eb26a"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/scalars-native.stdout.log",
+      "saved_artifact_sha256": "aebbf1e4c9f88ec55cbb68d133cda4fab74ec7b90a2271cce0c6205f81e0185c",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "13d17a60e29662e3a1d2178d94555cef29416957e5995cfc6fbd6513c27bba93"
+    },
+    {
+      "path": "docs/evidence/s1/native/differential-02/strict-f64-native.stdout.log",
+      "saved_artifact_sha256": "07c98568d2f957fa80789f282d7cf0ba01867b91f35c9f394bb261ca8cc171be",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "04e37b3e6ca246c606620b233d1e79c6603842267f550be47a4ff2d819387f3d"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/native-unsupported-float-output.stdout.log",
+      "saved_artifact_sha256": "f320200425121192a66237a0b3221ec61002594a19614a7fd913f4f3ca6d88d0",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "4bae2a7dc5a6cc0b18e147aff92913db5e26eb08868549d718f42ff8b3ec545f"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/native-unsupported-text-output.stdout.log",
+      "saved_artifact_sha256": "7e2adc4bffb806559138ab9854934eeca39aa5c9da10486661ffe8d96723b2c5",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "199da35f112a1d5b823361f0d345946318f649bd9b042f262a9734c7a2cc6f49"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/native-unsupported-user-function.stdout.log",
+      "saved_artifact_sha256": "55f788c0433d2dfe0b90eadb85e6924dad05334cb4fc35ac01195f22e3aa1c94",
+      "saved_extra_cr_count": 1,
+      "undo_one_windows_text_newline_conversion_sha256": "526943a344c2d416bd2f4a9abea5b8f93836445d4c11618dfd4130d46ac61f18"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/robustness-debug.stdout.log",
+      "saved_artifact_sha256": "18db7ae8da148ddde611d40bca89b23cf37e65dc039ccf875d09b69d4d51720f",
+      "saved_extra_cr_count": 18,
+      "undo_one_windows_text_newline_conversion_sha256": "c58797fa9548527591f9ef75198f1a7a39183671191c60e2225dec213b4c1037"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/robustness-release.stdout.log",
+      "saved_artifact_sha256": "37ab166a7c6e6e09c75e4e0e6a53c822c5ddde393f0f2cabc4f5f7bf114aab0e",
+      "saved_extra_cr_count": 18,
+      "undo_one_windows_text_newline_conversion_sha256": "ff596df105957aa46ac9d2575b6c376860b0b083cb165db359c0365dbab0f735"
+    },
+    {
+      "path": "docs/evidence/s1/verification/final-01/study-harness-tests.stderr.log",
+      "saved_artifact_sha256": "a0b13d9ba078dfd6e5f159dfc1008d3221eb859cd362acac7789a8f5c78c1840",
+      "saved_extra_cr_count": 8,
+      "undo_one_windows_text_newline_conversion_sha256": "076a7a21c1896e95d8012ef1d09a765152a19a5887f3bd2a7b2093afb5999e0a"
+    }
+  ],
+  "future_writer": "write UTF-8 bytes directly; no additional newline conversion. Invalid child UTF-8 still uses explicit replacement in run()",
+  "current_writer_sha256": "8a1ea93af6e73596a342a79bdf55a7e9d458fab31ac455b9f523de7398900dbb",
+  "byte_preservation_checks": [
+    {
+      "case": 0,
+      "expected_utf8_hex": "6c696e650a",
+      "saved_utf8_hex": "6c696e650a",
+      "passed": true
+    },
+    {
+      "case": 1,
+      "expected_utf8_hex": "6c696e650d0a",
+      "saved_utf8_hex": "6c696e650d0a",
+      "passed": true
+    },
+    {
+      "case": 2,
+      "expected_utf8_hex": "e695b0e68dae0d0a",
+      "saved_utf8_hex": "e695b0e68dae0d0a",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

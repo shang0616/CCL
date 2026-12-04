@@ -1,0 +1,11 @@
+#!ccl locale=en
+fn main():
+    let a = 1e16 + 1.0
+    print(a - 1e16 == 0.0)
+    let x = 1.0000000074505806
+    let y = 0.9999999925494194
+    let product = x * y
+    print(product - 1.0 == 0.0)
+    let nan = 0.0 / 0.0
+    print(nan != nan)
+    print(1.0 / -0.0 < 0.0)

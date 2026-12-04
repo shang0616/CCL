@@ -5,7 +5,7 @@
 - 用户已接受总体方向并授权项目内必要实现、测试及文档更新，以及完成验证后推送至 `https://github.com/shang0616/CCL`。常规工程步骤不重复请求总体确认；改变核心语义、降低目标或扩大授权时提交具体方案。
 - 当前入口见 `README.md` 和 `SPEC.md`。S0 的唯一局部规则见版本化 RFC 0001；总体方向 Accepted 不意味着全部 D01–D12 或完整内存模型冻结。P0 与有限原型按依赖交替，大规模用户招募不无条件阻塞代码；缺实际用户证据时保留“易学性未验证”。
 - 文件类型/命名/locale相关设计前阅读根目录《CCL_文件命名与扩展名规范_v0.1.md》（SHA-256 `AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478`）。D13仅为Recommended，P0冲突/语法/工具验收及接受记录完成前不标Accepted，不宣称`.cclng`或`.ccir`全球唯一，不批量迁移历史证据。
-- D13推荐所有人类语言源码统一`.cclng`、Core IR `.ccir`、CCL项目`ccl.toml`/`ccl.lock`；D02负责locale选择、首行元数据、Unicode文件名及编辑器身份。当前S0尚未接入该文件策略，Rust的Cargo.toml/Cargo.lock不改名。详见ADR0013、RFC0002和P0-D13验收表。
+- D13推荐所有人类语言源码统一`.cclng`、Core IR `.ccir`、CCL项目`ccl.toml`/`ccl.lock`；D02负责locale选择、首行元数据、Unicode文件名及编辑器身份。S0已按RFC0002 v2接入有限文件/locale策略，旧.ccl兼容保留；锁生成/TOML语言包/缓存及完整工具仍未实现。Rust的Cargo.toml/Cargo.lock不改名，D13保持Recommended。详见ADR0013 v2和P0-D13验收表。
 - 修改前核对 `docs/traceability/requirements.csv`，把需求 ID 关联到设计、实现、验证证据。文档、接口桩、模拟器和未执行的测试不能充当相应产品能力的完成证据。
 - 先定义语义再写编译器；中文和英文共享语义、类型、内存及并行规则。低学习成本与性能、安全同为验收维度。
 - 重大决定通过 RFC/ADR 说明理由、替代方案、成本、风险和退出条件。优先复用成熟工具链，保留 CCL 自己的 Core IR 和认知计算语义。

@@ -1,0 +1,6 @@
+#!ccl locale=en
+fn main():
+    let a = -2..3
+    print(sum(a))
+    print(sum(a))
+    print(len(a))

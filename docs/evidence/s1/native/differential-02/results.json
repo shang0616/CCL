@@ -1,0 +1,2063 @@
+{
+  "automatic_core_ir_subset_codegen": true,
+  "full_native_backend": false,
+  "manual_ir": false,
+  "configuration": "strict-s0-v1 single-entry subset, IR step checks retained",
+  "source_compiler_sha256": "b1c782b7c121769d95a76d97757bcb9de4bcd657a33ad9717889f4b939c099bc",
+  "records": [
+    {
+      "name": "scalars",
+      "passed": true,
+      "input_sha256": "669fcf51a6217061231f64bd7a8aff3f0062c7adb5e494f59038d14d4a0a5dd0",
+      "core_ir_sha256": "b15de0c1ab6def14253eaa7a4cf9be060e98bfe8f35bc2579eded3ab53089d3a",
+      "generated_c_sha256": "ee162f0b3c6e9a219cbc46064352d8e1caf9366a64b5d3ca0a03ff5e52dae32d",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\scalars.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 21.6148,
+        "peak_working_set_bytes": 5451776,
+        "stdout_log": "docs/evidence/s1/native/differential-02/scalars-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/scalars-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\scalars.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\scalars.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1235.2564,
+        "peak_working_set_bytes": 6053888,
+        "stdout_log": "docs/evidence/s1/native/differential-02/scalars-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/scalars-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\scalars.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 119.6295,
+        "peak_working_set_bytes": 5029888,
+        "stdout_log": "docs/evidence/s1/native/differential-02/scalars-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/scalars-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\scalars.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.8738,
+        "peak_working_set_bytes": 5390336,
+        "stdout_log": "docs/evidence/s1/native/differential-02/scalars-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/scalars-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "42",
+          "-2",
+          "-1"
+        ],
+        "kernel_ns": 8900,
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "42",
+          "-2",
+          "-1"
+        ],
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": null
+      },
+      "compile_ms": 1256.8712,
+      "binary_bytes": 70214
+    },
+    {
+      "name": "range-sum-reuse",
+      "passed": true,
+      "input_sha256": "89fb2aeac0f53848c86595b3acf0511d4bac93dd8b63228d1ad4a70d6a8fbec3",
+      "core_ir_sha256": "89f979144fc572473e3218494ca8971902946c921debccc361b6c2bb5dec21f5",
+      "generated_c_sha256": "8af26efe194012d6b7cb0ab8e802b91ccef1587a4af43c90579eb792dcc2e57d",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\range-sum-reuse.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 24.3978,
+        "peak_working_set_bytes": 5513216,
+        "stdout_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\range-sum-reuse.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\range-sum-reuse.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1376.5791,
+        "peak_working_set_bytes": 6049792,
+        "stdout_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\range-sum-reuse.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 136.5809,
+        "peak_working_set_bytes": 5038080,
+        "stdout_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\range-sum-reuse.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 21.7489,
+        "peak_working_set_bytes": 5423104,
+        "stdout_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/range-sum-reuse-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "0",
+          "0",
+          "5"
+        ],
+        "kernel_ns": 9800,
+        "stats": {
+          "steps": 33,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 40,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "0",
+          "0",
+          "5"
+        ],
+        "stats": {
+          "steps": 33,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 40,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:40",
+            "release:1"
+          ]
+        },
+        "fault": null
+      },
+      "compile_ms": 1400.9769,
+      "binary_bytes": 72872
+    },
+    {
+      "name": "empty-ranges",
+      "passed": true,
+      "input_sha256": "1e67d013db98ca104abd478cf82191d2b24dc05b5c9516b00ede7b827a848020",
+      "core_ir_sha256": "5b61f40a0d19b0a3cf987bd8ef6a4ef7a66880c9e1f05a9ded51ae1623d02bb9",
+      "generated_c_sha256": "57fcf1679eba9d237a9c64646f66642bded6564cf5add8dcd00f33d28a57bbc4",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\empty-ranges.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 26.4233,
+        "peak_working_set_bytes": 5464064,
+        "stdout_log": "docs/evidence/s1/native/differential-02/empty-ranges-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/empty-ranges-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\empty-ranges.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\empty-ranges.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1201.3976,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s1/native/differential-02/empty-ranges-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/empty-ranges-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\empty-ranges.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 142.9709,
+        "peak_working_set_bytes": 5038080,
+        "stdout_log": "docs/evidence/s1/native/differential-02/empty-ranges-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/empty-ranges-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\empty-ranges.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.9567,
+        "peak_working_set_bytes": 5439488,
+        "stdout_log": "docs/evidence/s1/native/differential-02/empty-ranges-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/empty-ranges-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "0",
+          "0"
+        ],
+        "kernel_ns": 12900,
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "0",
+          "0"
+        ],
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:0",
+            "allocate:2:0",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      },
+      "compile_ms": 1227.8209,
+      "binary_bytes": 72403
+    },
+    {
+      "name": "i64-max-range",
+      "passed": true,
+      "input_sha256": "12d8086f132a7926fbbd0eb309f56015c346e72759e17d82e98aeb9078a5a90c",
+      "core_ir_sha256": "5d2ee042fa01b24b99e1ee256ead89ac101a401b309f0779674f9a61e5ab96ea",
+      "generated_c_sha256": "151793971b8d9ec98cccc13c1a5e714e5ef4e5ea487bae7c555fa5641c443f2e",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\i64-max-range.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 19.1987,
+        "peak_working_set_bytes": 5472256,
+        "stdout_log": "docs/evidence/s1/native/differential-02/i64-max-range-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/i64-max-range-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\i64-max-range.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\i64-max-range.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1216.1185,
+        "peak_working_set_bytes": 6025216,
+        "stdout_log": "docs/evidence/s1/native/differential-02/i64-max-range-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/i64-max-range-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\i64-max-range.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 188.4625,
+        "peak_working_set_bytes": 5033984,
+        "stdout_log": "docs/evidence/s1/native/differential-02/i64-max-range-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/i64-max-range-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\i64-max-range.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 26.5005,
+        "peak_working_set_bytes": 5423104,
+        "stdout_log": "docs/evidence/s1/native/differential-02/i64-max-range-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/i64-max-range-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "9223372036854775806"
+        ],
+        "kernel_ns": 22600,
+        "stats": {
+          "steps": 12,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 8,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "9223372036854775806"
+        ],
+        "stats": {
+          "steps": 12,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 8,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:8",
+            "release:1"
+          ]
+        },
+        "fault": null
+      },
+      "compile_ms": 1235.3172,
+      "binary_bytes": 71787
+    },
+    {
+      "name": "clone-mutate",
+      "passed": true,
+      "input_sha256": "323015a141d45eaf1891c13597eba9aca36f80d95e4d1296e0e12eaedc23ac77",
+      "core_ir_sha256": "714bf062921c6f9d1b663fedbf920bae5ceaa01bcdd7803665c6e7242ba64aef",
+      "generated_c_sha256": "84bbdf1c8f650185d3784a5230b46ea699224b87793b34293cdc4ead1ae6b227",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-mutate.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 25.3176,
+        "peak_working_set_bytes": 5484544,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-mutate-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-mutate-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-mutate.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\clone-mutate.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1261.3829,
+        "peak_working_set_bytes": 6025216,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-mutate-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-mutate-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\clone-mutate.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 142.6898,
+        "peak_working_set_bytes": 5042176,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-mutate-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-mutate-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-mutate.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 29.3746,
+        "peak_working_set_bytes": 5447680,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-mutate-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-mutate-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "499500",
+          "499509"
+        ],
+        "kernel_ns": 30600,
+        "stats": {
+          "steps": 4022,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16000,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 1000
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "499500",
+          "499509"
+        ],
+        "stats": {
+          "steps": 4022,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16000,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 1000,
+          "resource_events": [
+            "allocate:1:8000",
+            "allocate:2:8000",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      },
+      "compile_ms": 1286.7005000000001,
+      "binary_bytes": 73415
+    },
+    {
+      "name": "overflow-order",
+      "passed": true,
+      "input_sha256": "8c77bb33bfc2f86c308f90759ab3d794292c152bd6f0aba9cf8910d807f4ef07",
+      "core_ir_sha256": "c631352d293eda77ccbe1f31b6aca0f7fd0c791c1d1c5e09ce3788f8565bb8ce",
+      "generated_c_sha256": "a80b8040fbc9704ec4298cb2d313f22780e871f16d7e18b9ec13621c4301d63d",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-order.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 29.6434,
+        "peak_working_set_bytes": 5439488,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-order-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-order-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-order.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-order.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1094.7034,
+        "peak_working_set_bytes": 6049792,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-order-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-order-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-order.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 125.5461,
+        "peak_working_set_bytes": 5013504,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-order-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-order-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-order.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 22.0871,
+        "peak_working_set_bytes": 5386240,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-order-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-order-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 1100,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "span": {
+            "start": 39,
+            "end": 58
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "message": "checked I64 operation overflow / 检查型整数运算溢出",
+          "span": {
+            "start": 39,
+            "end": 58
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1124.3468,
+      "binary_bytes": 69137
+    },
+    {
+      "name": "overflow-negative",
+      "passed": true,
+      "input_sha256": "ae05eb1dc75aaf7f93e8d3f9547e83e82092975f230960dabf0e28bc6ccb68ad",
+      "core_ir_sha256": "73f9effe09b0da895c0aab00a7d614a63e992dfc57d4661ff4ee147d6339da63",
+      "generated_c_sha256": "e692962f30f3f4203757c6107593da880d00000582c3261de88c2119ef349765",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-negative.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.0692,
+        "peak_working_set_bytes": 5472256,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-negative-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-negative-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-negative.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-negative.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1497.734,
+        "peak_working_set_bytes": 6000640,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-negative-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-negative-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-negative.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 136.8401,
+        "peak_working_set_bytes": 5009408,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-negative-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-negative-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-negative.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 25.0986,
+        "peak_working_set_bytes": 5419008,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-negative-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-negative-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 700,
+        "stats": {
+          "steps": 4,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "span": {
+            "start": 73,
+            "end": 74
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 4,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "message": "I64 negation overflow / 整数取负溢出",
+          "span": {
+            "start": 73,
+            "end": 74
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1517.8031999999998,
+      "binary_bytes": 69157
+    },
+    {
+      "name": "overflow-division",
+      "passed": true,
+      "input_sha256": "285e0c3d4cc80027911d0fbcc284c603de38c582f72d396671f90c4a827924df",
+      "core_ir_sha256": "24e9cffed0a4daef43dec37c0515ef24d564d2717142e09687506b7e6791b1f0",
+      "generated_c_sha256": "95e1e53ed4673ea6a445fce60ab3018d38a9d64265b25c6e0acc5832cc73b18c",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-division.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 21.1629,
+        "peak_working_set_bytes": 5447680,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-division-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-division-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-division.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-division.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 853.0371,
+        "peak_working_set_bytes": 6021120,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-division-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-division-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-division.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 98.0907,
+        "peak_working_set_bytes": 5005312,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-division-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-division-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-division.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 15.3474,
+        "peak_working_set_bytes": 5394432,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-division-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-division-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 700,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "span": {
+            "start": 39,
+            "end": 40
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "message": "checked I64 operation overflow / 检查型整数运算溢出",
+          "span": {
+            "start": 39,
+            "end": 40
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 874.2,
+      "binary_bytes": 69157
+    },
+    {
+      "name": "overflow-remainder",
+      "passed": true,
+      "input_sha256": "fd0981ab1c9d8e70f7aececfeffb27b3815419677a2d37d232c0fcc4e74f0e74",
+      "core_ir_sha256": "606ba234adaaeb628efe7ea9afad6edef07458754b1922be5fac014d88f80b4f",
+      "generated_c_sha256": "23b3966c142d9fe33a2d011b82187ab6ed8ac8e0bc2874c50ee6db551e545f3d",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-remainder.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 18.7485,
+        "peak_working_set_bytes": 5472256,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-remainder-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-remainder-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-remainder.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-remainder.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 841.8261,
+        "peak_working_set_bytes": 5996544,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-remainder-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-remainder-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\overflow-remainder.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 92.9758,
+        "peak_working_set_bytes": 5013504,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-remainder-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-remainder-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\overflow-remainder.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 16.6317,
+        "peak_working_set_bytes": 5378048,
+        "stdout_log": "docs/evidence/s1/native/differential-02/overflow-remainder-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/overflow-remainder-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 800,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "span": {
+            "start": 39,
+            "end": 40
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "message": "checked I64 operation overflow / 检查型整数运算溢出",
+          "span": {
+            "start": 39,
+            "end": 40
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 860.5746,
+      "binary_bytes": 69158
+    },
+    {
+      "name": "divide-zero",
+      "passed": true,
+      "input_sha256": "c0c369dc415328293148f8f384d4b5363c56191b6910b2a040c84d4eaacdf2c8",
+      "core_ir_sha256": "79d020064de0bdcc1c328b4c629d32b93cfa99e3339c0b45cef4ace9c1beef87",
+      "generated_c_sha256": "8e166906711f2d01d63402f8f9332fa9bbfb9289a52eb71194d987c2938b3fb1",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\divide-zero.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.6791,
+        "peak_working_set_bytes": 5435392,
+        "stdout_log": "docs/evidence/s1/native/differential-02/divide-zero-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/divide-zero-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\divide-zero.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\divide-zero.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 844.0103,
+        "peak_working_set_bytes": 6012928,
+        "stdout_log": "docs/evidence/s1/native/differential-02/divide-zero-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/divide-zero-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\divide-zero.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 86.374,
+        "peak_working_set_bytes": 5009408,
+        "stdout_log": "docs/evidence/s1/native/differential-02/divide-zero-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/divide-zero-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\divide-zero.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 16.0705,
+        "peak_working_set_bytes": 5390336,
+        "stdout_log": "docs/evidence/s1/native/differential-02/divide-zero-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/divide-zero-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 800,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_DIV_ZERO",
+          "span": {
+            "start": 39,
+            "end": 40
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_DIV_ZERO",
+          "message": "integer division by zero / 整数除零",
+          "span": {
+            "start": 39,
+            "end": 40
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 860.6894,
+      "binary_bytes": 69137
+    },
+    {
+      "name": "bounds-negative",
+      "passed": true,
+      "input_sha256": "bd7e79a3f4152a704a9758e3d668599ff4f027bcc83a35720dded1dd77ef0966",
+      "core_ir_sha256": "b8a181c8c8e5fe210ae6235019b54dd17b905a27154933a69f51347a8238bc77",
+      "generated_c_sha256": "8c444d7c2df0cdad0b05c9baf0108c80bc185124dae08b7751db0edc365c25b0",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-negative.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 16.2454,
+        "peak_working_set_bytes": 5496832,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-negative-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-negative-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-negative.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\bounds-negative.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 915.6777,
+        "peak_working_set_bytes": 6004736,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-negative-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-negative-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\bounds-negative.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 108.6895,
+        "peak_working_set_bytes": 5017600,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-negative-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-negative-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-negative.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 16.4467,
+        "peak_working_set_bytes": 5439488,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-negative-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-negative-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 2200,
+        "stats": {
+          "steps": 9,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_BOUNDS",
+          "span": {
+            "start": 59,
+            "end": 60
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 9,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:16",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_BOUNDS",
+          "message": "array index outside 0..len / 数组索引越界",
+          "span": {
+            "start": 59,
+            "end": 60
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 931.9231,
+      "binary_bytes": 71275
+    },
+    {
+      "name": "bounds-write",
+      "passed": true,
+      "input_sha256": "aa7d152a575c3f324922f22d66de130ed3089dbd1c076099dc050ac26ca1717c",
+      "core_ir_sha256": "efb36b6ca48335c98656f504026d891ead192df01abe831d17d966a2bdfab3cb",
+      "generated_c_sha256": "b6e44e71e7de58fab96f4c8404a0911302f14ed8c9e0c0a61dbcc2957b345c00",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-write.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.0209,
+        "peak_working_set_bytes": 5476352,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-write-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-write-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-write.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\bounds-write.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 860.995,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-write-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-write-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\bounds-write.exe"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 85.1831,
+        "peak_working_set_bytes": 5017600,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-write-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-write-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\bounds-write.cclng",
+          "--json"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 17.1667,
+        "peak_working_set_bytes": 5427200,
+        "stdout_log": "docs/evidence/s1/native/differential-02/bounds-write-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/bounds-write-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 2200,
+        "stats": {
+          "steps": 10,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_BOUNDS",
+          "span": {
+            "start": 53,
+            "end": 56
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 10,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:16",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_BOUNDS",
+          "message": "array index outside 0..len / 数组索引越界",
+          "span": {
+            "start": 53,
+            "end": 56
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 878.0159,
+      "binary_bytes": 70738
+    },
+    {
+      "name": "quota",
+      "passed": true,
+      "input_sha256": "9f7fc97f229d081559b9f045af74d1c8d0c08ddde78a08c684a3bbee5cf9f8ba",
+      "core_ir_sha256": "8c48931e3d643a6dd592f76eaf4b83c5ef1542de91f71461b370864e367ec2a6",
+      "generated_c_sha256": "0304a0aaa32fc7d63fa48b9bb4174f308d071ce35d9c14c3c05df2c0d61942bd",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\quota.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.0461,
+        "peak_working_set_bytes": 5468160,
+        "stdout_log": "docs/evidence/s1/native/differential-02/quota-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/quota-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\quota.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\quota.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 913.4564,
+        "peak_working_set_bytes": 6008832,
+        "stdout_log": "docs/evidence/s1/native/differential-02/quota-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/quota-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\quota.exe",
+          "--quota-bytes",
+          "7"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 92.6947,
+        "peak_working_set_bytes": 5017600,
+        "stdout_log": "docs/evidence/s1/native/differential-02/quota-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/quota-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\quota.cclng",
+          "--json",
+          "--quota-bytes",
+          "7"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 16.9681,
+        "peak_working_set_bytes": 5394432,
+        "stdout_log": "docs/evidence/s1/native/differential-02/quota-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/quota-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 1600,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_QUOTA",
+          "span": {
+            "start": 41,
+            "end": 42
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_QUOTA",
+          "message": "CCL array payload quota exceeded / CCL 数组数据配额不足",
+          "span": {
+            "start": 41,
+            "end": 42
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 930.5025,
+      "binary_bytes": 71275
+    },
+    {
+      "name": "allocate-first",
+      "passed": true,
+      "input_sha256": "9f7fc97f229d081559b9f045af74d1c8d0c08ddde78a08c684a3bbee5cf9f8ba",
+      "core_ir_sha256": "8c48931e3d643a6dd592f76eaf4b83c5ef1542de91f71461b370864e367ec2a6",
+      "generated_c_sha256": "0304a0aaa32fc7d63fa48b9bb4174f308d071ce35d9c14c3c05df2c0d61942bd",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-first.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 17.3925,
+        "peak_working_set_bytes": 5455872,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-first-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-first-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-first.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\allocate-first.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 983.5614,
+        "peak_working_set_bytes": 6049792,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-first-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-first-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\allocate-first.exe",
+          "--fail-allocation",
+          "1"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 102.7277,
+        "peak_working_set_bytes": 5021696,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-first-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-first-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-first.cclng",
+          "--json",
+          "--fail-allocation",
+          "1"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 19.9781,
+        "peak_working_set_bytes": 5406720,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-first-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-first-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 900,
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "span": {
+            "start": 41,
+            "end": 42
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 3,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 41,
+            "end": 42
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1000.9539000000001,
+      "binary_bytes": 71275
+    },
+    {
+      "name": "allocate-second",
+      "passed": true,
+      "input_sha256": "f1fb9692869cb9c289ac9eb65eff232abad0a4610bcce86ab289d0168b92ac88",
+      "core_ir_sha256": "2af4096ea0bc581692d4c909022aac76d840fcd1ca4b4717e4ed5a829f9d2355",
+      "generated_c_sha256": "1eff61dc5ded96fa93fb740d6f89e40b975968f55e35d0bb450a3115795b6642",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-second.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 24.7101,
+        "peak_working_set_bytes": 5500928,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-second-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-second-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-second.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\allocate-second.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1710.3946,
+        "peak_working_set_bytes": 6041600,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-second-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-second-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\allocate-second.exe",
+          "--fail-allocation",
+          "2"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 90.1712,
+        "peak_working_set_bytes": 5025792,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-second-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-second-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\allocate-second.cclng",
+          "--json",
+          "--fail-allocation",
+          "2"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 24.576,
+        "peak_working_set_bytes": 5451776,
+        "stdout_log": "docs/evidence/s1/native/differential-02/allocate-second-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/allocate-second-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 3100,
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 2,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 80,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "span": {
+            "start": 60,
+            "end": 65
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 16,
+          "allocation_attempts": 2,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 80,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:80",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 60,
+            "end": 65
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1735.1047,
+      "binary_bytes": 72330
+    },
+    {
+      "name": "clone-steps",
+      "passed": true,
+      "input_sha256": "f1fb9692869cb9c289ac9eb65eff232abad0a4610bcce86ab289d0168b92ac88",
+      "core_ir_sha256": "2af4096ea0bc581692d4c909022aac76d840fcd1ca4b4717e4ed5a829f9d2355",
+      "generated_c_sha256": "1eff61dc5ded96fa93fb740d6f89e40b975968f55e35d0bb450a3115795b6642",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-steps.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 33.6838,
+        "peak_working_set_bytes": 5488640,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-steps-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-steps-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-steps.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\clone-steps.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1715.7069,
+        "peak_working_set_bytes": 6017024,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-steps-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-steps-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\clone-steps.exe",
+          "--steps",
+          "20"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 176.1485,
+        "peak_working_set_bytes": 5025792,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-steps-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-steps-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\clone-steps.cclng",
+          "--json",
+          "--steps",
+          "20"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 22.8145,
+        "peak_working_set_bytes": 5451776,
+        "stdout_log": "docs/evidence/s1/native/differential-02/clone-steps-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/clone-steps-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 3000,
+        "stats": {
+          "steps": 20,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 160,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 4
+        },
+        "fault": {
+          "code": "E_STEPS",
+          "span": {
+            "start": 60,
+            "end": 65
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 20,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 160,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 4,
+          "resource_events": [
+            "allocate:1:80",
+            "allocate:2:80",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_STEPS",
+          "message": "execution budget exhausted / 执行步数预算耗尽",
+          "span": {
+            "start": 60,
+            "end": 65
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1749.3907,
+      "binary_bytes": 72330
+    },
+    {
+      "name": "output-budget",
+      "passed": true,
+      "input_sha256": "f03961518d567aace3466e5e409a556de213c5b35b61fbb2581fef04c8315fc5",
+      "core_ir_sha256": "6aae7ffeb2a1bf26a8ae8a7eec35a8dcb969859e3e003b3621c1a9b37e310e22",
+      "generated_c_sha256": "ed90fa8048d0e39aed075669885352d71bb01f9c9c0d820d5dc2b5d57faaa5e7",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\output-budget.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.598,
+        "peak_working_set_bytes": 5472256,
+        "stdout_log": "docs/evidence/s1/native/differential-02/output-budget-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/output-budget-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\output-budget.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\output-budget.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1784.7375,
+        "peak_working_set_bytes": 6037504,
+        "stdout_log": "docs/evidence/s1/native/differential-02/output-budget-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/output-budget-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\output-budget.exe",
+          "--output-bytes",
+          "1"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 161.046,
+        "peak_working_set_bytes": 5038080,
+        "stdout_log": "docs/evidence/s1/native/differential-02/output-budget-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/output-budget-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\output-budget.cclng",
+          "--json",
+          "--output-bytes",
+          "1"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "wall_ms": 30.2277,
+        "peak_working_set_bytes": 5439488,
+        "stdout_log": "docs/evidence/s1/native/differential-02/output-budget-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/output-budget-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [],
+        "kernel_ns": 11700,
+        "stats": {
+          "steps": 11,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OUTPUT",
+          "span": {
+            "start": 52,
+            "end": 57
+          }
+        }
+      },
+      "reference_result": {
+        "output": [],
+        "stats": {
+          "steps": 11,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 16,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:16",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_OUTPUT",
+          "message": "output budget exceeded / 输出预算耗尽",
+          "span": {
+            "start": 52,
+            "end": 57
+          },
+          "trace": []
+        }
+      },
+      "compile_ms": 1805.3355,
+      "binary_bytes": 71787
+    },
+    {
+      "name": "strict-f64",
+      "passed": true,
+      "input_sha256": "f714bd07798e31713f644f9fc8e0459dad800b5479bcbc2dfb17ec30691de18b",
+      "core_ir_sha256": "ba579c1edaf50c8b0c5a45535182e8f7c3b5d3202077948b548314520a71ce3a",
+      "generated_c_sha256": "fd2d1b5f2b8fcad8012b2308992bdf3fd93584afd3150df2d143e42fd3504c6c",
+      "compiler": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "emit-ir",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\strict-f64.cclng"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 27.5004,
+        "peak_working_set_bytes": 5566464,
+        "stdout_log": "docs/evidence/s1/native/differential-02/strict-f64-emit-ir.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/strict-f64-emit-ir.stderr.log"
+      },
+      "build": {
+        "command": [
+          "gcc",
+          "-std=c11",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fexcess-precision=standard",
+          "-I",
+          "D:\\ccl\\experiments\\native-core\\v1",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\strict-f64.c",
+          "-o",
+          "D:\\ccl\\target\\native-core\\differential-02\\strict-f64.exe",
+          "-lm"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 1626.0214,
+        "peak_working_set_bytes": 6025216,
+        "stdout_log": "docs/evidence/s1/native/differential-02/strict-f64-build.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/strict-f64-build.stderr.log"
+      },
+      "native": {
+        "command": [
+          "D:\\ccl\\target\\native-core\\differential-02\\strict-f64.exe"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 152.068,
+        "peak_working_set_bytes": 5017600,
+        "stdout_log": "docs/evidence/s1/native/differential-02/strict-f64-native.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/strict-f64-native.stderr.log"
+      },
+      "reference": {
+        "command": [
+          "target\\release\\ccl.exe",
+          "run",
+          "D:\\ccl\\docs\\evidence\\s1\\native\\differential-02\\strict-f64.cclng",
+          "--json"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_ms": 20.392,
+        "peak_working_set_bytes": 5459968,
+        "stdout_log": "docs/evidence/s1/native/differential-02/strict-f64-reference.stdout.log",
+        "stderr_log": "docs/evidence/s1/native/differential-02/strict-f64-reference.stderr.log"
+      },
+      "native_result": {
+        "output": [
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "kernel_ns": 1500,
+        "stats": {
+          "steps": 44,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": null
+      },
+      "reference_result": {
+        "output": [
+          "true",
+          "true",
+          "true",
+          "true"
+        ],
+        "stats": {
+          "steps": 44,
+          "allocation_attempts": 0,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": null
+      },
+      "compile_ms": 1653.5218,
+      "binary_bytes": 71215
+    }
+  ],
+  "passed": true,
+  "performance_ranking_claim": null,
+  "limitations": [
+    "single function only",
+    "no imported external IR execution",
+    "no native user-call cleanup support",
+    "no GPU",
+    "F64 values tested via comparisons; no F64 output formatting"
+  ]
+}
