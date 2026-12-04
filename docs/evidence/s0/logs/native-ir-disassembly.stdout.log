@@ -1,0 +1,13 @@
+
+D:\ccl\target\native-probe\checked-add.obj:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <probe_checked_add>:
+   0:	48 01 d1             	add    %rdx,%rcx
+   3:	b8 01 00 00 00       	mov    $0x1,%eax
+   8:	70 05                	jo     f <probe_checked_add+0xf>
+   a:	49 89 08             	mov    %rcx,(%r8)
+   d:	31 c0                	xor    %eax,%eax
+   f:	c3                   	ret

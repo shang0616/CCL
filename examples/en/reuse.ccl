@@ -1,0 +1,11 @@
+fn total(data: Array<I64>) -> I64:
+    return sum(data)
+
+fn combine(data: Array<I64>, previous: I64) -> I64:
+    return sum(data) + previous
+
+fn main():
+    let data = [1, 2, 3]
+    print(total(data))
+    print(combine(data, total(data)))
+    print(length(data))

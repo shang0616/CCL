@@ -1,0 +1,3 @@
+examples/en/alias-error.ccl:3:5: error[E_ALIAS_AMBIGUOUS]: alias 'process' is ambiguous: core.collection.map, core.collection.filter; S0 does not select by type / 别名有歧义，S0 不按类型猜测
+      process(data)
+      ^

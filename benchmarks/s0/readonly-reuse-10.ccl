@@ -1,0 +1,9 @@
+fn total(data: Array<I64>) -> I64:
+    var value = 0
+    for i in 0..len(data):
+        value = value + data[i]
+    return value
+
+fn main():
+    let data = 0..10
+    print(total(data) + total(data))

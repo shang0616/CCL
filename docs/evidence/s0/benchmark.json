@@ -1,0 +1,459 @@
+{
+  "configuration": "strict-s0-v1",
+  "backend": "CCL reference interpreter, built in Rust release mode",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "precision": "I64; no floating workload in this suite",
+  "overflow_checks": true,
+  "bounds_checks": true,
+  "reduction": "input order, left to right",
+  "faults": "checked E_OVERFLOW/E_BOUNDS/E_DIV_ZERO; adversarial cases in tests/s0.rs",
+  "warmups": 5,
+  "repetitions": 20,
+  "measured": "CLI end-to-end: process startup + source read + parse/check/IR verification + execution + output/JSON",
+  "excludes": "compiler build time and GPU transfer; no claim of isolated execution time",
+  "battery_and_thermal_control": "not controlled; smoke baseline only",
+  "comparison": "no C++/Rust/Mojo/Python performance ranking",
+  "records": [
+    {
+      "workload": "sum",
+      "size": 10,
+      "source": "benchmarks/s0/sum-10.ccl",
+      "input_sha256": "b54de8e5ed3ceb059cd0cd4066da3ee6a05bc19b182d2359ab68504f95b9b8b7",
+      "expected": 45,
+      "samples_ms": [
+        15.9435,
+        14.3475,
+        15.1231,
+        14.1781,
+        14.0904,
+        15.4516,
+        14.8158,
+        15.5893,
+        14.4559,
+        15.1392,
+        14.55,
+        15.1208,
+        15.3015,
+        14.1317,
+        39.6482,
+        14.8707,
+        14.0255,
+        15.0315,
+        13.2009,
+        15.5029
+      ],
+      "median_ms": 14.9511,
+      "iqr_ms": 1.0338749999999983,
+      "runtime_stats": {
+        "steps": 30,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:80",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 10,
+      "source": "benchmarks/s0/map-filter-reduce-10.ccl",
+      "input_sha256": "a23ee10c06cad8e5cd4370f9f7465084a52a374649585089f6aed0fdd10c7520",
+      "expected": 96,
+      "samples_ms": [
+        16.2022,
+        14.4308,
+        17.0365,
+        14.0879,
+        13.187,
+        14.8259,
+        15.7673,
+        15.3531,
+        14.7763,
+        15.0628,
+        15.6468,
+        13.4162,
+        15.7046,
+        14.0255,
+        40.7782,
+        14.1555,
+        15.2721,
+        15.4453,
+        14.7885,
+        15.0266
+      ],
+      "median_ms": 15.044699999999999,
+      "iqr_ms": 1.2992749999999997,
+      "runtime_stats": {
+        "steps": 456,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 160,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:80",
+          "allocate:2:80",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "readonly-reuse",
+      "size": 10,
+      "source": "benchmarks/s0/readonly-reuse-10.ccl",
+      "input_sha256": "8893bc9edb7bba6578eb4adf064f914a8fefec3c456e416c4c43e278f3769ac6",
+      "expected": 90,
+      "samples_ms": [
+        14.6863,
+        16.3323,
+        15.3145,
+        13.6062,
+        13.5952,
+        14.3245,
+        15.6259,
+        14.8443,
+        14.2406,
+        15.4019,
+        16.2288,
+        13.9596,
+        14.3386,
+        14.2961,
+        39.18,
+        13.9258,
+        13.9057,
+        15.4334,
+        14.2907,
+        15.484
+      ],
+      "median_ms": 14.51245,
+      "iqr_ms": 1.2757000000000005,
+      "runtime_stats": {
+        "steps": 329,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 80,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:80",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "sum",
+      "size": 100,
+      "source": "benchmarks/s0/sum-100.ccl",
+      "input_sha256": "820c8678798285b59567e223938198bdc657121c2c34091228590f14874cd025",
+      "expected": 4950,
+      "samples_ms": [
+        14.006,
+        15.7256,
+        14.7295,
+        16.0404,
+        15.3304,
+        15.2639,
+        16.1089,
+        17.2398,
+        15.7334,
+        14.6834,
+        15.7919,
+        15.5442,
+        15.2267,
+        14.285,
+        39.7506,
+        14.915,
+        14.9173,
+        15.7209,
+        14.5584,
+        14.4258
+      ],
+      "median_ms": 15.297149999999998,
+      "iqr_ms": 1.0300499999999992,
+      "runtime_stats": {
+        "steps": 210,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 100,
+      "source": "benchmarks/s0/map-filter-reduce-100.ccl",
+      "input_sha256": "b947061ac120cf25a8387dd511af82aece90558c80a14612598c948e241ee583",
+      "expected": 9996,
+      "samples_ms": [
+        14.5574,
+        15.0157,
+        15.2818,
+        13.9159,
+        13.8155,
+        16.2664,
+        14.8196,
+        15.196,
+        14.5969,
+        15.1235,
+        14.9528,
+        15.0572,
+        15.7539,
+        14.3385,
+        41.0133,
+        15.5174,
+        13.5369,
+        15.164,
+        15.7496,
+        15.5696
+      ],
+      "median_ms": 15.09035,
+      "iqr_ms": 0.9434249999999995,
+      "runtime_stats": {
+        "steps": 4326,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 1600,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "allocate:2:800",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "readonly-reuse",
+      "size": 100,
+      "source": "benchmarks/s0/readonly-reuse-100.ccl",
+      "input_sha256": "68b81eb8952150c44a9fa67090a8f991a03b2851ebc6fdf85840db6ff8b1a32c",
+      "expected": 9900,
+      "samples_ms": [
+        14.9569,
+        14.4674,
+        14.8922,
+        14.4268,
+        13.7473,
+        14.4976,
+        14.8672,
+        16.0477,
+        15.1478,
+        14.5514,
+        15.2811,
+        13.4354,
+        15.9945,
+        13.7537,
+        40.4408,
+        15.2791,
+        14.5488,
+        15.3257,
+        13.6221,
+        14.2796
+      ],
+      "median_ms": 14.709299999999999,
+      "iqr_ms": 0.8895999999999997,
+      "runtime_stats": {
+        "steps": 2939,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "sum",
+      "size": 1000,
+      "source": "benchmarks/s0/sum-1000.ccl",
+      "input_sha256": "e92905a582cdc0b72e4fd73a3e617009c0aa43b17610d7870f378098d547a389",
+      "expected": 499500,
+      "samples_ms": [
+        14.5102,
+        14.628,
+        13.8763,
+        15.4335,
+        14.3907,
+        16.5041,
+        13.864,
+        13.5936,
+        15.3087,
+        17.6492,
+        15.7809,
+        15.1879,
+        14.6525,
+        13.7748,
+        39.6898,
+        14.8478,
+        13.4073,
+        15.5255,
+        14.7754,
+        15.0467
+      ],
+      "median_ms": 14.811599999999999,
+      "iqr_ms": 1.1944,
+      "runtime_stats": {
+        "steps": 2010,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8000",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "map-filter-reduce",
+      "size": 1000,
+      "source": "benchmarks/s0/map-filter-reduce-1000.ccl",
+      "input_sha256": "8928631d6d6e82c814da6e41dc19cecedb2f5e42b9bf9b3bf8f7923c0fd8a21d",
+      "expected": 999996,
+      "samples_ms": [
+        14.5495,
+        16.4643,
+        15.5951,
+        15.6118,
+        15.0184,
+        15.3402,
+        15.5083,
+        15.8728,
+        15.9157,
+        16.7774,
+        15.529,
+        17.165,
+        16.3941,
+        16.5098,
+        44.4415,
+        16.1398,
+        17.5052,
+        16.6195,
+        16.5367,
+        15.4083
+      ],
+      "median_ms": 16.02775,
+      "iqr_ms": 1.0335750000000008,
+      "runtime_stats": {
+        "steps": 43026,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 16000,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8000",
+          "allocate:2:8000",
+          "release:2",
+          "release:1"
+        ]
+      }
+    },
+    {
+      "workload": "readonly-reuse",
+      "size": 1000,
+      "source": "benchmarks/s0/readonly-reuse-1000.ccl",
+      "input_sha256": "05b3f4932fc3d71928c408e89fe7949975bfb43d46432a6676312b0b6412b181",
+      "expected": 999000,
+      "samples_ms": [
+        14.6664,
+        14.9892,
+        14.3344,
+        15.6168,
+        14.6474,
+        15.0521,
+        16.2704,
+        15.922,
+        13.8406,
+        14.6901,
+        18.1423,
+        15.2437,
+        15.6069,
+        15.0673,
+        44.1625,
+        16.0652,
+        15.7513,
+        14.9267,
+        15.003,
+        15.0641
+      ],
+      "median_ms": 15.0657,
+      "iqr_ms": 0.9264249999999983,
+      "runtime_stats": {
+        "steps": 29039,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 8000,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:8000",
+          "release:1"
+        ]
+      }
+    }
+  ],
+  "hardware": {
+    "os": {
+      "Caption": "Microsoft Windows 11 专业版",
+      "Version": "10.0.26300",
+      "OSArchitecture": "64 位"
+    },
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13700HX",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 24
+    },
+    "memory_bytes": 16886378496,
+    "gpu": [
+      {
+        "Name": "GameViewer Virtual Display Adapter",
+        "DriverVersion": "15.6.5.199"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "DriverVersion": "32.0.16.2101"
+      },
+      {
+        "Name": "Intel(R) UHD Graphics",
+        "DriverVersion": "32.0.101.6733"
+      }
+    ]
+  },
+  "host_compiler": "Rust 1.100.1 x86_64-pc-windows-gnu",
+  "compiler_configuration": "Cargo release opt-level=3, overflow-checks=true; generic target CPU; no fast-math",
+  "input_hash_representation": "raw file bytes, including original line endings"
+}

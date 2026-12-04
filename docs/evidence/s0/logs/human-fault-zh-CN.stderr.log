@@ -1,0 +1,6 @@
+examples/zh-CN/fault.ccl:3:8: error[E_DIV_ZERO]: integer division by zero / 整数除零
+      返回 总和(临时数据) / 0
+         ^
+  called from / 调用于 examples/zh-CN/fault.ccl:10
+  called from / 调用于 examples/zh-CN/fault.ccl:6
+resources: live_buffers=0, live_bytes=0, explicit_copy_elements=3

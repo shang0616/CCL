@@ -1,0 +1,2525 @@
+{
+  "client_date": "2026-12-03",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "rust_host": "x86_64-pc-windows-gnu",
+  "rust_version": "1.100.1",
+  "passed": true,
+  "integration_tests_per_configuration": 49,
+  "configurations": [
+    "debug",
+    "release"
+  ],
+  "human_participants": 0,
+  "learnability_validated": false,
+  "records": [
+    {
+      "name": "rust-version",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\rustc.exe",
+        "-vV"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 137.9793,
+      "stdout": "docs/evidence/s0/logs/rust-version.stdout.log",
+      "stderr": "docs/evidence/s0/logs/rust-version.stderr.log"
+    },
+    {
+      "name": "cargo-version",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "-V"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 163.6341,
+      "stdout": "docs/evidence/s0/logs/cargo-version.stdout.log",
+      "stderr": "docs/evidence/s0/logs/cargo-version.stderr.log"
+    },
+    {
+      "name": "gcc-version",
+      "command": [
+        "gcc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 49.7866,
+      "stdout": "docs/evidence/s0/logs/gcc-version.stdout.log",
+      "stderr": "docs/evidence/s0/logs/gcc-version.stderr.log"
+    },
+    {
+      "name": "clang-version",
+      "command": [
+        "clang",
+        "--version"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 100.8872,
+      "stdout": "docs/evidence/s0/logs/clang-version.stdout.log",
+      "stderr": "docs/evidence/s0/logs/clang-version.stderr.log"
+    },
+    {
+      "name": "format-check",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 441.978,
+      "stdout": "docs/evidence/s0/logs/format-check.stdout.log",
+      "stderr": "docs/evidence/s0/logs/format-check.stderr.log"
+    },
+    {
+      "name": "build-debug",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "build",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 234.1449,
+      "stdout": "docs/evidence/s0/logs/build-debug.stdout.log",
+      "stderr": "docs/evidence/s0/logs/build-debug.stderr.log"
+    },
+    {
+      "name": "test-debug",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "test",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 533.8478,
+      "stdout": "docs/evidence/s0/logs/test-debug.stdout.log",
+      "stderr": "docs/evidence/s0/logs/test-debug.stderr.log"
+    },
+    {
+      "name": "build-release",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 201.2447,
+      "stdout": "docs/evidence/s0/logs/build-release.stdout.log",
+      "stderr": "docs/evidence/s0/logs/build-release.stderr.log"
+    },
+    {
+      "name": "test-release",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "test",
+        "--release",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 832.9413,
+      "stdout": "docs/evidence/s0/logs/test-release.stdout.log",
+      "stderr": "docs/evidence/s0/logs/test-release.stderr.log"
+    },
+    {
+      "name": "dependency-metadata",
+      "command": [
+        "D:\\ccl\\.tools\\cargo\\bin\\cargo.exe",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 254.2434,
+      "stdout": "docs/evidence/s0/logs/dependency-metadata.stdout.log",
+      "stderr": "docs/evidence/s0/logs/dependency-metadata.stderr.log"
+    },
+    {
+      "name": "check-en-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/statistics.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 62.6765,
+      "stdout": "docs/evidence/s0/logs/check-en-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-statistics.stderr.log"
+    },
+    {
+      "name": "run-en-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/statistics.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 118.7197,
+      "stdout": "docs/evidence/s0/logs/run-en-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-statistics.stderr.log"
+    },
+    {
+      "name": "canonical-en-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/statistics.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 69.9402,
+      "stdout": "docs/evidence/s0/logs/canonical-en-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-statistics.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/statistics.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 47.3722,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-statistics.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/statistics.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 47.1301,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-statistics.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-statistics",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/statistics.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 37.0538,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-statistics.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-statistics.stderr.log"
+    },
+    {
+      "name": "check-en-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/reuse.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 40.1447,
+      "stdout": "docs/evidence/s0/logs/check-en-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-reuse.stderr.log"
+    },
+    {
+      "name": "run-en-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/reuse.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 41.1774,
+      "stdout": "docs/evidence/s0/logs/run-en-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-reuse.stderr.log"
+    },
+    {
+      "name": "canonical-en-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/reuse.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 41.9632,
+      "stdout": "docs/evidence/s0/logs/canonical-en-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-reuse.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/reuse.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 43.6169,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-reuse.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/reuse.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 49.983,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-reuse.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-reuse",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/reuse.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 47.5171,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-reuse.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-reuse.stderr.log"
+    },
+    {
+      "name": "check-en-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/mutation.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 37.8426,
+      "stdout": "docs/evidence/s0/logs/check-en-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-mutation.stderr.log"
+    },
+    {
+      "name": "run-en-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/mutation.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 82.7074,
+      "stdout": "docs/evidence/s0/logs/run-en-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-mutation.stderr.log"
+    },
+    {
+      "name": "canonical-en-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/mutation.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 44.5355,
+      "stdout": "docs/evidence/s0/logs/canonical-en-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-mutation.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/mutation.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 41.8036,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-mutation.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/mutation.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 38.089,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-mutation.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-mutation",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/mutation.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.2613,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-mutation.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-mutation.stderr.log"
+    },
+    {
+      "name": "check-en-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/new-data.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 91.4071,
+      "stdout": "docs/evidence/s0/logs/check-en-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-new-data.stderr.log"
+    },
+    {
+      "name": "run-en-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/new-data.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 34.9814,
+      "stdout": "docs/evidence/s0/logs/run-en-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-new-data.stderr.log"
+    },
+    {
+      "name": "canonical-en-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/new-data.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.3626,
+      "stdout": "docs/evidence/s0/logs/canonical-en-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-new-data.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/new-data.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 38.471,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-new-data.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/new-data.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 94.3176,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-new-data.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-new-data",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/new-data.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 45.87,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-new-data.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-new-data.stderr.log"
+    },
+    {
+      "name": "check-en-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/consumption.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 47.9827,
+      "stdout": "docs/evidence/s0/logs/check-en-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-consumption.stderr.log"
+    },
+    {
+      "name": "run-en-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/consumption.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 49.4693,
+      "stdout": "docs/evidence/s0/logs/run-en-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-consumption.stderr.log"
+    },
+    {
+      "name": "canonical-en-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/consumption.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 62.668,
+      "stdout": "docs/evidence/s0/logs/canonical-en-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-consumption.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/consumption.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 45.1013,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-consumption.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/consumption.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 41.9972,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-consumption.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-consumption",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/consumption.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 45.3465,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-consumption.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-consumption.stderr.log"
+    },
+    {
+      "name": "check-en-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/repair.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.7612,
+      "stdout": "docs/evidence/s0/logs/check-en-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-repair.stderr.log"
+    },
+    {
+      "name": "run-en-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/repair.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 38.5009,
+      "stdout": "docs/evidence/s0/logs/run-en-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-repair.stderr.log"
+    },
+    {
+      "name": "canonical-en-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/repair.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 31.6746,
+      "stdout": "docs/evidence/s0/logs/canonical-en-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-repair.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/repair.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 69.6028,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-repair.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/repair.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.9148,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-repair.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-repair",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/repair.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.4005,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-repair.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-repair.stderr.log"
+    },
+    {
+      "name": "check-en-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/ranges.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 28.0643,
+      "stdout": "docs/evidence/s0/logs/check-en-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-ranges.stderr.log"
+    },
+    {
+      "name": "run-en-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/ranges.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 30.2082,
+      "stdout": "docs/evidence/s0/logs/run-en-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-ranges.stderr.log"
+    },
+    {
+      "name": "canonical-en-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/ranges.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 29.8765,
+      "stdout": "docs/evidence/s0/logs/canonical-en-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-ranges.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/ranges.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 34.2014,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-ranges.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/ranges.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 72.9983,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-ranges.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-ranges",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/ranges.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 48.5944,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-ranges.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-ranges.stderr.log"
+    },
+    {
+      "name": "check-en-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/gcd.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 29.5724,
+      "stdout": "docs/evidence/s0/logs/check-en-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-gcd.stderr.log"
+    },
+    {
+      "name": "run-en-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/gcd.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 39.4232,
+      "stdout": "docs/evidence/s0/logs/run-en-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-gcd.stderr.log"
+    },
+    {
+      "name": "canonical-en-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/gcd.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 36.9333,
+      "stdout": "docs/evidence/s0/logs/canonical-en-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-gcd.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/gcd.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 83.0044,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-gcd.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/gcd.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 38.0441,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-gcd.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-gcd",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/gcd.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 37.2139,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-gcd.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-gcd.stderr.log"
+    },
+    {
+      "name": "check-en-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/pipeline.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 35.7178,
+      "stdout": "docs/evidence/s0/logs/check-en-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-en-pipeline.stderr.log"
+    },
+    {
+      "name": "run-en-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/pipeline.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 26.0955,
+      "stdout": "docs/evidence/s0/logs/run-en-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-en-pipeline.stderr.log"
+    },
+    {
+      "name": "canonical-en-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/pipeline.ccl",
+        "--locale",
+        "en",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 33.8576,
+      "stdout": "docs/evidence/s0/logs/canonical-en-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-en-pipeline.stderr.log"
+    },
+    {
+      "name": "check-zh-CN-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/pipeline.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 26.267,
+      "stdout": "docs/evidence/s0/logs/check-zh-CN-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/check-zh-CN-pipeline.stderr.log"
+    },
+    {
+      "name": "run-zh-CN-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/pipeline.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 31.0442,
+      "stdout": "docs/evidence/s0/logs/run-zh-CN-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/run-zh-CN-pipeline.stderr.log"
+    },
+    {
+      "name": "canonical-zh-CN-pipeline",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/pipeline.ccl",
+        "--locale",
+        "zh-CN",
+        "--canonical"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 32.1286,
+      "stdout": "docs/evidence/s0/logs/canonical-zh-CN-pipeline.stdout.log",
+      "stderr": "docs/evidence/s0/logs/canonical-zh-CN-pipeline.stderr.log"
+    },
+    {
+      "name": "reject-en-borrow-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/borrow-error.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 30.4525,
+      "stdout": "docs/evidence/s0/logs/reject-en-borrow-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/reject-en-borrow-error.stderr.log"
+    },
+    {
+      "name": "human-en-borrow-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/borrow-error.ccl",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 65.8743,
+      "stdout": "docs/evidence/s0/logs/human-en-borrow-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-en-borrow-error.stderr.log"
+    },
+    {
+      "name": "reject-en-alias-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/alias-error.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 24.9941,
+      "stdout": "docs/evidence/s0/logs/reject-en-alias-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/reject-en-alias-error.stderr.log"
+    },
+    {
+      "name": "human-en-alias-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/en/alias-error.ccl",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 32.5822,
+      "stdout": "docs/evidence/s0/logs/human-en-alias-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-en-alias-error.stderr.log"
+    },
+    {
+      "name": "fault-en",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--locale",
+        "en",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 39.3966,
+      "stdout": "docs/evidence/s0/logs/fault-en.stdout.log",
+      "stderr": "docs/evidence/s0/logs/fault-en.stderr.log"
+    },
+    {
+      "name": "human-fault-en",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 27.4943,
+      "stdout": "docs/evidence/s0/logs/human-fault-en.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-fault-en.stderr.log"
+    },
+    {
+      "name": "export-ir-en",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/en/statistics.ccl",
+        "--locale",
+        "en"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 28.7326,
+      "stdout": "docs/evidence/s0/logs/export-ir-en.stdout.log",
+      "stderr": "docs/evidence/s0/logs/export-ir-en.stderr.log"
+    },
+    {
+      "name": "verify-ir-en",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s0\\logs\\export-ir-en.stdout.log",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 25.2447,
+      "stdout": "docs/evidence/s0/logs/verify-ir-en.stdout.log",
+      "stderr": "docs/evidence/s0/logs/verify-ir-en.stderr.log"
+    },
+    {
+      "name": "reject-zh-CN-borrow-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/borrow-error.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 28.8024,
+      "stdout": "docs/evidence/s0/logs/reject-zh-CN-borrow-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/reject-zh-CN-borrow-error.stderr.log"
+    },
+    {
+      "name": "human-zh-CN-borrow-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/borrow-error.ccl",
+        "--locale",
+        "zh-CN"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 29.4161,
+      "stdout": "docs/evidence/s0/logs/human-zh-CN-borrow-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-zh-CN-borrow-error.stderr.log"
+    },
+    {
+      "name": "reject-zh-CN-alias-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/alias-error.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 68.5908,
+      "stdout": "docs/evidence/s0/logs/reject-zh-CN-alias-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/reject-zh-CN-alias-error.stderr.log"
+    },
+    {
+      "name": "human-zh-CN-alias-error",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check",
+        "examples/zh-CN/alias-error.ccl",
+        "--locale",
+        "zh-CN"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 35.6712,
+      "stdout": "docs/evidence/s0/logs/human-zh-CN-alias-error.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-zh-CN-alias-error.stderr.log"
+    },
+    {
+      "name": "fault-zh-CN",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/fault.ccl",
+        "--locale",
+        "zh-CN",
+        "--json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 27.5956,
+      "stdout": "docs/evidence/s0/logs/fault-zh-CN.stdout.log",
+      "stderr": "docs/evidence/s0/logs/fault-zh-CN.stderr.log"
+    },
+    {
+      "name": "human-fault-zh-CN",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/zh-CN/fault.ccl",
+        "--locale",
+        "zh-CN"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 29.1335,
+      "stdout": "docs/evidence/s0/logs/human-fault-zh-CN.stdout.log",
+      "stderr": "docs/evidence/s0/logs/human-fault-zh-CN.stderr.log"
+    },
+    {
+      "name": "export-ir-zh-CN",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "emit-ir",
+        "examples/zh-CN/statistics.ccl",
+        "--locale",
+        "zh-CN"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 30.0432,
+      "stdout": "docs/evidence/s0/logs/export-ir-zh-CN.stdout.log",
+      "stderr": "docs/evidence/s0/logs/export-ir-zh-CN.stderr.log"
+    },
+    {
+      "name": "verify-ir-zh-CN",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "check-ir",
+        "D:\\ccl\\docs\\evidence\\s0\\logs\\export-ir-zh-CN.stdout.log",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 38.8827,
+      "stdout": "docs/evidence/s0/logs/verify-ir-zh-CN.stdout.log",
+      "stderr": "docs/evidence/s0/logs/verify-ir-zh-CN.stderr.log"
+    },
+    {
+      "name": "injection-allocation-1",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--json",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 37.0653,
+      "stdout": "docs/evidence/s0/logs/injection-allocation-1.stdout.log",
+      "stderr": "docs/evidence/s0/logs/injection-allocation-1.stderr.log"
+    },
+    {
+      "name": "injection-allocation-2",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--json",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 72.5311,
+      "stdout": "docs/evidence/s0/logs/injection-allocation-2.stdout.log",
+      "stderr": "docs/evidence/s0/logs/injection-allocation-2.stderr.log"
+    },
+    {
+      "name": "injection-quota",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--json",
+        "--quota-bytes",
+        "7"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 37.8592,
+      "stdout": "docs/evidence/s0/logs/injection-quota.stdout.log",
+      "stderr": "docs/evidence/s0/logs/injection-quota.stderr.log"
+    },
+    {
+      "name": "injection-steps",
+      "command": [
+        "D:\\ccl\\target\\debug\\ccl.exe",
+        "run",
+        "examples/en/fault.ccl",
+        "--json",
+        "--steps",
+        "5"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "command_wall_ms": 32.4716,
+      "stdout": "docs/evidence/s0/logs/injection-steps.stdout.log",
+      "stderr": "docs/evidence/s0/logs/injection-steps.stderr.log"
+    },
+    {
+      "name": "release-cli",
+      "command": [
+        "D:\\ccl\\target\\release\\ccl.exe",
+        "run",
+        "examples/en/statistics.ccl",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 32.3768,
+      "stdout": "docs/evidence/s0/logs/release-cli.stdout.log",
+      "stderr": "docs/evidence/s0/logs/release-cli.stderr.log"
+    },
+    {
+      "name": "native-ir-object",
+      "command": [
+        "clang",
+        "--target=x86_64-w64-windows-gnu",
+        "-c",
+        "-O2",
+        "experiments/native/checked-add.ll",
+        "-o",
+        "D:\\ccl\\target\\native-probe\\checked-add.obj"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 115.5101,
+      "stdout": "docs/evidence/s0/logs/native-ir-object.stdout.log",
+      "stderr": "docs/evidence/s0/logs/native-ir-object.stderr.log"
+    },
+    {
+      "name": "native-link",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "experiments/native/probe.c",
+        "D:\\ccl\\target\\native-probe\\checked-add.obj",
+        "-o",
+        "D:\\ccl\\target\\native-probe\\probe.exe"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 577.3352,
+      "stdout": "docs/evidence/s0/logs/native-link.stdout.log",
+      "stderr": "docs/evidence/s0/logs/native-link.stderr.log"
+    },
+    {
+      "name": "native-run",
+      "command": [
+        "D:\\ccl\\target\\native-probe\\probe.exe"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 95.3111,
+      "stdout": "docs/evidence/s0/logs/native-run.stdout.log",
+      "stderr": "docs/evidence/s0/logs/native-run.stderr.log"
+    },
+    {
+      "name": "native-driver-assembly",
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-S",
+        "experiments/native/probe.c",
+        "-o",
+        "D:\\ccl\\docs\\evidence\\s0\\native-driver.s"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 112.7052,
+      "stdout": "docs/evidence/s0/logs/native-driver-assembly.stdout.log",
+      "stderr": "docs/evidence/s0/logs/native-driver-assembly.stderr.log"
+    },
+    {
+      "name": "native-ir-disassembly",
+      "command": [
+        "D:\\gcc\\mingw64\\bin\\objdump.exe",
+        "-d",
+        "D:\\ccl\\target\\native-probe\\checked-add.obj"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "command_wall_ms": 80.8562,
+      "stdout": "docs/evidence/s0/logs/native-ir-disassembly.stdout.log",
+      "stderr": "docs/evidence/s0/logs/native-ir-disassembly.stderr.log"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "output-en-statistics",
+      "passed": true,
+      "detail": [
+        "5050",
+        "2550",
+        "100"
+      ]
+    },
+    {
+      "name": "cleanup-en-statistics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-statistics",
+      "passed": true,
+      "detail": [
+        "5050",
+        "2550",
+        "100"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-statistics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-statistics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-reuse",
+      "passed": true,
+      "detail": [
+        "6",
+        "12",
+        "3"
+      ]
+    },
+    {
+      "name": "cleanup-en-reuse",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-reuse",
+      "passed": true,
+      "detail": [
+        "6",
+        "12",
+        "3"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-reuse",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-reuse",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-mutation",
+      "passed": true,
+      "detail": [
+        "[2, 3, 4]",
+        "9"
+      ]
+    },
+    {
+      "name": "cleanup-en-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-mutation",
+      "passed": true,
+      "detail": [
+        "[2, 3, 4]",
+        "9"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-new-data",
+      "passed": true,
+      "detail": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "6"
+      ]
+    },
+    {
+      "name": "cleanup-en-new-data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-new-data",
+      "passed": true,
+      "detail": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "6"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-new-data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-new-data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-consumption",
+      "passed": true,
+      "detail": [
+        "6",
+        "15",
+        "9"
+      ]
+    },
+    {
+      "name": "cleanup-en-consumption",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-consumption",
+      "passed": true,
+      "detail": [
+        "6",
+        "15",
+        "9"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-consumption",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-consumption",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-repair",
+      "passed": true,
+      "detail": [
+        "[3, 2, 3]"
+      ]
+    },
+    {
+      "name": "cleanup-en-repair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-repair",
+      "passed": true,
+      "detail": [
+        "[3, 2, 3]"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-repair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-repair",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-ranges",
+      "passed": true,
+      "detail": [
+        "5050",
+        "2550",
+        "0",
+        "0",
+        "0",
+        "0",
+        "9223372036854775806"
+      ]
+    },
+    {
+      "name": "cleanup-en-ranges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-ranges",
+      "passed": true,
+      "detail": [
+        "5050",
+        "2550",
+        "0",
+        "0",
+        "0",
+        "0",
+        "9223372036854775806"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-ranges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-ranges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-gcd",
+      "passed": true,
+      "detail": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "cleanup-en-gcd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-gcd",
+      "passed": true,
+      "detail": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-gcd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-gcd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-en-pipeline",
+      "passed": true,
+      "detail": [
+        "[1, 3, 5, 7]",
+        "12",
+        "[0, 1, 2, 3]"
+      ]
+    },
+    {
+      "name": "cleanup-en-pipeline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output-zh-CN-pipeline",
+      "passed": true,
+      "detail": [
+        "[1, 3, 5, 7]",
+        "12",
+        "[0, 1, 2, 3]"
+      ]
+    },
+    {
+      "name": "cleanup-zh-CN-pipeline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bilingual-canonical-pipeline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "diagnostic-en-borrow-error",
+      "passed": true,
+      "detail": {
+        "code": "E_BORROW",
+        "message": "read overlaps an active mutable argument / 读取与已有可变参数冲突；先计算读取结果",
+        "span": {
+          "end": 67,
+          "start": 63
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "diagnostic-en-alias-error",
+      "passed": true,
+      "detail": {
+        "code": "E_ALIAS_AMBIGUOUS",
+        "message": "alias 'process' is ambiguous: core.collection.map, core.collection.filter; S0 does not select by type / 别名有歧义，S0 不按类型猜测",
+        "span": {
+          "end": 49,
+          "start": 42
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "cross-call-cleanup-en",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 25,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 48,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 3,
+          "resource_events": [
+            "allocate:1:24",
+            "allocate:2:24",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_DIV_ZERO",
+          "message": "integer division by zero / 整数除零",
+          "span": {
+            "start": 79,
+            "end": 82
+          },
+          "trace": [
+            {
+              "start": 147,
+              "end": 153
+            },
+            {
+              "start": 211,
+              "end": 217
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "diagnostic-zh-CN-borrow-error",
+      "passed": true,
+      "detail": {
+        "code": "E_BORROW",
+        "message": "read overlaps an active mutable argument / 读取与已有可变参数冲突；先计算读取结果",
+        "span": {
+          "end": 97,
+          "start": 91
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "diagnostic-zh-CN-alias-error",
+      "passed": true,
+      "detail": {
+        "code": "E_ALIAS_AMBIGUOUS",
+        "message": "alias '处理' is ambiguous: core.collection.map, core.collection.filter; S0 does not select by type / 别名有歧义，S0 不按类型猜测",
+        "span": {
+          "end": 59,
+          "start": 53
+        },
+        "trace": []
+      }
+    },
+    {
+      "name": "cross-call-cleanup-zh-CN",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 25,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 48,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 3,
+          "resource_events": [
+            "allocate:1:24",
+            "allocate:2:24",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_DIV_ZERO",
+          "message": "integer division by zero / 整数除零",
+          "span": {
+            "start": 106,
+            "end": 112
+          },
+          "trace": [
+            {
+              "start": 201,
+              "end": 213
+            },
+            {
+              "start": 285,
+              "end": 297
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "injection-cleanup-allocation-1",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 4,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 190,
+            "end": 191
+          },
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "injection-cleanup-allocation-2",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 14,
+          "allocation_attempts": 2,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 24,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:24",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 55,
+            "end": 60
+          },
+          "trace": [
+            {
+              "start": 147,
+              "end": 153
+            },
+            {
+              "start": 211,
+              "end": 217
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "injection-cleanup-quota",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 4,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_QUOTA",
+          "message": "CCL array payload quota exceeded / CCL 数组数据配额不足",
+          "span": {
+            "start": 190,
+            "end": 191
+          },
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "injection-cleanup-steps",
+      "passed": true,
+      "detail": {
+        "output": [],
+        "stats": {
+          "steps": 5,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 24,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:24",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_STEPS",
+          "message": "execution budget exhausted / 执行步数预算耗尽",
+          "span": {
+            "start": 190,
+            "end": 191
+          },
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "release-cli-output",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "native-manual-probe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested-sources-unchanged",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "samples": [
+    {
+      "sample": "examples/en/statistics.ccl",
+      "output": [
+        "5050",
+        "2550",
+        "100"
+      ],
+      "stats": {
+        "steps": 3744,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "e75a685d26fceb802e2593f664c2868086e2c1f20dde865c0a858727bed564b2"
+    },
+    {
+      "sample": "examples/zh-CN/statistics.ccl",
+      "output": [
+        "5050",
+        "2550",
+        "100"
+      ],
+      "stats": {
+        "steps": 3744,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "e75a685d26fceb802e2593f664c2868086e2c1f20dde865c0a858727bed564b2"
+    },
+    {
+      "sample": "examples/en/reuse.ccl",
+      "output": [
+        "6",
+        "12",
+        "3"
+      ],
+      "stats": {
+        "steps": 44,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "d20fadc924e62d4996b413b45035ce561a3b3b9dfd688c9d5b39246b04fe5d0a"
+    },
+    {
+      "sample": "examples/zh-CN/reuse.ccl",
+      "output": [
+        "6",
+        "12",
+        "3"
+      ],
+      "stats": {
+        "steps": 44,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "d20fadc924e62d4996b413b45035ce561a3b3b9dfd688c9d5b39246b04fe5d0a"
+    },
+    {
+      "sample": "examples/en/mutation.ccl",
+      "output": [
+        "[2, 3, 4]",
+        "9"
+      ],
+      "stats": {
+        "steps": 96,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "0eb2abd97545b662c92aa45ba62f93c7bd225643c2534891fc7d8a40d1193835"
+    },
+    {
+      "sample": "examples/zh-CN/mutation.ccl",
+      "output": [
+        "[2, 3, 4]",
+        "9"
+      ],
+      "stats": {
+        "steps": 96,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "0eb2abd97545b662c92aa45ba62f93c7bd225643c2534891fc7d8a40d1193835"
+    },
+    {
+      "sample": "examples/en/new-data.ccl",
+      "output": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "6"
+      ],
+      "stats": {
+        "steps": 102,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 48,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "6a13940c44c2894216f1b4174a8bb600102c9a4f8bf9f3bf968cbc2c8f359c7b"
+    },
+    {
+      "sample": "examples/zh-CN/new-data.ccl",
+      "output": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "6"
+      ],
+      "stats": {
+        "steps": 102,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 48,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "6a13940c44c2894216f1b4174a8bb600102c9a4f8bf9f3bf968cbc2c8f359c7b"
+    },
+    {
+      "sample": "examples/en/consumption.ccl",
+      "output": [
+        "6",
+        "15",
+        "9"
+      ],
+      "stats": {
+        "steps": 43,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ]
+      },
+      "canonical_sha256": "a970c3679d8ce767dd19e60632c4fe886f2e6323ce7b1dd6807e38dae0081b9f"
+    },
+    {
+      "sample": "examples/zh-CN/consumption.ccl",
+      "output": [
+        "6",
+        "15",
+        "9"
+      ],
+      "stats": {
+        "steps": 43,
+        "allocation_attempts": 3,
+        "allocations": 3,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 3,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ]
+      },
+      "canonical_sha256": "a970c3679d8ce767dd19e60632c4fe886f2e6323ce7b1dd6807e38dae0081b9f"
+    },
+    {
+      "sample": "examples/en/repair.ccl",
+      "output": [
+        "[3, 2, 3]"
+      ],
+      "stats": {
+        "steps": 24,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "2d3d941da040cdd7f8b951c699bacbcd27a84c5f3c5e0020483e5d8e69b4b74e"
+    },
+    {
+      "sample": "examples/zh-CN/repair.ccl",
+      "output": [
+        "[3, 2, 3]"
+      ],
+      "stats": {
+        "steps": 24,
+        "allocation_attempts": 1,
+        "allocations": 1,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 24,
+        "freed_buffers": 1,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:24",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "2d3d941da040cdd7f8b951c699bacbcd27a84c5f3c5e0020483e5d8e69b4b74e"
+    },
+    {
+      "sample": "examples/en/ranges.ccl",
+      "output": [
+        "5050",
+        "2550",
+        "0",
+        "0",
+        "0",
+        "0",
+        "9223372036854775806"
+      ],
+      "stats": {
+        "steps": 1974,
+        "allocation_attempts": 5,
+        "allocations": 5,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 5,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ]
+      },
+      "canonical_sha256": "81781ab8d73b7fdd9c6a48fa48f1b39129011e6570b1fb262b796d97bfd7d773"
+    },
+    {
+      "sample": "examples/zh-CN/ranges.ccl",
+      "output": [
+        "5050",
+        "2550",
+        "0",
+        "0",
+        "0",
+        "0",
+        "9223372036854775806"
+      ],
+      "stats": {
+        "steps": 1974,
+        "allocation_attempts": 5,
+        "allocations": 5,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 800,
+        "freed_buffers": 5,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ]
+      },
+      "canonical_sha256": "81781ab8d73b7fdd9c6a48fa48f1b39129011e6570b1fb262b796d97bfd7d773"
+    },
+    {
+      "sample": "examples/en/gcd.ccl",
+      "output": [
+        "6",
+        "7"
+      ],
+      "stats": {
+        "steps": 89,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "canonical_sha256": "f3477edac744e9e9203d039ff1341c3daa611d381490e0df256b637dca7da25c"
+    },
+    {
+      "sample": "examples/zh-CN/gcd.ccl",
+      "output": [
+        "6",
+        "7"
+      ],
+      "stats": {
+        "steps": 89,
+        "allocation_attempts": 0,
+        "allocations": 0,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 0,
+        "freed_buffers": 0,
+        "explicit_copy_elements": 0,
+        "resource_events": []
+      },
+      "canonical_sha256": "f3477edac744e9e9203d039ff1341c3daa611d381490e0df256b637dca7da25c"
+    },
+    {
+      "sample": "examples/en/pipeline.ccl",
+      "output": [
+        "[1, 3, 5, 7]",
+        "12",
+        "[0, 1, 2, 3]"
+      ],
+      "stats": {
+        "steps": 214,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 64,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "04ddee5b87b7c091ecc7636b55be8681a5e2ee16b5432ec94faac96ab80f1760"
+    },
+    {
+      "sample": "examples/zh-CN/pipeline.ccl",
+      "output": [
+        "[1, 3, 5, 7]",
+        "12",
+        "[0, 1, 2, 3]"
+      ],
+      "stats": {
+        "steps": 214,
+        "allocation_attempts": 2,
+        "allocations": 2,
+        "live_buffers": 0,
+        "live_bytes": 0,
+        "peak_bytes": 64,
+        "freed_buffers": 2,
+        "explicit_copy_elements": 0,
+        "resource_events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ]
+      },
+      "canonical_sha256": "04ddee5b87b7c091ecc7636b55be8681a5e2ee16b5432ec94faac96ab80f1760"
+    }
+  ],
+  "limitations": [
+    "No CCL automatic native backend",
+    "No hostile-IR execution",
+    "Payload quota is not total-process RSS",
+    "No OS sandbox",
+    "No human learnability study",
+    "No cross-language performance ranking"
+  ]
+}

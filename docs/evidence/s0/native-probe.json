@@ -1,0 +1,40 @@
+{
+  "provenance": "manual LLVM IR/C; not CCL native code generation",
+  "result": {
+    "manual_ir": true,
+    "array_contiguous": true,
+    "mapped": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "filtered_reduce": 12,
+    "checked_errors": true,
+    "strict_fp": true,
+    "passed": true
+  },
+  "semantic_configuration": {
+    "configuration": "strict-s0-v1",
+    "precision": "I64 signed and IEEE binary64 nearest-even",
+    "integer_overflow": "checked, no publication on failure",
+    "bounds_checks": "enabled on indexed operations",
+    "reduction": "left-to-right in input order",
+    "float_reassociation": false,
+    "implicit_fma": false,
+    "errors": [
+      "overflow",
+      "bounds",
+      "integer_div_zero"
+    ],
+    "native_provenance": "handwritten LLVM IR plus handwritten C driver",
+    "ccl_native_codegen_implemented": false,
+    "comparison_scope": "correctness and engineering cost, no language performance ranking",
+    "allocator_and_cleanup_comparison": "CCL failure injection is separate; this C driver does not prove CCL native resource lowering"
+  },
+  "object_bytes": 448,
+  "executable_bytes": 66857,
+  "ir_sha256": "0bae986e0c5fbd2066b69b650a9ad5e7fc97c6e1057f261fd75bb467b34a1e25",
+  "driver_sha256": "ee6d4484590c819f046ea4e3d864139ba5583a600051a9f498a3de5128eb65a8",
+  "performance_claim": null
+}

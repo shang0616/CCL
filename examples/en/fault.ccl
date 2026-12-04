@@ -1,0 +1,10 @@
+fn divide(data: Array<I64>) -> I64:
+    let scratch = clone(data)
+    return sum(scratch) / 0
+
+fn invoke(data: Array<I64>) -> I64:
+    return divide(data)
+
+fn main():
+    let data = [1, 2, 3]
+    print(invoke(data))

@@ -1,0 +1,995 @@
+{
+  "entry": 0,
+  "functions": [
+    {
+      "blocks": [
+        {
+          "instructions": [
+            {
+              "op": {
+                "Constant": {
+                  "dst": 0,
+                  "value": {
+                    "I64": 0
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 1,
+                  "value": {
+                    "I64": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 2,
+                  "value": {
+                    "I64": 2
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 3,
+                  "value": {
+                    "I64": 3
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Array": {
+                  "dst": 4,
+                  "items": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 0,
+                  "src": 4
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 5,
+                  "value": {
+                    "I64": 0
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 6,
+                  "mode": "Read",
+                  "slot": 0
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    6
+                  ],
+                  "dst": 7,
+                  "target": {
+                    "Builtin": "core.array.len"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Range": {
+                  "dst": 8,
+                  "end": 7,
+                  "start": 5
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 1,
+                  "src": 8
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 9,
+                  "value": {
+                    "I64": 0
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 10,
+                  "mode": "Read",
+                  "slot": 0
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    10
+                  ],
+                  "dst": 11,
+                  "target": {
+                    "Builtin": "core.array.len"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 2,
+                  "src": 9
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Jump": 1
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 12,
+                  "mode": "Copy",
+                  "slot": 2
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 13,
+                  "left": 12,
+                  "operator": "<",
+                  "right": 11
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Branch": {
+              "condition": 13,
+              "no": 3,
+              "yes": 2
+            }
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 14,
+                  "mode": "Mut",
+                  "slot": 1
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 15,
+                  "mode": "Copy",
+                  "slot": 2
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 16,
+                  "mode": "Read",
+                  "slot": 0
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 17,
+                  "mode": "Copy",
+                  "slot": 2
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    16,
+                    17
+                  ],
+                  "dst": 18,
+                  "target": {
+                    "Builtin": "core.array.get"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 19,
+                  "value": {
+                    "I64": 2
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 20,
+                  "left": 18,
+                  "operator": "*",
+                  "right": 19
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 21,
+                  "value": {
+                    "I64": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 22,
+                  "left": 20,
+                  "operator": "+",
+                  "right": 21
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    14,
+                    15,
+                    22
+                  ],
+                  "dst": 23,
+                  "target": {
+                    "Builtin": "core.array.set"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 23
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 24,
+                  "mode": "Copy",
+                  "slot": 2
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 25,
+                  "value": {
+                    "I64": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 26,
+                  "left": 24,
+                  "operator": "+",
+                  "right": 25
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 2,
+                  "src": 26
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Jump": 1
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Clear": {
+                  "slots": [
+                    2
+                  ]
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 27,
+                  "value": {
+                    "I64": 0
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 3,
+                  "src": 27
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 28,
+                  "value": {
+                    "I64": 0
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 29,
+                  "mode": "Read",
+                  "slot": 1
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    29
+                  ],
+                  "dst": 30,
+                  "target": {
+                    "Builtin": "core.array.len"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 4,
+                  "src": 28
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Jump": 4
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 31,
+                  "mode": "Copy",
+                  "slot": 4
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 32,
+                  "left": 31,
+                  "operator": "<",
+                  "right": 30
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Branch": {
+              "condition": 32,
+              "no": 6,
+              "yes": 5
+            }
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 33,
+                  "mode": "Read",
+                  "slot": 1
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 34,
+                  "mode": "Copy",
+                  "slot": 4
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    33,
+                    34
+                  ],
+                  "dst": 35,
+                  "target": {
+                    "Builtin": "core.array.get"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 5,
+                  "src": 35
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 36,
+                  "mode": "Copy",
+                  "slot": 5
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 37,
+                  "value": {
+                    "I64": 3
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 38,
+                  "left": 36,
+                  "operator": ">",
+                  "right": 37
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Branch": {
+              "condition": 38,
+              "no": 8,
+              "yes": 7
+            }
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Clear": {
+                  "slots": [
+                    4
+                  ]
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 45,
+                  "mode": "Read",
+                  "slot": 1
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    45
+                  ],
+                  "dst": 46,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 46
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 47,
+                  "mode": "Copy",
+                  "slot": 3
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    47
+                  ],
+                  "dst": 48,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 48
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 49,
+                  "mode": "Read",
+                  "slot": 0
+                }
+              }
+            },
+            {
+              "op": {
+                "Call": {
+                  "args": [
+                    49
+                  ],
+                  "dst": 50,
+                  "target": {
+                    "Builtin": "core.io.print"
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Drop": {
+                  "reg": 50
+                }
+              }
+            },
+            {
+              "op": {
+                "Clear": {
+                  "slots": [
+                    3,
+                    1,
+                    0
+                  ]
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Return": null
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Load": {
+                  "dst": 39,
+                  "mode": "Copy",
+                  "slot": 3
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 40,
+                  "mode": "Copy",
+                  "slot": 5
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 41,
+                  "left": 39,
+                  "operator": "+",
+                  "right": 40
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 3,
+                  "src": 41
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Jump": 9
+          }
+        },
+        {
+          "instructions": [],
+          "terminator": {
+            "Jump": 9
+          }
+        },
+        {
+          "instructions": [
+            {
+              "op": {
+                "Clear": {
+                  "slots": [
+                    5
+                  ]
+                }
+              }
+            },
+            {
+              "op": {
+                "Load": {
+                  "dst": 42,
+                  "mode": "Copy",
+                  "slot": 4
+                }
+              }
+            },
+            {
+              "op": {
+                "Constant": {
+                  "dst": 43,
+                  "value": {
+                    "I64": 1
+                  }
+                }
+              }
+            },
+            {
+              "op": {
+                "Binary": {
+                  "dst": 44,
+                  "left": 42,
+                  "operator": "+",
+                  "right": 43
+                }
+              }
+            },
+            {
+              "op": {
+                "Store": {
+                  "slot": 4,
+                  "src": 44
+                }
+              }
+            }
+          ],
+          "terminator": {
+            "Jump": 4
+          }
+        }
+      ],
+      "fault_cleanup": "reverse_resource_creation",
+      "params": [],
+      "registers": [
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Take",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Take",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Bool"
+        },
+        {
+          "mode": "Mut",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Bool"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Bool"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        },
+        {
+          "mode": "Copy",
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        },
+        {
+          "mode": "Read",
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "ty": "Unit"
+        }
+      ],
+      "result": "Unit",
+      "slots": [
+        {
+          "mode": "Take",
+          "mutable": false,
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Take",
+          "mutable": true,
+          "ty": "ArrayI64"
+        },
+        {
+          "mode": "Copy",
+          "mutable": false,
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "mutable": true,
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "mutable": false,
+          "ty": "I64"
+        },
+        {
+          "mode": "Copy",
+          "mutable": false,
+          "ty": "I64"
+        }
+      ]
+    }
+  ],
+  "registry_version": "s0-v1",
+  "schema": "ccl.core.s0.v1"
+}

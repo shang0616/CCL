@@ -1,0 +1,69 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 49 tests
+test integer_negative_division_and_remainder ... ok
+test consuming_call_requires_explicit_take ... ok
+test evaluation_order_is_left_to_right ... ok
+test consuming_recursion_depth_failure_cleans_owner ... ok
+test empty_i64_arrays_and_grouped_mut_arguments ... ok
+test index_keeps_base_read_borrow ... ok
+test explicit_clone_preserves_original ... ok
+test borrowed_parameter_cannot_be_consumed ... ok
+test completed_effects_are_not_rolled_back_on_fault ... ok
+test invalid_indentation_fullwidth_and_missing_return ... ok
+test conditional_move_is_conservative ... ok
+test implicit_deep_copy_is_rejected ... ok
+test cross_call_fault_cleans_every_owner_in_reverse_order ... ok
+test crlf_and_unterminated_final_line ... ok
+test bounds_checked_for_reads_and_writes ... ok
+test allocation_failure_injection_cleans_all_successful_allocations ... ok
+test integer_faults_are_checked ... ok
+test loop_move_and_reassign_is_valid ... ok
+test immutable_array_cannot_mutate ... ok
+test ir_unknown_opcode_is_rejected ... ok
+test loop_move_must_restore_outer_value ... ok
+test ambiguous_alias_has_precise_location ... ok
+test moved_argument_is_cleaned_when_later_argument_faults ... ok
+test moved_value_is_unavailable ... ok
+test malformed_callee_parameter_is_rejected_without_panic ... ok
+test mutable_call_requires_marker ... ok
+test moved_var_reinitializes ... ok
+test numeric_separator_rules_are_explicit ... ok
+test nested_readwrite_is_rejected ... ok
+test output_budget_fault_is_controlled ... ok
+test ir_roundtrip_and_corruption_rejection ... ok
+test overlapping_mut_arguments_are_rejected ... ok
+test numeric_types_never_silently_convert ... ok
+test quota_is_distinct_from_detectable_allocation_failure ... ok
+test parser_depth_limit_is_controlled ... ok
+test range_even_boundary ... ok
+test ranges_empty_reverse_and_half_open ... ok
+test readonly_call_rejects_take_marker ... ok
+test prime_count_is_nontrivial ... ok
+test returned_new_owned_array_can_mutate ... ok
+test same_symbol_aliases_do_not_merge_different_operations ... ok
+test readonly_does_not_copy_payload ... ok
+test scalar_and_boolean_precedence ... ok
+test short_circuit_skips_fault ... ok
+test unicode_nfc_conflicts_are_detected ... ok
+test strict_float_rounding_and_order ... ok
+test steps_fault_during_construction_or_clone_does_not_leak ... ok
+test deterministic_malformed_corpus_never_panics ... ok
+test bilingual_samples_run_and_canonicalize ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

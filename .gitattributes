@@ -1,0 +1,5 @@
+# Preserve exact bytes: the specification, source spans, input hashes and raw
+# evidence are audit artifacts. Do not apply checkout/commit EOL conversion.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Raw command output can legitimately finish with blank lines.
+docs/evidence/s0/logs/** whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol

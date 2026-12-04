@@ -1,0 +1,3 @@
+examples/en/borrow-error.ccl:3:26: error[E_BORROW]: read overlaps an active mutable argument / 读取与已有可变参数冲突；先计算读取结果
+      set(mut data, 0, len(data))
+                           ^

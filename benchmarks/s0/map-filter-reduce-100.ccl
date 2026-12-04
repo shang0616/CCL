@@ -1,0 +1,11 @@
+fn main():
+    let data = 0..100
+    var mapped = 0..len(data)
+    for i in 0..len(data):
+        set(mut mapped, i, data[i] * 2 + 1)
+    var total = 0
+    for i in 0..len(mapped):
+        let value = mapped[i]
+        if value > 3:
+            total = total + value
+    print(total)

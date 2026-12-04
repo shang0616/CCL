@@ -1,0 +1,14 @@
+{
+  "configuration": "strict-s0-v1",
+  "precision": "I64 signed and IEEE binary64 nearest-even",
+  "integer_overflow": "checked, no publication on failure",
+  "bounds_checks": "enabled on indexed operations",
+  "reduction": "left-to-right in input order",
+  "float_reassociation": false,
+  "implicit_fma": false,
+  "errors": ["overflow", "bounds", "integer_div_zero"],
+  "native_provenance": "handwritten LLVM IR plus handwritten C driver",
+  "ccl_native_codegen_implemented": false,
+  "comparison_scope": "correctness and engineering cost, no language performance ranking",
+  "allocator_and_cleanup_comparison": "CCL failure injection is separate; this C driver does not prove CCL native resource lowering"
+}

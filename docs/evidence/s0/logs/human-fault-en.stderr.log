@@ -1,0 +1,6 @@
+examples/en/fault.ccl:3:12: error[E_DIV_ZERO]: integer division by zero / 整数除零
+      return sum(scratch) / 0
+             ^
+  called from / 调用于 examples/en/fault.ccl:10
+  called from / 调用于 examples/en/fault.ccl:6
+resources: live_buffers=0, live_bytes=0, explicit_copy_elements=3

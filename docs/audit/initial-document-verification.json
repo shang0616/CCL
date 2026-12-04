@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-03",
+  "timezone": "America/Los_Angeles",
+  "scope": "本轮文档和需求数据的结构核验，不是CCL功能测试",
+  "passed": true,
+  "checks": [
+    {
+      "check": "原规范未修改",
+      "passed": true,
+      "details": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9"
+    },
+    {
+      "check": "来源逐行覆盖无重叠",
+      "passed": true,
+      "details": "1460 lines"
+    },
+    {
+      "check": "需求ID唯一",
+      "passed": true,
+      "details": "704 IDs"
+    },
+    {
+      "check": "需求逐条与原文一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "规范所有非参考列表已追踪",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "G01至G12齐全",
+      "passed": true,
+      "details": "12 goals"
+    },
+    {
+      "check": "十五个研究问题齐全",
+      "passed": true,
+      "details": "15 research questions"
+    },
+    {
+      "check": "决策验证任务引用可定位",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "追踪字段无空值",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "无产品能力虚报完成",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "本地文档链接可解析",
+      "passed": true,
+      "details": {
+        "links": 17,
+        "errors": []
+      }
+    },
+    {
+      "check": "文档UTF8可读取",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "统计与CSV一致",
+      "passed": true,
+      "details": {
+        "尚未实现": 389,
+        "需要研究": 183
+      }
+    }
+  ]
+}
