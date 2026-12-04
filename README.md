@@ -6,7 +6,7 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 当前正式入口是 **Rust 中文/英文前端 → 类型与参数模式检查 → 类型化 CFG Core IR → 参照解释器**。另有支持有限普通用户函数的Core IR→C/GCC隔离实验，尚无完整本机/GPU后端或认知运行时。一次真实初学者辅助试点已记录困难及未完成题，普通使用窗口与研究记录器分开，易学性目标仍未复测。
 
-第一次使用可双击根目录 **启动CCL.cmd**，在窗口打开例子、修改、运行和定位错误。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
+第一次使用可双击根目录 **启动CCL.cmd**，在同一窗口打开例子、编辑、显式选择“解释运行”或“本机运行（实验）”并定位错误。不支持本机子集时具体诊断，不自动切换路径。六步内容从运行到数组、读取、重复读取、函数、修改；消费单独讲解，无测验或计时。当前需要Python/Tk，详见[中文入门](docs/guides/getting-started-zh-v1.md)。
 
 ## 构建与运行
 
@@ -51,7 +51,9 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 
 ## 评审与证据
 
-- [S3：cold位置策略的汇编与采样分析](docs/reports/s3-span-analysis.md)、[后续范围](docs/planning/s3-plan.md)：真实store减少，但共同检查/句柄热点保留；记录仪器影响与丢失样本，eager默认和全部检查不变，没有扩大LLVM/GPU。
+- [S4：S3收尾小修与已有能力统一入口](docs/reports/s4-delivery.md)、[有限实施表](docs/planning/s4-plan.md)：3项启动守卫与18项入口相关测试通过，无长基准重跑，cold未采纳，易学性无真人复测。
+
+- [S3：cold位置策略的汇编与采样分析](docs/reports/s3-span-analysis.md)、[后续范围](docs/planning/s3-plan.md)：真实store减少但本次测量未显示加速，共同检查/句柄仍为主要wall-PC落点；记录仪器影响与丢失样本，eager默认和全部检查不变，没有扩大LLVM/GPU。
 - [本轮收敛交付](docs/reports/s2-delivery.md)、[单项性能负结果](docs/reports/s2-performance.md)、[下一阶段实施表](docs/planning/s2-plan.md)。S2是工程批次名，语言仍为S0子集；eager默认保留。
 - [S1分阶段交付](docs/reports/s1-delivery.md)、[S1性能](docs/reports/s1-performance.md)、[真实初学者观察](docs/reports/s1-learnability.md)保留历史身份，当前参与者没有新增任务。
 - [历史D13纳入报告](docs/reports/d13-integration.md)：首次推荐及当时差距，当前进展见v2决策。

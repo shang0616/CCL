@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/traceability.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 299.7147,
+      "peak_working_set_bytes": 26247168,
+      "stdout_log": "docs/evidence/s4/governance/final-01/traceability.stdout.log",
+      "stderr_log": "docs/evidence/s4/governance/final-01/traceability.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "tools/document_check.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 5153.1026,
+      "peak_working_set_bytes": 53288960,
+      "stdout_log": "docs/evidence/s4/governance/final-01/document-check.stdout.log",
+      "stderr_log": "docs/evidence/s4/governance/final-01/document-check.stderr.log",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "tools/traceability.py": "1bfe7c7cc9d16824f9fce7645de6b2a6e2c9ed89ed41a9d8fced7c98beb6738f",
+    "tools/s4_traceability.py": "4c16dfb858664e86d234e2edbc14e8aac10e93c26511b1eb913869bad3113285",
+    "tools/document_check.py": "d4555ef7cf37e7431420fb2b5d06fe66864446bb97c03d4f7352c25501f3fa5d",
+    "docs/traceability/requirements.csv": "569e3fc189961f18ecbdde0f93d448701888f4679fb9ec9b9844a767205aa23a",
+    "docs/traceability/source-map.json": "b244e8d200def5c4723253d3be24e9aad215ff5f59f6ee286d318cde5d801de4",
+    "docs/traceability/matrix-summary.json": "10232cfee4485e79b73bbdbd119c7b22ca347983c4048b9a3055d6c69cec7576",
+    "docs/planning/validation-catalog.md": "e3f9fd9c7b9de3baee75a7a21a74d9430e6dc3bef109b1c726b5ae81c5db20ee",
+    "docs/planning/risks-and-research.md": "c3208e2156f4ff5afb6791f3860c4f325381d144d19fca05059dc407b471b441",
+    "docs/audit/document-verification.json": "f897fe7277eaadbb149de3233d932035e49ad08a13a99a8f1e61b81b13621766"
+  }
+}

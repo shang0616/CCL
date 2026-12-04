@@ -2,3 +2,5 @@
 /target/
 **/__pycache__/
 *.pdb
+# S4 native regression binaries stay local; sources, hashes and raw logs are evidence.
+/docs/evidence/s4/**/*.exe

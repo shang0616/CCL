@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "tests": 3,
+  "command": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_sampler_startup.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 5091.6672,
+    "peak_working_set_bytes": 21217280,
+    "stdout_log": "docs/evidence/s4/startup-fix-01/tests.stdout.log",
+    "stderr_log": "docs/evidence/s4/startup-fix-01/tests.stderr.log"
+  },
+  "long_benchmarks_rerun": false,
+  "source_manifest": {
+    "experiments/span-analysis/v1/sample_child.c": "b514d789de94b63e440eb390f99aff5036c42e4bb80bd619852cd3c9a76ae6fe",
+    "tests/test_sampler_startup.py": "c018e9e0ff46ce4f4b58d3013e92157b628512a63fd3277757ac1acb2a15688f"
+  }
+}

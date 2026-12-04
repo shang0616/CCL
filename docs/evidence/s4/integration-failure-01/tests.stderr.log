@@ -1,0 +1,18 @@
+test_cross_call_fault_location_trace_and_cleanup (test_playground_native.UnifiedExecutionTests.test_cross_call_fault_location_trace_and_cleanup) ... ERROR
+
+======================================================================
+ERROR: test_cross_call_fault_location_trace_and_cleanup (test_playground_native.UnifiedExecutionTests.test_cross_call_fault_location_trace_and_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ccl\tests\test_playground_native.py", line 46, in test_cross_call_fault_location_trace_and_cleanup
+    self.assertEqual(n['position'],r['position']);self.assertIn('第 ',model.display_result(n))
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\tools\playground_model.py", line 139, in display_result
+    text+=f'\n第 {p["line"]} 行，第 {p["column"]} 列：{d["message"]}\n错误编号：{d["code"]}\n点击“定位错误”回到这一处。'
+                                                       ~^^^^^^^^^^^
+KeyError: 'message'
+
+----------------------------------------------------------------------
+Ran 1 test in 1.954s
+
+FAILED (errors=1)

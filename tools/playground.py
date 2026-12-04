@@ -11,7 +11,7 @@ import playground_model as model
 
 ROOT=model.ROOT
 STEPS=[
- ('1 运行','01-run.cclng','先点击“运行”，下方会出现 12。把 12 改成 8，再运行，就会出现 8。'),
+ ('1 运行','01-run.cclng','先点击“解释运行”，下方会出现 12。把 12 改成 8，再运行，就会出现 8。'),
  ('2 数组','02-array.cclng','方括号里是一组数：[2, 4, 6]。总和把这些数相加，长度数一共有几项。两行分别显示 12 和 3。'),
  ('3 普通读取','03-read.cclng','总和(数据)只是读取。它算出 12，不会改掉数组。输出(数据[0])读取第一项，显示 2；第一项的编号是 0。'),
  ('4 重复读取','04-repeat.cclng','对同一份数据算两次总和，再查看长度。三行依次显示 12、12、3。读取后数据仍然在，也没有深复制。'),
@@ -27,7 +27,9 @@ class Playground:
         bar=ttk.Frame(root,padding=8);bar.pack(fill='x')
         ttk.Button(bar,text='打开文件',command=self.open_file).pack(side='left')
         ttk.Button(bar,text='另存为',command=self.save_as).pack(side='left',padx=6)
-        self.run_button=ttk.Button(bar,text='运行',command=self.run);self.run_button.pack(side='left',padx=6)
+        self.run_button=ttk.Button(bar,text='解释运行',command=self.run);self.run_button.pack(side='left',padx=6)
+        self.native_button=ttk.Button(bar,text='本机运行（实验）',command=lambda:self.run('native'));self.native_button.pack(side='left',padx=6)
+        ttk.Button(bar,text='本机支持范围',command=self.native_scope).pack(side='left',padx=6)
         ttk.Button(bar,text='定位错误',command=self.locate).pack(side='left',padx=6)
         ttk.Button(bar,text='单独了解：消费',command=self.open_consumption).pack(side='right')
         pane=ttk.Panedwindow(root,orient='horizontal');pane.pack(fill='both',expand=True,padx=8)
@@ -47,7 +49,7 @@ class Playground:
         self.editor.tag_configure('error',background='#ffe0de');self.editor.bind('<<Modified>>',self.modified)
         self.output=tk.Text(right,height=8,font=('Microsoft YaHei UI',11),wrap='word',padx=10,pady=8,state='disabled')
         self.output.pack(fill='both',expand=True,pady=8)
-        self.status=tk.StringVar(value='点击“运行”，结果会显示在下方。')
+        self.status=tk.StringVar(value='选择解释运行或本机运行；本机不支持时会报错，不会自动切换。')
         ttk.Label(root,textvariable=self.status,padding=8).pack(fill='x')
         root.protocol('WM_DELETE_WINDOW',self.close);root.after(80,self.poll)
         self.load(ROOT/'examples/start/01-run.cclng',STEPS[0][2],confirm=False)
@@ -69,7 +71,7 @@ class Playground:
         except (OSError,UnicodeError,ValueError) as e:messagebox.showerror('无法打开',str(e),parent=self.root);return False
         self.current=path;self.editor.delete('1.0','end');self.editor.insert('1.0',text);self.editor.edit_modified(False)
         self.dirty=False;self.result=None;self.file_label.set(str(path));self.explanation.set(explanation or '修改代码后点“运行”。原文件只在你点击“另存为”时写入。')
-        self.show('点击“运行”，在这里看结果。');return True
+        self.show('点击“解释运行”查看结果；也可显式选择“本机运行（实验）”。');return True
 
     def select_example(self,event=None):
         indices=self.list.curselection()
@@ -99,12 +101,19 @@ class Playground:
     def show(self,text):
         self.output.configure(state='normal');self.output.delete('1.0','end');self.output.insert('1.0',text);self.output.configure(state='disabled')
 
-    def run(self):
+    def native_scope(self):
+        messagebox.showinfo('本机有限子集',
+            '支持整数、浮点计算、布尔、整数数组和普通函数，含只读、可变、消费和拥有数组返回。\n\n'
+            '暂不支持文本值，以及文本、整个数组、浮点数的直接输出。函数规模也有实验限额。\n\n'
+            '需要现有GCC工具链。出现不支持诊断后，可自行选择解释运行；程序不会自动改换方式。',parent=self.root)
+
+    def run(self,mode='interpret'):
         if self.busy:return
         source=self.editor.get('1.0','end-1c');original=self.current;self.busy=True;self.result=None
-        self.run_button.configure(state='disabled');self.editor.configure(state='disabled');self.status.set('正在运行……')
+        self.run_button.configure(state='disabled');self.native_button.configure(state='disabled');self.editor.configure(state='disabled')
+        self.status.set('正在本机编译并运行……' if mode=='native' else '正在解释运行……')
         def work():
-            try:answer=(model.run_buffer(source,original),None)
+            try:answer=(model.run_buffer(source,original,mode=mode),None)
             except Exception as e:answer=(None,str(e))
             self.mailbox.put(answer)
         threading.Thread(target=work,daemon=True).start()
@@ -113,7 +122,7 @@ class Playground:
         if self.closed:return
         try:
             result,error=self.mailbox.get_nowait()
-            self.busy=False;self.run_button.configure(state='normal');self.editor.configure(state='normal');self.result=result
+            self.busy=False;self.run_button.configure(state='normal');self.native_button.configure(state='normal');self.editor.configure(state='normal');self.result=result
             self.show(error or model.display_result(result));self.status.set('运行结束；可修改后再运行。')
             if result and result['diagnostic']:self.locate()
         except queue.Empty:pass
@@ -148,7 +157,19 @@ def main():
         root.update();app.run_button.invoke();wait_for_run()
         assert app.result['diagnostic']['code']=='E_DIV_ZERO' and app.editor.tag_ranges('error')
         assert '第 3 行' in app.output.get('1.0','end')
-        print(json.dumps(dict(gui_constructed=True,run_button_and_worker=True,example_run=True,error_highlight=True,tk_version=tk.TkVersion,participant_retest=False)))
+        example=ROOT/'examples/start/05-functions.cclng';before=example.read_bytes()
+        app.load(example,confirm=False);root.update()
+        app.run_button.invoke();wait_for_run();assert app.result['payload']['output']==['12','12','3']
+        app.native_button.invoke();wait_for_run();assert app.result['mode']=='native' and app.result['payload']['output']==['12','12','3']
+        edited=app.editor.get('1.0','end-1c').replace('[2, 4, 6]','[3, 4, 7]')
+        app.editor.delete('1.0','end');app.editor.insert('1.0',edited);root.update()
+        app.run_button.invoke();wait_for_run();assert app.result['payload']['output']==['14','14','3']
+        app.native_button.invoke();wait_for_run();assert app.result['payload']['output']==['14','14','3']
+        app.editor.delete('1.0','end');app.editor.insert('1.0','#!ccl locale=en\nfn main():\n    print([1,2])\n');root.update()
+        app.native_button.invoke();wait_for_run()
+        assert app.result['mode']=='native' and app.result['diagnostic']['code']=='E_NATIVE_SUBSET' and app.editor.tag_ranges('error')
+        assert example.read_bytes()==before
+        print(json.dumps(dict(gui_constructed=True,run_button_and_worker=True,example_run=True,edit_and_both_modes=True,native_rejection_highlight=True,error_highlight=True,tk_version=tk.TkVersion,participant_retest=False)))
         root.destroy();return
     root.mainloop()
 

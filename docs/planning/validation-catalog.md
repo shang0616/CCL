@@ -1,6 +1,6 @@
 # CCL 验证项与证据要求
 
-修订 v0.6，2026-12-04。本文件是需求矩阵引用的验证目录，下面长期范围不因S0或局部实验而全部通过。当前文件/健壮性/native/真实试点证据见末节；历史结果单列，每条需求按具体条款验收。
+修订 v0.7，2026-12-04。本文件是需求矩阵引用的验证目录，下面长期范围不因S0或局部实验而全部通过。当前文件/健壮性/native/真实试点证据见末节；历史结果单列，每条需求按具体条款验收。
 
 | 编号 | 验证范围 | 必须提供的证据 | 阶段 |
 |---|---|---|---|
@@ -95,3 +95,13 @@ C++/Rust 采用相同算法、数据表示、精度与合理优化；另报各�
 |V-GOV|890旧ID/9136旧证据与原规范保留，新增USR28；真实测量/未知因果分开|D13未Accepted、易学性无新真人复测，Agent分析不是CCL自改|
 
 [报告与命令](../reports/s3-span-analysis.md)、[验证](../evidence/s3/verification/final-02/results.json)、[方法成本](../adr/0006-span-assembly-sampling-v1.md)。
+
+
+## S4 S3收尾与统一入口
+
+|范围|实际验证|证据与限制|
+|---|---|---|
+|V-ROB/GOV|首次ResumeThread正常、API错误5注入、异常挂起计数2，3项定向通过|[启动修复](../evidence/s4/startup-fix-01/results.json)；没有长基准重跑，历史记录不追溯补造|
+|V-NATIVE/EXEC/MEM|同一编辑框实际解释/本机构建运行、编辑生效、跨调用Fault位置/清理、具体拒绝且无fallback；84个C产物字节一致|[10项集成+原6窗口+2拒绝及GUI](../evidence/s4/integration-01/results.json)、[关联核验](../evidence/s4/verification/final-01/results.json)|
+|V-UX/FILE|执行方式明确显示，前端/子集/配置/工具错误分开，复用旧05/06示例|无参与者新测验，无真人复测；D13仍Recommended，未接受完整生态/Unicode/第二平台|
+|V-PERF/GOV|S3收紧为wall-PC落点描述，cold未采纳，未决原因保留|不当CPU周期占比/唯一因果，无自动PMU/布局/计步任务；全部891旧ID及19584旧证据保留|

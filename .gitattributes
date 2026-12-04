@@ -9,10 +9,12 @@ docs/evidence/d13/logs/** whitespace=-blank-at-eof,blank-at-eol,space-before-tab
 docs/evidence/s1/**/*.log whitespace=-blank-at-eof,-blank-at-eol,space-before-tab,cr-at-eol
 docs/evidence/s2/**/*.log whitespace=-blank-at-eof,-blank-at-eol,space-before-tab,cr-at-eol
 docs/evidence/s3/**/*.log whitespace=-blank-at-eof,-blank-at-eol,space-before-tab,cr-at-eol
+docs/evidence/s4/**/*.log whitespace=-blank-at-eof,-blank-at-eol,space-before-tab,cr-at-eol
 # Preserve GNU-generated assembly/optimization dumps and byte-linked snapshots.
 docs/evidence/s3/**/*.s whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab,cr-at-eol
 docs/evidence/s3/**/*-optimized.txt whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab,cr-at-eol
 docs/evidence/s3/**/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
+docs/evidence/s4/**/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
 # Keep the byte-linked extracted workload and its frozen inputs unchanged.
 tools/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
 docs/evidence/s2/performance/*/inputs/tools/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol

@@ -16,7 +16,8 @@
 - [D02文件/locale集成RFC0002 v2](docs/rfc/0002-file-types-and-locales-v2.md)、[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)、[P0验收状态](docs/planning/d13-acceptance.json)。
 - [RFC0003 结构深度边界](docs/rfc/0003-s0-resource-depth-v1.md)、[ADR0004 有限自动本机实验](docs/adr/0004-native-core-experiment-v1.md)。
 - [RFC0003 v2：解析验证路径及当前边界](docs/rfc/0003-s0-resource-depth-v2.md)、[ADR0005：有限用户函数及位置写入实验](docs/adr/0005-native-functions-and-span-experiment-v1.md)。既有调用语义不变。
-- [ADR0006：位置策略汇编/采样方法](docs/adr/0006-span-assembly-sampling-v1.md)只记录实验依据，不改变生产代码、默认策略或语义。
+- [ADR0006：位置策略汇编/采样方法](docs/adr/0006-span-assembly-sampling-v1.md)只记录实验依据，不改变默认策略或语义；S3已按当前范围收尾，cold未采纳。
+- [ADR0007：已有能力的统一执行入口](docs/adr/0007-unified-execution-entry-v1.md)明确两条执行路径、能力拒绝和错误定位，不改变S0语义。
 
 当前S0支持`.cclng`、文件/项目/CLI选择、类型分流及显式IR输出；历史`.ccl`作为已知兼容类型保留，只有该兼容入口仍无配置默认en。最小清单不是完整包管理，完整D13/编辑器/Unicode项目索引尚未验收。Cargo.toml/Cargo.lock继续属于Rust实现。
 

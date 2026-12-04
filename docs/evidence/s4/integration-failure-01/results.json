@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "expected_development_failure": "native runtime Fault has code/span/trace but no message; UI adapter must supply display text",
+  "command": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_playground_native.py",
+      "-k",
+      "cross_call",
+      "-v"
+    ],
+    "exit_code": 1,
+    "timed_out": false,
+    "wall_ms": 2194.4199,
+    "peak_working_set_bytes": 28352512,
+    "stdout_log": "docs/evidence/s4/integration-failure-01/tests.stdout.log",
+    "stderr_log": "docs/evidence/s4/integration-failure-01/tests.stderr.log"
+  }
+}

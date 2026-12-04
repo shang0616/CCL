@@ -4,14 +4,19 @@ No external IR execution interface. This is an experiment, not the official back
 from pathlib import Path
 import argparse
 import json
+import os
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 CTYPES = {"I64":"int64_t", "F64":"double", "Bool":"bool", "Unit":"uint8_t", "ArrayI64":"Ref"}
+STRICT_C_FLAGS = ['-std=c11','-O2','-fno-fast-math','-ffp-contract=off','-fexcess-precision=standard'] + (['-Wl,--stack,8388608'] if os.name=='nt' else [])
 
 
 class Unsupported(ValueError):
-    pass
+    def __init__(self,message,span=None,function=None):
+        super().__init__(message)
+        self.span=span
+        self.function=function
 
 
 def lower(p, span_strategy="eager"):
@@ -27,9 +32,11 @@ def lower(p, span_strategy="eager"):
         return f'static bool fn{index}(Context *c, size_t depth, size_t site_start, size_t site_end, {CTYPES[f["result"]]} *result'+('' if not args else ', '+', '.join(args))+')'
     for f in p["functions"]:
         if f["result"] not in CTYPES or any(v["ty"] not in CTYPES for v in f["slots"]+f["registers"]):
-            raise Unsupported("supported types: I64/F64/Bool/Unit/ArrayI64; no Text")
+            anchor=next((ins['span'] for block in f['blocks'] for ins in block['instructions'] if 'Constant' in ins['op'] and isinstance(ins['op']['Constant']['value'],dict) and 'Text' in ins['op']['Constant']['value']),None)
+            raise Unsupported("当前本机子集不支持文本值；supported types: I64/F64/Bool/Unit/ArrayI64; no Text。可显式选择解释运行。",anchor,f['display'])
         if len(f["registers"])>512 or len(f["slots"])>128 or len(f["blocks"])>256:
-            raise Unsupported("experimental per-function size limit (512 registers/128 slots/256 blocks)")
+            anchor=next((ins['span'] for block in f['blocks'] for ins in block['instructions']),None)
+            raise Unsupported("experimental per-function size limit (512 registers/128 slots/256 blocks)；当前函数超出本机实验规模。",anchor,f['display'])
     lines=['/* AUTOMATIC Core IR subset lowering v2; runtime helpers handwritten. */','#include "runtime.h"']
     lines += [signature(i,f)+';' for i,f in enumerate(p["functions"])]
     for i,f in enumerate(p["functions"]):
@@ -146,7 +153,7 @@ def lower_function(program, index, f, signature, span_strategy):
                     if ty=='I64': emit(f'print_i64(c,r{a[0]});')
                     elif ty=='Bool': emit(f'print_bool(c,r{a[0]});')
                     elif ty=='Unit': emit('append_line(c,"()");')
-                    else: raise Unsupported("print supports I64/Bool/Unit; numeric F64 tested via comparisons")
+                    else: raise Unsupported("本机子集暂不支持直接输出"+{'F64':'浮点数','ArrayI64':'整个数组'}.get(ty,ty)+"；print supports I64/Bool/Unit; numeric F64 tested via comparisons。可显式选择解释运行。",span,f['display'])
                 else: raise Unsupported("builtin outside subset: "+fn)
                 for r in a:
                     if registers[r]['ty']=='ArrayI64': emit(f'drop_ref(c,&r{r});')

@@ -159,7 +159,7 @@ check('历史S2代码快照与实测哈希及回归一致',active['passed'] and 
 robust=[json.loads((ROOT/f'docs/evidence/s2/robustness/final-04-{c}/results.json').read_text('utf-8')) for c in ['debug','release']]
 check('S2独立进程19例且三种IR路径不混称',all(r['all_after_repair_expectations_pass'] and r['crashes']==0 and len(r['records'])==19 and all(not x['timed_out'] for x in r['records']) and sum(x['generic_parser_probe'] for x in r['records'])==1 for r in robust))
 fn=json.loads((ROOT/'docs/evidence/s2/native/functions-final-01/results.json').read_text('utf-8'))
-check('有限普通函数及全部故障清理边界差分',fn['passed'] and not fn['full_native_backend'] and not fn['manual_ir'] and len(fn['records'])==42 and len(fn['budget_sweeps'])==329 and len(fn['failure_sweeps'])==65 and all(x['passed'] for x in fn['records']+fn['budget_sweeps']+fn['failure_sweeps']) and all(sha(ROOT/p).lower()==h for p,h in fn['experiment_source_sha256'].items()) and fn['compiler_binary_sha256']==active['compiler_binary_sha256']['release'])
+check('历史有限普通函数及全部故障清理边界差分',fn['passed'] and not fn['full_native_backend'] and not fn['manual_ir'] and len(fn['records'])==42 and len(fn['budget_sweeps'])==329 and len(fn['failure_sweeps'])==65 and all(x['passed'] for x in fn['records']+fn['budget_sweeps']+fn['failure_sweeps']) and all(sha(ROOT/'docs/evidence/s4/historical-s3-source'/p).lower()==h for p,h in fn['experiment_source_sha256'].items()) and fn['compiler_binary_sha256']==active['compiler_binary_sha256']['release'])
 perf=json.loads((ROOT/'docs/evidence/s2/performance/span-ab-01/results.json').read_text('utf-8'))
 frozen_root=ROOT/'docs/evidence/s2/performance/span-ab-01/inputs'
 check('同一MFR实验原始样本及负收益保留',perf['passed'] and len(perf['records'])==8 and all(r['measured_samples']==20 and r['warmups']==5 and len(r['samples'])==25 for r in perf['records']) and all(sha(frozen_root/p).lower()==h for p,h in perf['source_sha256'].items()) and perf['ranking_claim'] is None and summary['performance_optimization_adopted'] is False)
@@ -174,8 +174,8 @@ historical=json.loads((ROOT/'docs/evidence/s3/historical-evidence-manifest.json'
 changed=[p for p,h in historical['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
 check('全部9136份既有证据保留',not changed and len(historical['files'])==9136,changed)
 s3=json.loads((ROOT/'docs/evidence/s3/verification/final-02/results.json').read_text('utf-8'))
-changed=[p for p,h in s3['source_manifest'].items() if sha(ROOT/p).lower()!=h]
-check('S3实际测试及当前产品和分析代码哈希一致',s3['passed'] and not changed and s3['python_tests']==24 and not s3['product_changed'] and not s3['eager_default_changed'] and not s3['checks_removed'],changed)
+changed=[p for p,h in s3['source_manifest'].items() if sha(ROOT/'docs/evidence/s4/historical-s3-source'/p).lower()!=h]
+check('历史S3实际测试及源码快照哈希一致',s3['passed'] and not changed and s3['python_tests']==24 and not s3['product_changed'] and not s3['eager_default_changed'] and not s3['checks_removed'],changed)
 assembly=json.loads((ROOT/'docs/evidence/s3/assembly-01/results.json').read_text('utf-8'))
 batch=json.loads((ROOT/'docs/evidence/s3/batch-01/results.json').read_text('utf-8'))
 check('真实机器码与测量驱动边界核验',assembly['passed'] and batch['passed'] and all(b['debug_text_identical'] for b in assembly['builds']) and all(b['coff_text_identical'] for b in batch['builds']) and batch['manual_measurement_driver'] and not batch['manual_ir'])
@@ -184,7 +184,21 @@ for name in ['sampling-01','sampling-batch-01','sampling-lowrate-01']:
     check('原始采样记录及全部检查保留-'+name,r['passed'] and r['records'] and all(x['passed'] for x in r['records']) and not r['hardware_sampling'] and not r['code_instrumentation'] and not r['checks_removed'])
     frozen=ROOT/f'docs/evidence/s3/{name}/inputs'
     check('实际执行的采样器源文件版本-'+name,all(sha(frozen/p).lower()==h for p,h in r['source_manifest'].items()))
-report = dict(client_date="2026-12-04", scope="原规范/全部旧证据/当前S3单项性能分析核验；产品代码未改变，Rust结果按字节绑定沿用；不证明完整因果或语言目标通过", passed=all(c["passed"] for c in checks), checks=checks)
+prior_s4=json.loads((ROOT/'docs/evidence/s4/prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_s4['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('S4前891条ID及条文身份保留',len(prior_rows)==prior_s4['count']==891 and identity==prior_s4['canonical_clause_identity_sha256'])
+old_s4=json.loads((ROOT/'docs/evidence/s4/historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in old_s4['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部19584份旧证据字节不变',not changed and len(old_s4['files'])==19584,changed)
+s4=json.loads((ROOT/'docs/evidence/s4/verification/final-01/results.json').read_text('utf-8'))
+changed=[p for p,h in s4['source_manifest'].items() if sha(ROOT/p).lower()!=h]
+check('S4当前功能测试与源码绑定',s4['passed'] and not changed and s4['sampler_tests']==3 and s4['integration_tests']==10 and not s4['long_benchmarks_rerun'] and not s4['new_pmu_or_layout_or_tick_experiments'],changed)
+identity_c=json.loads((ROOT/'docs/evidence/s4/verification/final-01/codegen-identity.json').read_text('utf-8'))
+check('84个已支持C产物字节不变且默认eager',len(identity_c)==84 and all(x['matched'] and x['current_sha256']==x['old_sha256'] for x in identity_c) and not s4['eager_default_changed'] and s4['cold_candidate'].startswith('not adopted'))
+integration=json.loads((ROOT/'docs/evidence/s4/integration-01/results.json').read_text('utf-8'))
+check('统一入口相关回归及非测验边界',integration['passed'] and all(x['passed'] for x in integration['commands']) and integration['human_retests']==0 and not integration['long_benchmarks_rerun'])
+report = dict(client_date="2026-12-04", scope="原规范/全部旧证据/S3范围收尾与S4统一入口功能核验；没有长基准重跑，Rust按未变源码绑定沿用；不证明易学性或全部长期目标", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

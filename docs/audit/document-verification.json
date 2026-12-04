@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "原规范/全部旧证据/当前S3单项性能分析核验；产品代码未改变，Rust结果按字节绑定沿用；不证明完整因果或语言目标通过",
+  "scope": "原规范/全部旧证据/S3范围收尾与S4统一入口功能核验；没有长基准重跑，Rust按未变源码绑定沿用；不证明易学性或全部长期目标",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 891
+      "details": 894
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 254,
+        "links": 275,
         "errors": []
       }
     },
@@ -239,7 +239,7 @@
       "details": ""
     },
     {
-      "check": "有限普通函数及全部故障清理边界差分",
+      "check": "历史有限普通函数及全部故障清理边界差分",
       "passed": true,
       "details": ""
     },
@@ -269,7 +269,7 @@
       "details": []
     },
     {
-      "check": "S3实际测试及当前产品和分析代码哈希一致",
+      "check": "历史S3实际测试及源码快照哈希一致",
       "passed": true,
       "details": []
     },
@@ -305,6 +305,31 @@
     },
     {
       "check": "实际执行的采样器源文件版本-sampling-lowrate-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S4前891条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部19584份旧证据字节不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "S4当前功能测试与源码绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "84个已支持C产物字节不变且默认eager",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "统一入口相关回归及非测验边界",
       "passed": true,
       "details": ""
     }

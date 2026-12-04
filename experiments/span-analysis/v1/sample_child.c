@@ -31,6 +31,23 @@ static uint64_t ticks(FILETIME t) { return ((uint64_t)t.dwHighDateTime<<32)|t.dw
 static int error_result(const char *where, DWORD error) {
     printf("{\"helper_error\":\"%s\",\"win32_error\":%lu}\n",where,(unsigned long)error); return 2;
 }
+static DWORD initial_resume(HANDLE thread) {
+/* Compile-time fault injection for the focused supervisor test, never a CLI mode. */
+#ifdef CCL_TEST_INITIAL_RESUME_ERROR
+    (void)thread;SetLastError(CCL_TEST_INITIAL_RESUME_ERROR);return (DWORD)-1;
+#elif defined(CCL_TEST_INITIAL_RESUME_COUNT)
+    (void)thread;return CCL_TEST_INITIAL_RESUME_COUNT;
+#else
+    return ResumeThread(thread);
+#endif
+}
+static int initial_resume_failure(PROCESS_INFORMATION *child,HANDLE timer,DWORD previous,DWORD error) {
+    BOOL terminated=TerminateProcess(child->hProcess,3);DWORD terminate_error=terminated?0:GetLastError();
+    DWORD waited=WaitForSingleObject(child->hProcess,5000);DWORD wait_error=waited==WAIT_FAILED?GetLastError():0;
+    DWORD exit=STILL_ACTIVE;BOOL queried=GetExitCodeProcess(child->hProcess,&exit);
+    printf("{\"helper_error\":\"initial ResumeThread\",\"failure_stage\":\"initial_resume\",\"win32_error\":%lu,\"api_failed\":%s,\"initial_resume_previous_count\":%lu,\"child_pid\":%lu,\"timed_out\":false,\"cleanup\":{\"terminate_succeeded\":%s,\"terminate_error\":%lu,\"wait_result\":%lu,\"wait_error\":%lu,\"child_stopped\":%s,\"exit_queried\":%s,\"child_exit\":%lu}}\n",(unsigned long)error,previous==(DWORD)-1?"true":"false",(unsigned long)previous,(unsigned long)child->dwProcessId,terminated?"true":"false",(unsigned long)terminate_error,(unsigned long)waited,(unsigned long)wait_error,waited==WAIT_OBJECT_0?"true":"false",queried?"true":"false",(unsigned long)exit);
+    CloseHandle(timer);CloseHandle(child->hThread);CloseHandle(child->hProcess);return 2;
+}
 static void image_base(DWORD pid,const wchar_t *path,uint64_t *base,DWORD *size) {
     HANDLE snapshot=CreateToolhelp32Snapshot(TH32CS_SNAPMODULE|TH32CS_SNAPMODULE32,pid);
     if(snapshot==INVALID_HANDLE_VALUE)return;
@@ -78,7 +95,11 @@ int wmain(int argc,wchar_t **argv) {
     if(!timer) { DWORD e=GetLastError();TerminateProcess(child.hProcess,3);WaitForSingleObject(child.hProcess,5000);CloseHandle(child.hThread);CloseHandle(child.hProcess);return error_result("high resolution timer",e); }
     double start=now_us(),pause_total=0,pause_max=0,map_us=0;uint64_t base=0;DWORD image_size=0;
     unsigned count=0,attempts=0,context_errors=0,resume_errors=0,map_queries=0;BOOL timed_out=FALSE,truncated=FALSE;
-    ResumeThread(child.hThread);
+    DWORD initial_previous=initial_resume(child.hThread);
+    DWORD initial_error=initial_previous==(DWORD)-1?GetLastError():0;
+    /* We created exactly one initial suspension. A different count is a distinct
+     * startup-state failure, not an API error or an execution-budget timeout. */
+    if(initial_previous!=1)return initial_resume_failure(&child,timer,initial_previous,initial_error);
     if(!sampling) {
         if(WaitForSingleObject(child.hProcess,timeout)==WAIT_TIMEOUT) { timed_out=TRUE;TerminateProcess(child.hProcess,3);WaitForSingleObject(child.hProcess,5000); }
     } else {
@@ -98,8 +119,9 @@ int wmain(int argc,wchar_t **argv) {
             if(previous==(DWORD)-1) { DWORD e=GetLastError();++context_errors;context_error("SuspendThread",e,child.hThread);continue; }
             CONTEXT context={0};context.ContextFlags=CONTEXT_CONTROL;
             BOOL got=GetThreadContext(child.hThread,&context);DWORD get_error=got?0:GetLastError();DWORD resumed=ResumeThread(child.hThread);
+            DWORD resume_error=resumed==(DWORD)-1?GetLastError():0;
             double duration=now_us()-before;pause_total+=duration;if(duration>pause_max)pause_max=duration;
-            if(resumed==(DWORD)-1) { ++resume_errors;TerminateProcess(child.hProcess,3);WaitForSingleObject(child.hProcess,5000);break; }
+            if(resumed==(DWORD)-1) { ++resume_errors;context_error("sampling ResumeThread",resume_error,child.hThread);TerminateProcess(child.hProcess,3);WaitForSingleObject(child.hProcess,5000);break; }
             if(!got) { ++context_errors;context_error("GetThreadContext",get_error,child.hThread);continue; }
             if(count<4096)samples[count++]=(Sample){context.Rip,before-start,duration};else truncated=TRUE;
         }
@@ -110,7 +132,7 @@ int wmain(int argc,wchar_t **argv) {
     CloseHandle(timer);CloseHandle(child.hThread);CloseHandle(child.hProcess);
     printf("{\"child_exit\":%lu,\"timed_out\":%s,\"sampling\":%u,\"interval_us\":%u,\"creation_us\":%.3f,\"execution_wall_us\":%.3f,\"pause_total_us\":%.3f,\"pause_max_us\":%.3f,\"map_query_us\":%.3f,\"map_queries\":%u,\"image_base\":\"0x%" PRIx64 "\",\"image_size\":%lu,\"context_errors\":%u,\"resume_errors\":%u,\"attempts\":%u,\"truncated\":%s,\"process_kernel_100ns\":%" PRIu64 ",\"process_user_100ns\":%" PRIu64 ",\"process_cycles\":%" PRIu64 ",\"samples\":[",(unsigned long)exit_code,timed_out?"true":"false",sampling,interval,creation_us,wall,pause_total,pause_max,map_us,map_queries,base,(unsigned long)image_size,context_errors,resume_errors,attempts,truncated?"true":"false",ticks(kt),ticks(ut),(uint64_t)cycles);
     for(unsigned i=0;i<count;++i)printf("%s{\"ip\":\"0x%" PRIx64 "\",\"at_us\":%.3f,\"pause_us\":%.3f}",i?",":"",samples[i].ip,samples[i].at_us,samples[i].pause_us);
-    printf("],\"context_failure_details\":[");
+    printf("],\"initial_resume_previous_count\":%lu,\"context_failure_details\":[",(unsigned long)initial_previous);
     for(unsigned i=0;i<failure_count;++i)printf("%s{\"stage\":\"%s\",\"win32_error\":%lu,\"thread_exit\":%lu}",i?",":"",context_failures[i].stage,(unsigned long)context_failures[i].error,(unsigned long)context_failures[i].thread_exit);
     printf("]}\n");return timed_out || resume_errors ? 3 : 0;
 }

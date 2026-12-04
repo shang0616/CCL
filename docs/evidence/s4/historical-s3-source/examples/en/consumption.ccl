@@ -1,0 +1,11 @@
+fn finish(take data: Array<I64>) -> I64:
+    return sum(data)
+
+fn main():
+    var data = [1, 2, 3]
+    print(finish(take data))
+    data = [7, 8]
+    let moved = take data
+    data = [9]
+    print(sum(moved))
+    print(sum(data))

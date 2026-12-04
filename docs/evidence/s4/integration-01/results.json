@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground_native.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14880.0784,
+      "peak_working_set_bytes": 30412800,
+      "stdout_log": "docs/evidence/s4/integration-01/native-integration.stdout.log",
+      "stderr_log": "docs/evidence/s4/integration-01/native-integration.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_playground.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 1571.6296,
+      "peak_working_set_bytes": 18976768,
+      "stdout_log": "docs/evidence/s4/integration-01/existing-playground.stdout.log",
+      "stderr_log": "docs/evidence/s4/integration-01/existing-playground.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_subset.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 521.7932,
+      "peak_working_set_bytes": 24465408,
+      "stdout_log": "docs/evidence/s4/integration-01/existing-native-rejection.stdout.log",
+      "stderr_log": "docs/evidence/s4/integration-01/existing-native-rejection.stderr.log",
+      "passed": true
+    },
+    {
+      "command": [
+        "python",
+        "tools/playground.py",
+        "--smoke-test"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 8316.6487,
+      "peak_working_set_bytes": 33763328,
+      "stdout_log": "docs/evidence/s4/integration-01/gui-smoke.stdout.log",
+      "stderr_log": "docs/evidence/s4/integration-01/gui-smoke.stderr.log",
+      "passed": true
+    }
+  ],
+  "integration_tests": 10,
+  "existing_playground_tests": 6,
+  "existing_native_rejection_tests": 2,
+  "gui_component_smoke": true,
+  "human_retests": 0,
+  "long_benchmarks_rerun": false,
+  "source_manifest": {
+    "tools/playground_model.py": "8b0a5d44d000bc8d90b513080cc3c458297161a512d6d804b5bf76ec961403d2",
+    "tools/playground.py": "aa1228c84c26892e15478546e78aff11b57c79c22cea39eaca6bba5fd2e6cdf2",
+    "experiments/native-core/v2/emit_c.py": "80c095271a8b762100c65751949cf3c1a41b960e5fa63ffa578732eddac31e03",
+    "tests/test_playground_native.py": "39a6f13031fde3727f8651dec00c9060bf3be95f9093a33451df4427ac45e205"
+  }
+}

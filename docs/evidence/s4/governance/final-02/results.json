@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "command": [
+    "python",
+    "tools/document_check.py"
+  ],
+  "exit_code": 0,
+  "scope": "Document/link integrity after adding the local-only generated binary manifest; no product tests or benchmarks rerun.",
+  "stdout_log": "docs/evidence/s4/governance/final-02/document-check.stdout.log",
+  "stderr_log": "docs/evidence/s4/governance/final-02/document-check.stderr.log"
+}
