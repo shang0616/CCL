@@ -1,0 +1,189 @@
+{
+  "decision": 2,
+  "input_sha256": "d733821ff8c48cd03979bad387f819706d181c7960ab3ffa6a68578776e8aeae",
+  "input_bytes": 107,
+  "used_before": 2,
+  "remaining_steps": {
+    "interpret": 19958909,
+    "native": 19958909
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\022-branch-dead-end-b5-s1\\step-02\\public-input.txt",
+        "--steps",
+        "19958909",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 132.6531,
+      "peak_working_set_bytes": 7966720,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "22",
+          "2",
+          "2",
+          "1",
+          "2",
+          "7",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 38524,
+          "allocation_attempts": 11,
+          "allocations": 11,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5736,
+          "freed_buffers": 11,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:376",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "allocate:10:264",
+            "allocate:11:384",
+            "release:11",
+            "release:10",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\022-branch-dead-end-b5-s1\\step-02\\public-input.txt",
+        "--steps",
+        "19958909",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 9.8921,
+      "peak_working_set_bytes": 5574656,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "22",
+          "2",
+          "2",
+          "1",
+          "2",
+          "7",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1154700,
+        "stats": {
+          "steps": 38524,
+          "allocation_attempts": 11,
+          "allocations": 11,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5736,
+          "freed_buffers": 11,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:376",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "allocate:10:264",
+          "allocate:11:384",
+          "release:11",
+          "release:10",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      22,
+      2,
+      2,
+      1,
+      2,
+      7
+    ],
+    "action": 1,
+    "value": 2,
+    "rng": 7
+  },
+  "feedback": [
+    22,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    7,
+    1,
+    3,
+    2,
+    1
+  ],
+  "used_after": 3,
+  "status": null,
+  "reason": null
+}

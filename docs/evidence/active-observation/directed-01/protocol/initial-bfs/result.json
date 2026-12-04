@@ -1,0 +1,156 @@
+{
+  "name": "initial-bfs",
+  "input_sha256": "01be49052554a8d1a20601d556d83c6dad45b2591cef07778505a7554655e49e",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_action": 1,
+      "node": 0
+    },
+    "native": {
+      "passed": true,
+      "expected_action": 1,
+      "node": 0
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\initial-bfs\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 134.3692,
+      "peak_working_set_bytes": 8019968,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10",
+          "0",
+          "0",
+          "1",
+          "0",
+          "7",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 14326,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\initial-bfs\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 13.6515,
+      "peak_working_set_bytes": 5984256,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10",
+          "0",
+          "0",
+          "1",
+          "0",
+          "7",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1160500,
+        "stats": {
+          "steps": 14326,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

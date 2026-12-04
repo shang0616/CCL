@@ -1,0 +1,22 @@
+{
+  "version": "active-observation-v0.1",
+  "resource": {
+    "step_limit": 20000000,
+    "quota_bytes": 16777216,
+    "output_bytes": 65536,
+    "depth": 64,
+    "process_timeout_seconds": 20,
+    "round_timeout_seconds": 120
+  },
+  "world_seed": 3389317414,
+  "permutation_seed": 1369961243,
+  "strategy_seeds": {"bfs": [7], "dfs": [7], "lcg": [19, 314159]},
+  "base_worlds": 8,
+  "targets_per_world": 2,
+  "budgets_per_target": 2,
+  "permutations_per_task": 2,
+  "logical_rounds": 256,
+  "paired_paths": ["interpret", "native"],
+  "weights": "equal base worlds, targets and budgets; mean permutations and within-instance random repeats",
+  "extra_tuning_or_training": false
+}

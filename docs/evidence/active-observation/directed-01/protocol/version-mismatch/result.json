@@ -1,0 +1,146 @@
+{
+  "name": "version-mismatch",
+  "input_sha256": "3cfb3de5660f99d65456d412b74a562f1da6fd0e8d6292b31bb4cd7a12f40299",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_error": [
+        1,
+        13,
+        6,
+        1,
+        -1,
+        -1
+      ]
+    },
+    "native": {
+      "passed": true,
+      "expected_error": [
+        1,
+        13,
+        6,
+        1,
+        -1,
+        -1
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\version-mismatch\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 131.1669,
+      "peak_working_set_bytes": 8024064,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "13",
+          "6",
+          "1",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 700,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 176,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\version-mismatch\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 11.8891,
+      "peak_working_set_bytes": 5447680,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "13",
+          "6",
+          "1",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1180600,
+        "stats": {
+          "steps": 700,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 176,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

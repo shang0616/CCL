@@ -1,0 +1,67 @@
+{
+  "name": "022-branch-dead-end-b5-s1",
+  "metadata": {},
+  "public": {
+    "round_id": 22,
+    "nodes": 5,
+    "start": 0,
+    "target": 4,
+    "budget": 5,
+    "strategy": 1,
+    "seed": 7
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 4,
+  "decisions": 5,
+  "resources": {
+    "interpret": {
+      "steps": 200373,
+      "allocation_attempts": 55,
+      "allocations": 55,
+      "freed_buffers": 55,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5960,
+      "execution_peaks_sum_bytes": 28704,
+      "process_wall_ms": 692.9650999999999,
+      "runs": 5,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 543,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 200373,
+      "allocation_attempts": 55,
+      "allocations": 55,
+      "freed_buffers": 55,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5960,
+      "execution_peaks_sum_bytes": 28704,
+      "process_wall_ms": 49.7329,
+      "runs": 5,
+      "native_runtime_ns": 6313900,
+      "history_input_bytes": 543,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 1005.9541999944486,
+  "evaluation_ms": 1.2772000045515597,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": true,
+    "success": true,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "proved",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

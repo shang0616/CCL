@@ -1,0 +1,296 @@
+{
+  "public": {
+    "round_id": 12,
+    "nodes": 2,
+    "start": 0,
+    "target": 1,
+    "budget": 1,
+    "strategy": 1,
+    "seed": 7
+  },
+  "config": {
+    "step_limit": 20000000,
+    "quota_bytes": 16777216,
+    "output_bytes": 65536,
+    "depth": 64,
+    "process_timeout_seconds": 20,
+    "round_timeout_seconds": 120
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 1,
+  "history": [
+    [
+      12,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      7,
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "charges": [
+    {
+      "request": 1,
+      "used_after": 1,
+      "accepted_feedback": true
+    }
+  ],
+  "resources": {
+    "interpret": {
+      "steps": 11,
+      "allocation_attempts": 2,
+      "allocations": 2,
+      "freed_buffers": 2,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 107,
+      "execution_peaks_sum_bytes": 207,
+      "process_wall_ms": 5.0,
+      "runs": 2,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 120,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 11,
+      "allocation_attempts": 2,
+      "allocations": 2,
+      "freed_buffers": 2,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 107,
+      "execution_peaks_sum_bytes": 207,
+      "process_wall_ms": 5.0,
+      "runs": 2,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 120,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "decisions": 2,
+  "end_to_end_ms": 4.100899997865781,
+  "timing_scope": "paired run includes input files, both process executions, validation and environment; excludes batch build",
+  "program_identity": {
+    "fixture": true
+  },
+  "steps": [
+    {
+      "decision": 0,
+      "input_sha256": "d47d2df118388e661247cfda40553add7d1035cda63131986609455d7f52cf36",
+      "input_bytes": 44,
+      "used_before": 0,
+      "remaining_steps": {
+        "interpret": 20000000,
+        "native": 20000000
+      },
+      "executions": {
+        "interpret": {
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 2.5,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "12",
+              "0",
+              "0",
+              "1",
+              "0",
+              "7",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 5,
+              "allocation_attempts": 1,
+              "allocations": 1,
+              "freed_buffers": 1,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 100,
+              "explicit_copy_elements": 0
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 2.5,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "12",
+              "0",
+              "0",
+              "1",
+              "0",
+              "7",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 5,
+              "allocation_attempts": 1,
+              "allocations": 1,
+              "freed_buffers": 1,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 100,
+              "explicit_copy_elements": 0
+            },
+            "fault": null
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          12,
+          0,
+          0,
+          1,
+          0,
+          7
+        ],
+        "action": 1,
+        "value": 0,
+        "rng": 7
+      },
+      "feedback": [
+        12,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        7,
+        1,
+        1,
+        0,
+        1
+      ],
+      "used_after": 1,
+      "status": null,
+      "reason": null
+    },
+    {
+      "decision": 1,
+      "input_sha256": "1872060c7c1abee0ef4d8a0eea5421e58b52f6094976254f7e9418e9a7329e84",
+      "input_bytes": 76,
+      "used_before": 1,
+      "remaining_steps": {
+        "interpret": 19999995,
+        "native": 19999995
+      },
+      "executions": {
+        "interpret": {
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 2.5,
+          "payload": {
+            "output": [
+              "200",
+              "9",
+              "1",
+              "12",
+              "1",
+              "1",
+              "2",
+              "1",
+              "0",
+              "1",
+              "7",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 6,
+              "allocation_attempts": 1,
+              "allocations": 1,
+              "freed_buffers": 1,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 107,
+              "explicit_copy_elements": 0
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 2.5,
+          "payload": {
+            "output": [
+              "200",
+              "9",
+              "1",
+              "12",
+              "1",
+              "1",
+              "2",
+              "1",
+              "0",
+              "1",
+              "7",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 6,
+              "allocation_attempts": 1,
+              "allocations": 1,
+              "freed_buffers": 1,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 107,
+              "explicit_copy_elements": 0
+            },
+            "fault": null
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          12,
+          1,
+          1,
+          2,
+          1,
+          0,
+          1,
+          7
+        ],
+        "action": 2,
+        "refs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "rng": 7
+      },
+      "used_after": 1,
+      "status": "proved",
+      "reason": null
+    }
+  ]
+}

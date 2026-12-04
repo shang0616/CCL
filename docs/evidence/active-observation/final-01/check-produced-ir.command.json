@@ -1,0 +1,16 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+    "check-ir",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.ccir",
+    "--json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 84.253,
+  "peak_working_set_bytes": 7933952,
+  "stdout_log": "docs/evidence/active-observation/final-01/check-produced-ir.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/final-01/check-produced-ir.stderr.log",
+  "name": "check-produced-ir",
+  "passed": true
+}

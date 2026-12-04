@@ -1,0 +1,166 @@
+{
+  "name": "degree-count-length",
+  "input_sha256": "e2fc79418c5359f701ec5f51536d47b4664adf7efd1864efd7ca5951fa45b91e",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_error": [
+        1,
+        16,
+        18,
+        2,
+        10,
+        1
+      ]
+    },
+    "native": {
+      "passed": true,
+      "expected_error": [
+        1,
+        16,
+        18,
+        2,
+        10,
+        1
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\degree-count-length\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 138.5602,
+      "peak_working_set_bytes": 8011776,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "16",
+          "18",
+          "2",
+          "10",
+          "1",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 14210,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5648,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:288",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\degree-count-length\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 12.1084,
+      "peak_working_set_bytes": 5525504,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "16",
+          "18",
+          "2",
+          "10",
+          "1",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1074400,
+        "stats": {
+          "steps": 14210,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5648,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:288",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

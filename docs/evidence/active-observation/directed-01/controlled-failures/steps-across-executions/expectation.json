@@ -1,0 +1,14 @@
+{
+  "name": "steps-across-executions",
+  "passed": true,
+  "expected_fault": "E_STEPS",
+  "observations": 1,
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  }
+}

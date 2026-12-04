@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\feedback-round\\public-input.txt",
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 12.4986,
+  "peak_working_set_bytes": 5488640,
+  "stdout_log": "docs/evidence/active-observation/directed-01/protocol/feedback-round/native.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/directed-01/protocol/feedback-round/native.stderr.log"
+}

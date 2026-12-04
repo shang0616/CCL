@@ -1,0 +1,21 @@
+test_900_is_failure_not_unknown (test_active_observation.ActiveObservationTests.test_900_is_failure_not_unknown) ... ok
+test_double_execution_is_one_observation_and_peak_is_max (test_active_observation.ActiveObservationTests.test_double_execution_is_one_observation_and_peak_is_max) ... ok
+test_empty_feedback_is_charged (test_active_observation.ActiveObservationTests.test_empty_feedback_is_charged) ... ok
+test_environment_failure_is_charged_not_retried (test_active_observation.ActiveObservationTests.test_environment_failure_is_charged_not_retried) ... ok
+test_environment_limits_and_duplicate_edges (test_active_observation.ActiveObservationTests.test_environment_limits_and_duplicate_edges) ... ok
+test_error_positions_and_unvalidated_header_identity (test_active_observation.ActiveObservationTests.test_error_positions_and_unvalidated_header_identity) ... ok
+test_fault_even_after_full_action_never_inspects (test_active_observation.ActiveObservationTests.test_fault_even_after_full_action_never_inspects) ... ok
+test_framing_rejects_partial_or_extra_action (test_active_observation.ActiveObservationTests.test_framing_rejects_partial_or_extra_action) ... ok
+test_lcg_known_values_and_i64_bound (test_active_observation.ActiveObservationTests.test_lcg_known_values_and_i64_bound) ... ok
+test_ledger_cannot_be_overridden_by_extra_input_metadata (test_active_observation.ActiveObservationTests.test_ledger_cannot_be_overridden_by_extra_input_metadata) ... ok
+test_manual_protocol_cases (test_active_observation.ActiveObservationTests.test_manual_protocol_cases) ... ok
+test_missing_statistics_never_inspects (test_active_observation.ActiveObservationTests.test_missing_statistics_never_inspects) ... ok
+test_multiple_actions_never_inspects (test_active_observation.ActiveObservationTests.test_multiple_actions_never_inspects) ... ok
+test_no_default_reflexivity (test_active_observation.ActiveObservationTests.test_no_default_reflexivity) ... ok
+test_paired_mismatch_is_not_masked (test_active_observation.ActiveObservationTests.test_paired_mismatch_is_not_masked) ... ok
+test_premature_unknown_is_failure (test_active_observation.ActiveObservationTests.test_premature_unknown_is_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.042s
+
+OK

@@ -1,0 +1,181 @@
+{
+  "decision": 1,
+  "input_sha256": "76c158a9c8abc8bc1a22fc3cadecc0444cc64eae8ab825725e2dba94ceefe38a",
+  "input_bytes": 103,
+  "used_before": 1,
+  "remaining_steps": {
+    "interpret": 19984678,
+    "native": 19984678
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\059\\step-01\\public-input.txt",
+        "--steps",
+        "19984678",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 132.0905,
+      "peak_working_set_bytes": 7991296,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1060",
+          "1",
+          "1",
+          "1",
+          "11",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 23972,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5624,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:264",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\059\\step-01\\public-input.txt",
+        "--steps",
+        "19984678",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 14.082,
+      "peak_working_set_bytes": 5574656,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1060",
+          "1",
+          "1",
+          "1",
+          "11",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 2023000,
+        "stats": {
+          "steps": 23972,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5624,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:264",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      1060,
+      1,
+      1,
+      1,
+      11,
+      1774957253
+    ],
+    "action": 1,
+    "value": 11,
+    "rng": 1774957253
+  },
+  "feedback": [
+    1060,
+    2,
+    1,
+    1,
+    2,
+    11,
+    2,
+    1774957253,
+    1,
+    0,
+    1,
+    1
+  ],
+  "used_after": 2,
+  "status": null,
+  "reason": null
+}

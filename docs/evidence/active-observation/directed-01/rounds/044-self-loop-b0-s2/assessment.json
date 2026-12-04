@@ -1,0 +1,67 @@
+{
+  "name": "044-self-loop-b0-s2",
+  "metadata": {},
+  "public": {
+    "round_id": 44,
+    "nodes": 1,
+    "start": 0,
+    "target": 0,
+    "budget": 0,
+    "strategy": 2,
+    "seed": 7
+  },
+  "status": "unknown",
+  "reason": 2,
+  "observations": 0,
+  "decisions": 1,
+  "resources": {
+    "interpret": {
+      "steps": 13952,
+      "allocation_attempts": 7,
+      "allocations": 7,
+      "freed_buffers": 7,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5512,
+      "execution_peaks_sum_bytes": 5512,
+      "process_wall_ms": 136.3175,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 44,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 13952,
+      "allocation_attempts": 7,
+      "allocations": 7,
+      "freed_buffers": 7,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5512,
+      "execution_peaks_sum_bytes": 5512,
+      "process_wall_ms": 16.3096,
+      "runs": 1,
+      "native_runtime_ns": 2078300,
+      "history_input_bytes": 44,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 207.76000001933426,
+  "evaluation_ms": 0.49840001156553626,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": true,
+    "success": false,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "unknown",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

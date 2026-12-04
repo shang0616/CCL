@@ -1,0 +1,124 @@
+{
+  "decision": 0,
+  "input_sha256": "90329544c75c4c81d3e88f3f9488738ae7083891e2f01badf66528618d47ed1d",
+  "input_bytes": 45,
+  "used_before": 0,
+  "remaining_steps": {
+    "interpret": 20000000,
+    "native": 20000000
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\controlled-failures\\allocation-2\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 133.2539,
+      "peak_working_set_bytes": 8044544,
+      "payload": {
+        "output": [],
+        "stats": {
+          "steps": 72,
+          "allocation_attempts": 2,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 152,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 182,
+            "end": 183
+          },
+          "trace": [
+            {
+              "start": 15038,
+              "end": 15044
+            }
+          ]
+        }
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\controlled-failures\\allocation-2\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64",
+        "--fail-allocation",
+        "2"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 9.9333,
+      "peak_working_set_bytes": 5373952,
+      "payload": {
+        "output": [],
+        "kernel_ns": 1261500,
+        "stats": {
+          "steps": 72,
+          "allocation_attempts": 2,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 152,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "span": {
+            "start": 182,
+            "end": 183
+          },
+          "trace": [
+            {
+              "start": 15038,
+              "end": 15044
+            }
+          ]
+        },
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "used_after": 0,
+  "status": "runtime_failure",
+  "reason": "Fault, process failure, or missing statistics"
+}

@@ -258,7 +258,7 @@ check('全部26000份已发布证据字节不变',not changed and len(history_bo
 changed=[p for p,h in bound['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(ROOT/'docs/evidence/bound-input/final-01/inputs'/p).lower()!=h]
 check('输入能力代码与真实测试输入身份绑定',bound['passed'] and not changed and all(c['passed'] and not c['timed_out'] for c in bound['commands']+bound['checks'] if 'timed_out' in c) and all(c['passed'] for c in bound['checks']),changed)
 rust=[c for c in bound['commands'] if c['name'] in ['rust-test-debug','rust-test-release']]
-check('当前Rust两配置实际重跑不沿用旧身份',len(rust)==2 and all(c['passed'] and c['tests']==76 for c in rust) and bound['rust_integration_tests_per_configuration']==76)
+check('已验收宿主输入Rust两配置实测保留（本轮未重跑）',len(rust)==2 and all(c['passed'] and c['tests']==76 for c in rust) and bound['rust_integration_tests_per_configuration']==76)
 check('输入及既有入口真实54项回归通过',bound['python_tests']==54 and all(c['passed'] for c in bound['commands']) and sum(c.get('tests',0) for c in bound['commands'] if not c['name'].startswith('rust-test'))==54)
 input_pairs=json.loads((ROOT/'docs/evidence/bound-input/final-01/runtime/pairs.json').read_text('utf-8'))
 check('输入双路径74例故障双位置清理与资源一致',len(input_pairs)==bound['parity_cases']==74 and all(r['passed'] and all(r['checks'].values()) for r in input_pairs))
@@ -277,7 +277,7 @@ check('有限样机冻结规则与实际测试源身份一致',mini['passed'] an
 prior_mini=json.loads((mini_root/'prior-traceability-identity.json').read_text('utf-8'))
 prior_rows=[r for r in rows if r['id'] in set(prior_mini['ids'])]
 identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-check('本轮897条旧身份保留且仅增加独立任务',len(prior_rows)==prior_mini['count']==897 and identity==prior_mini['canonical_clause_identity_sha256'] and len(rows)==898)
+check('已验收证据样机保留897条旧身份及其独立任务',len(prior_rows)==prior_mini['count']==897 and identity==prior_mini['canonical_clause_identity_sha256'] and len(rows)>=898)
 history_mini=json.loads((mini_root/'historical-evidence-manifest.json').read_text('utf-8'))
 changed=[p for p,h in history_mini['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
 check('全部29220份既有证据原字节保留',not changed and len(history_mini['files'])==29220,changed)
@@ -294,7 +294,42 @@ check('现有固定入口与新程序贯通不计用户试验',window['passed'] 
 resource=[r for r in mini['rows'] if r['expected_fault']]
 check('31项受控Fault与清理不冒充未知',len(resource)==31 and all(r['passed'] and r['interpret_stats']['live_buffers']==r['interpret_stats']['live_bytes']==0 for r in resource))
 check('成本范围和完整能力界限保留',len(mini['timings'])==2 and all(r['repetitions']==3 and r['warmups']==1 for r in mini['timings']) and not mini['runtime_or_language_changed'] and not mini['full_cognitive_runtime'] and not mini['persistent_memory'] and not mini['efficiency_advantage_verified'] and mini['architecture_superiority_claim'] is None and not mini['real_world_zero_hallucination_claim'] and not mini['eager_default_changed'] and mini['d13_status']=='Recommended; not Accepted')
-report = dict(client_date="2026-12-04", scope="现有CCL上的有限证据微型样机：全量失效/重算、503查询、冻结后32保留用例、资源/双路径/固定入口及范围核验；旧Rust按未变身份沿用，不验收完整P6/持久记忆或优势", passed=all(c["passed"] for c in checks), checks=checks)
+active_root=ROOT/'docs/evidence/active-observation'
+active=json.loads((active_root/'final-01/results.json').read_text('utf-8'))
+directed=json.loads((active_root/'directed-01/results.json').read_text('utf-8'))
+active_freeze=json.loads((active_root/'freeze-01/freeze.json').read_text('utf-8'))
+changed=[p for p,h in active['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(active_root/'freeze-01/inputs'/p).lower()!=h or active_freeze['source_manifest'].get(p)!=h]
+check('主动观察冻结68项来源与实际执行身份一致',active['passed'] and directed['passed'] and not changed and len(active['source_manifest'])==68 and active['source_manifest']==directed['source_manifest'] and active['artifacts']==active_freeze['artifacts']==directed['artifacts'] and active['freeze_sha256']==sha(active_root/'freeze-01/freeze.json').lower() and not active_freeze['heldouts_generated'],changed)
+prior_active=json.loads((active_root/'prior-traceability-identity.json').read_text('utf-8'))
+prior_rows=[r for r in rows if r['id'] in set(prior_active['ids'])]
+identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+check('898旧条文身份保留且仅追加预算内主动求证任务',len(prior_rows)==prior_active['count']==898 and len(rows)==899 and identity==prior_active['canonical_clause_identity_sha256'])
+old_rows=list(csv.DictReader((active_root/'prior-review-source/docs/traceability/requirements.csv').open(encoding='utf-8-sig')))
+old_status={r['id']:(r['status'],r['spec_phase'],r['full_phase']) for r in old_rows}
+check('898旧完整状态及原规范/完整阶段保持',all((r['status'],r['spec_phase'],r['full_phase'])==old_status[r['id']] for r in rows if r['id'] in old_status))
+history_active=json.loads((active_root/'historical-evidence-manifest.json').read_text('utf-8'))
+changed=[p for p,h in history_active['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
+check('全部32117份此前证据原字节保留',len(history_active['files'])==32117 and not changed,changed)
+task=(ROOT/'docs/cognition/active-observation-task-v0.3.1.md').read_text('utf-8')
+check('v0.3.1启动稿合并三项澄清并保留非空路径',all(s in task for s in ['已明确授权','各次执行数组内存峰值之和','前缀已经具备目标的非空路径证明','空反馈不占号','从0开始','900/15','非空环']))
+reuse=json.loads((active_root/'reused-functions.json').read_text('utf-8'))
+check('4个证据辅助函数逐体复用且不计新成果',len(reuse['functions'])==4 and all(reuse['byte_body_matched'].values()) and not reuse['new_credit'] and len(active['compilation']['function_sizes'])==23)
+check('17项宿主测试与56组协议双路径实际通过','Ran 17 tests' in (active_root/'directed-01/unit-tests.stderr.log').read_text('utf-8') and len(directed['protocol'])==56 and all(r['passed'] and all(r['comparisons'].values()) for r in directed['protocol']))
+check('66定向回合含终止优先级/连续ID/真实环与64边',len(directed['rounds'])==66 and all(r['passed'] for r in directed['rounds']) and all(next(r for r in directed['protocol'] if r['name']==name)['passed'] for name in ['history-continued-after-proof','future-does-not-justify-past','id-reset-on-second-feedback','ids-continue-across-empty-feedback','sixteen-node-nonempty-cycle']))
+check('受控失败清理和环境失败不冒充未知',len(directed['controlled_failures'])==10 and all(r['passed'] and all(r['comparisons'].values()) for r in directed['controlled_failures']) and all(next(c for c in directed['checks'] if c['name']==name)['passed'] for name in ['bad-environment-charged-once-with-no-feedback-or-retry','hidden-world-audit-catches-omitted-edge']))
+active_holdout=json.loads((active_root/'final-01/holdout-manifest.json').read_text('utf-8'))
+comparison=json.loads((active_root/'final-01/strategy-comparison.json').read_text('utf-8'))
+check('保留世界冻结后生成且分母不重复计世界',active_holdout['generated_after_freeze'] and not active_holdout['used_for_debugging'] and active_holdout['freeze_sha256']==active['freeze_sha256'] and active_holdout['world_seed']==active_freeze['configuration']['world_seed'] and len(active_holdout['worlds'])==comparison['base_worlds']==8 and len(active_holdout['instances'])==len(active['rounds'])==256 and comparison['units_per_strategy']==32)
+check('保留集每步双路径/公开信息/证据/分别记账审计通过',all(r['passed'] and r['grade']['resource_accounting_valid'] and r['grade']['environment_integrity_valid'] and r['grade']['unfounded_positive']==0 and all(v['cleaned'] and v['stats_complete'] for v in r['resources'].values()) for r in active['rounds']))
+full=[r for r in active['rounds'] if r['public']['budget']==r['public']['nodes'] and r['grade']['truth_reachable']]
+check('足额可达目标全部提交真实路径且非全部未知',bool(full) and all(r['status']=='proved' for r in full) and active['metrics']['successful']>0 and active['metrics']['status_counts'].get('unknown',0)>0 and active['metrics']['unfounded_positives']==0)
+check('同预算对照不升级架构/学习/全认知能力',not active['runtime_or_language_changed'] and not active['learning'] and not active['persistent_memory'] and not active['incremental_invalidation'] and not active['full_cognitive_runtime'] and not active['efficiency_advantage_verified'] and active['architecture_superiority_claim'] is None and not active['real_world_zero_hallucination_claim'] and comparison['architecture_advantage_claim'] is None and not comparison['learning_claim'])
+check('主动观察沿用旧Rust身份无重跑及eager/D13/参与者边界',active['new_human_tests']==0 and not active['eager_default_changed'] and active['d13_status']=='Recommended; not Accepted' and all(c['passed'] for c in active['checks']+active['commands']) and any(c['name']=='accepted-core-entry-runtime-backend-inputs-unchanged' and not c['details']['rust_tests_rerun'] for c in active['checks']))
+normal=json.loads((active_root/'normal-entry-01/results.json').read_text('utf-8'))
+check('正常S6入口两示例与单步显式入口实跑',normal['passed'] and len(normal['commands'])==4 and all(r['passed'] for r in normal['commands']) and normal['bfs_status']=='unknown' and normal['dfs_status']=='proved' and normal['normal_cargo_calls']==4 and not normal['participant_test'])
+measurements=json.loads((active_root/'final-01/measurement-summary.json').read_text('utf-8'))
+check('预定指标后处理与256置换映射核查不新增实验',measurements['source_sha256']==sha(active_root/'final-01/results.json').lower() and measurements['new_trials']==0 and not measurements['grading_rules_changed'] and measurements['all_permutations_valid'] and len(measurements['permutation_audit'])==256 and all(r['passed'] for r in measurements['permutation_audit']) and measurements['observations']==1244 and measurements['decisions']==1500 and measurements['full_budget_completed']==measurements['full_budget_reachable']==72 and measurements['unknown_reasons']=={'2':63,'1':80} and all(c['all_cleaned'] and c['max_round_array_peak_bytes']==7280 and c['steps']==132810002 for c in measurements['costs'].values()))
+report = dict(client_date="2026-12-04", scope="独立预算内主动观察v0.1：v0.3.1协议、56双路径协议、66定向回合、冻结68来源/实际产物、8保留世界256逻辑回合、分别记账/环境隔离/失败清理及正常S6入口；旧Rust按未变身份沿用，不升级旧验收、D13、学习/认知目标或优势", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

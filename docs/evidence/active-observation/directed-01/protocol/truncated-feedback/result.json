@@ -1,0 +1,146 @@
+{
+  "name": "truncated-feedback",
+  "input_sha256": "ea7535f432ba5266576aee62116f27ce20309cdcba7dc1dd9932268ecd68ddeb",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_error": [
+        1,
+        11,
+        21,
+        2,
+        -1,
+        -1
+      ]
+    },
+    "native": {
+      "passed": true,
+      "expected_error": [
+        1,
+        11,
+        21,
+        2,
+        -1,
+        -1
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\truncated-feedback\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 131.5199,
+      "peak_working_set_bytes": 7979008,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "11",
+          "21",
+          "2",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 304,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 184,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:160",
+            "allocate:2:24",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\truncated-feedback\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 10.8707,
+      "peak_working_set_bytes": 5427200,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "11",
+          "21",
+          "2",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1133800,
+        "stats": {
+          "steps": 304,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 184,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:160",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

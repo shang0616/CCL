@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_active_observation.py",
+        "--world",
+        "D:\\ccl\\examples\\active-observation\\demo-world.json",
+        "--start",
+        "0",
+        "--target",
+        "4",
+        "--budget",
+        "3",
+        "--strategy",
+        "bfs",
+        "--run-id",
+        "delivery-bfs-01"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 8755.3896,
+      "peak_working_set_bytes": 47906816,
+      "stdout_log": "docs/evidence/active-observation/normal-entry-01/bfs.stdout.log",
+      "stderr_log": "docs/evidence/active-observation/normal-entry-01/bfs.stderr.log",
+      "name": "bfs",
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_active_observation.py",
+        "--world",
+        "D:\\ccl\\examples\\active-observation\\demo-world.json",
+        "--start",
+        "0",
+        "--target",
+        "4",
+        "--budget",
+        "3",
+        "--strategy",
+        "dfs",
+        "--run-id",
+        "delivery-dfs-01"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 7278.0892,
+      "peak_working_set_bytes": 47976448,
+      "stdout_log": "docs/evidence/active-observation/normal-entry-01/dfs.stdout.log",
+      "stderr_log": "docs/evidence/active-observation/normal-entry-01/dfs.stderr.log",
+      "name": "dfs",
+      "passed": true
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_program.py",
+        "D:\\ccl\\examples\\active-observation\\agent.cclng",
+        "--mode",
+        "interpret",
+        "--input",
+        "D:\\ccl\\target\\active-observation-user\\delivery-bfs-01\\round\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 2597.3367,
+      "peak_working_set_bytes": 42168320,
+      "stdout_log": "docs/evidence/active-observation/normal-entry-01/single-interpret.stdout.log",
+      "stderr_log": "docs/evidence/active-observation/normal-entry-01/single-interpret.stderr.log",
+      "name": "single-interpret",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "expected_action": 1,
+        "node": 0
+      }
+    },
+    {
+      "command": [
+        "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\ccl\\tools\\run_program.py",
+        "D:\\ccl\\examples\\active-observation\\agent.cclng",
+        "--mode",
+        "native",
+        "--input",
+        "D:\\ccl\\target\\active-observation-user\\delivery-bfs-01\\round\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 6404.3282,
+      "peak_working_set_bytes": 42438656,
+      "stdout_log": "docs/evidence/active-observation/normal-entry-01/single-native.stdout.log",
+      "stderr_log": "docs/evidence/active-observation/normal-entry-01/single-native.stderr.log",
+      "name": "single-native",
+      "passed": true,
+      "grade": {
+        "passed": true,
+        "expected_action": 1,
+        "node": 0
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "source": "D:\\ccl\\target\\entry-build\\active-delivery-bfs-01\\receipt.json",
+      "binary_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "cargo_exit": 0
+    },
+    {
+      "source": "D:\\ccl\\target\\entry-build\\active-delivery-dfs-01\\receipt.json",
+      "binary_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "cargo_exit": 0
+    },
+    {
+      "source": "D:\\ccl\\target\\entry-build\\20261204T201802-9060c0556c764671a52d96b922eedd7d\\receipt.json",
+      "binary_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "cargo_exit": 0
+    },
+    {
+      "source": "D:\\ccl\\target\\entry-build\\20261204T201805-3a3f8b1c63014a7e8380cb8c9aac43f9\\receipt.json",
+      "binary_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "cargo_exit": 0
+    }
+  ],
+  "normal_cargo_calls": 4,
+  "bfs_status": "unknown",
+  "dfs_status": "proved",
+  "participant_test": false,
+  "window_initialized_claim": false,
+  "purpose": "Normal CLI Cargo/pin plus both paired example rounds and original explicit single-step modes; not additional strategy trials"
+}

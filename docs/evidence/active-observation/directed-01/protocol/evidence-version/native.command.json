@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\evidence-version\\public-input.txt",
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 12.2289,
+  "peak_working_set_bytes": 5537792,
+  "stdout_log": "docs/evidence/active-observation/directed-01/protocol/evidence-version/native.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/directed-01/protocol/evidence-version/native.stderr.log"
+}

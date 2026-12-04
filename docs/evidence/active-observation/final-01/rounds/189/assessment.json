@@ -1,0 +1,82 @@
+{
+  "name": "189",
+  "metadata": {
+    "base_world": 5,
+    "target_index": 1,
+    "permutation": 1,
+    "repeat": 0,
+    "mapping": [
+      0,
+      6,
+      3,
+      1,
+      5,
+      7,
+      2,
+      4
+    ]
+  },
+  "public": {
+    "round_id": 1190,
+    "nodes": 8,
+    "start": 0,
+    "target": 0,
+    "budget": 8,
+    "strategy": 2,
+    "seed": 7
+  },
+  "status": "unknown",
+  "reason": 1,
+  "observations": 4,
+  "decisions": 5,
+  "resources": {
+    "interpret": {
+      "steps": 189824,
+      "allocation_attempts": 55,
+      "allocations": 55,
+      "freed_buffers": 55,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5936,
+      "execution_peaks_sum_bytes": 28656,
+      "process_wall_ms": 730.5328,
+      "runs": 5,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 563,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 189824,
+      "allocation_attempts": 55,
+      "allocations": 55,
+      "freed_buffers": 55,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5936,
+      "execution_peaks_sum_bytes": 28656,
+      "process_wall_ms": 55.5844,
+      "runs": 5,
+      "native_runtime_ns": 6715300,
+      "history_input_bytes": 563,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 1080.5583000183105,
+  "evaluation_ms": 1.9326000183355063,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": false,
+    "success": false,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "unknown",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

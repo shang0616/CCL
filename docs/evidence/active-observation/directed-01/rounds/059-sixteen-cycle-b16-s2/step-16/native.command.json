@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\059-sixteen-cycle-b16-s2\\step-16\\public-input.txt",
+    "--steps",
+    "16744939",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 11.1653,
+  "peak_working_set_bytes": 5582848,
+  "stdout_log": "docs/evidence/active-observation/directed-01/rounds/059-sixteen-cycle-b16-s2/step-16/native.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/directed-01/rounds/059-sixteen-cycle-b16-s2/step-16/native.stderr.log"
+}

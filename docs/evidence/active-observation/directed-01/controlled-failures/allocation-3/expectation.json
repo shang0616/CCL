@@ -1,0 +1,14 @@
+{
+  "name": "allocation-3",
+  "passed": true,
+  "expected_fault": "E_ALLOC",
+  "observations": 0,
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  }
+}

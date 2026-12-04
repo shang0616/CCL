@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\055-sixteen-cycle-b8-s1\\step-07\\public-input.txt",
+    "--steps",
+    "19590486",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 144.7846,
+  "peak_working_set_bytes": 7983104,
+  "stdout_log": "docs/evidence/active-observation/directed-01/rounds/055-sixteen-cycle-b8-s1/step-07/interpret.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/directed-01/rounds/055-sixteen-cycle-b8-s1/step-07/interpret.stderr.log"
+}

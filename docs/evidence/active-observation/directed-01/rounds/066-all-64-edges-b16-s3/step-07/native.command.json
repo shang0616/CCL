@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\066-all-64-edges-b16-s3\\step-07\\public-input.txt",
+    "--steps",
+    "19209607",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 13.1592,
+  "peak_working_set_bytes": 5578752,
+  "stdout_log": "docs/evidence/active-observation/directed-01/rounds/066-all-64-edges-b16-s3/step-07/native.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/directed-01/rounds/066-all-64-edges-b16-s3/step-07/native.stderr.log"
+}

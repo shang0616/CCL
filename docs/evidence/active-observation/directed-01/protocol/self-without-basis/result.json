@@ -1,0 +1,156 @@
+{
+  "name": "self-without-basis",
+  "input_sha256": "48b0ba06c0a3dd43e996c057ab771f1feb4b013dd5dbb5d1238c9f10be2bcbb6",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_action": 3,
+      "reason": 2
+    },
+    "native": {
+      "passed": true,
+      "expected_action": 3,
+      "reason": 2
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\self-without-basis\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 128.2042,
+      "peak_working_set_bytes": 7991296,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10",
+          "0",
+          "0",
+          "3",
+          "2",
+          "7",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 13952,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\self-without-basis\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 9.6237,
+      "peak_working_set_bytes": 5529600,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10",
+          "0",
+          "0",
+          "3",
+          "2",
+          "7",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1082100,
+        "stats": {
+          "steps": 13952,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

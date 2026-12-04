@@ -1,0 +1,158 @@
+{
+  "name": "trailing-integer",
+  "input_sha256": "8bfe06b20b8b78f9c70992e90e873fe998ebe29a7a0d8fc16d7feb2b470931ab",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_error": [
+        1,
+        18,
+        20,
+        2,
+        10,
+        0
+      ]
+    },
+    "native": {
+      "passed": true,
+      "expected_error": [
+        1,
+        18,
+        20,
+        2,
+        10,
+        0
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\trailing-integer\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 131.5353,
+      "peak_working_set_bytes": 8028160,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "18",
+          "20",
+          "2",
+          "10",
+          "0",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 9333,
+          "allocation_attempts": 5,
+          "allocations": 5,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 4872,
+          "freed_buffers": 5,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:160",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\trailing-integer\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 10.0459,
+      "peak_working_set_bytes": 5496832,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "18",
+          "20",
+          "2",
+          "10",
+          "0",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 952300,
+        "stats": {
+          "steps": 9333,
+          "allocation_attempts": 5,
+          "allocations": 5,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 4872,
+          "freed_buffers": 5,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:160",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,190 @@
+{
+  "decision": 1,
+  "input_sha256": "047188bac7e4e04d6b8a0bd4156de3c858b3c109135a84161f1de205d7babc1f",
+  "input_bytes": 115,
+  "used_before": 1,
+  "remaining_steps": {
+    "interpret": 19985002,
+    "native": 19985002
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\227\\step-01\\public-input.txt",
+        "--steps",
+        "19985002",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 158.6667,
+      "peak_working_set_bytes": 8032256,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1228",
+          "1",
+          "1",
+          "1",
+          "10",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 27509,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5672,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:312",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\227\\step-01\\public-input.txt",
+        "--steps",
+        "19985002",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 54.5282,
+      "peak_working_set_bytes": 5578752,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1228",
+          "1",
+          "1",
+          "1",
+          "10",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1992000,
+        "stats": {
+          "steps": 27509,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5672,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:312",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      1228,
+      1,
+      1,
+      1,
+      10,
+      1774957253
+    ],
+    "action": 1,
+    "value": 10,
+    "rng": 1774957253
+  },
+  "feedback": [
+    1228,
+    2,
+    1,
+    1,
+    2,
+    10,
+    2,
+    1774957253,
+    4,
+    2,
+    3,
+    1,
+    6,
+    4,
+    1,
+    7,
+    5,
+    1,
+    10,
+    6,
+    1
+  ],
+  "used_after": 2,
+  "status": null,
+  "reason": null
+}

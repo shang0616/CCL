@@ -1,0 +1,24 @@
+{
+  "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fexcess-precision=standard",
+    "-Wl,--stack,8388608",
+    "-municode",
+    "-I",
+    "D:\\ccl\\experiments\\native-core\\v2",
+    "D:\\ccl\\docs\\evidence\\active-observation\\development-02\\agent.c",
+    "-o",
+    "D:\\ccl\\target\\active-observation\\development-02\\agent.exe",
+    "-lm"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 5219.2255,
+  "peak_working_set_bytes": 6324224,
+  "stdout_log": "docs/evidence/active-observation/development-02/gcc.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/development-02/gcc.stderr.log"
+}

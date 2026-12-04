@@ -1,0 +1,160 @@
+{
+  "decision": 0,
+  "input_sha256": "90329544c75c4c81d3e88f3f9488738ae7083891e2f01badf66528618d47ed1d",
+  "input_bytes": 45,
+  "used_before": 0,
+  "remaining_steps": {
+    "interpret": 20000000,
+    "native": 20000000
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\controlled-failures\\output-eight\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "8",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 135.2109,
+      "peak_working_set_bytes": 7991296,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1"
+        ],
+        "stats": {
+          "steps": 14206,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_OUTPUT",
+          "message": "output budget exceeded / 输出预算耗尽",
+          "span": {
+            "start": 13693,
+            "end": 13699
+          },
+          "trace": [
+            {
+              "start": 14877,
+              "end": 14883
+            },
+            {
+              "start": 15766,
+              "end": 15772
+            }
+          ]
+        }
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\controlled-failures\\output-eight\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "8",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 10.5658,
+      "peak_working_set_bytes": 5545984,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1"
+        ],
+        "kernel_ns": 1496300,
+        "stats": {
+          "steps": 14206,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_OUTPUT",
+          "span": {
+            "start": 13693,
+            "end": 13699
+          },
+          "trace": [
+            {
+              "start": 14877,
+              "end": 14883
+            },
+            {
+              "start": 15766,
+              "end": 15772
+            }
+          ]
+        },
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "used_after": 0,
+  "status": "runtime_failure",
+  "reason": "Fault, process failure, or missing statistics"
+}

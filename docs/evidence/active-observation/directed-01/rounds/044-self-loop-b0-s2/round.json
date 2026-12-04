@@ -1,0 +1,225 @@
+{
+  "public": {
+    "round_id": 44,
+    "nodes": 1,
+    "start": 0,
+    "target": 0,
+    "budget": 0,
+    "strategy": 2,
+    "seed": 7
+  },
+  "config": {
+    "step_limit": 20000000,
+    "quota_bytes": 16777216,
+    "output_bytes": 65536,
+    "depth": 64,
+    "process_timeout_seconds": 20,
+    "round_timeout_seconds": 120
+  },
+  "status": "unknown",
+  "reason": 2,
+  "observations": 0,
+  "history": [],
+  "charges": [],
+  "resources": {
+    "interpret": {
+      "steps": 13952,
+      "allocation_attempts": 7,
+      "allocations": 7,
+      "freed_buffers": 7,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5512,
+      "execution_peaks_sum_bytes": 5512,
+      "process_wall_ms": 136.3175,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 44,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 13952,
+      "allocation_attempts": 7,
+      "allocations": 7,
+      "freed_buffers": 7,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5512,
+      "execution_peaks_sum_bytes": 5512,
+      "process_wall_ms": 16.3096,
+      "runs": 1,
+      "native_runtime_ns": 2078300,
+      "history_input_bytes": 44,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "decisions": 1,
+  "end_to_end_ms": 207.76000001933426,
+  "timing_scope": "paired run includes input files, both process executions, validation and environment; excludes batch build",
+  "program_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  },
+  "steps": [
+    {
+      "decision": 0,
+      "input_sha256": "0d63515a7b33496a21b0ac9f3c9dd97fcf2c81589a1891878641b0b0b66a9de0",
+      "input_bytes": 44,
+      "used_before": 0,
+      "remaining_steps": {
+        "interpret": 20000000,
+        "native": 20000000
+      },
+      "executions": {
+        "interpret": {
+          "command": [
+            "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+            "run",
+            "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+            "--no-project",
+            "--json",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\044-self-loop-b0-s2\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 136.3175,
+          "peak_working_set_bytes": 7995392,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "44",
+              "0",
+              "0",
+              "3",
+              "2",
+              "7",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 13952,
+              "allocation_attempts": 7,
+              "allocations": 7,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5512,
+              "freed_buffers": 7,
+              "explicit_copy_elements": 0,
+              "resource_events": [
+                "allocate:1:152",
+                "allocate:2:24",
+                "allocate:3:4360",
+                "allocate:4:280",
+                "allocate:5:48",
+                "allocate:6:264",
+                "allocate:7:384",
+                "release:7",
+                "release:6",
+                "release:5",
+                "release:4",
+                "release:3",
+                "release:2",
+                "release:1"
+              ]
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "command": [
+            "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\rounds\\044-self-loop-b0-s2\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 16.3096,
+          "peak_working_set_bytes": 5533696,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "44",
+              "0",
+              "0",
+              "3",
+              "2",
+              "7",
+              "299",
+              "0"
+            ],
+            "kernel_ns": 2078300,
+            "stats": {
+              "steps": 13952,
+              "allocation_attempts": 7,
+              "allocations": 7,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5512,
+              "freed_buffers": 7,
+              "explicit_copy_elements": 0
+            },
+            "fault": null,
+            "resource_events_recorded": true,
+            "resource_events": [
+              "allocate:1:152",
+              "allocate:2:24",
+              "allocate:3:4360",
+              "allocate:4:280",
+              "allocate:5:48",
+              "allocate:6:264",
+              "allocate:7:384",
+              "release:7",
+              "release:6",
+              "release:5",
+              "release:4",
+              "release:3",
+              "release:2",
+              "release:1"
+            ]
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          44,
+          0,
+          0,
+          3,
+          2,
+          7
+        ],
+        "action": 3,
+        "value": 2,
+        "rng": 7
+      },
+      "used_after": 0,
+      "status": "unknown",
+      "reason": 2
+    }
+  ]
+}

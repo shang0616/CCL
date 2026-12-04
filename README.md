@@ -12,6 +12,8 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 独立研究程序：[证据推导与全量失效重算微型样机](examples/evidence-mini/README.md)复用相同入口，由CCL实际记录证据、检查候选、查询四种支持状态并处理撤销/更正；宿主只运行和格式化。它使用现有S0，不是完整认知运行时或持久记忆。[报告](docs/reports/evidence-mini-v0.1-delivery.md)将工程结果、冻结后保留集和研究局限分开。
 
+独立主动观察应用：[预算内主动求证样机](examples/active-observation/README.md)让 CCL 从公开历史选择下一次 `inspect`，环境只返回该节点的直接出边，再由 CCL 提交观察依据支持的非空路径或保留未知。正常命令行入口复用 S6，解释/本机配对执行；原搜索与证据核验继续复用，固定 BFS/DFS/LCG 不计学习。[启动稿](docs/cognition/active-observation-task-v0.3.1.md)和[报告](docs/reports/active-observation-v0.1-delivery.md)限定为有限环境控制闭环，不升级此前验收或长期目标。
+
 ## 构建与运行
 
 已验证平台为 Windows x64。固定 Rust 1.100.1 GNU ABI，使用 PATH 中的 MinGW GCC 链接器；MSVC 是另一条路线，不能混用它的对象/原生库。首次安装只写项目 `.tools`，不改全局 PATH：

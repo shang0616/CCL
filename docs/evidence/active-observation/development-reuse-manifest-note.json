@@ -1,0 +1,13 @@
+{
+  "classification": "development metadata extraction boundary; not a product or heldout failure",
+  "observation": "The verify_path slice included the following module comment and initially compared false; moved that comment to the file header, then compared four normalized bodies before directed validation.",
+  "initial_body_comparison": {
+    "filled": true,
+    "bump": true,
+    "search": true,
+    "verify_path": false
+  },
+  "final_manifest": "docs/evidence/active-observation/reused-functions.json",
+  "source_change": "comment placement only; original accepted program unchanged",
+  "actual_test_batch_failed": false
+}

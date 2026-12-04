@@ -1,0 +1,86 @@
+{
+  "name": "249",
+  "metadata": {
+    "base_world": 7,
+    "target_index": 1,
+    "permutation": 1,
+    "repeat": 0,
+    "mapping": [
+      3,
+      1,
+      4,
+      11,
+      6,
+      0,
+      7,
+      5,
+      9,
+      2,
+      10,
+      8
+    ]
+  },
+  "public": {
+    "round_id": 1250,
+    "nodes": 12,
+    "start": 3,
+    "target": 3,
+    "budget": 6,
+    "strategy": 2,
+    "seed": 7
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 1,
+  "decisions": 2,
+  "resources": {
+    "interpret": {
+      "steps": 31356,
+      "allocation_attempts": 16,
+      "allocations": 16,
+      "freed_buffers": 16,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5672,
+      "execution_peaks_sum_bytes": 11184,
+      "process_wall_ms": 266.49559999999997,
+      "runs": 2,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 142,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 31356,
+      "allocation_attempts": 16,
+      "allocations": 16,
+      "freed_buffers": 16,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5672,
+      "execution_peaks_sum_bytes": 11184,
+      "process_wall_ms": 17.8874,
+      "runs": 2,
+      "native_runtime_ns": 2186800,
+      "history_input_bytes": 142,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 387.6853999972809,
+  "evaluation_ms": 1.2080000014975667,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": true,
+    "success": true,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "proved",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

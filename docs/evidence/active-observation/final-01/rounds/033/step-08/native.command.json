@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\033\\step-08\\public-input.txt",
+    "--steps",
+    "19441501",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 11.1012,
+  "peak_working_set_bytes": 5570560,
+  "stdout_log": "docs/evidence/active-observation/final-01/rounds/033/step-08/native.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/final-01/rounds/033/step-08/native.stderr.log"
+}

@@ -1,0 +1,146 @@
+{
+  "name": "rng-mismatch",
+  "input_sha256": "128c950f462c66f6fb756f5c9a27fc2853a0b8c02206a5fe8158575430f8d086",
+  "manual": true,
+  "grades": {
+    "interpret": {
+      "passed": true,
+      "expected_error": [
+        1,
+        17,
+        15,
+        1,
+        -1,
+        -1
+      ]
+    },
+    "native": {
+      "passed": true,
+      "expected_error": [
+        1,
+        17,
+        15,
+        1,
+        -1,
+        -1
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\rng-mismatch\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 135.6678,
+      "peak_working_set_bytes": 8011776,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "17",
+          "15",
+          "1",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 743,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 176,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\active-observation\\directed-01\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\protocol\\rng-mismatch\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 10.6239,
+      "peak_working_set_bytes": 5459968,
+      "payload": {
+        "output": [
+          "900",
+          "6",
+          "1",
+          "17",
+          "15",
+          "1",
+          "-1",
+          "-1",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1071000,
+        "stats": {
+          "steps": 743,
+          "allocation_attempts": 2,
+          "allocations": 2,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 176,
+          "freed_buffers": 2,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "passed": true
+}

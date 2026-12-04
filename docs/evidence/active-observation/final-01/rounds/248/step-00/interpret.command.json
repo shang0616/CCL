@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\active-directed-01\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\active-observation\\directed-01\\agent.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\active-observation\\final-01\\rounds\\248\\step-00\\public-input.txt",
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 153.6812,
+  "peak_working_set_bytes": 8015872,
+  "stdout_log": "docs/evidence/active-observation/final-01/rounds/248/step-00/interpret.stdout.log",
+  "stderr_log": "docs/evidence/active-observation/final-01/rounds/248/step-00/interpret.stderr.log"
+}

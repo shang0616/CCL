@@ -1,0 +1,3948 @@
+{
+  "base_worlds": 8,
+  "units_per_strategy": 32,
+  "method": "mean repetitions within permutation; mean permutations within unit; equal world/target/budget weights",
+  "instances": [
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 15.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 8.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 16.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 6.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 2.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 9.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 5.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 10.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 4.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 3.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 6.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 0.0,
+      "observations": 10.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 1,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 1,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 2,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 2,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 1
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 3,
+      "permutation": 0,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 3,
+      "permutation": 1,
+      "success": 1.0,
+      "observations": 1.0,
+      "repetitions": 2
+    }
+  ],
+  "units": [
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 15.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 15.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 15.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 8.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 16.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 16.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 16.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success": 0.5,
+      "observations": 4.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success": 0.5,
+      "observations": 3.5
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success": 0.5,
+      "observations": 3.5
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 4.5
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 4.5
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 2.5
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success": 0.5,
+      "observations": 3.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success": 0.5,
+      "observations": 3.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 2.5
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 3.5
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 3.5
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 2.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 2.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 9.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 9.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 9.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 5.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 4.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 3.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 6.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 6.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 6.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 1,
+      "success": 0.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 2,
+      "success": 0.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 3,
+      "success": 0.0,
+      "observations": 10.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 1,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 2,
+      "success": 1.0,
+      "observations": 1.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 3,
+      "success": 1.0,
+      "observations": 1.0
+    }
+  ],
+  "strategies": {
+    "1": {
+      "units": 32,
+      "success_rate": 0.453125,
+      "mean_observations": 4.796875
+    },
+    "2": {
+      "units": 32,
+      "success_rate": 0.4375,
+      "mean_observations": 4.890625
+    },
+    "3": {
+      "units": 32,
+      "success_rate": 0.4375,
+      "mean_observations": 4.875
+    }
+  },
+  "versus_bfs": {
+    "2": {
+      "unit_differences": [
+        {
+          "base_world": 0,
+          "target": 0,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 0,
+          "budget": 7,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 1,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 1,
+          "budget": 7,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 0,
+          "budget": 16,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 1,
+          "budget": 16,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 2,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": -0.5
+        },
+        {
+          "base_world": 2,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 2,
+          "target": 1,
+          "budget": 4,
+          "success_difference": -0.5,
+          "observation_difference": 0.5
+        },
+        {
+          "base_world": 2,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 0,
+          "budget": 9,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 1,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 3,
+          "target": 1,
+          "budget": 9,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 0,
+          "budget": 5,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 0,
+          "budget": 10,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 1,
+          "budget": 5,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 1,
+          "budget": 10,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 1,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 0,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 0,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 1,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 1,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 0,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 0,
+          "budget": 12,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 1,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 1,
+          "budget": 12,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        }
+      ],
+      "mean_success_difference": -0.015625,
+      "mean_observation_difference": 0.09375
+    },
+    "3": {
+      "unit_differences": [
+        {
+          "base_world": 0,
+          "target": 0,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 0,
+          "budget": 7,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 1,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 0,
+          "target": 1,
+          "budget": 7,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 0,
+          "budget": 16,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 1,
+          "target": 1,
+          "budget": 16,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 2,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": -0.5
+        },
+        {
+          "base_world": 2,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": -0.5
+        },
+        {
+          "base_world": 2,
+          "target": 1,
+          "budget": 4,
+          "success_difference": -0.5,
+          "observation_difference": 0.5
+        },
+        {
+          "base_world": 2,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 0,
+          "budget": 9,
+          "success_difference": 0.0,
+          "observation_difference": 1.0
+        },
+        {
+          "base_world": 3,
+          "target": 1,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 3,
+          "target": 1,
+          "budget": 9,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 0,
+          "budget": 5,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 0,
+          "budget": 10,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 1,
+          "budget": 5,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 4,
+          "target": 1,
+          "budget": 10,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 0,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 0,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 1,
+          "budget": 4,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 5,
+          "target": 1,
+          "budget": 8,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 0,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 0,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 1,
+          "budget": 3,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 6,
+          "target": 1,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 0,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 0,
+          "budget": 12,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 1,
+          "budget": 6,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        },
+        {
+          "base_world": 7,
+          "target": 1,
+          "budget": 12,
+          "success_difference": 0.0,
+          "observation_difference": 0.0
+        }
+      ],
+      "mean_success_difference": -0.015625,
+      "mean_observation_difference": 0.078125
+    }
+  },
+  "node_label_sensitivity": [
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 0,
+      "budget": 7,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 0,
+      "target": 1,
+      "budget": 7,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 0,
+      "budget": 16,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 1,
+      "target": 1,
+      "budget": 16,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 1.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 1.0,
+      "observation_range": 1.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 1.0,
+      "observation_range": 1.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 1.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 3.0
+    },
+    {
+      "base_world": 2,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 2.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 1.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 1.0,
+      "observation_range": 2.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 1.0,
+      "observation_range": 2.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 1.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 3.0
+    },
+    {
+      "base_world": 2,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 3.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 0,
+      "budget": 9,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 3,
+      "target": 1,
+      "budget": 9,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 5,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 0,
+      "budget": 10,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 5,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 4,
+      "target": 1,
+      "budget": 10,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 0,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 4,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 5,
+      "target": 1,
+      "budget": 8,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 3,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 3,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 6,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 6,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 0,
+      "budget": 12,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 6,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 1,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 2,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    },
+    {
+      "base_world": 7,
+      "target": 1,
+      "budget": 12,
+      "strategy": 3,
+      "success_range": 0.0,
+      "observation_range": 0.0
+    }
+  ],
+  "architecture_advantage_claim": null,
+  "learning_claim": false
+}

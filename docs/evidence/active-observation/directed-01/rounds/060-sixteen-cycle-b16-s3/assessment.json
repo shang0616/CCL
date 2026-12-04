@@ -1,0 +1,67 @@
+{
+  "name": "060-sixteen-cycle-b16-s3",
+  "metadata": {},
+  "public": {
+    "round_id": 60,
+    "nodes": 16,
+    "start": 0,
+    "target": 0,
+    "budget": 16,
+    "strategy": 3,
+    "seed": 19
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 16,
+  "decisions": 17,
+  "resources": {
+    "interpret": {
+      "steps": 3837528,
+      "allocation_attempts": 391,
+      "allocations": 391,
+      "freed_buffers": 391,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 7304,
+      "execution_peaks_sum_bytes": 108936,
+      "process_wall_ms": 2637.7158,
+      "runs": 17,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 6683,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 3837528,
+      "allocation_attempts": 391,
+      "allocations": 391,
+      "freed_buffers": 391,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 7304,
+      "execution_peaks_sum_bytes": 108936,
+      "process_wall_ms": 180.9281,
+      "runs": 17,
+      "native_runtime_ns": 29050000,
+      "history_input_bytes": 6683,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 3738.706200005254,
+  "evaluation_ms": 71.889300015755,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": true,
+    "success": true,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "proved",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

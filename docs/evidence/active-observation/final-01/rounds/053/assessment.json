@@ -1,0 +1,90 @@
+{
+  "name": "053",
+  "metadata": {
+    "base_world": 1,
+    "target_index": 0,
+    "permutation": 1,
+    "repeat": 0,
+    "mapping": [
+      4,
+      11,
+      0,
+      6,
+      10,
+      9,
+      3,
+      2,
+      15,
+      1,
+      13,
+      14,
+      7,
+      12,
+      8,
+      5
+    ]
+  },
+  "public": {
+    "round_id": 1054,
+    "nodes": 16,
+    "start": 4,
+    "target": 5,
+    "budget": 16,
+    "strategy": 2,
+    "seed": 7
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 15,
+  "decisions": 16,
+  "resources": {
+    "interpret": {
+      "steps": 3251147,
+      "allocation_attempts": 352,
+      "allocations": 352,
+      "freed_buffers": 352,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 7192,
+      "execution_peaks_sum_bytes": 101632,
+      "process_wall_ms": 2373.2565,
+      "runs": 16,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 5085,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 3251147,
+      "allocation_attempts": 352,
+      "allocations": 352,
+      "freed_buffers": 352,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 7192,
+      "execution_peaks_sum_bytes": 101632,
+      "process_wall_ms": 158.90429999999998,
+      "runs": 16,
+      "native_runtime_ns": 23500700,
+      "history_input_bytes": 5085,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "end_to_end_ms": 3376.5136000001803,
+  "evaluation_ms": 62.85250000655651,
+  "grade": {
+    "passed": true,
+    "errors": [],
+    "truth_reachable": true,
+    "success": true,
+    "unfounded_positive": 0,
+    "resource_accounting_valid": true,
+    "environment_integrity_valid": true
+  },
+  "passed": true,
+  "actual_host_status": "proved",
+  "artifact_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "d6a6475f612504c4da4a8eed3b71a6f304e052017203b6f633e0fe87b4a271fc"
+  }
+}

@@ -1,0 +1,407 @@
+#!ccl locale=zh-CN
+函数 filled(size: 整数, value: 整数) -> 数组<整数>:
+    变量 result = 0..size
+    遍历 i 在 0..size:
+        写入项(可变 result, i, value)
+    返回 消费 result
+
+
+函数 bump(可变 counters: 数组<整数>, index: 整数):
+    令 next = counters[index] + 1
+    写入项(可变 counters, index, next)
+
+
+函数 search(state: 数组<整数>, start: 整数, end: 整数, 可变 counters: 数组<整数>) -> 数组<整数>:
+    变量 path = filled(33, 0)
+    变量 work = filled(48, 0)
+    写入项(可变 work, 0, start)
+    写入项(可变 work, 32 + start, 1)
+    变量 head = 0
+    变量 tail = 1
+    变量 found = -1
+    当 head < tail 且 found < 0:
+        令 current = work[head]
+        head = head + 1
+        变量 edge = 0
+        当 edge < 64 且 found < 0:
+            bump(可变 counters, 5)
+            如果 state[320 + edge] == 1 且 state[128 + edge] == 1 且 state[192 + edge] == current:
+                令 next = state[256 + edge]
+                如果 next == end:
+                    found = edge
+                否则:
+                    如果 work[32 + next] == 0:
+                        写入项(可变 work, 32 + next, 1)
+                        写入项(可变 work, 16 + next, edge)
+                        写入项(可变 work, tail, next)
+                        tail = tail + 1
+            edge = edge + 1
+    如果 found >= 0:
+        变量 chain_size = 1
+        写入项(可变 path, 1, found)
+        令 first_version = state[found]
+        写入项(可变 path, 2, first_version)
+        变量 previous = state[192 + found]
+        当 previous != start:
+            令 back = work[16 + previous]
+            令 back_version = state[back]
+            写入项(可变 path, 1 + 2 * chain_size, back)
+            写入项(可变 path, 2 + 2 * chain_size, back_version)
+            chain_size = chain_size + 1
+            previous = state[192 + back]
+        写入项(可变 path, 0, chain_size)
+        遍历 i 在 0..chain_size / 2:
+            令 j = chain_size - 1 - i
+            令 left_id = path[1 + 2 * i]
+            令 left_version = path[2 + 2 * i]
+            令 right_id = path[1 + 2 * j]
+            令 right_version = path[2 + 2 * j]
+            写入项(可变 path, 1 + 2 * i, right_id)
+            写入项(可变 path, 2 + 2 * i, right_version)
+            写入项(可变 path, 1 + 2 * j, left_id)
+            写入项(可变 path, 2 + 2 * j, left_version)
+    返回 消费 path
+
+
+函数 verify_path(state: 数组<整数>, start: 整数, end: 整数, path: 数组<整数>, 可变 counters: 数组<整数>) -> 整数:
+    令 chain_size = path[0]
+    如果 chain_size == 0:
+        返回 100
+    变量 current = start
+    遍历 i 在 0..chain_size:
+        bump(可变 counters, 4)
+        令 id = path[1 + 2 * i]
+        令 version = path[2 + 2 * i]
+        如果 state[id] == 0:
+            返回 200 + i + 1
+        如果 state[320 + id] == 0:
+            返回 300 + i + 1
+        如果 state[id] != version:
+            返回 400 + i + 1
+        如果 state[128 + id] != 1:
+            返回 500 + i + 1
+        如果 state[192 + id] != current:
+            返回 600 + i + 1
+        current = state[256 + id]
+    如果 current != end:
+        返回 700
+    返回 0
+
+
+# Active observation v0.1. Proof search/checking below are reused, not new work.
+
+函数 fail_input(可变 error: 数组<整数>, code: 整数, position: 整数, row: 整数) -> 布尔:
+    写入项(可变 error, 0, code)
+    写入项(可变 error, 1, position)
+    写入项(可变 error, 2, row)
+    返回 假
+
+函数 frame_check(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 total = 长度(data)
+    如果 total < 2:
+        返回 fail_input(可变 error, 11, total + 1, 1)
+    如果 data[0] != 100:
+        返回 fail_input(可变 error, 11, 1, 1)
+    如果 data[1] != 14:
+        返回 fail_input(可变 error, 11, 2, 1)
+    如果 total < 16:
+        返回 fail_input(可变 error, 11, total + 1, 1)
+    变量 cursor = 16
+    变量 row = 2
+    当 cursor < total:
+        如果 total - cursor < 2:
+            返回 fail_input(可变 error, 11, total + 1, row)
+        令 tag = data[cursor]
+        令 size = data[cursor + 1]
+        如果 size < 0:
+            返回 fail_input(可变 error, 11, cursor + 2, row)
+        如果 size > total - cursor - 2:
+            返回 fail_input(可变 error, 11, total + 1, row)
+        如果 tag == 199:
+            如果 size != 1:
+                返回 fail_input(可变 error, 11, cursor + 2, row)
+            返回 真
+        如果 tag != 110:
+            返回 fail_input(可变 error, 11, cursor + 1, row)
+        如果 size < 9 或 (size - 9) % 3 != 0:
+            返回 fail_input(可变 error, 11, cursor + 2, row)
+        cursor = cursor + 2 + size
+        row = row + 1
+    返回 真
+
+函数 bounded(value: 整数, low: 整数, high: 整数) -> 布尔:
+    返回 value >= low 且 value <= high
+
+函数 header_ranges(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    如果 data[2] != 1:
+        返回 fail_input(可变 error, 12, 3, 1)
+    如果 data[3] < 0:
+        返回 fail_input(可变 error, 12, 4, 1)
+    遍历 i 在 4..6:
+        如果 非 bounded(data[i], 0, 16):
+            返回 fail_input(可变 error, 12, i + 1, 1)
+    如果 非 bounded(data[6], 1, 16):
+        返回 fail_input(可变 error, 12, 7, 1)
+    遍历 i 在 7..9:
+        如果 非 bounded(data[i], 0, data[6] - 1):
+            返回 fail_input(可变 error, 12, i + 1, 1)
+    如果 非 bounded(data[9], 0, data[6]):
+        返回 fail_input(可变 error, 12, 10, 1)
+    遍历 i 在 10..12:
+        如果 非 bounded(data[i], 0, 16):
+            返回 fail_input(可变 error, 12, i + 1, 1)
+    如果 非 bounded(data[12], 1, 3):
+        返回 fail_input(可变 error, 12, 13, 1)
+    遍历 i 在 13..15:
+        如果 非 bounded(data[i], 0, 2147483647):
+            返回 fail_input(可变 error, 12, i + 1, 1)
+    如果 非 bounded(data[15], 0, 16):
+        返回 fail_input(可变 error, 12, 16, 1)
+    返回 真
+
+函数 advance(state: 整数) -> 整数:
+    返回 (1103515245 * state + 12345) % 2147483648
+
+函数 header_relations(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 completed = data[15]
+    如果 data[4] != completed:
+        返回 fail_input(可变 error, 13, 5, 1)
+    如果 data[5] != completed:
+        返回 fail_input(可变 error, 13, 6, 1)
+    如果 data[10] != completed:
+        返回 fail_input(可变 error, 14, 11, 1)
+    如果 data[11] != data[9] - completed:
+        返回 fail_input(可变 error, 14, 12, 1)
+    如果 completed > data[9]:
+        返回 fail_input(可变 error, 14, 16, 1)
+    变量 expected = data[13]
+    如果 data[12] == 3:
+        遍历 i 在 0..completed:
+            expected = advance(expected)
+    如果 data[14] != expected:
+        返回 fail_input(可变 error, 17, 15, 1)
+    返回 真
+
+函数 memo_start(start: 整数, seed: 整数) -> 数组<整数>:
+    变量 memo = filled(35, -1)
+    遍历 i 在 0..16:
+        写入项(可变 memo, i, 0)
+    写入项(可变 memo, 16 + start, 0)
+    写入项(可变 memo, 32, 1)
+    写入项(可变 memo, 33, 0)
+    写入项(可变 memo, 34, seed)
+    返回 消费 memo
+
+函数 feedback_head(data: 数组<整数>, cursor: 整数, number: 整数, state: 数组<整数>, memo: 数组<整数>, 可变 counts: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 offset = cursor + 2
+    令 row = number + 1
+    如果 data[offset] != data[3]:
+        返回 fail_input(可变 error, 13, offset + 1, row)
+    如果 data[offset + 1] != number:
+        返回 fail_input(可变 error, 13, offset + 2, row)
+    如果 data[offset + 2] != number - 1:
+        返回 fail_input(可变 error, 13, offset + 3, row)
+    如果 data[offset + 3] != number - 1:
+        返回 fail_input(可变 error, 13, offset + 4, row)
+    如果 data[offset + 4] != number:
+        返回 fail_input(可变 error, 13, offset + 5, row)
+    令 node = data[offset + 5]
+    如果 非 bounded(node, 0, data[6] - 1):
+        返回 fail_input(可变 error, 16, offset + 6, row)
+    如果 memo[node] != 0 或 memo[16 + node] < 0:
+        返回 fail_input(可变 error, 15, offset + 6, row)
+    令 existing = search(state, data[7], data[8], 可变 counts)
+    如果 existing[0] > 0:
+        返回 fail_input(可变 error, 15, offset + 6, row)
+    如果 data[offset + 6] != number:
+        返回 fail_input(可变 error, 14, offset + 7, row)
+    变量 expected = memo[34]
+    如果 data[12] == 3:
+        expected = advance(expected)
+    如果 data[offset + 7] != expected:
+        返回 fail_input(可变 error, 17, offset + 8, row)
+    返回 真
+
+函数 feedback_edges(data: 数组<整数>, cursor: 整数, number: 整数, memo: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 offset = cursor + 2
+    令 row = number + 1
+    令 degree = data[offset + 8]
+    如果 非 bounded(degree, 0, data[6]):
+        返回 fail_input(可变 error, 16, offset + 9, row)
+    如果 data[cursor + 1] != 9 + 3 * degree:
+        返回 fail_input(可变 error, 16, cursor + 2, row)
+    如果 memo[33] + degree > 64:
+        返回 fail_input(可变 error, 16, offset + 9, row)
+    变量 previous = -1
+    遍历 i 在 0..degree:
+        令 at = offset + 9 + 3 * i
+        令 target = data[at]
+        如果 非 bounded(target, 0, data[6] - 1) 或 target <= previous:
+            返回 fail_input(可变 error, 16, at + 1, row)
+        如果 data[at + 1] != memo[33] + i:
+            返回 fail_input(可变 error, 16, at + 2, row)
+        如果 data[at + 2] != 1:
+            返回 fail_input(可变 error, 16, at + 3, row)
+        previous = target
+    返回 真
+
+函数 install_feedback(data: 数组<整数>, cursor: 整数, number: 整数, 可变 state: 数组<整数>, 可变 memo: 数组<整数>):
+    令 offset = cursor + 2
+    令 node = data[offset + 5]
+    令 degree = data[offset + 8]
+    令 base = memo[33]
+    遍历 i 在 0..degree:
+        令 target = data[offset + 9 + 3 * i]
+        令 id = base + i
+        写入项(可变 state, id, 1)
+        写入项(可变 state, 64 + id, number)
+        写入项(可变 state, 128 + id, 1)
+        写入项(可变 state, 192 + id, node)
+        写入项(可变 state, 256 + id, target)
+        写入项(可变 state, 320 + id, 1)
+        如果 memo[16 + target] < 0:
+            令 rank = memo[32]
+            写入项(可变 memo, 16 + target, rank)
+            写入项(可变 memo, 32, rank + 1)
+    写入项(可变 memo, node, 1)
+    写入项(可变 memo, 33, base + degree)
+    令 rng = data[offset + 7]
+    写入项(可变 memo, 34, rng)
+    写入项(可变 state, 544, number)
+
+函数 rebuild(data: 数组<整数>, 可变 state: 数组<整数>, 可变 memo: 数组<整数>, 可变 counts: 数组<整数>, 可变 error: 数组<整数>) -> 整数:
+    变量 cursor = 16
+    遍历 j 在 0..data[15]:
+        如果 cursor >= 长度(data):
+            fail_input(可变 error, 18, 长度(data) + 1, j + 2)
+            返回 -1
+        如果 data[cursor] != 110:
+            fail_input(可变 error, 18, cursor + 1, j + 2)
+            返回 -1
+        如果 非 feedback_head(data, cursor, j + 1, state, memo, 可变 counts, 可变 error):
+            返回 -1
+        如果 非 feedback_edges(data, cursor, j + 1, memo, 可变 error):
+            返回 -1
+        install_feedback(data, cursor, j + 1, 可变 state, 可变 memo)
+        cursor = cursor + 2 + data[cursor + 1]
+    返回 cursor
+
+函数 end_check(data: 数组<整数>, cursor: 整数, memo: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 row = data[15] + 2
+    如果 cursor >= 长度(data):
+        返回 fail_input(可变 error, 18, 长度(data) + 1, row)
+    如果 data[cursor] != 199:
+        返回 fail_input(可变 error, 18, cursor + 1, row)
+    如果 data[cursor + 2] != data[15]:
+        返回 fail_input(可变 error, 18, cursor + 3, row)
+    如果 cursor + 3 != 长度(data):
+        返回 fail_input(可变 error, 18, cursor + 4, row)
+    如果 memo[34] != data[14]:
+        返回 fail_input(可变 error, 17, 15, 1)
+    返回 真
+
+函数 frontier_size(memo: 数组<整数>, count: 整数) -> 整数:
+    变量 size = 0
+    遍历 node 在 0..count:
+        如果 memo[node] == 0 且 memo[16 + node] >= 0:
+            size = size + 1
+    返回 size
+
+函数 choose(memo: 数组<整数>, count: 整数, strategy: 整数, random_state: 整数) -> 整数:
+    变量 selected = -1
+    变量 best = -1
+    令 size = frontier_size(memo, count)
+    令 index = random_state % size
+    变量 ordinal = 0
+    遍历 node 在 0..count:
+        令 rank = memo[16 + node]
+        如果 memo[node] == 0 且 rank >= 0:
+            如果 strategy == 3:
+                如果 ordinal == index:
+                    selected = node
+                ordinal = ordinal + 1
+            否则:
+                如果 selected < 0 或 (strategy == 1 且 rank < best) 或 (strategy == 2 且 rank > best):
+                    selected = node
+                    best = rank
+    返回 selected
+
+函数 output_end():
+    输出(299)
+    输出(0)
+
+函数 output_error(error: 数组<整数>, round_id: 整数, sequence: 整数):
+    输出(900)
+    输出(6)
+    输出(1)
+    遍历 i 在 0..3:
+        输出(error[i])
+    输出(round_id)
+    输出(sequence)
+    output_end()
+
+函数 prefix(data: 数组<整数>, size: 整数, action: 整数):
+    输出(200)
+    输出(size)
+    输出(1)
+    输出(data[3])
+    输出(data[4])
+    输出(data[5])
+    输出(action)
+
+函数 decide(data: 数组<整数>, state: 数组<整数>, memo: 数组<整数>, 可变 counts: 数组<整数>, 可变 error: 数组<整数>):
+    令 path = search(state, data[7], data[8], 可变 counts)
+    令 size = path[0]
+    如果 size > 0:
+        令 checked = verify_path(state, data[7], data[8], path, 可变 counts)
+        如果 checked != 0:
+            fail_input(可变 error, 16, 1, 1)
+            output_error(error, data[3], data[4])
+            返回
+        prefix(data, 7 + 2 * size, 2)
+        输出(size)
+        遍历 i 在 0..2 * size:
+            输出(path[1 + i])
+        输出(memo[34])
+    否则:
+        令 available = frontier_size(memo, data[6])
+        如果 available == 0 或 data[11] == 0:
+            prefix(data, 7, 3)
+            变量 reason = 2
+            如果 available == 0:
+                reason = 1
+            输出(reason)
+            输出(memo[34])
+        否则:
+            变量 rng = memo[34]
+            如果 data[12] == 3:
+                rng = advance(rng)
+            令 node = choose(memo, data[6], data[12], rng)
+            prefix(data, 7, 1)
+            输出(node)
+            输出(rng)
+    output_end()
+
+函数 主程序():
+    令 data = 读取整数输入()
+    变量 error = filled(3, 0)
+    如果 非 frame_check(data, 可变 error):
+        output_error(error, -1, -1)
+        返回
+    如果 非 header_ranges(data, 可变 error):
+        output_error(error, -1, -1)
+        返回
+    如果 非 header_relations(data, 可变 error):
+        output_error(error, -1, -1)
+        返回
+    变量 state = filled(545, 0)
+    变量 memo = memo_start(data[7], data[13])
+    变量 counts = filled(6, 0)
+    令 cursor = rebuild(data, 可变 state, 可变 memo, 可变 counts, 可变 error)
+    如果 cursor < 0:
+        output_error(error, data[3], data[4])
+        返回
+    如果 非 end_check(data, cursor, memo, 可变 error):
+        output_error(error, data[3], data[4])
+        返回
+    decide(data, state, memo, 可变 counts, 可变 error)

@@ -29,3 +29,5 @@
 ## 独立研究应用协议
 
 [证据推导与全量失效重算微型样机v0.1](docs/cognition/evidence-mini-v0.1.md)仅固定该研究程序的数据协议和有限世界语义，使用已有S0函数/数组/输入输出，不增加语言核心或认知IR类型。[工程与研究结论](docs/reports/evidence-mini-v0.1-delivery.md)分栏；当前没有跨运行持久记忆或增量失效算法验收。
+
+[预算内主动求证启动稿v0.3.1](docs/cognition/active-observation-task-v0.3.1.md)合并完整v0.3与用户三项澄清，授权范围仅为静态有限环境中的主动观察/证据控制应用。[实现设计v0.1](docs/cognition/active-observation-design-v0.1.md)固定应用协议校验顺序、公开历史和资源边界；不修改语言语义、原规范或D13状态。旧BFS/证明检查复用，固定策略不计学习，未知不计不可达，工程通过与策略优势分别验收。
