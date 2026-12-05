@@ -33,3 +33,5 @@
 [预算内主动求证启动稿v0.3.1](docs/cognition/active-observation-task-v0.3.1.md)合并完整v0.3与用户三项澄清，授权范围仅为静态有限环境中的主动观察/证据控制应用。[实现设计v0.1](docs/cognition/active-observation-design-v0.1.md)固定应用协议校验顺序、公开历史和资源边界；不修改语言语义、原规范或D13状态。旧BFS/证明检查复用，固定策略不计学习，未知不计不可达，工程通过与策略优势分别验收。
 
 [跨回合经验任务书v0.2.1](docs/cognition/experience-learning-task-v0.2.1.md)是独立应用协议和实验边界，合并330范围优先、F0/F1和SELECT启动分母三项澄清。[ADR0009](docs/adr/0009-experience-learning-v1.md)记录有限全局偏好、单写者/唯一提交与离线同构工具的理由、替代和成本。此协议不扩语言/IR/运行时；有限宿主快照不验收完整P6，固定学习规则不自改。旧规范、既有验收、D13 Recommended和长期目标不变。
+
+[ADR0010恢复绑定修复](docs/adr/0010-experience-recovery-bindings-v1.md)只收紧宿主来源／待结算恢复与独立审计。原F0/F1和288/768不改写；新修复冻结、已见任务回归与原未见评价分列，不修改CCL数据协议或语言语义。

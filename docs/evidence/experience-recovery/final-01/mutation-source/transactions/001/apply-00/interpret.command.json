@@ -1,0 +1,27 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\learner\\learner.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-recovery\\final-01\\mutation-source\\transactions\\001\\apply-00\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64",
+    "--fail-allocation",
+    "1"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_ms": 168.0408,
+  "peak_working_set_bytes": 7929856,
+  "stdout_log": "docs/evidence/experience-recovery/final-01/mutation-source/transactions/001/apply-00/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-recovery/final-01/mutation-source/transactions/001/apply-00/interpret.stderr.log"
+}

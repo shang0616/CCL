@@ -1,0 +1,407 @@
+#!ccl locale=en
+# Active observation v0.1. Proof search/checking below are reused, not new work.
+fn filled(size: I64, value: I64) -> Array<I64>:
+    var result = 0..size
+    for i in 0..size:
+        set(mut result, i, value)
+    return take result
+
+
+fn bump(mut counters: Array<I64>, index: I64):
+    let next = counters[index] + 1
+    set(mut counters, index, next)
+
+
+fn search(state: Array<I64>, start: I64, end: I64, mut counters: Array<I64>) -> Array<I64>:
+    var path = filled(33, 0)
+    var work = filled(48, 0)
+    set(mut work, 0, start)
+    set(mut work, 32 + start, 1)
+    var head = 0
+    var tail = 1
+    var found = -1
+    while head < tail and found < 0:
+        let current = work[head]
+        head = head + 1
+        var edge = 0
+        while edge < 64 and found < 0:
+            bump(mut counters, 5)
+            if state[320 + edge] == 1 and state[128 + edge] == 1 and state[192 + edge] == current:
+                let next = state[256 + edge]
+                if next == end:
+                    found = edge
+                else:
+                    if work[32 + next] == 0:
+                        set(mut work, 32 + next, 1)
+                        set(mut work, 16 + next, edge)
+                        set(mut work, tail, next)
+                        tail = tail + 1
+            edge = edge + 1
+    if found >= 0:
+        var chain_size = 1
+        set(mut path, 1, found)
+        let first_version = state[found]
+        set(mut path, 2, first_version)
+        var previous = state[192 + found]
+        while previous != start:
+            let back = work[16 + previous]
+            let back_version = state[back]
+            set(mut path, 1 + 2 * chain_size, back)
+            set(mut path, 2 + 2 * chain_size, back_version)
+            chain_size = chain_size + 1
+            previous = state[192 + back]
+        set(mut path, 0, chain_size)
+        for i in 0..chain_size / 2:
+            let j = chain_size - 1 - i
+            let left_id = path[1 + 2 * i]
+            let left_version = path[2 + 2 * i]
+            let right_id = path[1 + 2 * j]
+            let right_version = path[2 + 2 * j]
+            set(mut path, 1 + 2 * i, right_id)
+            set(mut path, 2 + 2 * i, right_version)
+            set(mut path, 1 + 2 * j, left_id)
+            set(mut path, 2 + 2 * j, left_version)
+    return take path
+
+
+fn verify_path(state: Array<I64>, start: I64, end: I64, path: Array<I64>, mut counters: Array<I64>) -> I64:
+    let chain_size = path[0]
+    if chain_size == 0:
+        return 100
+    var current = start
+    for i in 0..chain_size:
+        bump(mut counters, 4)
+        let id = path[1 + 2 * i]
+        let version = path[2 + 2 * i]
+        if state[id] == 0:
+            return 200 + i + 1
+        if state[320 + id] == 0:
+            return 300 + i + 1
+        if state[id] != version:
+            return 400 + i + 1
+        if state[128 + id] != 1:
+            return 500 + i + 1
+        if state[192 + id] != current:
+            return 600 + i + 1
+        current = state[256 + id]
+    if current != end:
+        return 700
+    return 0
+
+
+
+fn fail_input(mut error: Array<I64>, code: I64, position: I64, row: I64) -> Bool:
+    set(mut error, 0, code)
+    set(mut error, 1, position)
+    set(mut error, 2, row)
+    return false
+
+fn frame_check(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let total = len(data)
+    if total < 2:
+        return fail_input(mut error, 11, total + 1, 1)
+    if data[0] != 100:
+        return fail_input(mut error, 11, 1, 1)
+    if data[1] != 14:
+        return fail_input(mut error, 11, 2, 1)
+    if total < 16:
+        return fail_input(mut error, 11, total + 1, 1)
+    var cursor = 16
+    var row = 2
+    while cursor < total:
+        if total - cursor < 2:
+            return fail_input(mut error, 11, total + 1, row)
+        let tag = data[cursor]
+        let size = data[cursor + 1]
+        if size < 0:
+            return fail_input(mut error, 11, cursor + 2, row)
+        if size > total - cursor - 2:
+            return fail_input(mut error, 11, total + 1, row)
+        if tag == 199:
+            if size != 1:
+                return fail_input(mut error, 11, cursor + 2, row)
+            return true
+        if tag != 110:
+            return fail_input(mut error, 11, cursor + 1, row)
+        if size < 9 or (size - 9) % 3 != 0:
+            return fail_input(mut error, 11, cursor + 2, row)
+        cursor = cursor + 2 + size
+        row = row + 1
+    return true
+
+fn bounded(value: I64, low: I64, high: I64) -> Bool:
+    return value >= low and value <= high
+
+fn header_ranges(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    if data[2] != 1:
+        return fail_input(mut error, 12, 3, 1)
+    if data[3] < 0:
+        return fail_input(mut error, 12, 4, 1)
+    for i in 4..6:
+        if not bounded(data[i], 0, 16):
+            return fail_input(mut error, 12, i + 1, 1)
+    if not bounded(data[6], 1, 16):
+        return fail_input(mut error, 12, 7, 1)
+    for i in 7..9:
+        if not bounded(data[i], 0, data[6] - 1):
+            return fail_input(mut error, 12, i + 1, 1)
+    if not bounded(data[9], 0, data[6]):
+        return fail_input(mut error, 12, 10, 1)
+    for i in 10..12:
+        if not bounded(data[i], 0, 16):
+            return fail_input(mut error, 12, i + 1, 1)
+    if not bounded(data[12], 1, 3):
+        return fail_input(mut error, 12, 13, 1)
+    for i in 13..15:
+        if not bounded(data[i], 0, 2147483647):
+            return fail_input(mut error, 12, i + 1, 1)
+    if not bounded(data[15], 0, 16):
+        return fail_input(mut error, 12, 16, 1)
+    return true
+
+fn advance(state: I64) -> I64:
+    return (1103515245 * state + 12345) % 2147483648
+
+fn header_relations(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let completed = data[15]
+    if data[4] != completed:
+        return fail_input(mut error, 13, 5, 1)
+    if data[5] != completed:
+        return fail_input(mut error, 13, 6, 1)
+    if data[10] != completed:
+        return fail_input(mut error, 14, 11, 1)
+    if data[11] != data[9] - completed:
+        return fail_input(mut error, 14, 12, 1)
+    if completed > data[9]:
+        return fail_input(mut error, 14, 16, 1)
+    var expected = data[13]
+    if data[12] == 3:
+        for i in 0..completed:
+            expected = advance(expected)
+    if data[14] != expected:
+        return fail_input(mut error, 17, 15, 1)
+    return true
+
+fn memo_start(start: I64, seed: I64) -> Array<I64>:
+    var memo = filled(35, -1)
+    for i in 0..16:
+        set(mut memo, i, 0)
+    set(mut memo, 16 + start, 0)
+    set(mut memo, 32, 1)
+    set(mut memo, 33, 0)
+    set(mut memo, 34, seed)
+    return take memo
+
+fn feedback_head(data: Array<I64>, cursor: I64, number: I64, state: Array<I64>, memo: Array<I64>, mut counts: Array<I64>, mut error: Array<I64>) -> Bool:
+    let offset = cursor + 2
+    let row = number + 1
+    if data[offset] != data[3]:
+        return fail_input(mut error, 13, offset + 1, row)
+    if data[offset + 1] != number:
+        return fail_input(mut error, 13, offset + 2, row)
+    if data[offset + 2] != number - 1:
+        return fail_input(mut error, 13, offset + 3, row)
+    if data[offset + 3] != number - 1:
+        return fail_input(mut error, 13, offset + 4, row)
+    if data[offset + 4] != number:
+        return fail_input(mut error, 13, offset + 5, row)
+    let node = data[offset + 5]
+    if not bounded(node, 0, data[6] - 1):
+        return fail_input(mut error, 16, offset + 6, row)
+    if memo[node] != 0 or memo[16 + node] < 0:
+        return fail_input(mut error, 15, offset + 6, row)
+    let existing = search(state, data[7], data[8], mut counts)
+    if existing[0] > 0:
+        return fail_input(mut error, 15, offset + 6, row)
+    if data[offset + 6] != number:
+        return fail_input(mut error, 14, offset + 7, row)
+    var expected = memo[34]
+    if data[12] == 3:
+        expected = advance(expected)
+    if data[offset + 7] != expected:
+        return fail_input(mut error, 17, offset + 8, row)
+    return true
+
+fn feedback_edges(data: Array<I64>, cursor: I64, number: I64, memo: Array<I64>, mut error: Array<I64>) -> Bool:
+    let offset = cursor + 2
+    let row = number + 1
+    let degree = data[offset + 8]
+    if not bounded(degree, 0, data[6]):
+        return fail_input(mut error, 16, offset + 9, row)
+    if data[cursor + 1] != 9 + 3 * degree:
+        return fail_input(mut error, 16, cursor + 2, row)
+    if memo[33] + degree > 64:
+        return fail_input(mut error, 16, offset + 9, row)
+    var previous = -1
+    for i in 0..degree:
+        let at = offset + 9 + 3 * i
+        let target = data[at]
+        if not bounded(target, 0, data[6] - 1) or target <= previous:
+            return fail_input(mut error, 16, at + 1, row)
+        if data[at + 1] != memo[33] + i:
+            return fail_input(mut error, 16, at + 2, row)
+        if data[at + 2] != 1:
+            return fail_input(mut error, 16, at + 3, row)
+        previous = target
+    return true
+
+fn install_feedback(data: Array<I64>, cursor: I64, number: I64, mut state: Array<I64>, mut memo: Array<I64>):
+    let offset = cursor + 2
+    let node = data[offset + 5]
+    let degree = data[offset + 8]
+    let base = memo[33]
+    for i in 0..degree:
+        let target = data[offset + 9 + 3 * i]
+        let id = base + i
+        set(mut state, id, 1)
+        set(mut state, 64 + id, number)
+        set(mut state, 128 + id, 1)
+        set(mut state, 192 + id, node)
+        set(mut state, 256 + id, target)
+        set(mut state, 320 + id, 1)
+        if memo[16 + target] < 0:
+            let rank = memo[32]
+            set(mut memo, 16 + target, rank)
+            set(mut memo, 32, rank + 1)
+    set(mut memo, node, 1)
+    set(mut memo, 33, base + degree)
+    let rng = data[offset + 7]
+    set(mut memo, 34, rng)
+    set(mut state, 544, number)
+
+fn rebuild(data: Array<I64>, mut state: Array<I64>, mut memo: Array<I64>, mut counts: Array<I64>, mut error: Array<I64>) -> I64:
+    var cursor = 16
+    for j in 0..data[15]:
+        if cursor >= len(data):
+            fail_input(mut error, 18, len(data) + 1, j + 2)
+            return -1
+        if data[cursor] != 110:
+            fail_input(mut error, 18, cursor + 1, j + 2)
+            return -1
+        if not feedback_head(data, cursor, j + 1, state, memo, mut counts, mut error):
+            return -1
+        if not feedback_edges(data, cursor, j + 1, memo, mut error):
+            return -1
+        install_feedback(data, cursor, j + 1, mut state, mut memo)
+        cursor = cursor + 2 + data[cursor + 1]
+    return cursor
+
+fn end_check(data: Array<I64>, cursor: I64, memo: Array<I64>, mut error: Array<I64>) -> Bool:
+    let row = data[15] + 2
+    if cursor >= len(data):
+        return fail_input(mut error, 18, len(data) + 1, row)
+    if data[cursor] != 199:
+        return fail_input(mut error, 18, cursor + 1, row)
+    if data[cursor + 2] != data[15]:
+        return fail_input(mut error, 18, cursor + 3, row)
+    if cursor + 3 != len(data):
+        return fail_input(mut error, 18, cursor + 4, row)
+    if memo[34] != data[14]:
+        return fail_input(mut error, 17, 15, 1)
+    return true
+
+fn frontier_size(memo: Array<I64>, count: I64) -> I64:
+    var size = 0
+    for node in 0..count:
+        if memo[node] == 0 and memo[16 + node] >= 0:
+            size = size + 1
+    return size
+
+fn choose(memo: Array<I64>, count: I64, strategy: I64, random_state: I64) -> I64:
+    var selected = -1
+    var best = -1
+    let size = frontier_size(memo, count)
+    let index = random_state % size
+    var ordinal = 0
+    for node in 0..count:
+        let rank = memo[16 + node]
+        if memo[node] == 0 and rank >= 0:
+            if strategy == 3:
+                if ordinal == index:
+                    selected = node
+                ordinal = ordinal + 1
+            else:
+                if selected < 0 or (strategy == 1 and rank < best) or (strategy == 2 and rank > best):
+                    selected = node
+                    best = rank
+    return selected
+
+fn output_end():
+    print(299)
+    print(0)
+
+fn output_error(error: Array<I64>, round_id: I64, sequence: I64):
+    print(900)
+    print(6)
+    print(1)
+    for i in 0..3:
+        print(error[i])
+    print(round_id)
+    print(sequence)
+    output_end()
+
+fn prefix(data: Array<I64>, size: I64, action: I64):
+    print(200)
+    print(size)
+    print(1)
+    print(data[3])
+    print(data[4])
+    print(data[5])
+    print(action)
+
+fn decide(data: Array<I64>, state: Array<I64>, memo: Array<I64>, mut counts: Array<I64>, mut error: Array<I64>):
+    let path = search(state, data[7], data[8], mut counts)
+    let size = path[0]
+    if size > 0:
+        let checked = verify_path(state, data[7], data[8], path, mut counts)
+        if checked != 0:
+            fail_input(mut error, 16, 1, 1)
+            output_error(error, data[3], data[4])
+            return
+        prefix(data, 7 + 2 * size, 2)
+        print(size)
+        for i in 0..2 * size:
+            print(path[1 + i])
+        print(memo[34])
+    else:
+        let available = frontier_size(memo, data[6])
+        if available == 0 or data[11] == 0:
+            prefix(data, 7, 3)
+            var reason = 2
+            if available == 0:
+                reason = 1
+            print(reason)
+            print(memo[34])
+        else:
+            var rng = memo[34]
+            if data[12] == 3:
+                rng = advance(rng)
+            let node = choose(memo, data[6], data[12], rng)
+            prefix(data, 7, 1)
+            print(node)
+            print(rng)
+    output_end()
+
+fn main():
+    let data = read_ints()
+    var error = filled(3, 0)
+    if not frame_check(data, mut error):
+        output_error(error, -1, -1)
+        return
+    if not header_ranges(data, mut error):
+        output_error(error, -1, -1)
+        return
+    if not header_relations(data, mut error):
+        output_error(error, -1, -1)
+        return
+    var state = filled(545, 0)
+    var memo = memo_start(data[7], data[13])
+    var counts = filled(6, 0)
+    let cursor = rebuild(data, mut state, mut memo, mut counts, mut error)
+    if cursor < 0:
+        output_error(error, data[3], data[4])
+        return
+    if not end_check(data, cursor, memo, mut error):
+        output_error(error, data[3], data[4])
+        return
+    decide(data, state, memo, mut counts, mut error)

@@ -1,0 +1,759 @@
+{
+  "client_date": "2026-12-04",
+  "scope": "经验样机局部恢复修复v0.1.1：指定F0身份与待结算来源绑定、独立审计和真实回归；原288训练/768评价与F0/F1按3a0e0a19及归档核对而非修复源码产物；无主实验重跑、未见收益新验证或长期目标升级",
+  "passed": false,
+  "checks": [
+    {
+      "check": "原始规范哈希不变",
+      "passed": true,
+      "details": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9"
+    },
+    {
+      "check": "原规范1460行来源覆盖无重叠",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "704旧ID及原文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原文条款未改写",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部需求ID唯一",
+      "passed": true,
+      "details": 901
+    },
+    {
+      "check": "所有条款与各自来源及哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "来源索引和矩阵ID一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "阶段责任和实验目标分栏齐全",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "12目标与15研究问题保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "长期目标未被原型或失败实验关闭",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D09/P6完整认知阶段和持久状态不误计有限应用实验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "设计验证与证据引用存在",
+      "passed": false,
+      "details": [
+        "USR-20261203-38 decision"
+      ]
+    },
+    {
+      "check": "本地评审链接可解析",
+      "passed": true,
+      "details": {
+        "links": 493,
+        "errors": []
+      }
+    },
+    {
+      "check": "矩阵统计与CSV一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实命令与断言通过",
+      "passed": true,
+      "details": {
+        "commands": 90,
+        "assertions": 58
+      }
+    },
+    {
+      "check": "历史S0测试代码字节与原哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "历史S0无人类试验记录保持原样",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "手工native不冒称完整编译链",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "基准配置与样本完整",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "关联交付材料齐全",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "文件命名规范原文及哈希保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "文件命名规范455行来源完整覆盖",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "本轮前723条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13保持推荐且不声明全球唯一",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13十项接受门关联并保留未完成项",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "D13候选验证不冒称生产集成",
+      "passed": true,
+      "details": {
+        "candidate_cases": 56,
+        "production_assertions": 3,
+        "observations": 19,
+        "gaps": 9
+      }
+    },
+    {
+      "check": "D13冲突记录保留检索边界",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "本轮前878条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "历史S1交付代码快照与实际测试哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "历史S1 Debug Release及研究工具回归实际通过",
+      "passed": true,
+      "details": {
+        "commands": 31,
+        "assertions": 17
+      }
+    },
+    {
+      "check": "深度失败保留且两构建独立进程回归",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "自动native仅声明已验证子集且差分通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同任务数值与错误跨路径实跑通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "native真实样本 配置与当前镜像一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "失败本机实验未删除或冒充通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实用户试点不高估目标或T4误判",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "研究文本哈希与文件字节哈希明确绑定",
+      "passed": true,
+      "details": {
+        "records": 99,
+        "errors": []
+      }
+    },
+    {
+      "check": "232份历史S0及D13证据字节保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "日志表示保留且新写入器字节检查通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S2前884条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部既有S0/D13/S1原始证据字节保留",
+      "passed": true,
+      "details": {
+        "files": 1274,
+        "changed": []
+      }
+    },
+    {
+      "check": "历史S2代码快照与实测哈希及回归一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "S2独立进程19例且三种IR路径不混称",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "历史有限普通函数及全部故障清理边界差分",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同一MFR实验原始样本及负收益保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S2首批编译失败完整保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "正常入口不冒称参与者复测或认知自改",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S3前890条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部9136份既有证据保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "历史S3实际测试及源码快照哈希一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "真实机器码与测量驱动边界核验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-batch-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-batch-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原始采样记录及全部检查保留-sampling-lowrate-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际执行的采样器源文件版本-sampling-lowrate-01",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S4前891条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部19584份旧证据字节不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "历史S4功能测试与源码快照绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "84个已支持C产物字节不变且默认eager",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "统一入口相关回归及非测验边界",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S5前894条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部19819份已发布旧证据不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "历史S5实际测试与源码快照绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "S5修改前失败按真实源版本保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "无效Text注解输入不冒称产品缺陷",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "结构化响应丢失详情的真实失败保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "历史S5辅助依赖及实际编译器身份",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S5保持eager和语义边界无新性能实验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S5无参与者新测验且长期目标未升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S6前895条ID及条文身份保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部21843份已发布旧证据不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "已完成S6真实测试与当时源码快照绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "实际入口构建及固定编译器到隐藏窗口",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实Cargo编译和锁失败保留旧产物但拒绝启动",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实Cargo首次增量及修改身份",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "S6未扩大性能人类实验或长期验收",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "空Git配置故障复现修复及失败批次保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "独立输入工作保留原896条身份",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部26000份已发布证据字节不变",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "输入能力代码与真实测试输入身份绑定",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "已验收宿主输入Rust两配置实测保留（本轮未重跑）",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入及既有入口真实54项回归通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入双路径74例故障双位置清理与资源一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "旧84项生成C不变且eager保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "输入扩展不升级完整IO或长期目标",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "旧规范阶段与完整达成阶段不变",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "夹具碰撞失败和独占创建复现保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "有限样机冻结规则与实际测试源身份一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "已验收证据样机保留897条旧身份及其独立任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部29220份既有证据原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "原长期状态及规范/完整阶段均未改变",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "样机134组真实双路径和独立检查通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "完整重算参照及非全未知结果",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "保留集生成器种子输入摘要可核对",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "现有固定入口与新程序贯通不计用户试验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "31项受控Fault与清理不冒充未知",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "成本范围和完整能力界限保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "主动观察冻结68项来源与实际执行身份一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "已验收主动观察保留898旧条文身份及独立任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "898旧完整状态及原规范/完整阶段保持",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "全部32117份此前证据原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "v0.3.1启动稿合并三项澄清并保留非空路径",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "4个证据辅助函数逐体复用且不计新成果",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "17项宿主测试与56组协议双路径实际通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "66定向回合含终止优先级/连续ID/真实环与64边",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "受控失败清理和环境失败不冒充未知",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "保留世界冻结后生成且分母不重复计世界",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "保留集每步双路径/公开信息/证据/分别记账审计通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "足额可达目标全部提交真实路径且非全部未知",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同预算对照不升级架构/学习/全认知能力",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "主动观察沿用旧Rust身份无重跑及eager/D13/参与者边界",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "正常S6入口两示例与单步显式入口实跑",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "预定指标后处理与256置换映射核查不新增实验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "899旧ID条文身份保留及有限经验与修复任务分列",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "899旧完整状态及规范/完整阶段不因有限学习升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "51230份此前发布证据原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "原F0与3a0e0a19源码归档规则训练表产物身份保持",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "F1规定终点状态身份在生成保留集前固定",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "13项宿主测试71协议双路径及330澄清实跑通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "330全部范围先关系且证明预算版本约束有明确用例",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实经历影响与关闭更新分离且重放唯一提交",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "SELECT失败实际启动即计分母而无观察",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "六条训练链288有效结算与独立重算一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "完整提交链原始引用和六个S48快照逐字节核对",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "8未见基础图128实例6控制器768启动分母完整",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "384学习回合与实际所选固定策略观察轨迹一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "初始关闭及训练状态实际只读检查不冒充完整评价",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "独立进程CLI冷恢复F1链且零观察零更新",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "冻结前评价适配失败与旧F0保留不改标准或保留集",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "新实验不升级核心自改学习规则D13或参与者验收",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "描述性指标来源固定且无新增调参与反事实输入",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "128置换及768回合冻结目标预算种子与纯状态输入核对",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "900旧条文身份保留且仅增局部恢复修复任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "900旧完整状态与规范完整阶段不升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "113395份原始历史证据字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "修复独立冻结与当前源码及回归身份一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "复用未变真实CCL产物且不重跑主训练评价",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "13旧宿主及9来源单元实跑并明确替身",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "35定向检查和真实48执行加CLI4执行",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "14错误恢复均执行前拒绝且无新经验版本",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "内部合法外来父状态与反馈仍被独立审计拒绝",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "指定F0身份及链内身份错配CLI零执行拒绝",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实预算累计原期限重放限制及发布唯一性保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "所有拒绝与故障源记录未删除且无目标升级",
+      "passed": true,
+      "details": ""
+    }
+  ]
+}

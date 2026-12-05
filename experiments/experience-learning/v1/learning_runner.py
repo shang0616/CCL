@@ -1,9 +1,10 @@
 """Production coordination. No independent oracle imported and no policy/reward calculation."""
 from pathlib import Path
 import json
+import math
 import time
 import learning_wire as w
-from learning_store import sha,save,read,JournalError
+from learning_store import sha,save,read,JournalError,Interrupted
 from executor import write_json
 from coordinator import account,absorb,FIELDS,run_round,DEFAULT
 from environment import StaticGraph
@@ -91,12 +92,33 @@ def feedback(state,selected,public,result,folder):
 
 def executor_identity(result):return result['program_identity']
 
-def apply_pending(executor,journal,folder,crash=None,flags=()):
-    folder=Path(folder);pending=read(folder/'pending.json')
+def pending_input(journal,folder):
+    folder=Path(folder);current,pending,selected,task=journal.pending_sources(folder)
+    if not (folder/'start-intent.json').is_file():raise JournalError('missing observation launch intent')
+    result=read(folder/'observer/round.json');receipt=read(folder/'terminal-receipt.json')
+    if result['program_identity']!=journal.identity['observer']:raise JournalError('observation program identity mismatch')
+    projected,expected_receipt=feedback(current['state'],selected,result['public'],result,folder/'observer')
+    if receipt!=expected_receipt or read(folder/'launch-receipt.json')!=receipt['launch']:raise JournalError('terminal receipt differs from actual observation source')
+    raw_feedback=w.encode(w.frame(330,projected))
+    if (folder/'feedback.txt').read_bytes()!=raw_feedback:raise JournalError('feedback differs from terminal receipt or actual observation')
+    if all(k in task for k in ['world','start','target','budget','seed']):
+        public=result['public']
+        if public['nodes']!=task['world']['nodes'] or any(public[k]!=task[k] for k in ['start','target','budget','seed']):raise JournalError('observed task differs from recorded task source')
+    raw=(folder/'apply-input.txt').read_bytes()
+    values=[int(v) for v in raw.decode('utf-8').splitlines()]
+    if len(values)!=59:raise JournalError('APPLY input frame size mismatch')
+    if values[13:26]!=current['state']:raise JournalError('APPLY parent state mismatch')
+    if values[28:36]!=pending['decision']:raise JournalError('APPLY choice mismatch')
+    if values[38:57]!=projected:raise JournalError('APPLY feedback mismatch')
+    expected=w.encode(w.request(current['state'],2,1,pending['decision'],projected))
+    if raw!=expected:raise JournalError('APPLY canonical bytes mismatch')
+    return values,pending,raw
+
+def _apply_pending(executor,journal,folder,crash=None,flags=()):
+    journal.require_writer();journal.current()
+    if executor.identity!=journal.identity['learner']:raise JournalError('APPLY executor learner identity mismatch')
+    values,pending,raw=pending_input(journal,folder)
     if time.time_ns()>pending['deadline_ns']:raise JournalError('original trial deadline expired')
-    path=folder/'apply-input.txt'
-    if not path.exists():raise JournalError('no complete feedback; observation is not retried')
-    values=[int(v) for v in path.read_text('utf-8').splitlines()]
     attempts=sorted(folder.glob('apply-*'))
     attempts=[p for p in attempts if p.is_dir()]
     if len(attempts)>=3:raise JournalError('replay limit')
@@ -104,13 +126,37 @@ def apply_pending(executor,journal,folder,crash=None,flags=()):
     for attempt in attempts:
         file=attempt/'service.json'
         if not file.exists():raise JournalError('interrupted execution cost unknown; no budget reset')
-        old=read(file);spent_ms+=old['wall_ms']
+        old=read(file)
+        if (attempt/'input.txt').read_bytes()!=raw or old['input_sha256']!=sha(folder/'apply-input.txt'):raise JournalError('previous attempt input or digest mismatch')
+        if old['identity']!=journal.identity['learner']:raise JournalError('previous attempt learner identity mismatch')
+        if not isinstance(old['wall_ms'],(int,float)) or not math.isfinite(old['wall_ms']) or old['wall_ms']<0:raise JournalError('previous attempt wall cost invalid')
+        raw_wall=0
         for mode in ledgers:
-            if mode not in old['executions'] or not absorb(ledgers[mode],old['executions'][mode],path.stat().st_size):raise JournalError('replay cost unknown')
+            if mode not in old['executions']:raise JournalError('replay cost unknown')
+            executed=old['executions'][mode]
+            if read(attempt/(mode+'.stdout.log'))!=executed.get('payload'):raise JournalError('previous attempt raw output mismatch')
+            meta=read(attempt/(mode+'.command.json'))
+            if any(meta[k]!=executed[k] for k in ['command','exit_code','timed_out','wall_ms']):raise JournalError('previous attempt command cost record mismatch')
+            if not isinstance(meta['wall_ms'],(int,float)) or not math.isfinite(meta['wall_ms']) or meta['wall_ms']<0:raise JournalError('previous attempt process cost invalid')
+            raw_wall+=meta['wall_ms']
+            if mode not in old['executions'] or not absorb(ledgers[mode],old['executions'][mode],len(raw)):raise JournalError('replay cost unknown')
+        if old['wall_ms']<raw_wall:raise JournalError('previous attempt wall cost inconsistent')
+        spent_ms+=old['wall_ms']
+    if any(l['steps']>=1000000 for l in ledgers.values()):raise JournalError('original update step budget exhausted')
     remaining=min(40-spent_ms/1000,(pending['deadline_ns']-time.time_ns())/1e9)
     if remaining<=0:raise JournalError('original update time exhausted')
     record=service(executor,values,folder/f'apply-{len(attempts):02}',ledgers,flags=flags,timeout=remaining)
     candidate=response(record)
+    if pending_input(journal,folder)[2]!=raw:raise JournalError('APPLY sources changed during execution')
     expected=w.header(journal.current()['state'],2,1)
     if candidate['header']!=expected or candidate['arm']!=pending['decision'][6]:raise JournalError('update identity mismatch')
     return journal.commit(folder,candidate,record,crash)
+
+def apply_pending(executor,journal,folder,crash=None,flags=()):
+    folder=Path(folder)
+    try:return _apply_pending(executor,journal,folder,crash,flags)
+    except Interrupted:raise
+    except (OSError,RuntimeError,ValueError,KeyError,TypeError,AttributeError) as error:
+        journal.reject('APPLY preflight/execution',error,folder)
+        if isinstance(error,JournalError):raise
+        raise JournalError('invalid pending recovery source: '+str(error)) from error

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-recovery\\final-01\\normal-replay\\transactions\\001\\apply-02\\input.txt",
+    "--steps",
+    "995897",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 9.6363,
+  "peak_working_set_bytes": 5521408,
+  "stdout_log": "docs/evidence/experience-recovery/final-01/normal-replay/transactions/001/apply-02/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-recovery/final-01/normal-replay/transactions/001/apply-02/native.stderr.log"
+}

@@ -11,7 +11,8 @@ ROOT=entry_build.ROOT
 sys.path.insert(0,str(ROOT/'experiments/experience-learning/v1'))
 from learning_executor import LearningExecutor
 from learning_runner import service,response
-from learning_store import Journal,sha,save,read
+from learning_store import Journal,sha,save,read,freeze_identity
+from executor import Executor
 import learning_wire as w
 
 def main():
@@ -22,20 +23,26 @@ def main():
     out=ROOT/'target/experience-state'/a.run_id
     if out.exists():p.error('batch exists; refusing overwrite')
     out.mkdir(parents=True)
-    frozen=read(a.freeze)
-    for name,h in frozen['source_manifest'].items():
-        if sha(ROOT/name)!=h:raise RuntimeError('frozen experiment source changed')
-    entry_build.validate_receipt(frozen['build_receipt'])
-    e=LearningExecutor.from_record(frozen['artifacts']['learner'],out)
-    identity=read(a.chain/'identity.json');j=Journal(a.chain,identity)
-    with j.writer():
-        recovered=j.recover();state=recovered['state']
-        before=recovered['commit_sha256']
-        checked=response(service(e,w.request(state,3,3),out/'validate'))
-        chosen=response(service(e,w.request(state,1,2),out/'select'))
-        if checked['state']!=state or chosen['state']!=state or j.recover()['commit_sha256']!=before:raise RuntimeError('read-only restore changed state')
-    result=dict(state=state,committed_version=recovered['version'],training_complete=recovered['complete'],
-        selected_policy=chosen['arm'],commit_sha256=before,read_only=True,observation_rounds=0,identity=e.identity)
-    save(out/'result.json',result);print(json.dumps(result,ensure_ascii=False));return 0
+    stage='freeze-source';execution_started=False
+    try:
+        frozen=read(a.freeze)
+        for name,h in frozen['source_manifest'].items():
+            if sha(ROOT/name)!=h:raise RuntimeError('frozen experiment source changed: '+name)
+        identity=freeze_identity(frozen,sha(a.freeze));stage='chain-source-binding';j=Journal(a.chain,identity)
+        with j.writer():
+            recovered=j.recover();state=recovered['state'];before=recovered['commit_sha256']
+            stage='artifact-identity';entry_build.validate_receipt(frozen['build_receipt'])
+            e=LearningExecutor.from_record(frozen['artifacts']['learner'],out)
+            obs=out/'observer-identity';obs.mkdir();Executor.from_record(frozen['artifacts']['observer'],obs)
+            stage='read-only-execution';execution_started=True
+            checked=response(service(e,w.request(state,3,3),out/'validate'))
+            chosen=response(service(e,w.request(state,1,2),out/'select'))
+            if checked['state']!=state or chosen['state']!=state or j.recover()['commit_sha256']!=before:raise RuntimeError('read-only restore changed state')
+        result=dict(state=state,committed_version=recovered['version'],training_complete=recovered['complete'],
+            selected_policy=chosen['arm'],commit_sha256=before,read_only=True,observation_rounds=0,identity=e.identity)
+        save(out/'result.json',result);print(json.dumps(result,ensure_ascii=False));return 0
+    except (OSError,RuntimeError,ValueError,KeyError,TypeError,AttributeError) as error:
+        refused=dict(stage=stage,reason=str(error),ccl_execution_started=execution_started,chain=str(a.chain),freeze=str(a.freeze),new_experience_version=False)
+        save(out/'rejection.json',refused);print(json.dumps(refused,ensure_ascii=False),file=sys.stderr);return 1
 
 if __name__=='__main__':raise SystemExit(main())

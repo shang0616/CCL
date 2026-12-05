@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import math
 import learning_reference as reference
 
 def load(path):return json.loads(Path(path).read_text('utf-8'))
@@ -82,6 +83,51 @@ def settlement_facts(world,result,folder):
     return dict(passed=not errors,errors=errors,terminal=terminal,detail=detail,observation_failed=terminal in (4,5),
         success=terminal==1 and not errors,normal_observer_grade=base)
 
+def update_binding(root,folder,parent_state,selected,expected_feedback,task,expected_identity):
+    """Independent source binding; does not call the production preflight/codec."""
+    root=Path(root);folder=Path(folder);errors=[]
+    def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+    def fingerprint(v):return hashlib.sha256(canonical(v)).hexdigest()
+    def encoded(v):return ''.join(str(i)+'\n' for i in v).encode('utf-8')
+    try:
+        q=parent_state[5]+1;p=load(folder/'pending.json');parent=root/f'commit-{q-1:03}.json';c=load(parent)
+        actual_state=root/c['state'];identity=expected_identity
+        if load(root/'identity.json')!=identity or c['identity_digest']!=fingerprint(identity):errors.append('freeze-bound chain identity differs')
+        if sha(parent)!=p['parent'] or c['state_sha256']!=p['state_sha256'] or sha(actual_state)!=c['state_sha256'] or ints(actual_state)!=[310,13,*parent_state]:errors.append('actual committed parent differs')
+        if p.get('schema')!='ccl.learning.pending.v2':errors.append('new pending source format required')
+        if p.get('task_source')!='task.json' or load(folder/'task.json')!=task or p['task_digest']!=fingerprint(task) or sha(folder/'task.json')!=p['task_sha256']:errors.append('recorded task source differs')
+        h=selected['header'];choice=[*h[3:7],h[7],h[8],selected['arm'],selected['reason']]
+        expected_selected=dict(kind='result',**selected)
+        if selected['state']!=parent_state or p['decision']!=choice or p.get('selection_source')!='selection.json' or load(folder/'selection.json')!=expected_selected or sha(folder/'selection.json')!=p['selection_sha256']:errors.append('verified SELECT differs from pending choice')
+        for ref in p['selection_files']:
+            path=(root/ref['path']).resolve()
+            if not path.is_relative_to(root.resolve()) or sha(path)!=ref['sha256']:errors.append('SELECT source reference differs')
+        source=root/'selections'/f'{q:03}'/'service.json'
+        if source.relative_to(root).as_posix() not in {r['path'] for r in p['selection_files']} or load(source)['identity']!=identity['learner']:errors.append('SELECT learner source differs')
+        actual=load(folder/'observer/round.json');receipt=load(folder/'terminal-receipt.json')
+        if actual['program_identity']!=identity['observer'] or receipt['round_sha256']!=sha(folder/'observer/round.json'):errors.append('observation identity or receipt differs')
+        public=actual['public']
+        if all(k in task for k in ['world','start','target','budget','seed']) and (public['nodes']!=task['world']['nodes'] or any(public[k]!=task[k] for k in ['start','target','budget','seed'])):errors.append('actual task differs from recorded task source')
+        if receipt['values']!=expected_feedback or (receipt['terminal'],receipt['detail'])!=tuple(expected_feedback[13:15]) or load(folder/'launch-receipt.json')!=receipt['launch'] or receipt['launch']['public']!=actual['public'] or receipt['launch']['program_identity']!=identity['observer'] or receipt['launch']['first_executions']!=actual['steps'][0]['executions']:errors.append('terminal feedback source differs')
+        if ints(folder/'feedback.txt')!=[330,19,*expected_feedback]:errors.append('330 feedback differs from verified observation')
+        apply_header=list(h);apply_header[1]=2
+        expected=encoded([300,9,*apply_header,310,13,*parent_state,320,8,*choice,330,19,*expected_feedback,399,0])
+        if (folder/'apply-input.txt').read_bytes()!=expected:errors.append('APPLY not bound to verified parent/SELECT/feedback')
+        for attempt in sorted(p for p in folder.glob('apply-*') if p.is_dir()):
+            path=attempt/'service.json'
+            record=load(path)
+            if (path.parent/'input.txt').read_bytes()!=expected or record['input_sha256']!=hashlib.sha256(expected).hexdigest() or record['identity']!=identity['learner']:errors.append('APPLY attempt input/digest/identity differs from real sources')
+            raw_wall=0
+            for mode in ['interpret','native']:
+                execution=record['executions'][mode];payload=execution['payload'];stats=payload['stats']
+                if load(attempt/(mode+'.stdout.log'))!=payload or any(not isinstance(stats.get(k),int) or stats[k]<0 for k in ['steps','allocations','live_buffers','live_bytes','peak_bytes','allocation_attempts','freed_buffers','explicit_copy_elements']):errors.append('APPLY raw execution/cost record incomplete')
+                meta=load(attempt/(mode+'.command.json'))
+                if any(meta[k]!=execution[k] for k in ['command','exit_code','timed_out','wall_ms']):errors.append('APPLY command cost source differs')
+                raw_wall+=meta['wall_ms']
+            if not math.isfinite(record['wall_ms']) or record['wall_ms']<raw_wall:errors.append('APPLY wall cost inconsistent with raw processes')
+    except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:errors.append('incomplete binding source: '+str(e))
+    return dict(passed=not errors,errors=errors)
+
 def training_chain(root,tasks,result):
     root=Path(root);errors=[];checks=[];attempts={1:0,2:0,3:0};rewards={1:0,2:0,3:0}
     initial=call(root/'initial-validation')
@@ -108,6 +154,8 @@ def training_chain(root,tasks,result):
         if actual_feedback!=[330,19,*expected_feedback]:errors.append(f'q{q} feedback is not the actual selected-arm result')
         receipt=load(folder/'terminal-receipt.json')
         if receipt['round_sha256']!=sha(folder/'observer/round.json'):errors.append(f'q{q} changed observation receipt')
+        binding=update_binding(root,folder,state,selected,expected_feedback,task,result['identity'])
+        if not binding['passed']:errors.append(f'q{q} APPLY source binding: {binding["errors"]}')
         apply_files=sorted(folder.glob('apply-*/service.json'))
         for path in apply_files:
             g=call(path.parent)
@@ -116,7 +164,7 @@ def training_chain(root,tasks,result):
         expected=reference.parse(ints(folder/'apply-input.txt'))
         state=expected['state'];rewards[arm]+=expected['reward']
         if state!=row['state']:errors.append(f'q{q} committed state differs from independent update')
-        checks.append(dict(q=q,arm=arm,reward=expected['reward'],observation=grade,select=select,
+        checks.append(dict(q=q,arm=arm,reward=expected['reward'],observation=grade,select=select,binding=binding,
             state_sha256=hashlib.sha256(json.dumps(state).encode()).hexdigest()))
     if state!=result['final_state']:errors.append('final state mismatch')
     if not result['complete'] or len(checks)!=48:errors.append('prescribed training endpoint not reached')

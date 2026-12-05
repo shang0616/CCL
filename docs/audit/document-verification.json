@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "有限跨回合经验样机v0.1：v0.2.1反馈/事务、F0/F1、288计划训练/768计划评价、初始与关闭状态只读检查、成本与实际选择/收益分开；历史验收与旧Rust来源沿用，不升级完整记忆/认知/递归自改或D13",
+  "scope": "经验样机局部恢复修复v0.1.1：指定F0身份与待结算来源绑定、独立审计和真实回归；原288训练/768评价与F0/F1按3a0e0a19及归档核对而非修复源码产物；无主实验重跑、未见收益新验证或长期目标升级",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 900
+      "details": 901
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 470,
+        "links": 493,
         "errors": []
       }
     },
@@ -599,7 +599,7 @@
       "details": ""
     },
     {
-      "check": "899旧ID条文身份保留且只增加有限经验任务",
+      "check": "899旧ID条文身份保留及有限经验与修复任务分列",
       "passed": true,
       "details": ""
     },
@@ -614,7 +614,7 @@
       "details": []
     },
     {
-      "check": "F0源码规则预算训练表及产物身份保持",
+      "check": "原F0与3a0e0a19源码归档规则训练表产物身份保持",
       "passed": true,
       "details": []
     },
@@ -690,6 +690,66 @@
     },
     {
       "check": "128置换及768回合冻结目标预算种子与纯状态输入核对",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "900旧条文身份保留且仅增局部恢复修复任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "900旧完整状态与规范完整阶段不升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "113395份原始历史证据字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "修复独立冻结与当前源码及回归身份一致",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "复用未变真实CCL产物且不重跑主训练评价",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "13旧宿主及9来源单元实跑并明确替身",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "37定向检查和真实48执行加CLI4执行",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "16错误恢复均执行前拒绝且无新经验版本",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "内部合法外来父状态反馈及被改成本仍被独立审计拒绝",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "指定F0身份及链内身份错配CLI零执行拒绝",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实预算累计原期限重放限制及发布唯一性保留",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "所有拒绝与故障源记录未删除且无目标升级",
       "passed": true,
       "details": ""
     }

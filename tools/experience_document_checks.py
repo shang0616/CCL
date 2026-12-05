@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import experience_recovery_checks
 
 def verify(root,rows,check,sha):
     base=root/'docs/evidence/experience-learning'
@@ -15,15 +16,15 @@ def verify(root,rows,check,sha):
     prior=load(base/'prior-traceability-identity.json');ids=set(prior['ids'])
     old=[r for r in rows if r['id'] in ids]
     identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in old),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-    check('899旧ID条文身份保留且只增加有限经验任务',len(old)==prior['count']==899 and len(rows)==900 and identity==prior['canonical_clause_identity_sha256'])
+    check('899旧ID条文身份保留及有限经验与修复任务分列',len(old)==prior['count']==899 and len(rows)==901 and identity==prior['canonical_clause_identity_sha256'])
     old_rows=list(csv.DictReader((base/'prior-review-source/docs/traceability/requirements.csv').open(encoding='utf-8-sig')))
     status={r['id']:(r['status'],r['spec_phase'],r['full_phase']) for r in old_rows}
     check('899旧完整状态及规范/完整阶段不因有限学习升级',all((r['status'],r['spec_phase'],r['full_phase'])==status[r['id']] for r in old))
     history=load(base/'historical-evidence-manifest.json')
     changed=[p for p,h in history['files'].items() if not (root/p).exists() or sha(root/p).lower()!=h]
     check('51230份此前发布证据原字节保留',len(history['files'])==51230 and not changed,changed)
-    changed=[p for p,h in f0['source_manifest'].items() if sha(root/p).lower()!=h or sha(base/'freeze-training-02/inputs'/p).lower()!=h]
-    check('F0源码规则预算训练表及产物身份保持',not changed and f0['source_manifest']==directed['source_manifest']==training['source_manifest']==evaluation['source_manifest'] and
+    changed=[p for p,h in f0['source_manifest'].items() if sha(base/'freeze-training-02/inputs'/p).lower()!=h]+experience_recovery_checks.original_source_changes(root,f0['source_manifest'])
+    check('原F0与3a0e0a19源码归档规则训练表产物身份保持',not changed and f0['source_manifest']==directed['source_manifest']==training['source_manifest']==evaluation['source_manifest'] and
         f0['artifacts']==directed['artifacts']==training['artifacts']==evaluation['artifacts'] and sha(base/'freeze-training-02/training-tables.json').lower()==f0['training_table_sha256'] and training['freeze_sha256']==evaluation['freeze_sha256']==sha(base/'freeze-training-02/freeze-training.json').lower(),changed)
     check('F1规定终点状态身份在生成保留集前固定',f1['training_freeze_sha256']==training['freeze_sha256'] and not f1['heldouts_generated'] and f1['training_report_sha256']==sha(base/'training-01/results.json').lower() and evaluation['state_freeze_sha256']==readonly['state_freeze_sha256']==sha(base/'freeze-states-01/freeze-states.json').lower() and len(f1['states'])==6)
     check('13项宿主测试71协议双路径及330澄清实跑通过',directed['passed'] and 'Ran 13 tests' in (base/'directed-04/unit-tests.stderr.log').read_text('utf-8') and len(directed['protocol'])==71 and all(r['passed'] for r in directed['protocol']))

@@ -1,0 +1,161 @@
+{
+  "passed": false,
+  "reason": "process/Fault/statistics failure",
+  "input_sha256": "7621d66d008f01917a3548e91249f0800b6b7d6519c75655197e70e4f9a3d58f",
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\learner\\learner.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-recovery\\final-02\\normal-replay\\transactions\\001\\apply-00\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 183.8664,
+      "peak_working_set_bytes": 7860224,
+      "payload": {
+        "output": [],
+        "stats": {
+          "steps": 135,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "message": "injected detectable allocation failure / 注入的可检测分配失败",
+          "span": {
+            "start": 9301,
+            "end": 9319
+          },
+          "trace": [],
+          "input": {
+            "file": "D:\\ccl\\docs\\evidence\\experience-recovery\\final-02\\normal-replay\\transactions\\001\\apply-00\\input.txt",
+            "line": null
+          }
+        }
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-recovery\\final-02\\normal-replay\\transactions\\001\\apply-00\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64",
+        "--fail-allocation",
+        "1"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 18.7029,
+      "peak_working_set_bytes": 5369856,
+      "payload": {
+        "output": [],
+        "kernel_ns": 1994000,
+        "stats": {
+          "steps": 135,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_ALLOC",
+          "span": {
+            "start": 9301,
+            "end": 9319
+          },
+          "trace": [],
+          "input": {
+            "file": "D:\\ccl\\docs\\evidence\\experience-recovery\\final-02\\normal-replay\\transactions\\001\\apply-00\\input.txt",
+            "line": null
+          }
+        },
+        "resource_events_recorded": true,
+        "resource_events": []
+      }
+    }
+  },
+  "parsed": {},
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "ledger": {
+    "interpret": {
+      "steps": 135,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 183.8664,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 134,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 135,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 18.7029,
+      "runs": 1,
+      "native_runtime_ns": 1994000,
+      "history_input_bytes": 134,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "wall_ms": 265.9181999915745,
+  "identity": {
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "7eb0a087d79a1c166a76eda842a7b7e649dcd2420c99419fd2e4a001e03a37e9",
+    "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd"
+  },
+  "configured_steps": 1000000,
+  "limits_override": null,
+  "flags": [
+    "--fail-allocation",
+    "1"
+  ]
+}

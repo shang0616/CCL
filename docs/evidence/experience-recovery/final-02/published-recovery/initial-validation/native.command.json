@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-recovery\\final-02\\published-recovery\\initial-validation\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 15.2273,
+  "peak_working_set_bytes": 5492736,
+  "stdout_log": "docs/evidence/experience-recovery/final-02/published-recovery/initial-validation/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-recovery/final-02/published-recovery/initial-validation/native.stderr.log"
+}

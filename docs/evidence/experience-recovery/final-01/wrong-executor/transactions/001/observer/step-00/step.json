@@ -1,0 +1,173 @@
+{
+  "decision": 0,
+  "input_sha256": "90c4f36ce77a82ea093c4ca18a77e1da15194655a995d73ba2360ac5ff076736",
+  "input_bytes": 49,
+  "used_before": 0,
+  "remaining_steps": {
+    "interpret": 20000000,
+    "native": 20000000
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-recovery\\final-01\\mutation-source\\transactions\\001\\observer\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 127.372,
+      "peak_working_set_bytes": 8028160,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "11001",
+          "0",
+          "0",
+          "1",
+          "0",
+          "19",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 14169,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-recovery\\final-01\\mutation-source\\transactions\\001\\observer\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 15.2724,
+      "peak_working_set_bytes": 5550080,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "11001",
+          "0",
+          "0",
+          "1",
+          "0",
+          "19",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 954400,
+        "stats": {
+          "steps": 14169,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      11001,
+      0,
+      0,
+      1,
+      0,
+      19
+    ],
+    "action": 1,
+    "value": 0,
+    "rng": 19
+  },
+  "feedback": [
+    11001,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    19,
+    1,
+    1,
+    0,
+    1
+  ],
+  "used_after": 1,
+  "status": null,
+  "reason": null
+}

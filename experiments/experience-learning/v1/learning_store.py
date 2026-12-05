@@ -19,6 +19,11 @@ def durable(path,data):
 def save(path,value):durable(path,canonical(value)+b'\n')
 def read(path):return json.loads(Path(path).read_text('utf-8'))
 
+def freeze_identity(frozen,freeze_sha256):
+    """Expected identity comes from the supplied freeze, never the target chain."""
+    return dict(learner=frozen['artifacts']['learner']['identity'],
+        observer=frozen['artifacts']['observer']['identity'],training_freeze_sha256=freeze_sha256)
+
 @contextmanager
 def lock(folder):
     if os.name!='nt':raise JournalError('this experiment validates Windows locking only')
@@ -95,9 +100,50 @@ class Journal:
         if selection_folder is not None:
             for p in sorted(Path(selection_folder).rglob('*')):
                 if p.is_file():selection_files.append(dict(path=p.relative_to(self.root).as_posix(),sha256=sha(p)))
-        save(folder/'pending.json',dict(parent=current['commit_sha256'],state_sha256=current['records'][-1]['state_sha256'],selection_files=selection_files,
+        save(folder/'task.json',task);save(folder/'selection.json',selection)
+        save(folder/'pending.json',dict(schema='ccl.learning.pending.v2',parent=current['commit_sha256'],state_sha256=current['records'][-1]['state_sha256'],selection_files=selection_files,
+            task_source='task.json',task_sha256=sha(folder/'task.json'),selection_source='selection.json',selection_sha256=sha(folder/'selection.json'),
             decision=d,task_digest=digest(task),created_ns=time.time_ns(),deadline_ns=deadline_ns if deadline_ns is not None else time.time_ns()+210000000000))
         return folder
+    def pending_sources(self,folder):
+        """Bind the pending records to the actual committed parent before execution."""
+        self.require_writer();folder=Path(folder).resolve();current=self.current()
+        active=self.pending()
+        if active is None or folder!=active.resolve():raise JournalError('pending is not current or already committed')
+        p=read(folder/'pending.json')
+        if p.get('schema')!='ccl.learning.pending.v2':raise JournalError('pending source snapshots required; no implicit legacy migration')
+        if p['parent']!=current['commit_sha256']:raise JournalError('pending parent commit mismatch')
+        if p['state_sha256']!=current['records'][-1]['state_sha256']:raise JournalError('pending parent state digest mismatch')
+        for name in ['task','selection']:
+            if p[name+'_source']!=name+'.json' or sha(folder/(name+'.json'))!=p[name+'_sha256']:
+                raise JournalError(name+' source digest mismatch')
+        task=read(folder/'task.json');selected=read(folder/'selection.json')
+        if digest(task)!=p['task_digest']:raise JournalError('task digest differs from recorded source')
+        if selected['kind']!='result' or selected['header']!=wire.header(current['state']) or selected['state']!=current['state'] or wire.decision(selected)!=p['decision']:
+            raise JournalError('saved selection differs from committed parent or pending choice')
+        sources=[]
+        for ref in p['selection_files']:
+            path=(self.root/ref['path']).resolve()
+            if not path.is_relative_to(self.root.resolve()) or sha(path)!=ref['sha256']:raise JournalError('selection evidence changed')
+            if path.name=='service.json':sources.append(path)
+        if len(sources)!=1:raise JournalError('one recorded SELECT source required')
+        source=read(sources[0])
+        if not source['passed'] or source['identity']!=self.identity['learner'] or any(source['parsed'].get(m)!=selected for m in ['interpret','native']):
+            raise JournalError('SELECT source identity or result mismatch')
+        raw=wire.encode(wire.request(current['state']))
+        if (sources[0].parent/'input.txt').read_bytes()!=raw or source['input_sha256']!=hashlib.sha256(raw).hexdigest():raise JournalError('SELECT source parent input mismatch')
+        return current,p,selected,task
+    def reject(self,stage,error,folder):
+        """Append refusal evidence outside immutable transaction references."""
+        attempts=[]
+        for attempt in sorted(p for p in Path(folder).glob('apply-*') if p.is_dir()):
+            path=attempt/'service.json'
+            try:
+                r=read(path);attempts.append(dict(path=str(path),sha256=sha(path),wall_ms=r.get('wall_ms'),
+                    input_sha256=r.get('input_sha256'),executions={m:dict(steps=((e.get('payload') or {}).get('stats') or {}).get('steps'),wall_ms=e.get('wall_ms')) for m,e in r.get('executions',{}).items()}))
+            except (OSError,ValueError,TypeError,AttributeError):attempts.append(dict(path=str(path),cost='unreadable; not reset to zero'))
+        save(self.root/'rejections'/f'{time.time_ns()}.json',dict(stage=stage,reason=str(error),transaction=str(folder),
+            expected_identity=self.identity,attempt_records=attempts,new_experience_version=False))
     def start(self,folder):
         self.require_writer();save(Path(folder)/'start-intent.json',dict(attempted_ns=time.time_ns()))
     def feedback(self,folder,values,receipt):

@@ -81,3 +81,5 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 - [初始工作区审计](docs/audit/workspace-audit.md)：保留初始只有规范时的观察，不作为当前实现状态。
 
 远端专用仓库为 [shang0616/CCL](https://github.com/shang0616/CCL)。原始 v0.1 文件保持哈希身份，设计变更记录在版本化 RFC/ADR 和规范增补中。研究实验完成和长期能力得到验证分别记录。
+
+经验样机当前有[恢复检查修复v0.1.1](docs/reports/experience-recovery-v0.1.1.md)：指定F0身份绑定、待结算来源与重放输入执行前核对。原288训练／768评价保持原版本归档，没有重跑或迁移；当前修复工具拒绝旧F0与新源码混用。[当前只读回归入口](examples/experience-learning/README.md)使用独立修复冻结。

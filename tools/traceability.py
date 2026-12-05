@@ -16,6 +16,7 @@ import bound_input_traceability
 import evidence_mini_traceability
 import active_observation_traceability
 import experience_learning_traceability
+import experience_recovery_traceability
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "CCL_语言与编译器技术规范_v0.1.md"
@@ -171,9 +172,10 @@ bound_input_traceability.reconcile(ROOT, rows)
 evidence_mini_traceability.reconcile(ROOT, rows)
 active_observation_traceability.reconcile(ROOT, rows)
 experience_learning_traceability.reconcile(ROOT, rows)
+experience_recovery_traceability.reconcile(ROOT, rows)
 with (OUT/"requirements.csv").open("w",encoding="utf-8-sig",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="Experience learning v0.1 / task v0.2.1: actual feedback, recoverable single-writer commits, F0/F1, 288 training and 768 evaluation plans; prior accepted scope and goals retained";mapping["naming_spec"]=naming_index
+mapping=json.loads((OUT/"source-map.json").read_text(encoding="utf-8"));mapping["supplements"]=supplement_sources;mapping["revision"]="Experience recovery v0.1.1: source-bound restore and pending preflight; original F0/F1 and 288/768 preserved as versioned archives; no main rerun";mapping["naming_spec"]=naming_index
 (OUT/"source-map.json").write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 counts=Counter(r["status"] for r in rows)
 summary=dict(spec_sha256=HASH,source_lines=1460,original_requirements=704,requirements=len(rows),original_ids_preserved=True,
@@ -191,8 +193,9 @@ summary=dict(spec_sha256=HASH,source_lines=1460,original_requirements=704,requir
     prior_897_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/evidence-mini/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
     prior_898_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/active-observation/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
     prior_899_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/experience-learning/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
+    prior_900_ids_preserved=all(rid in {r["id"] for r in rows} for rid in json.loads((ROOT/"docs/evidence/experience-recovery/prior-traceability-identity.json").read_text(encoding="utf-8"))["ids"]),
     research_experiment_rule="实验完成不等于能力目标验证；失败不关闭目标",human_participants=1,learnability_validated=False,
-    phase_fields=["spec_phase","subset_phase","full_phase"],source_supplements=len(extra),current_engineering_batch="Independent experience learning v0.1 application experiment; update/recovery, choice effect and heldout results separately assessed",new_human_tests=0,performance_optimization_adopted=False,cold_candidate_status="not adopted; evidence retained")
+    phase_fields=["spec_phase","subset_phase","full_phase"],source_supplements=len(extra),current_engineering_batch="Independent recovery binding repair v0.1.1; targeted seen-task regression only; original 288/768 conclusions retained under original sources",new_human_tests=0,performance_optimization_adopted=False,cold_candidate_status="not adopted; evidence retained")
 (OUT/"matrix-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 md=["# CCL 完整需求追踪矩阵：S0、D13与独立实验","",f"共{len(rows)}条：原始704条及此前全部878条ID/条文身份保留，当前含{len([r for r in rows if r['id'].startswith('USR-')])}条用户修订、5项第25章增补及{len(naming_rows)}条文件命名记录。原规范1460行和新命名规范455行保留各自哈希/来源覆盖。D13状态为Recommended，未Accepted。","",
     "状态必须结合范围：S0运行通过、完整能力达成、研究实验完成和目标验证分别记录，不用一个进度百分比混合。当前有1名真实中文初学者辅助试点，易学性未验证；有限本机实验也不证明高性能竞争力。","",

@@ -1,0 +1,172 @@
+{
+  "compilation": {
+    "binary_bytes": 297001,
+    "emit_ms": 129.6863,
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard",
+      "-Wl,--stack,8388608",
+      "-municode"
+    ],
+    "full_backend": false,
+    "function_sizes": [
+      {
+        "blocks": 4,
+        "name": "filled",
+        "registers": 15,
+        "slots": 4
+      },
+      {
+        "blocks": 1,
+        "name": "bump",
+        "registers": 9,
+        "slots": 3
+      },
+      {
+        "blocks": 37,
+        "name": "search",
+        "registers": 242,
+        "slots": 27
+      },
+      {
+        "blocks": 25,
+        "name": "verify_path",
+        "registers": 98,
+        "slots": 10
+      },
+      {
+        "blocks": 1,
+        "name": "fail_input",
+        "registers": 13,
+        "slots": 4
+      },
+      {
+        "blocks": 40,
+        "name": "frame_check",
+        "registers": 143,
+        "slots": 8
+      },
+      {
+        "blocks": 4,
+        "name": "bounded",
+        "registers": 8,
+        "slots": 4
+      },
+      {
+        "blocks": 43,
+        "name": "header_ranges",
+        "registers": 159,
+        "slots": 6
+      },
+      {
+        "blocks": 1,
+        "name": "advance",
+        "registers": 7,
+        "slots": 1
+      },
+      {
+        "blocks": 25,
+        "name": "header_relations",
+        "registers": 85,
+        "slots": 5
+      },
+      {
+        "blocks": 4,
+        "name": "memo_start",
+        "registers": 33,
+        "slots": 4
+      },
+      {
+        "blocks": 37,
+        "name": "feedback_head",
+        "registers": 182,
+        "slots": 13
+      },
+      {
+        "blocks": 25,
+        "name": "feedback_edges",
+        "registers": 130,
+        "slots": 13
+      },
+      {
+        "blocks": 7,
+        "name": "install_feedback",
+        "registers": 114,
+        "slots": 14
+      },
+      {
+        "blocks": 16,
+        "name": "rebuild",
+        "registers": 80,
+        "slots": 7
+      },
+      {
+        "blocks": 16,
+        "name": "end_check",
+        "registers": 71,
+        "slots": 5
+      },
+      {
+        "blocks": 10,
+        "name": "frontier_size",
+        "registers": 26,
+        "slots": 5
+      },
+      {
+        "blocks": 31,
+        "name": "choose",
+        "registers": 67,
+        "slots": 16
+      },
+      {
+        "blocks": 1,
+        "name": "output_end",
+        "registers": 4,
+        "slots": 0
+      },
+      {
+        "blocks": 4,
+        "name": "output_error",
+        "registers": 22,
+        "slots": 4
+      },
+      {
+        "blocks": 1,
+        "name": "prefix",
+        "registers": 20,
+        "slots": 3
+      },
+      {
+        "blocks": 22,
+        "name": "decide",
+        "registers": 128,
+        "slots": 14
+      },
+      {
+        "blocks": 16,
+        "name": "main",
+        "registers": 78,
+        "slots": 6
+      }
+    ],
+    "gcc_ms": 6953.05,
+    "identity": {
+      "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "native_sha256": "99c4fecc01d76badc4f665c41dc181cd8445a21a2bd668be07f05b141b02fa61",
+      "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc"
+    },
+    "manual_ir": false,
+    "span_strategy": "eager"
+  },
+  "compiler": "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+  "identity": {
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "99c4fecc01d76badc4f665c41dc181cd8445a21a2bd668be07f05b141b02fa61",
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc"
+  },
+  "native": "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+  "source": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng"
+}

@@ -331,7 +331,9 @@ measurements=json.loads((active_root/'final-01/measurement-summary.json').read_t
 check('预定指标后处理与256置换映射核查不新增实验',measurements['source_sha256']==sha(active_root/'final-01/results.json').lower() and measurements['new_trials']==0 and not measurements['grading_rules_changed'] and measurements['all_permutations_valid'] and len(measurements['permutation_audit'])==256 and all(r['passed'] for r in measurements['permutation_audit']) and measurements['observations']==1244 and measurements['decisions']==1500 and measurements['full_budget_completed']==measurements['full_budget_reachable']==72 and measurements['unknown_reasons']=={'2':63,'1':80} and all(c['all_cleaned'] and c['max_round_array_peak_bytes']==7280 and c['steps']==132810002 for c in measurements['costs'].values()))
 import experience_document_checks
 experience_document_checks.verify(ROOT,rows,check,sha)
-report = dict(client_date="2026-12-04", scope="有限跨回合经验样机v0.1：v0.2.1反馈/事务、F0/F1、288计划训练/768计划评价、初始与关闭状态只读检查、成本与实际选择/收益分开；历史验收与旧Rust来源沿用，不升级完整记忆/认知/递归自改或D13", passed=all(c["passed"] for c in checks), checks=checks)
+import experience_recovery_checks
+experience_recovery_checks.verify(ROOT,rows,check,sha)
+report = dict(client_date="2026-12-04", scope="经验样机局部恢复修复v0.1.1：指定F0身份与待结算来源绑定、独立审计和真实回归；原288训练/768评价与F0/F1按3a0e0a19及归档核对而非修复源码产物；无主实验重跑、未见收益新验证或长期目标升级", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\target\\experience-state\\repair-ad6ba3f5186a-correct\\validate\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 8.5324,
+  "peak_working_set_bytes": 5488640,
+  "stdout_log": "target/experience-state/repair-ad6ba3f5186a-correct/validate/native.stdout.log",
+  "stderr_log": "target/experience-state/repair-ad6ba3f5186a-correct/validate/native.stderr.log"
+}
