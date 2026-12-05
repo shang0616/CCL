@@ -1,0 +1,156 @@
+{
+  "passed": false,
+  "reason": "process/Fault/statistics failure",
+  "input_sha256": "5cf0c6745c50e9fa3cc57cf4c5d7587b3af13bce8440f6707cee12133f418444",
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-02\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\learner\\learner.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\select-failure-denominator\\select\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "0",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 189.4397,
+      "peak_working_set_bytes": 7872512,
+      "payload": {
+        "output": [],
+        "stats": {
+          "steps": 64,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0,
+          "resource_events": []
+        },
+        "fault": {
+          "code": "E_QUOTA",
+          "message": "CCL array payload quota exceeded / CCL 数组数据配额不足",
+          "span": {
+            "start": 9301,
+            "end": 9319
+          },
+          "trace": [],
+          "input": {
+            "file": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\select-failure-denominator\\select\\input.txt",
+            "line": null
+          }
+        }
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-02\\learner\\learner.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\select-failure-denominator\\select\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "0",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_ms": 17.0811,
+      "peak_working_set_bytes": 5369856,
+      "payload": {
+        "output": [],
+        "kernel_ns": 3889200,
+        "stats": {
+          "steps": 64,
+          "allocation_attempts": 1,
+          "allocations": 0,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 0,
+          "freed_buffers": 0,
+          "explicit_copy_elements": 0
+        },
+        "fault": {
+          "code": "E_QUOTA",
+          "span": {
+            "start": 9301,
+            "end": 9319
+          },
+          "trace": [],
+          "input": {
+            "file": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\select-failure-denominator\\select\\input.txt",
+            "line": null
+          }
+        },
+        "resource_events_recorded": true,
+        "resource_events": []
+      }
+    }
+  },
+  "parsed": {},
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "ledger": {
+    "interpret": {
+      "steps": 64,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 189.4397,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 63,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 64,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 17.0811,
+      "runs": 1,
+      "native_runtime_ns": 3889200,
+      "history_input_bytes": 63,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "wall_ms": 278.0133000051137,
+  "identity": {
+    "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "dc8ef19180962614079e0452c41f1cf5385d18ea7e7d5f418309b1dbdf00e030"
+  },
+  "configured_steps": 1000000,
+  "limits_override": {
+    "quota_bytes": 0
+  },
+  "flags": []
+}

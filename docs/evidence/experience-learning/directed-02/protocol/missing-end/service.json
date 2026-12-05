@@ -1,0 +1,206 @@
+{
+  "passed": false,
+  "reason": "application rejection",
+  "input_sha256": "3258d0563ff6176b679428668f46558bfb018d740725ab3582139c1fcf8ea5ea",
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-02\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\learner\\learner.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\protocol\\missing-end\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 202.5649,
+      "peak_working_set_bytes": 7921664,
+      "payload": {
+        "output": [
+          "950",
+          "8",
+          "1",
+          "23",
+          "27",
+          "3",
+          "1",
+          "1",
+          "1",
+          "1",
+          "499",
+          "0"
+        ],
+        "stats": {
+          "steps": 877,
+          "allocation_attempts": 5,
+          "allocations": 5,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 376,
+          "freed_buffers": 5,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:208",
+            "allocate:2:24",
+            "allocate:3:72",
+            "allocate:4:72",
+            "release:4",
+            "release:3",
+            "allocate:5:40",
+            "release:5",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-02\\learner\\learner.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\protocol\\missing-end\\input.txt",
+        "--steps",
+        "1000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 20.2921,
+      "peak_working_set_bytes": 5459968,
+      "payload": {
+        "output": [
+          "950",
+          "8",
+          "1",
+          "23",
+          "27",
+          "3",
+          "1",
+          "1",
+          "1",
+          "1",
+          "499",
+          "0"
+        ],
+        "kernel_ns": 1994000,
+        "stats": {
+          "steps": 877,
+          "allocation_attempts": 5,
+          "allocations": 5,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 376,
+          "freed_buffers": 5,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:208",
+          "allocate:2:24",
+          "allocate:3:72",
+          "allocate:4:72",
+          "release:4",
+          "release:3",
+          "allocate:5:40",
+          "release:5",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "parsed": {
+    "interpret": {
+      "kind": "error",
+      "body": [
+        1,
+        23,
+        27,
+        3,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "native": {
+      "kind": "error",
+      "body": [
+        1,
+        23,
+        27,
+        3,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "comparisons": {
+    "output": true,
+    "exit_code": true,
+    "fault": true,
+    "stats": true,
+    "cleaned": true,
+    "cleanup_order": true
+  },
+  "ledger": {
+    "interpret": {
+      "steps": 877,
+      "allocation_attempts": 5,
+      "allocations": 5,
+      "freed_buffers": 5,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 376,
+      "execution_peaks_sum_bytes": 376,
+      "process_wall_ms": 202.5649,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 57,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 877,
+      "allocation_attempts": 5,
+      "allocations": 5,
+      "freed_buffers": 5,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 376,
+      "execution_peaks_sum_bytes": 376,
+      "process_wall_ms": 20.2921,
+      "runs": 1,
+      "native_runtime_ns": 1994000,
+      "history_input_bytes": 57,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "wall_ms": 315.08080000639893,
+  "identity": {
+    "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "dc8ef19180962614079e0452c41f1cf5385d18ea7e7d5f418309b1dbdf00e030"
+  },
+  "configured_steps": 1000000,
+  "limits_override": null,
+  "flags": []
+}

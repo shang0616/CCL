@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "command": {
+    "command": [
+      "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-X",
+      "utf8",
+      "tools/experience_state.py",
+      "--chain",
+      "docs/evidence/experience-learning/training-01/chains/r1-u1",
+      "--freeze",
+      "docs/evidence/experience-learning/freeze-training-02/freeze-training.json",
+      "--run-id",
+      "delivery-01"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_ms": 5456.1092,
+    "peak_working_set_bytes": 46886912,
+    "stdout_log": "docs/evidence/experience-learning/cold-restore-01/restore.stdout.log",
+    "stderr_log": "docs/evidence/experience-learning/cold-restore-01/restore.stderr.log"
+  },
+  "result": {
+    "state": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      48,
+      48,
+      8,
+      3,
+      5,
+      2,
+      35,
+      25
+    ],
+    "committed_version": 48,
+    "training_complete": true,
+    "selected_policy": 3,
+    "commit_sha256": "187fc73588f75e8d5c7ff0e12566377fd7e9a93e467d8ccc02535a55f20b2400",
+    "read_only": true,
+    "observation_rounds": 0,
+    "identity": {
+      "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "native_sha256": "7eb0a087d79a1c166a76eda842a7b7e649dcd2420c99419fd2e4a001e03a37e9",
+      "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd"
+    }
+  },
+  "files": [
+    {
+      "path": "artifact/result.json",
+      "sha256": "aef3d2f7907427be6a6c089b7f6839237c770d6c5548b3c24f00d2e6c7e59054"
+    },
+    {
+      "path": "artifact/reused-artifact-record.json",
+      "sha256": "3062cae65dce78c5b03f773b007f0ce75fc61f88fca7c29a320e8219445103f3"
+    },
+    {
+      "path": "artifact/select/input.txt",
+      "sha256": "e82838cc80a8aab8ae94b060013f0e568e0356b39397bb5162a5726887710613"
+    },
+    {
+      "path": "artifact/select/interpret.command.json",
+      "sha256": "8dfefe53cd16212eb006c14b0d36be13a7d6a27e3bf4ddd1398cec0c7e1769ce"
+    },
+    {
+      "path": "artifact/select/interpret.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifact/select/interpret.stdout.log",
+      "sha256": "f511278b559d97505b87cfa956cfce55c7cc800452be29eb3bb6b93b2c503747"
+    },
+    {
+      "path": "artifact/select/native.command.json",
+      "sha256": "a457ab2b00dc6859239caa36e4ff8c3e70a5bfe514d85c2c4d8e6cc1e6d20d90"
+    },
+    {
+      "path": "artifact/select/native.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifact/select/native.stdout.log",
+      "sha256": "9e36c5f2a7402cbed5f3042923b1756c5b9aeb4d23146ddecb72a69763a8ad9c"
+    },
+    {
+      "path": "artifact/select/service.json",
+      "sha256": "ceb1eea10bb0d41a3e1551071208fa430d1cc7acb822ac5c100cced7f5041552"
+    },
+    {
+      "path": "artifact/validate/input.txt",
+      "sha256": "99a3e20b274a881b7ded26af958ab1d38adb36ebe1c4b5476836fbf612f335fb"
+    },
+    {
+      "path": "artifact/validate/interpret.command.json",
+      "sha256": "d74191491796181752e81c8c90803dc1febb1cb782921f7207d22684773e41d8"
+    },
+    {
+      "path": "artifact/validate/interpret.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifact/validate/interpret.stdout.log",
+      "sha256": "f0835f4054be3cc5ae41ac691aea1c30f20d96649eac85fdb01701419c91bb4d"
+    },
+    {
+      "path": "artifact/validate/native.command.json",
+      "sha256": "63cdbf07a36c166944286b6b10b9cd656948674070d66c635efd68bdd12e6236"
+    },
+    {
+      "path": "artifact/validate/native.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifact/validate/native.stdout.log",
+      "sha256": "4ee669640cab26031d9740b96810a18ee35cf697705b80c8a1ab76b0fef9bf33"
+    },
+    {
+      "path": "artifact/validate/service.json",
+      "sha256": "0645ba910892436fc19c4ee1548f2b75a4c3d0cee43ad6fa379c3309cc69560a"
+    }
+  ],
+  "new_training_trials": 0,
+  "new_evaluation_rounds": 0,
+  "wall_ms": 5480.79620001954,
+  "scope": "new Python process cold restore of the F1-bound r1-u1; real dual-path VALIDATE/SELECT; no observation or update"
+}

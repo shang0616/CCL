@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\readonly-01\\r3-u0\\before-select\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 12.0944,
+  "peak_working_set_bytes": 5492736,
+  "stdout_log": "docs/evidence/experience-learning/readonly-01/r3-u0/before-select/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/readonly-01/r3-u0/before-select/native.stderr.log"
+}

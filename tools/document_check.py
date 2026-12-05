@@ -49,7 +49,7 @@ check("阶段责任和实验目标分栏齐全", not missing, missing)
 check("12目标与15研究问题保留", all(f"G-{n:02}" in {r["id"] for r in rows} for n in range(1, 13)) and all(any(r["task_ids"] == f"Q{n:02}" for r in rows) for n in range(1, 16)))
 check("长期目标未被原型或失败实验关闭", all(r["status"] != "已实现" and "未" in r["goal_validation_status"] for r in rows if r["id"].startswith("G-")))
 cognition = [r for r in original if r["section"].split(".")[0] in ("12", "13")]
-check("D09/P6完整认知阶段和持久状态不误计有限应用实验", all(r["decision_ids"] == "D09" and r["full_phase"] == "P6" for r in cognition) and all(r["subset_status"] == "未实现" for r in cognition if r["section"].split(".")[0] == "13"))
+check("D09/P6完整认知阶段和持久状态不误计有限应用实验", all(r["decision_ids"] == "D09" and r["full_phase"] == "P6" for r in cognition) and all(r["subset_status"].startswith("未实现") for r in cognition if r["section"].split(".")[0] == "13"))
 proposal = (ROOT / "docs/design/technical-proposal.md").read_text(encoding="utf-8")
 catalog = (ROOT / "docs/planning/validation-catalog.md").read_text(encoding="utf-8")
 decisions = set(re.findall(r"^## (D\d+) ", proposal, re.M))
@@ -303,7 +303,7 @@ check('主动观察冻结68项来源与实际执行身份一致',active['passed'
 prior_active=json.loads((active_root/'prior-traceability-identity.json').read_text('utf-8'))
 prior_rows=[r for r in rows if r['id'] in set(prior_active['ids'])]
 identity=hashlib.sha256(json.dumps(sorted((r['id'],r['source_start'],r['source_end'],r['requirement']) for r in prior_rows),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-check('898旧条文身份保留且仅追加预算内主动求证任务',len(prior_rows)==prior_active['count']==898 and len(rows)==899 and identity==prior_active['canonical_clause_identity_sha256'])
+check('已验收主动观察保留898旧条文身份及独立任务',len(prior_rows)==prior_active['count']==898 and len(rows)>=899 and identity==prior_active['canonical_clause_identity_sha256'])
 old_rows=list(csv.DictReader((active_root/'prior-review-source/docs/traceability/requirements.csv').open(encoding='utf-8-sig')))
 old_status={r['id']:(r['status'],r['spec_phase'],r['full_phase']) for r in old_rows}
 check('898旧完整状态及原规范/完整阶段保持',all((r['status'],r['spec_phase'],r['full_phase'])==old_status[r['id']] for r in rows if r['id'] in old_status))
@@ -329,7 +329,9 @@ normal=json.loads((active_root/'normal-entry-01/results.json').read_text('utf-8'
 check('正常S6入口两示例与单步显式入口实跑',normal['passed'] and len(normal['commands'])==4 and all(r['passed'] for r in normal['commands']) and normal['bfs_status']=='unknown' and normal['dfs_status']=='proved' and normal['normal_cargo_calls']==4 and not normal['participant_test'])
 measurements=json.loads((active_root/'final-01/measurement-summary.json').read_text('utf-8'))
 check('预定指标后处理与256置换映射核查不新增实验',measurements['source_sha256']==sha(active_root/'final-01/results.json').lower() and measurements['new_trials']==0 and not measurements['grading_rules_changed'] and measurements['all_permutations_valid'] and len(measurements['permutation_audit'])==256 and all(r['passed'] for r in measurements['permutation_audit']) and measurements['observations']==1244 and measurements['decisions']==1500 and measurements['full_budget_completed']==measurements['full_budget_reachable']==72 and measurements['unknown_reasons']=={'2':63,'1':80} and all(c['all_cleaned'] and c['max_round_array_peak_bytes']==7280 and c['steps']==132810002 for c in measurements['costs'].values()))
-report = dict(client_date="2026-12-04", scope="独立预算内主动观察v0.1：v0.3.1协议、56双路径协议、66定向回合、冻结68来源/实际产物、8保留世界256逻辑回合、分别记账/环境隔离/失败清理及正常S6入口；旧Rust按未变身份沿用，不升级旧验收、D13、学习/认知目标或优势", passed=all(c["passed"] for c in checks), checks=checks)
+import experience_document_checks
+experience_document_checks.verify(ROOT,rows,check,sha)
+report = dict(client_date="2026-12-04", scope="有限跨回合经验样机v0.1：v0.2.1反馈/事务、F0/F1、288计划训练/768计划评价、初始与关闭状态只读检查、成本与实际选择/收益分开；历史验收与旧Rust来源沿用，不升级完整记忆/认知/递归自改或D13", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

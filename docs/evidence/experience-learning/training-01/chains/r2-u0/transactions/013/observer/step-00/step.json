@@ -1,0 +1,179 @@
+{
+  "decision": 0,
+  "input_sha256": "f49dd3dbfd77f377f4cbb5bd9dd29faaab9e8158585e31be3571d1a98149d01d",
+  "input_bytes": 60,
+  "used_before": 0,
+  "remaining_steps": {
+    "interpret": 20000000,
+    "native": 20000000
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r2-u0\\transactions\\013\\observer\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 156.0366,
+      "peak_working_set_bytes": 8040448,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "20013",
+          "0",
+          "0",
+          "1",
+          "14",
+          "314159",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 15314,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:152",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r2-u0\\transactions\\013\\observer\\step-00\\public-input.txt",
+        "--steps",
+        "20000000",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 22.3657,
+      "peak_working_set_bytes": 5550080,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "20013",
+          "0",
+          "0",
+          "1",
+          "14",
+          "314159",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 3015400,
+        "stats": {
+          "steps": 15314,
+          "allocation_attempts": 7,
+          "allocations": 7,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5512,
+          "freed_buffers": 7,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:152",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      20013,
+      0,
+      0,
+      1,
+      14,
+      314159
+    ],
+    "action": 1,
+    "value": 14,
+    "rng": 314159
+  },
+  "feedback": [
+    20013,
+    1,
+    0,
+    0,
+    1,
+    14,
+    1,
+    314159,
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    1,
+    8,
+    2,
+    1
+  ],
+  "used_after": 1,
+  "status": null,
+  "reason": null
+}

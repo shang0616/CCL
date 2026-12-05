@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-02\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\real-chain-1\\transactions\\003\\apply-00\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 194.6715,
+  "peak_working_set_bytes": 5517312,
+  "stdout_log": "docs/evidence/experience-learning/directed-02/real-chain-1/transactions/003/apply-00/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-02/real-chain-1/transactions/003/apply-00/native.stderr.log"
+}

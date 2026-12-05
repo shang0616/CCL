@@ -1,0 +1,680 @@
+{
+  "public": {
+    "round_id": 1004072,
+    "nodes": 8,
+    "start": 4,
+    "target": 4,
+    "budget": 8,
+    "strategy": 1,
+    "seed": 314159
+  },
+  "config": {
+    "step_limit": 20000000,
+    "quota_bytes": 16777216,
+    "output_bytes": 65536,
+    "depth": 64,
+    "process_timeout_seconds": 20,
+    "round_timeout_seconds": 120
+  },
+  "status": "proved",
+  "reason": null,
+  "observations": 2,
+  "history": [
+    [
+      1004072,
+      1,
+      0,
+      0,
+      1,
+      4,
+      1,
+      314159,
+      2,
+      2,
+      0,
+      1,
+      5,
+      1,
+      1
+    ],
+    [
+      1004072,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      314159,
+      4,
+      0,
+      2,
+      1,
+      2,
+      3,
+      1,
+      4,
+      4,
+      1,
+      6,
+      5,
+      1
+    ]
+  ],
+  "charges": [
+    {
+      "request": 1,
+      "used_after": 1,
+      "accepted_feedback": true
+    },
+    {
+      "request": 2,
+      "used_after": 2,
+      "accepted_feedback": true
+    }
+  ],
+  "resources": {
+    "interpret": {
+      "steps": 74516,
+      "allocation_attempts": 27,
+      "allocations": 27,
+      "freed_buffers": 27,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5832,
+      "execution_peaks_sum_bytes": 16992,
+      "process_wall_ms": 378.5631,
+      "runs": 3,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 333,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 74516,
+      "allocation_attempts": 27,
+      "allocations": 27,
+      "freed_buffers": 27,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 5832,
+      "execution_peaks_sum_bytes": 16992,
+      "process_wall_ms": 32.6596,
+      "runs": 3,
+      "native_runtime_ns": 3626700,
+      "history_input_bytes": 333,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "decisions": 3,
+  "end_to_end_ms": 557.4712000088766,
+  "timing_scope": "paired run includes input files, both process executions, validation and environment; excludes batch build",
+  "program_identity": {
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "99c4fecc01d76badc4f665c41dc181cd8445a21a2bd668be07f05b141b02fa61",
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc"
+  },
+  "steps": [
+    {
+      "decision": 0,
+      "input_sha256": "a267e5e38dcf4b2dcc52b667727d6b2b550a232f20bf11b5ef8252b0d0ba3b77",
+      "input_bytes": 59,
+      "used_before": 0,
+      "remaining_steps": {
+        "interpret": 20000000,
+        "native": 20000000
+      },
+      "executions": {
+        "interpret": {
+          "command": [
+            "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+            "run",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+            "--no-project",
+            "--json",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 124.6648,
+          "peak_working_set_bytes": 8040448,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "1004072",
+              "0",
+              "0",
+              "1",
+              "4",
+              "314159",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 14665,
+              "allocation_attempts": 7,
+              "allocations": 7,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5512,
+              "freed_buffers": 7,
+              "explicit_copy_elements": 0,
+              "resource_events": [
+                "allocate:1:152",
+                "allocate:2:24",
+                "allocate:3:4360",
+                "allocate:4:280",
+                "allocate:5:48",
+                "allocate:6:264",
+                "allocate:7:384",
+                "release:7",
+                "release:6",
+                "release:5",
+                "release:4",
+                "release:3",
+                "release:2",
+                "release:1"
+              ]
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "command": [
+            "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 9.4072,
+          "peak_working_set_bytes": 5545984,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "1004072",
+              "0",
+              "0",
+              "1",
+              "4",
+              "314159",
+              "299",
+              "0"
+            ],
+            "kernel_ns": 1054100,
+            "stats": {
+              "steps": 14665,
+              "allocation_attempts": 7,
+              "allocations": 7,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5512,
+              "freed_buffers": 7,
+              "explicit_copy_elements": 0
+            },
+            "fault": null,
+            "resource_events_recorded": true,
+            "resource_events": [
+              "allocate:1:152",
+              "allocate:2:24",
+              "allocate:3:4360",
+              "allocate:4:280",
+              "allocate:5:48",
+              "allocate:6:264",
+              "allocate:7:384",
+              "release:7",
+              "release:6",
+              "release:5",
+              "release:4",
+              "release:3",
+              "release:2",
+              "release:1"
+            ]
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          1004072,
+          0,
+          0,
+          1,
+          4,
+          314159
+        ],
+        "action": 1,
+        "value": 4,
+        "rng": 314159
+      },
+      "feedback": [
+        1004072,
+        1,
+        0,
+        0,
+        1,
+        4,
+        1,
+        314159,
+        2,
+        2,
+        0,
+        1,
+        5,
+        1,
+        1
+      ],
+      "used_after": 1,
+      "status": null,
+      "reason": null
+    },
+    {
+      "decision": 1,
+      "input_sha256": "5a2223386f9bbb36bc17382db315acc5dfd22ab22b6a1231ae4cac2b7984329e",
+      "input_bytes": 107,
+      "used_before": 1,
+      "remaining_steps": {
+        "interpret": 19985335,
+        "native": 19985335
+      },
+      "executions": {
+        "interpret": {
+          "command": [
+            "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+            "run",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+            "--no-project",
+            "--json",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-01\\public-input.txt",
+            "--steps",
+            "19985335",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 124.4325,
+          "peak_working_set_bytes": 7999488,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "1004072",
+              "1",
+              "1",
+              "1",
+              "2",
+              "314159",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 26952,
+              "allocation_attempts": 9,
+              "allocations": 9,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5648,
+              "freed_buffers": 9,
+              "explicit_copy_elements": 0,
+              "resource_events": [
+                "allocate:1:288",
+                "allocate:2:24",
+                "allocate:3:4360",
+                "allocate:4:280",
+                "allocate:5:48",
+                "allocate:6:264",
+                "allocate:7:384",
+                "release:7",
+                "release:6",
+                "allocate:8:264",
+                "allocate:9:384",
+                "release:9",
+                "release:8",
+                "release:5",
+                "release:4",
+                "release:3",
+                "release:2",
+                "release:1"
+              ]
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "command": [
+            "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-01\\public-input.txt",
+            "--steps",
+            "19985335",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 9.2041,
+          "peak_working_set_bytes": 5582848,
+          "payload": {
+            "output": [
+              "200",
+              "7",
+              "1",
+              "1004072",
+              "1",
+              "1",
+              "1",
+              "2",
+              "314159",
+              "299",
+              "0"
+            ],
+            "kernel_ns": 1136900,
+            "stats": {
+              "steps": 26952,
+              "allocation_attempts": 9,
+              "allocations": 9,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5648,
+              "freed_buffers": 9,
+              "explicit_copy_elements": 0
+            },
+            "fault": null,
+            "resource_events_recorded": true,
+            "resource_events": [
+              "allocate:1:288",
+              "allocate:2:24",
+              "allocate:3:4360",
+              "allocate:4:280",
+              "allocate:5:48",
+              "allocate:6:264",
+              "allocate:7:384",
+              "release:7",
+              "release:6",
+              "allocate:8:264",
+              "allocate:9:384",
+              "release:9",
+              "release:8",
+              "release:5",
+              "release:4",
+              "release:3",
+              "release:2",
+              "release:1"
+            ]
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          1004072,
+          1,
+          1,
+          1,
+          2,
+          314159
+        ],
+        "action": 1,
+        "value": 2,
+        "rng": 314159
+      },
+      "feedback": [
+        1004072,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        314159,
+        4,
+        0,
+        2,
+        1,
+        2,
+        3,
+        1,
+        4,
+        4,
+        1,
+        6,
+        5,
+        1
+      ],
+      "used_after": 2,
+      "status": null,
+      "reason": null
+    },
+    {
+      "decision": 2,
+      "input_sha256": "94b0a2cca61596713e7d9ed81db8b448832a95554da6a8af795e263461f0db23",
+      "input_bytes": 167,
+      "used_before": 2,
+      "remaining_steps": {
+        "interpret": 19958383,
+        "native": 19958383
+      },
+      "executions": {
+        "interpret": {
+          "command": [
+            "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+            "run",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+            "--no-project",
+            "--json",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-02\\public-input.txt",
+            "--steps",
+            "19958383",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 129.4658,
+          "peak_working_set_bytes": 8011776,
+          "payload": {
+            "output": [
+              "200",
+              "11",
+              "1",
+              "1004072",
+              "2",
+              "2",
+              "2",
+              "2",
+              "0",
+              "1",
+              "4",
+              "1",
+              "314159",
+              "299",
+              "0"
+            ],
+            "stats": {
+              "steps": 32899,
+              "allocation_attempts": 11,
+              "allocations": 11,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5832,
+              "freed_buffers": 11,
+              "explicit_copy_elements": 0,
+              "resource_events": [
+                "allocate:1:472",
+                "allocate:2:24",
+                "allocate:3:4360",
+                "allocate:4:280",
+                "allocate:5:48",
+                "allocate:6:264",
+                "allocate:7:384",
+                "release:7",
+                "release:6",
+                "allocate:8:264",
+                "allocate:9:384",
+                "release:9",
+                "release:8",
+                "allocate:10:264",
+                "allocate:11:384",
+                "release:11",
+                "release:10",
+                "release:5",
+                "release:4",
+                "release:3",
+                "release:2",
+                "release:1"
+              ]
+            },
+            "fault": null
+          }
+        },
+        "native": {
+          "command": [
+            "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-1\\071\\observer\\step-02\\public-input.txt",
+            "--steps",
+            "19958383",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64"
+          ],
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_ms": 14.0483,
+          "peak_working_set_bytes": 5591040,
+          "payload": {
+            "output": [
+              "200",
+              "11",
+              "1",
+              "1004072",
+              "2",
+              "2",
+              "2",
+              "2",
+              "0",
+              "1",
+              "4",
+              "1",
+              "314159",
+              "299",
+              "0"
+            ],
+            "kernel_ns": 1435700,
+            "stats": {
+              "steps": 32899,
+              "allocation_attempts": 11,
+              "allocations": 11,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 5832,
+              "freed_buffers": 11,
+              "explicit_copy_elements": 0
+            },
+            "fault": null,
+            "resource_events_recorded": true,
+            "resource_events": [
+              "allocate:1:472",
+              "allocate:2:24",
+              "allocate:3:4360",
+              "allocate:4:280",
+              "allocate:5:48",
+              "allocate:6:264",
+              "allocate:7:384",
+              "release:7",
+              "release:6",
+              "allocate:8:264",
+              "allocate:9:384",
+              "release:9",
+              "release:8",
+              "allocate:10:264",
+              "allocate:11:384",
+              "release:11",
+              "release:10",
+              "release:5",
+              "release:4",
+              "release:3",
+              "release:2",
+              "release:1"
+            ]
+          }
+        }
+      },
+      "resource_equal": true,
+      "action": {
+        "kind": "action",
+        "body": [
+          1,
+          1004072,
+          2,
+          2,
+          2,
+          2,
+          0,
+          1,
+          4,
+          1,
+          314159
+        ],
+        "action": 2,
+        "refs": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "rng": 314159
+      },
+      "used_after": 2,
+      "status": "proved",
+      "reason": null
+    }
+  ]
+}

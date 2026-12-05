@@ -1,0 +1,299 @@
+#!ccl locale=en
+# Application protocol v0.2.1. No hidden graph or task features enter SELECT.
+fn fail(mut error: Array<I64>, code: I64, pos: I64, row: I64) -> Bool:
+    set(mut error, 0, code)
+    set(mut error, 1, pos)
+    set(mut error, 2, row)
+    return false
+
+fn within(value: I64, low: I64, high: I64) -> Bool:
+    return value >= low and value <= high
+
+fn frames(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let total = len(data)
+    if total < 2:
+        return fail(mut error, 21, total + 1, 1)
+    if data[0] != 300:
+        return fail(mut error, 21, 1, 1)
+    if data[1] != 9:
+        return fail(mut error, 21, 2, 1)
+    if total < 11:
+        return fail(mut error, 21, total + 1, 1)
+    var cursor = 11
+    var row = 2
+    while cursor < total:
+        if total - cursor < 2:
+            return fail(mut error, 21, total + 1, row)
+        let tag = data[cursor]
+        let size = data[cursor + 1]
+        if size < 0:
+            return fail(mut error, 21, cursor + 2, row)
+        if size > total - cursor - 2:
+            return fail(mut error, 21, total + 1, row)
+        var expected = -1
+        if tag == 310:
+            expected = 13
+        if tag == 320:
+            expected = 8
+        if tag == 330:
+            expected = 19
+        if tag == 399:
+            expected = 0
+        if expected < 0:
+            return fail(mut error, 21, cursor + 1, row)
+        if size != expected:
+            return fail(mut error, 21, cursor + 2, row)
+        if tag == 399:
+            return true
+        cursor = cursor + 2 + size
+        row = row + 1
+    return true
+
+fn header(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let low = [1, 1, 1, 1, 1, 1, 0, 0, 0]
+    let high = [1, 3, 3, 2147483647, 1, 3, 1, 48, 48]
+    for i in 0..9:
+        if not within(data[2 + i], low[i], high[i]):
+            return fail(mut error, 22, 3 + i, 1)
+    let op = data[3]
+    let phase = data[4]
+    if phase == 1:
+        if op == 3:
+            return fail(mut error, 22, 5, 1)
+        if data[10] == 48:
+            return fail(mut error, 22, 11, 1)
+        if data[9] != data[10] + 1:
+            return fail(mut error, 22, 10, 1)
+    else:
+        if phase == 2 and op != 1:
+            return fail(mut error, 22, 5, 1)
+        if phase == 3 and op != 3:
+            return fail(mut error, 22, 5, 1)
+        if data[9] != 0:
+            return fail(mut error, 22, 10, 1)
+    return true
+
+fn shape(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let tags = [300, 310, 320, 330, 399]
+    var cursor = 0
+    var count = 3
+    if data[3] == 2:
+        count = 5
+    for row in 0..count:
+        if cursor >= len(data):
+            return fail(mut error, 23, len(data) + 1, row + 1)
+        var expected = tags[row]
+        if count == 3 and row == 2:
+            expected = 399
+        if data[cursor] != expected:
+            return fail(mut error, 23, cursor + 1, row + 1)
+        cursor = cursor + 2 + data[cursor + 1]
+    if cursor != len(data):
+        return fail(mut error, 23, cursor + 1, count + 1)
+    return true
+
+fn state_check(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let low = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    let high = [1, 2147483647, 1, 3, 1, 48, 48, 48, 48, 48, 48, 48, 48]
+    for i in 0..13:
+        if not within(data[13 + i], low[i], high[i]):
+            return fail(mut error, 24, 14 + i, 2)
+    for i in 0..4:
+        if data[14 + i] != data[5 + i]:
+            return fail(mut error, 24, 15 + i, 2)
+    if data[18] != data[10]:
+        return fail(mut error, 24, 19, 2)
+    if data[19] != data[18]:
+        return fail(mut error, 24, 20, 2)
+    for i in 0..3:
+        if data[21 + 2 * i] > data[20 + 2 * i]:
+            return fail(mut error, 24, 22 + 2 * i, 2)
+    if data[8] == 1:
+        if data[20] + data[22] + data[24] != data[18]:
+            return fail(mut error, 24, 20, 2)
+    else:
+        for i in 20..26:
+            if data[i] != 0:
+                return fail(mut error, 24, i + 1, 2)
+    return true
+
+fn denominator(value: I64) -> I64:
+    if value == 0:
+        return 1
+    return value
+
+fn greedy(data: Array<I64>) -> I64:
+    var best = 0
+    for i in 1..3:
+        let left = data[21 + 2 * i] * denominator(data[20 + 2 * best])
+        let right = data[21 + 2 * best] * denominator(data[20 + 2 * i])
+        if left > right:
+            best = i
+    return best + 1
+
+fn reason(data: Array<I64>) -> I64:
+    if data[4] == 1:
+        if data[9] <= 3:
+            return 1
+        if data[9] % 4 == 0:
+            return 2
+    return 3
+
+fn choose(data: Array<I64>) -> I64:
+    let why = reason(data)
+    if why == 1:
+        return data[9]
+    if why == 2:
+        return 1 + ((data[9] / 4 - 1) % 3)
+    return greedy(data)
+
+fn choice_check(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    for i in 0..6:
+        var expected = data[5 + i]
+        if data[28 + i] != expected:
+            return fail(mut error, 25, 29 + i, 3)
+    if data[34] != choose(data):
+        return fail(mut error, 25, 35, 3)
+    if data[35] != reason(data):
+        return fail(mut error, 25, 36, 3)
+    return true
+
+fn feedback_ranges(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    let low = [1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+    let high = [2147483647, 2147483647, 3, 1, 48, 47, 3, 2147483647, 1, 16, 16, 16, 16, 7, 5, 1, 1, 1, 1]
+    for i in 0..19:
+        if not within(data[38 + i], low[i], high[i]):
+            return fail(mut error, 27, 39 + i, 4)
+    return true
+
+fn feedback_identity(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    for i in 0..6:
+        if data[38 + i] != data[5 + i]:
+            return fail(mut error, 26, 39 + i, 4)
+    if data[44] != data[34]:
+        return fail(mut error, 26, 45, 4)
+    let round_id = 10000 * data[7] + 1000 * data[8] + data[9]
+    if data[45] != round_id:
+        return fail(mut error, 26, 46, 4)
+    return true
+
+fn feedback_rules(data: Array<I64>, mut error: Array<I64>) -> Bool:
+    if data[46] != 1:
+        return fail(mut error, 27, 47, 4)
+    for i in 54..57:
+        if data[i] != 1:
+            return fail(mut error, 27, i + 1, 4)
+    if data[48] > data[47]:
+        return fail(mut error, 27, 49, 4)
+    if data[49] > data[48]:
+        return fail(mut error, 27, 50, 4)
+    if data[50] > data[49]:
+        return fail(mut error, 27, 51, 4)
+    let terminal = data[51]
+    if terminal > 5:
+        return fail(mut error, 27, 52, 4)
+    if terminal == 5:
+        if data[49] != data[50] + 1:
+            return fail(mut error, 27, 51, 4)
+    else:
+        if data[50] != data[49]:
+            return fail(mut error, 27, 51, 4)
+    if terminal == 1 or terminal == 3:
+        if data[50] == 0:
+            return fail(mut error, 27, 51, 4)
+    if terminal == 2 and data[49] != data[48]:
+        return fail(mut error, 27, 50, 4)
+    if terminal <= 3:
+        if data[52] != 0:
+            return fail(mut error, 27, 53, 4)
+    else:
+        if data[52] == 0:
+            return fail(mut error, 27, 53, 4)
+    var proof = 0
+    if terminal == 1:
+        proof = 1
+    if data[53] != proof:
+        return fail(mut error, 27, 54, 4)
+    return true
+
+fn output_error(data: Array<I64>, error: Array<I64>, trusted: Bool):
+    print(950)
+    print(8)
+    print(1)
+    for i in 0..3:
+        print(error[i])
+    if trusted:
+        print(data[5])
+        print(data[7])
+        print(data[8])
+        print(data[9])
+    else:
+        for i in 0..4:
+            print(-1)
+    print(499)
+    print(0)
+
+fn respond(data: Array<I64>):
+    var result = 0..13
+    for i in 0..13:
+        set(mut result, i, data[13 + i])
+    var arm = 0
+    var why = 0
+    var reward = -1
+    if data[3] == 1:
+        arm = choose(data)
+        why = reason(data)
+    if data[3] == 2:
+        arm = data[34]
+        reward = 0
+        if data[51] == 1:
+            reward = 1
+        set(mut result, 5, data[10] + 1)
+        set(mut result, 6, data[10] + 1)
+        if data[8] == 1:
+            let index = 7 + 2 * (arm - 1)
+            set(mut result, index, result[index] + 1)
+            set(mut result, index + 1, result[index + 1] + reward)
+    print(400)
+    print(12)
+    for i in 2..11:
+        print(data[i])
+    print(arm)
+    print(why)
+    print(reward)
+    print(310)
+    print(13)
+    for i in 0..13:
+        print(result[i])
+    print(499)
+    print(0)
+
+fn main():
+    let data = read_ints()
+    var error = [0, 0, 0]
+    if not frames(data, mut error):
+        output_error(data, error, false)
+        return
+    if not header(data, mut error):
+        output_error(data, error, false)
+        return
+    if not shape(data, mut error):
+        output_error(data, error, true)
+        return
+    if not state_check(data, mut error):
+        output_error(data, error, true)
+        return
+    if data[3] == 2:
+        if not choice_check(data, mut error):
+            output_error(data, error, true)
+            return
+        if not feedback_ranges(data, mut error):
+            output_error(data, error, true)
+            return
+        if not feedback_identity(data, mut error):
+            output_error(data, error, true)
+            return
+        if not feedback_rules(data, mut error):
+            output_error(data, error, true)
+            return
+    respond(data)

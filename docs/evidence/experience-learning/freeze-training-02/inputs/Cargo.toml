@@ -1,0 +1,28 @@
+[package]
+name = "ccl"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[lib]
+path = "compiler/lib.rs"
+
+[[bin]]
+name = "ccl"
+path = "compiler/main.rs"
+
+[[example]]
+name = "ir-json-probe"
+path = "experiments/validation/ir_json_probe.rs"
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+unicode-ident = "=1.0.22"
+unicode-normalization = "=0.1.25"
+toml = { version = "=0.9.8", default-features = false, features = ["std", "parse", "serde"] }
+
+[profile.release]
+overflow-checks = true
+panic = "unwind"

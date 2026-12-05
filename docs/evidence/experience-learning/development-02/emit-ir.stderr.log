@@ -1,0 +1,3 @@
+docs\evidence\experience-learning\development-02\learner.cclng:255:35: error[E_BORROW]: read overlaps an active mutable argument / 读取与已有可变参数冲突；先计算读取结果
+              写入项(可变 result, index, result[index] + 1)
+                                    ^

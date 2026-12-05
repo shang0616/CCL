@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-01\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-01\\faults\\depth\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "0"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_ms": 61.0572,
+  "peak_working_set_bytes": 4694016,
+  "stdout_log": "docs/evidence/experience-learning/directed-01/faults/depth/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-01/faults/depth/native.stderr.log"
+}

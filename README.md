@@ -14,6 +14,8 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 
 独立主动观察应用：[预算内主动求证样机](examples/active-observation/README.md)让 CCL 从公开历史选择下一次 `inspect`，环境只返回该节点的直接出边，再由 CCL 提交观察依据支持的非空路径或保留未知。正常命令行入口复用 S6，解释/本机配对执行；原搜索与证据核验继续复用，固定 BFS/DFS/LCG 不计学习。[启动稿](docs/cognition/active-observation-task-v0.3.1.md)和[报告](docs/reports/active-observation-v0.1-delivery.md)限定为有限环境控制闭环，不升级此前验收或长期目标。
 
+独立经验应用：[跨回合经验更新与策略选择学习样机](examples/experience-learning/README.md)由 CCL 依据实际反馈更新可恢复的有限计数，并选择既有观察策略；宿主只协调、保存恢复和唯一提交。两次冻结将训练与未见评价分开。无任务特征的冻结状态必然选同一策略，[报告](docs/reports/experience-learning-v0.1-delivery.md)分别判断更新恢复、真实选择变化、默认 BFS 差异及所选固定策略一致性，不外推完整持续学习、持久认知或递归自改。
+
 ## 构建与运行
 
 已验证平台为 Windows x64。固定 Rust 1.100.1 GNU ABI，使用 PATH 中的 MinGW GCC 链接器；MSVC 是另一条路线，不能混用它的对象/原生库。首次安装只写项目 `.tools`，不改全局 PATH：

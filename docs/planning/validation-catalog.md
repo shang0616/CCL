@@ -1,6 +1,6 @@
 # CCL 验证项与证据要求
 
-修订 v0.12，2026-12-04。本文件是需求矩阵引用的验证目录，下面长期范围不因S0或局部实验而全部通过。当前独立主动观察/证据样机及绑定输入/文件/健壮性/native/真实试点证据见末节；历史结果单列，每条需求按具体条款验收。
+修订 v0.13，2026-12-04。本文件是需求矩阵引用的验证目录，下面长期范围不因S0或局部实验而全部通过。当前独立经验/主动观察/证据样机及绑定输入/文件/健壮性/native/真实试点证据见末节；历史结果单列，每条需求按具体条款验收。
 
 | 编号 | 验证范围 | 必须提供的证据 | 阶段 |
 |---|---|---|---|
@@ -8,6 +8,7 @@
 | V-INPUT | 有限宿主绑定整数输入 | 同内容双路径输出/code/span/trace/独立数据行/八项资源统计及释放事件；字节/元素/预算上限、重复读取和无部分数组；原始输入/日志 | 本次S0有限扩展；不是完整文件IO |
 | V-EVIDENCE | 有限关系世界证据与更新实验 | 四状态、版本化基础依据、候选检查、真实/伪环、撤销/替代/冲突；正确全量重算独立参照；冻结后保留集、双路径/Fault/成本原始记录 | 独立应用实验；不是完整P6或持久记忆 |
 | V-ACTIVE | 有限预算内主动观察与证据控制 | CCL选点、公开历史隔离、历史终止优先级、连续证据ID、900/Fault/未知区分、分别累计与峰值max、单次观察扣费、冻结产物、同预算/节点置换/独立评价 | 独立应用实验；固定策略不计学习，不提前验收P6/P7 |
+| V-LEARN | 有限跨回合经验更新及策略选择 | 实际已选策略反馈、CCL奖励/更新、330范围/关系、四类失败、单写者/单pending/唯一提交/恢复、两次冻结、选择启动分母、初始/关闭更新检查与三状态三固定对照 | 独立应用实验；不等于完整持续学习/记忆/递归自改 |
 | V-LEX | Unicode、语言包、词法 | UTF-8/非法字节、NFC 冲突、形似/混合字符、控制字符、换行/缩进/EOF 的输入与位置；版本固定 | P1/P2 |
 | V-PARSE | 语法与恢复 | EBNF 正例/拒绝例/边界例；优先级与结合性树；错误后继续定位；随机输入不崩溃 | P1/P2 |
 | V-LOCALE | 多语言等价及编辑工具 | 同一含义中英正负例的 TokenKind、绑定规范化 AST、IR、类型结果、输出和效果相同；原文位置正确；格式转换/重命名保留字符串与注释 | P1 小范围/P2 完整 |
@@ -151,3 +152,15 @@ C++/Rust 采用相同算法、数据表示、精度与合理优化；另报各�
 [68来源及实际产物冻结](../evidence/active-observation/freeze-01/freeze.json)后首次生成8基础世界、16任务、32世界—目标—预算单元，256逻辑回合。每路径各1500次实际执行，共1244次逻辑观察；113有效证明、143未知（预算63/前沿80），无据肯定及主批次协议/环境/运行失败均0；预算N的72真实可达回合全部证明。节点置换/随机重复/两路径不增加世界数。独立评价每步重算公开闭包、核对策略和证据，另审计隐藏图完整性、置换映射与分别资源求和/max。完整结果见[保留批次](../evidence/active-observation/final-01/results.json)、[同预算对照](../evidence/active-observation/final-01/strategy-comparison.json)和[测量原值汇总](../evidence/active-observation/final-01/measurement-summary.json)。
 
 DFS和LCG在本分布均未超过BFS，不扩大调参；正常S6命令行4次调用/构建、双路径示例与单步显式入口见[真实贯通](../evidence/active-observation/normal-entry-01/results.json)。旧Rust测试按未变源/二进制身份沿用，未计本轮重跑；原BFS/检查/四状态复用不重计。工程完成不升级为学习/持久记忆/增量失效/架构优势或长期目标，D13 Recommended及全部旧状态保留。[报告](../reports/active-observation-v0.1-delivery.md)分开工程与研究结论。
+
+## 独立跨回合经验更新与既有策略选择
+
+[任务书v0.2.1](../cognition/experience-learning-task-v0.2.1.md)先合并330范围／关系、F0/F1及SELECT启动分母；[最终定向](../evidence/experience-learning/directed-04/results.json)实际13项宿主测试、71组协议双路径、双语canonical IR/check-ir、真实观察与更新失败、同字节重放／唯一提交、发布前后恢复、六项资源Fault及SELECT失败零观察。开发失败、夹具错误、Fault审计适配失败和被替代F0均原样保留。
+
+[F0-02](../evidence/experience-learning/freeze-training-02/freeze-training.json)固定86项来源／规则／预算、144个基础训练任务及实际产物；[训练](../evidence/experience-learning/training-01/results.json)3重复×启用／关闭×48=288全部启动、完成且唯一提交。[F1](../evidence/experience-learning/freeze-states-01/freeze-states.json)固定六份S48及完整提交链后才首次生成8个保留基础图。CCL计算选择、反馈检查、奖励和更新；宿主只协调／保存／恢复／提交；分离规则评价器不参与生产选择。
+
+[保留评价](../evidence/experience-learning/evaluation-01/results.json)768计划、启动及完成，失败／缺失0；545有效证明、223正常未知（预算55／前沿168），无据肯定0。三状态实测LCG/LCG/BFS，2/3相对初始选择变化；384组与所选固定策略观察轨迹及适用逻辑统计一致。固定BFS/DFS/LCG为88/90/93个证明／128；训练后93/93/88，三状态等权平均比BFS高2.604个百分点，仅本8图上的描述性差异，不超过所选固定LCG或证明普遍收益。
+
+[只读36检查](../evidence/experience-learning/readonly-01/results.json)覆盖9份初始／关闭／训练状态，不冒充新增完整评价；[新进程冷恢复](../evidence/experience-learning/cold-restore-01/results.json)真实双路径VALIDATE/SELECT后版本48、LCG、零观察／更新。主数据完成后的[只读汇总](../evidence/experience-learning/measurement-summary.json)逐条核对128置换与768个目标／预算／种子／纯状态输入，不新增回合或改判定标准。两路径累计／峰值max分开，原始失败成本和测量缺项保留，不做语言排名。
+
+旧899项条文身份／完整状态和阶段、51230份历史证据、原规范、eager、D13及S4–S6范围均保留；旧Rust每配置76项按未变源沿用，未重跑。此次有限偏好状态不关闭完整P6持久认知、持续学习、P7/P8递归自改或硬件目标；没有第二平台／外部盲审／参与者验收。[交付报告](../reports/experience-learning-v0.1-delivery.md)分别报告工程、选择变化和有限收益，并列出成本与未完成范围。

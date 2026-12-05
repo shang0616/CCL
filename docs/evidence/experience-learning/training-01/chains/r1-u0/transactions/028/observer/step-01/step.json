@@ -1,0 +1,190 @@
+{
+  "decision": 1,
+  "input_sha256": "7a6c6d844457396cd5494fc16dcd43c37811b415cd116480ed6b68a8771136aa",
+  "input_bytes": 103,
+  "used_before": 1,
+  "remaining_steps": {
+    "interpret": 19984684,
+    "native": 19984684
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r1-u0\\transactions\\028\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19984684",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 139.4958,
+      "peak_working_set_bytes": 8069120,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10028",
+          "1",
+          "1",
+          "1",
+          "3",
+          "314159",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 23931,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5624,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:264",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r1-u0\\transactions\\028\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19984684",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 11.3094,
+      "peak_working_set_bytes": 5578752,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "10028",
+          "1",
+          "1",
+          "1",
+          "3",
+          "314159",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1382900,
+        "stats": {
+          "steps": 23931,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5624,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:264",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      10028,
+      1,
+      1,
+      1,
+      3,
+      314159
+    ],
+    "action": 1,
+    "value": 3,
+    "rng": 314159
+  },
+  "feedback": [
+    10028,
+    2,
+    1,
+    1,
+    2,
+    3,
+    2,
+    314159,
+    4,
+    5,
+    1,
+    1,
+    6,
+    2,
+    1,
+    8,
+    3,
+    1,
+    15,
+    4,
+    1
+  ],
+  "used_after": 2,
+  "status": null,
+  "reason": null
+}

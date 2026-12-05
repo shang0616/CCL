@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\learner\\learner.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\protocol\\not-settle-incomplete\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 11.0747,
+  "peak_working_set_bytes": 5505024,
+  "stdout_log": "docs/evidence/experience-learning/directed-04/protocol/not-settle-incomplete/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-04/protocol/not-settle-incomplete/native.stderr.log"
+}

@@ -1,0 +1,301 @@
+#!ccl locale=zh-CN
+# Application protocol v0.2.1. No hidden graph 或 task features enter SELECT.
+函数 fail(可变 error: 数组<整数>, code: 整数, pos: 整数, row: 整数) -> 布尔:
+    写入项(可变 error, 0, code)
+    写入项(可变 error, 1, pos)
+    写入项(可变 error, 2, row)
+    返回 假
+
+函数 within(value: 整数, low: 整数, high: 整数) -> 布尔:
+    返回 value >= low 且 value <= high
+
+函数 frames(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 total = 长度(data)
+    如果 total < 2:
+        返回 fail(可变 error, 21, total + 1, 1)
+    如果 data[0] != 300:
+        返回 fail(可变 error, 21, 1, 1)
+    如果 data[1] != 9:
+        返回 fail(可变 error, 21, 2, 1)
+    如果 total < 11:
+        返回 fail(可变 error, 21, total + 1, 1)
+    变量 cursor = 11
+    变量 row = 2
+    当 cursor < total:
+        如果 total - cursor < 2:
+            返回 fail(可变 error, 21, total + 1, row)
+        令 tag = data[cursor]
+        令 size = data[cursor + 1]
+        如果 size < 0:
+            返回 fail(可变 error, 21, cursor + 2, row)
+        如果 size > total - cursor - 2:
+            返回 fail(可变 error, 21, total + 1, row)
+        变量 expected = -1
+        如果 tag == 310:
+            expected = 13
+        如果 tag == 320:
+            expected = 8
+        如果 tag == 330:
+            expected = 19
+        如果 tag == 399:
+            expected = 0
+        如果 expected < 0:
+            返回 fail(可变 error, 21, cursor + 1, row)
+        如果 size != expected:
+            返回 fail(可变 error, 21, cursor + 2, row)
+        如果 tag == 399:
+            返回 真
+        cursor = cursor + 2 + size
+        row = row + 1
+    返回 真
+
+函数 header(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 low = [1, 1, 1, 1, 1, 1, 0, 0, 0]
+    令 high = [1, 3, 3, 2147483647, 1, 3, 1, 48, 48]
+    遍历 i 在 0..9:
+        如果 非 within(data[2 + i], low[i], high[i]):
+            返回 fail(可变 error, 22, 3 + i, 1)
+    令 op = data[3]
+    令 phase = data[4]
+    如果 phase == 1:
+        如果 op == 3:
+            返回 fail(可变 error, 22, 5, 1)
+        如果 data[10] == 48:
+            返回 fail(可变 error, 22, 11, 1)
+        如果 data[9] != data[10] + 1:
+            返回 fail(可变 error, 22, 10, 1)
+    否则:
+        如果 phase == 2 且 op != 1:
+            返回 fail(可变 error, 22, 5, 1)
+        如果 phase == 3 且 op != 3:
+            返回 fail(可变 error, 22, 5, 1)
+        如果 data[9] != 0:
+            返回 fail(可变 error, 22, 10, 1)
+    返回 真
+
+函数 shape(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 tags = [300, 310, 320, 330, 399]
+    变量 cursor = 0
+    变量 count = 3
+    如果 data[3] == 2:
+        count = 5
+    遍历 row 在 0..count:
+        如果 cursor >= 长度(data):
+            返回 fail(可变 error, 23, 长度(data) + 1, row + 1)
+        变量 expected = tags[row]
+        如果 count == 3 且 row == 2:
+            expected = 399
+        如果 data[cursor] != expected:
+            返回 fail(可变 error, 23, cursor + 1, row + 1)
+        cursor = cursor + 2 + data[cursor + 1]
+    如果 cursor != 长度(data):
+        返回 fail(可变 error, 23, cursor + 1, count + 1)
+    返回 真
+
+函数 state_check(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 low = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    令 high = [1, 2147483647, 1, 3, 1, 48, 48, 48, 48, 48, 48, 48, 48]
+    遍历 i 在 0..13:
+        如果 非 within(data[13 + i], low[i], high[i]):
+            返回 fail(可变 error, 24, 14 + i, 2)
+    遍历 i 在 0..4:
+        如果 data[14 + i] != data[5 + i]:
+            返回 fail(可变 error, 24, 15 + i, 2)
+    如果 data[18] != data[10]:
+        返回 fail(可变 error, 24, 19, 2)
+    如果 data[19] != data[18]:
+        返回 fail(可变 error, 24, 20, 2)
+    遍历 i 在 0..3:
+        如果 data[21 + 2 * i] > data[20 + 2 * i]:
+            返回 fail(可变 error, 24, 22 + 2 * i, 2)
+    如果 data[8] == 1:
+        如果 data[20] + data[22] + data[24] != data[18]:
+            返回 fail(可变 error, 24, 20, 2)
+    否则:
+        遍历 i 在 20..26:
+            如果 data[i] != 0:
+                返回 fail(可变 error, 24, i + 1, 2)
+    返回 真
+
+函数 denominator(value: 整数) -> 整数:
+    如果 value == 0:
+        返回 1
+    返回 value
+
+函数 greedy(data: 数组<整数>) -> 整数:
+    变量 best = 0
+    遍历 i 在 1..3:
+        令 left = data[21 + 2 * i] * denominator(data[20 + 2 * best])
+        令 right = data[21 + 2 * best] * denominator(data[20 + 2 * i])
+        如果 left > right:
+            best = i
+    返回 best + 1
+
+函数 reason(data: 数组<整数>) -> 整数:
+    如果 data[4] == 1:
+        如果 data[9] <= 3:
+            返回 1
+        如果 data[9] % 4 == 0:
+            返回 2
+    返回 3
+
+函数 choose(data: 数组<整数>) -> 整数:
+    令 why = reason(data)
+    如果 why == 1:
+        返回 data[9]
+    如果 why == 2:
+        返回 1 + ((data[9] / 4 - 1) % 3)
+    返回 greedy(data)
+
+函数 choice_check(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    遍历 i 在 0..6:
+        变量 expected = data[5 + i]
+        如果 data[28 + i] != expected:
+            返回 fail(可变 error, 25, 29 + i, 3)
+    如果 data[34] != choose(data):
+        返回 fail(可变 error, 25, 35, 3)
+    如果 data[35] != reason(data):
+        返回 fail(可变 error, 25, 36, 3)
+    返回 真
+
+函数 feedback_ranges(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    令 low = [1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+    令 high = [2147483647, 2147483647, 3, 1, 48, 47, 3, 2147483647, 1, 16, 16, 16, 16, 7, 5, 1, 1, 1, 1]
+    遍历 i 在 0..19:
+        如果 非 within(data[38 + i], low[i], high[i]):
+            返回 fail(可变 error, 27, 39 + i, 4)
+    返回 真
+
+函数 feedback_identity(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    遍历 i 在 0..6:
+        如果 data[38 + i] != data[5 + i]:
+            返回 fail(可变 error, 26, 39 + i, 4)
+    如果 data[44] != data[34]:
+        返回 fail(可变 error, 26, 45, 4)
+    令 round_id = 10000 * data[7] + 1000 * data[8] + data[9]
+    如果 data[45] != round_id:
+        返回 fail(可变 error, 26, 46, 4)
+    返回 真
+
+函数 feedback_rules(data: 数组<整数>, 可变 error: 数组<整数>) -> 布尔:
+    如果 data[46] != 1:
+        返回 fail(可变 error, 27, 47, 4)
+    遍历 i 在 54..57:
+        如果 data[i] != 1:
+            返回 fail(可变 error, 27, i + 1, 4)
+    如果 data[48] > data[47]:
+        返回 fail(可变 error, 27, 49, 4)
+    如果 data[49] > data[48]:
+        返回 fail(可变 error, 27, 50, 4)
+    如果 data[50] > data[49]:
+        返回 fail(可变 error, 27, 51, 4)
+    令 terminal = data[51]
+    如果 terminal > 5:
+        返回 fail(可变 error, 27, 52, 4)
+    如果 terminal == 5:
+        如果 data[49] != data[50] + 1:
+            返回 fail(可变 error, 27, 51, 4)
+    否则:
+        如果 data[50] != data[49]:
+            返回 fail(可变 error, 27, 51, 4)
+    如果 terminal == 1 或 terminal == 3:
+        如果 data[50] == 0:
+            返回 fail(可变 error, 27, 51, 4)
+    如果 terminal == 2 且 data[49] != data[48]:
+        返回 fail(可变 error, 27, 50, 4)
+    如果 terminal <= 3:
+        如果 data[52] != 0:
+            返回 fail(可变 error, 27, 53, 4)
+    否则:
+        如果 data[52] == 0:
+            返回 fail(可变 error, 27, 53, 4)
+    变量 proof = 0
+    如果 terminal == 1:
+        proof = 1
+    如果 data[53] != proof:
+        返回 fail(可变 error, 27, 54, 4)
+    返回 真
+
+函数 output_error(data: 数组<整数>, error: 数组<整数>, trusted: 布尔):
+    输出(950)
+    输出(8)
+    输出(1)
+    遍历 i 在 0..3:
+        输出(error[i])
+    如果 trusted:
+        输出(data[5])
+        输出(data[7])
+        输出(data[8])
+        输出(data[9])
+    否则:
+        遍历 i 在 0..4:
+            输出(-1)
+    输出(499)
+    输出(0)
+
+函数 respond(data: 数组<整数>):
+    变量 result = 0..13
+    遍历 i 在 0..13:
+        写入项(可变 result, i, data[13 + i])
+    变量 arm = 0
+    变量 why = 0
+    变量 reward = -1
+    如果 data[3] == 1:
+        arm = choose(data)
+        why = reason(data)
+    如果 data[3] == 2:
+        arm = data[34]
+        reward = 0
+        如果 data[51] == 1:
+            reward = 1
+        写入项(可变 result, 5, data[10] + 1)
+        写入项(可变 result, 6, data[10] + 1)
+        如果 data[8] == 1:
+            令 index = 7 + 2 * (arm - 1)
+            令 attempts = result[index] + 1
+            令 successes = result[index + 1] + reward
+            写入项(可变 result, index, attempts)
+            写入项(可变 result, index + 1, successes)
+    输出(400)
+    输出(12)
+    遍历 i 在 2..11:
+        输出(data[i])
+    输出(arm)
+    输出(why)
+    输出(reward)
+    输出(310)
+    输出(13)
+    遍历 i 在 0..13:
+        输出(result[i])
+    输出(499)
+    输出(0)
+
+函数 主程序():
+    令 data = 读取整数输入()
+    变量 error = [0, 0, 0]
+    如果 非 frames(data, 可变 error):
+        output_error(data, error, 假)
+        返回
+    如果 非 header(data, 可变 error):
+        output_error(data, error, 假)
+        返回
+    如果 非 shape(data, 可变 error):
+        output_error(data, error, 真)
+        返回
+    如果 非 state_check(data, 可变 error):
+        output_error(data, error, 真)
+        返回
+    如果 data[3] == 2:
+        如果 非 choice_check(data, 可变 error):
+            output_error(data, error, 真)
+            返回
+        如果 非 feedback_ranges(data, 可变 error):
+            output_error(data, error, 真)
+            返回
+        如果 非 feedback_identity(data, 可变 error):
+            output_error(data, error, 真)
+            返回
+        如果 非 feedback_rules(data, 可变 error):
+            output_error(data, error, 真)
+            返回
+    respond(data)

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-01\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-01\\learner\\learner.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-01\\protocol\\frozen-choice-2\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 185.3071,
+  "peak_working_set_bytes": 7921664,
+  "stdout_log": "docs/evidence/experience-learning/directed-01/protocol/frozen-choice-2/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-01/protocol/frozen-choice-2/interpret.stderr.log"
+}

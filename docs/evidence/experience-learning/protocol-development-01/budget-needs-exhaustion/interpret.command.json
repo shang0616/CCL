@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-development-02\\bin\\ccl.exe",
+    "run",
+    "docs\\evidence\\experience-learning\\development-03\\learner.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "docs\\evidence\\experience-learning\\protocol-development-01\\budget-needs-exhaustion\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 156.9289,
+  "peak_working_set_bytes": 7843840,
+  "stdout_log": "docs/evidence/experience-learning/protocol-development-01/budget-needs-exhaustion/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/protocol-development-01/budget-needs-exhaustion/interpret.stderr.log"
+}

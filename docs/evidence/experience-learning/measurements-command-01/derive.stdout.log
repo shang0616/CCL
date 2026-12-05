@@ -1,0 +1,240 @@
+{
+  "training_counts": {
+    "completed": 288,
+    "failed": 0,
+    "main_complete": true,
+    "missing": 0,
+    "observation_failures_settled": 0,
+    "planned": 288,
+    "started": 288
+  },
+  "evaluation_counts": {
+    "completed": 768,
+    "failed": 0,
+    "main_complete": true,
+    "missing": 0,
+    "planned": 768,
+    "started": 768,
+    "success": 545
+  },
+  "actual_choice_changed": 2,
+  "controllers": {
+    "fixed-1": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 88,
+      "reachable": 96,
+      "reachable_success": 88,
+      "success_rate": 0.6875,
+      "weighted_success_rate": 0.6875,
+      "mean_observations": 3.140625,
+      "observation_distribution": {
+        "1": 32,
+        "2": 32,
+        "4": 16,
+        "5": 4,
+        "3": 28,
+        "8": 8,
+        "9": 6,
+        "10": 2
+      },
+      "status_counts": {
+        "proved": 88,
+        "unknown": 40
+      },
+      "selected_policies": [
+        1
+      ],
+      "unique_select_input_hashes": 0,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    },
+    "fixed-2": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 90,
+      "reachable": 96,
+      "reachable_success": 90,
+      "success_rate": 0.703125,
+      "weighted_success_rate": 0.703125,
+      "mean_observations": 3.40625,
+      "observation_distribution": {
+        "1": 32,
+        "2": 32,
+        "4": 20,
+        "5": 8,
+        "3": 16,
+        "8": 6,
+        "14": 4,
+        "6": 8,
+        "10": 2
+      },
+      "status_counts": {
+        "proved": 90,
+        "unknown": 38
+      },
+      "selected_policies": [
+        2
+      ],
+      "unique_select_input_hashes": 0,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    },
+    "fixed-3": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 93,
+      "reachable": 96,
+      "reachable_success": 93,
+      "success_rate": 0.7265625,
+      "weighted_success_rate": 0.7265625,
+      "mean_observations": 3.1484375,
+      "observation_distribution": {
+        "1": 32,
+        "2": 38,
+        "4": 16,
+        "5": 6,
+        "3": 16,
+        "8": 7,
+        "6": 8,
+        "7": 2,
+        "10": 1,
+        "12": 1,
+        "13": 1
+      },
+      "status_counts": {
+        "proved": 93,
+        "unknown": 35
+      },
+      "selected_policies": [
+        3
+      ],
+      "unique_select_input_hashes": 0,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    },
+    "learned-1": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 93,
+      "reachable": 96,
+      "reachable_success": 93,
+      "success_rate": 0.7265625,
+      "weighted_success_rate": 0.7265625,
+      "mean_observations": 3.1484375,
+      "observation_distribution": {
+        "1": 32,
+        "2": 38,
+        "4": 16,
+        "5": 6,
+        "3": 16,
+        "8": 7,
+        "6": 8,
+        "7": 2,
+        "10": 1,
+        "12": 1,
+        "13": 1
+      },
+      "status_counts": {
+        "proved": 93,
+        "unknown": 35
+      },
+      "selected_policies": [
+        3
+      ],
+      "unique_select_input_hashes": 1,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    },
+    "learned-2": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 93,
+      "reachable": 96,
+      "reachable_success": 93,
+      "success_rate": 0.7265625,
+      "weighted_success_rate": 0.7265625,
+      "mean_observations": 3.1484375,
+      "observation_distribution": {
+        "1": 32,
+        "2": 38,
+        "4": 16,
+        "5": 6,
+        "3": 16,
+        "8": 7,
+        "6": 8,
+        "7": 2,
+        "10": 1,
+        "12": 1,
+        "13": 1
+      },
+      "status_counts": {
+        "proved": 93,
+        "unknown": 35
+      },
+      "selected_policies": [
+        3
+      ],
+      "unique_select_input_hashes": 1,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    },
+    "learned-3": {
+      "planned": 128,
+      "started": 128,
+      "completed": 128,
+      "failed": 0,
+      "success": 88,
+      "reachable": 96,
+      "reachable_success": 88,
+      "success_rate": 0.6875,
+      "weighted_success_rate": 0.6875,
+      "mean_observations": 3.140625,
+      "observation_distribution": {
+        "1": 32,
+        "2": 32,
+        "4": 16,
+        "5": 4,
+        "3": 28,
+        "8": 8,
+        "9": 6,
+        "10": 2
+      },
+      "status_counts": {
+        "proved": 88,
+        "unknown": 40
+      },
+      "selected_policies": [
+        1
+      ],
+      "unique_select_input_hashes": 1,
+      "full_budget_reachable": 48,
+      "full_budget_completed": 48,
+      "paired_units": 32
+    }
+  },
+  "selected_fixed_consistency": {
+    "comparisons": 384,
+    "passed": 384
+  },
+  "unknown_reasons": {
+    "2": 55,
+    "1": 168
+  },
+  "unfounded_positive_actions": 0
+}

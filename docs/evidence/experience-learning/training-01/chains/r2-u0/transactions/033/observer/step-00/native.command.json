@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r2-u0\\transactions\\033\\observer\\step-00\\public-input.txt",
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 49.7574,
+  "peak_working_set_bytes": 5550080,
+  "stdout_log": "docs/evidence/experience-learning/training-01/chains/r2-u0/transactions/033/observer/step-00/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/training-01/chains/r2-u0/transactions/033/observer/step-00/native.stderr.log"
+}

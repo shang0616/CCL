@@ -31,3 +31,5 @@
 [证据推导与全量失效重算微型样机v0.1](docs/cognition/evidence-mini-v0.1.md)仅固定该研究程序的数据协议和有限世界语义，使用已有S0函数/数组/输入输出，不增加语言核心或认知IR类型。[工程与研究结论](docs/reports/evidence-mini-v0.1-delivery.md)分栏；当前没有跨运行持久记忆或增量失效算法验收。
 
 [预算内主动求证启动稿v0.3.1](docs/cognition/active-observation-task-v0.3.1.md)合并完整v0.3与用户三项澄清，授权范围仅为静态有限环境中的主动观察/证据控制应用。[实现设计v0.1](docs/cognition/active-observation-design-v0.1.md)固定应用协议校验顺序、公开历史和资源边界；不修改语言语义、原规范或D13状态。旧BFS/证明检查复用，固定策略不计学习，未知不计不可达，工程通过与策略优势分别验收。
+
+[跨回合经验任务书v0.2.1](docs/cognition/experience-learning-task-v0.2.1.md)是独立应用协议和实验边界，合并330范围优先、F0/F1和SELECT启动分母三项澄清。[ADR0009](docs/adr/0009-experience-learning-v1.md)记录有限全局偏好、单写者/唯一提交与离线同构工具的理由、替代和成本。此协议不扩语言/IR/运行时；有限宿主快照不验收完整P6，固定学习规则不自改。旧规范、既有验收、D13 Recommended和长期目标不变。

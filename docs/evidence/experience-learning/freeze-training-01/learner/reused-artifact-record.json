@@ -1,0 +1,102 @@
+{
+  "compilation": {
+    "binary_bytes": 223194,
+    "emit_ms": 239.9435,
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard",
+      "-Wl,--stack,8388608",
+      "-municode"
+    ],
+    "full_backend": false,
+    "function_sizes": [
+      {
+        "name": "fail",
+        "registers": 13
+      },
+      {
+        "name": "within",
+        "registers": 8
+      },
+      {
+        "name": "frames",
+        "registers": 141
+      },
+      {
+        "name": "header",
+        "registers": 125
+      },
+      {
+        "name": "shape",
+        "registers": 84
+      },
+      {
+        "name": "state_check",
+        "registers": 180
+      },
+      {
+        "name": "denominator",
+        "registers": 5
+      },
+      {
+        "name": "greedy",
+        "registers": 47
+      },
+      {
+        "name": "reason",
+        "registers": 20
+      },
+      {
+        "name": "choose",
+        "registers": 24
+      },
+      {
+        "name": "choice_check",
+        "registers": 49
+      },
+      {
+        "name": "feedback_ranges",
+        "registers": 68
+      },
+      {
+        "name": "feedback_identity",
+        "registers": 63
+      },
+      {
+        "name": "feedback_rules",
+        "registers": 179
+      },
+      {
+        "name": "output_error",
+        "registers": 47
+      },
+      {
+        "name": "respond",
+        "registers": 135
+      },
+      {
+        "name": "main",
+        "registers": 76
+      }
+    ],
+    "gcc_ms": 4686.4103,
+    "identity": {
+      "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+      "native_sha256": "dc8ef19180962614079e0452c41f1cf5385d18ea7e7d5f418309b1dbdf00e030",
+      "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd"
+    },
+    "manual_ir": false,
+    "span_strategy": "eager"
+  },
+  "compiler": "D:\\ccl\\target\\entry-build\\experience-directed-02\\bin\\ccl.exe",
+  "identity": {
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "dc8ef19180962614079e0452c41f1cf5385d18ea7e7d5f418309b1dbdf00e030",
+    "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd"
+  },
+  "native": "D:\\ccl\\target\\experience-learning\\directed-02\\learner\\learner.exe",
+  "source": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\learner\\learner.cclng"
+}

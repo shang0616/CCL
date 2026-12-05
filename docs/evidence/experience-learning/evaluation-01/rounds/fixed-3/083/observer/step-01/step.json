@@ -1,0 +1,184 @@
+{
+  "decision": 1,
+  "input_sha256": "fd839e818b28cc3a3b26001be5104749e3f0debb524a1a04a6573f153051453b",
+  "input_bytes": 142,
+  "used_before": 1,
+  "remaining_steps": {
+    "interpret": 19984672,
+    "native": 19984672
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-3\\083\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19984672",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 162.4109,
+      "peak_working_set_bytes": 8048640,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1006084",
+          "1",
+          "1",
+          "1",
+          "9",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 38969,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5744,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:384",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-3\\083\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19984672",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 20.1978,
+      "peak_working_set_bytes": 5578752,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1006084",
+          "1",
+          "1",
+          "1",
+          "9",
+          "1774957253",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 2505200,
+        "stats": {
+          "steps": 38969,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5744,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:384",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      1006084,
+      1,
+      1,
+      1,
+      9,
+      1774957253
+    ],
+    "action": 1,
+    "value": 9,
+    "rng": 1774957253
+  },
+  "feedback": [
+    1006084,
+    2,
+    1,
+    1,
+    2,
+    9,
+    2,
+    1774957253,
+    2,
+    6,
+    6,
+    1,
+    7,
+    7,
+    1
+  ],
+  "used_after": 2,
+  "status": null,
+  "reason": null
+}

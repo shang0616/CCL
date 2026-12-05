@@ -1,0 +1,24 @@
+{
+  "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fexcess-precision=standard",
+    "-Wl,--stack,8388608",
+    "-municode",
+    "-I",
+    "D:\\ccl\\experiments\\native-core\\v2",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\learner\\learner.c",
+    "-o",
+    "D:\\ccl\\target\\experience-learning\\directed-02\\learner\\learner.exe",
+    "-lm"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 4686.4103,
+  "peak_working_set_bytes": 6062080,
+  "stdout_log": "docs/evidence/experience-learning/directed-02/learner/gcc.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-02/learner/gcc.stderr.log"
+}

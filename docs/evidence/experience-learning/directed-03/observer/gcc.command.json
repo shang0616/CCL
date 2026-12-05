@@ -1,0 +1,24 @@
+{
+  "command": [
+    "gcc",
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fexcess-precision=standard",
+    "-Wl,--stack,8388608",
+    "-municode",
+    "-I",
+    "D:\\ccl\\experiments\\native-core\\v2",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\observer\\agent.c",
+    "-o",
+    "D:\\ccl\\target\\experience-learning\\directed-03\\observer\\agent.exe",
+    "-lm"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 8672.8798,
+  "peak_working_set_bytes": 6053888,
+  "stdout_log": "docs/evidence/experience-learning/directed-03/observer/gcc.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-03/observer/gcc.stderr.log"
+}

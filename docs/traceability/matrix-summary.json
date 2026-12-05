@@ -2,7 +2,7 @@
   "spec_sha256": "A5F66CF2122D8DE0D251475B94C3B9ACF31B426A1BEE11F44E8F035EC5FCE3C9",
   "source_lines": 1460,
   "original_requirements": 704,
-  "requirements": 899,
+  "requirements": 900,
   "original_ids_preserved": true,
   "naming_spec_sha256": "AAF5D2B5A3F76B04D523FC38441AAA4EB843E19377FA355791A0D21E089EF478",
   "naming_spec_lines": 455,
@@ -11,20 +11,20 @@
   "prior_723_ids_preserved": true,
   "all_status_counts": {
     "尚未实现": 368,
-    "已实现": 93,
+    "已实现": 94,
     "部分实现": 247,
     "需要研究": 191
   },
   "subset_status_counts": {
     "文档已记录": 112,
-    "未实现": 375,
+    "未实现": 373,
     "普通入口状态和诊断修复已验证；易学性未复测": 1,
     "S0双执行路径/拒绝/定位及结果失效定向验证；完整能力仍按原范围；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过": 3,
     "S3范围收尾：cold未显示加速；候选未采纳": 1,
     "S0已运行验证；完整范围未完成；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过": 3,
     "S0已运行验证；完整范围未完成": 146,
-    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限公开历史主动观察应用实验通过，完整能力未验证": 4,
-    "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限公开历史主动观察应用实验通过，完整能力未验证": 1,
+    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限公开历史主动观察应用实验通过，完整能力未验证；有限CCL经验更新及宿主快照/恢复实验通过，完整能力未验证": 1,
+    "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放；独立扩展：有限宿主绑定整数输入及CCL统计已实现/测试通过；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限公开历史主动观察应用实验通过，完整能力未验证；有限CCL经验更新及宿主快照/恢复实验通过，完整能力未验证": 1,
     "S0入口每次Cargo构建并固定产物；构建/来源记录和失败拒绝已验证，完整目标仍开放": 2,
     "S0双执行路径/拒绝/定位及结果失效定向验证；完整能力仍按原范围": 5,
     "unsafe区域或优化前后等价尚未实现": 2,
@@ -32,8 +32,12 @@
     "有限绑定文件的运行时逐行I64读取已实现/测试通过；不能从CCL选择任意路径或读写目录": 1,
     "仅显式clone复制；Slice/View零拷贝视图尚未实现": 1,
     "标量/只读/可变/消费/拥有返回/跨调用Fault清理已差分": 2,
-    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证": 28,
-    "未实现；有限公开历史主动观察应用实验通过，完整能力未验证": 5,
+    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限公开历史主动观察应用实验通过，完整能力未验证": 3,
+    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证": 27,
+    "未实现；有限关系世界的CCL程序实验通过，完整认知能力未实现/未验证；有限CCL经验更新及宿主快照/恢复实验通过，完整能力未验证": 1,
+    "未实现；有限公开历史主动观察应用实验通过，完整能力未验证": 3,
+    "未实现；有限CCL经验更新及宿主快照/恢复实验通过，完整能力未验证": 2,
+    "未实现；有限公开历史主动观察应用实验通过，完整能力未验证；有限CCL经验更新及宿主快照/恢复实验通过，完整能力未验证": 2,
     "仅Windows GNU实跑；第二平台未验证": 1,
     "200条固定随机坏输入语料；完整程序生成及覆盖引导模糊测试未实现": 1,
     "有S0规则和工程结果，完整问题仍开放": 4,
@@ -63,6 +67,7 @@
     "有限实现、测试与本轮程序验收通过；S4–S6已完成基线不重开": 1,
     "本有限工程与预定义实验通过；全部成功/失败及冻结/保留集身份保存": 1,
     "有限工程与冻结实验通过，全部原始输入/反馈/输出/失败保留": 1,
+    "有限工程与预定义实验完成；更新恢复、实际选择变化、未见收益分别报告": 1,
     "归属与实验要求已记录": 5,
     "本条S0文件入口已实现验证": 30,
     "相关单文件功能或治理已验证；本条完整范围尚缺": 15,
@@ -92,6 +97,9 @@
       "已实现": 30
     },
     "S6有限入口构建一致性工程": {
+      "已实现": 1
+    },
+    "Windows GNU单crate有限经验更新、宿主恢复与既有策略选择实验": {
       "已实现": 1
     },
     "Windows GNU单crate；有限隐藏静态图的预算内主动观察应用实验": {
@@ -175,6 +183,7 @@
   "prior_896_ids_preserved": true,
   "prior_897_ids_preserved": true,
   "prior_898_ids_preserved": true,
+  "prior_899_ids_preserved": true,
   "research_experiment_rule": "实验完成不等于能力目标验证；失败不关闭目标",
   "human_participants": 1,
   "learnability_validated": false,
@@ -183,8 +192,8 @@
     "subset_phase",
     "full_phase"
   ],
-  "source_supplements": 195,
-  "current_engineering_batch": "Independent active observation v0.1 application experiment; prior accepted scope and complete goals unchanged",
+  "source_supplements": 196,
+  "current_engineering_batch": "Independent experience learning v0.1 application experiment; update/recovery, choice effect and heldout results separately assessed",
   "new_human_tests": 0,
   "performance_optimization_adopted": false,
   "cold_candidate_status": "not adopted; evidence retained"

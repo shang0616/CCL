@@ -1,0 +1,182 @@
+{
+  "public": {
+    "round_id": 11001,
+    "nodes": 2,
+    "start": 0,
+    "target": 1,
+    "budget": 1,
+    "strategy": 1,
+    "seed": 19
+  },
+  "config": {
+    "step_limit": 20000000,
+    "quota_bytes": 16777216,
+    "output_bytes": 65536,
+    "depth": 64,
+    "process_timeout_seconds": 20,
+    "round_timeout_seconds": 120
+  },
+  "status": "runtime_failure",
+  "reason": "Fault, process failure, or missing statistics",
+  "observations": 0,
+  "history": [],
+  "charges": [],
+  "resources": {
+    "interpret": {
+      "steps": 50,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 234.1269,
+      "runs": 1,
+      "native_runtime_ns": 0,
+      "history_input_bytes": 49,
+      "stats_complete": true,
+      "cleaned": true
+    },
+    "native": {
+      "steps": 50,
+      "allocation_attempts": 1,
+      "allocations": 0,
+      "freed_buffers": 0,
+      "explicit_copy_elements": 0,
+      "array_peak_bytes": 0,
+      "execution_peaks_sum_bytes": 0,
+      "process_wall_ms": 29.3248,
+      "runs": 1,
+      "native_runtime_ns": 2624100,
+      "history_input_bytes": 49,
+      "stats_complete": true,
+      "cleaned": true
+    }
+  },
+  "decisions": 1,
+  "end_to_end_ms": 382.27120001101866,
+  "timing_scope": "paired run includes input files, both process executions, validation and environment; excludes batch build",
+  "program_identity": {
+    "source_sha256": "1dbf5a5257816b4ffbc986376d94619c116724d75d81530e97d71387cbc2ebdc",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "78555b1141ca661254dfe4012152e643f905d1bc95117351dc075df8eb3142a2"
+  },
+  "steps": [
+    {
+      "decision": 0,
+      "input_sha256": "90c4f36ce77a82ea093c4ca18a77e1da15194655a995d73ba2360ac5ff076736",
+      "input_bytes": 49,
+      "used_before": 0,
+      "remaining_steps": {
+        "interpret": 20000000,
+        "native": 20000000
+      },
+      "executions": {
+        "interpret": {
+          "command": [
+            "D:\\ccl\\target\\entry-build\\experience-directed-03\\bin\\ccl.exe",
+            "run",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\observer\\agent.cclng",
+            "--no-project",
+            "--json",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\real-observation-failure-fault\\transactions\\001\\observer\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64",
+            "--fail-allocation",
+            "1"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_ms": 234.1269,
+          "peak_working_set_bytes": 8036352,
+          "payload": {
+            "output": [],
+            "stats": {
+              "steps": 50,
+              "allocation_attempts": 1,
+              "allocations": 0,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 0,
+              "freed_buffers": 0,
+              "explicit_copy_elements": 0,
+              "resource_events": []
+            },
+            "fault": {
+              "code": "E_ALLOC",
+              "message": "injected detectable allocation failure / 注入的可检测分配失败",
+              "span": {
+                "start": 14998,
+                "end": 15016
+              },
+              "trace": [],
+              "input": {
+                "file": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\real-observation-failure-fault\\transactions\\001\\observer\\step-00\\public-input.txt",
+                "line": null
+              }
+            }
+          }
+        },
+        "native": {
+          "command": [
+            "D:\\ccl\\target\\experience-learning\\directed-03\\observer\\agent.exe",
+            "--input",
+            "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\real-observation-failure-fault\\transactions\\001\\observer\\step-00\\public-input.txt",
+            "--steps",
+            "20000000",
+            "--quota-bytes",
+            "16777216",
+            "--output-bytes",
+            "65536",
+            "--depth",
+            "64",
+            "--fail-allocation",
+            "1"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_ms": 29.3248,
+          "peak_working_set_bytes": 5369856,
+          "payload": {
+            "output": [],
+            "kernel_ns": 2624100,
+            "stats": {
+              "steps": 50,
+              "allocation_attempts": 1,
+              "allocations": 0,
+              "live_buffers": 0,
+              "live_bytes": 0,
+              "peak_bytes": 0,
+              "freed_buffers": 0,
+              "explicit_copy_elements": 0
+            },
+            "fault": {
+              "code": "E_ALLOC",
+              "span": {
+                "start": 14998,
+                "end": 15016
+              },
+              "trace": [],
+              "input": {
+                "file": "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\real-observation-failure-fault\\transactions\\001\\observer\\step-00\\public-input.txt",
+                "line": null
+              }
+            },
+            "resource_events_recorded": true,
+            "resource_events": []
+          }
+        }
+      },
+      "used_after": 0,
+      "status": "runtime_failure",
+      "reason": "Fault, process failure, or missing statistics"
+    }
+  ]
+}

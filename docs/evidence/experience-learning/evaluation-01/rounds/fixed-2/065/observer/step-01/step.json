@@ -1,0 +1,190 @@
+{
+  "decision": 1,
+  "input_sha256": "a4df39060fc2870ff039b8222be1429e66ee52397afcb0cd3961a0030037d786",
+  "input_bytes": 107,
+  "used_before": 1,
+  "remaining_steps": {
+    "interpret": 19985335,
+    "native": 19985335
+  },
+  "executions": {
+    "interpret": {
+      "command": [
+        "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+        "run",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+        "--no-project",
+        "--json",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-2\\065\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19985335",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 150.4606,
+      "peak_working_set_bytes": 8036352,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1005066",
+          "1",
+          "1",
+          "1",
+          "7",
+          "314159",
+          "299",
+          "0"
+        ],
+        "stats": {
+          "steps": 26956,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5648,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:288",
+            "allocate:2:24",
+            "allocate:3:4360",
+            "allocate:4:280",
+            "allocate:5:48",
+            "allocate:6:264",
+            "allocate:7:384",
+            "release:7",
+            "release:6",
+            "allocate:8:264",
+            "allocate:9:384",
+            "release:9",
+            "release:8",
+            "release:5",
+            "release:4",
+            "release:3",
+            "release:2",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\ccl\\target\\experience-learning\\directed-04\\observer\\agent.exe",
+        "--input",
+        "D:\\ccl\\docs\\evidence\\experience-learning\\evaluation-01\\rounds\\fixed-2\\065\\observer\\step-01\\public-input.txt",
+        "--steps",
+        "19985335",
+        "--quota-bytes",
+        "16777216",
+        "--output-bytes",
+        "65536",
+        "--depth",
+        "64"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_ms": 13.9805,
+      "peak_working_set_bytes": 5582848,
+      "payload": {
+        "output": [
+          "200",
+          "7",
+          "1",
+          "1005066",
+          "1",
+          "1",
+          "1",
+          "7",
+          "314159",
+          "299",
+          "0"
+        ],
+        "kernel_ns": 1957300,
+        "stats": {
+          "steps": 26956,
+          "allocation_attempts": 9,
+          "allocations": 9,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 5648,
+          "freed_buffers": 9,
+          "explicit_copy_elements": 0
+        },
+        "fault": null,
+        "resource_events_recorded": true,
+        "resource_events": [
+          "allocate:1:288",
+          "allocate:2:24",
+          "allocate:3:4360",
+          "allocate:4:280",
+          "allocate:5:48",
+          "allocate:6:264",
+          "allocate:7:384",
+          "release:7",
+          "release:6",
+          "allocate:8:264",
+          "allocate:9:384",
+          "release:9",
+          "release:8",
+          "release:5",
+          "release:4",
+          "release:3",
+          "release:2",
+          "release:1"
+        ]
+      }
+    }
+  },
+  "resource_equal": true,
+  "action": {
+    "kind": "action",
+    "body": [
+      1,
+      1005066,
+      1,
+      1,
+      1,
+      7,
+      314159
+    ],
+    "action": 1,
+    "value": 7,
+    "rng": 314159
+  },
+  "feedback": [
+    1005066,
+    2,
+    1,
+    1,
+    2,
+    7,
+    2,
+    314159,
+    4,
+    0,
+    2,
+    1,
+    1,
+    3,
+    1,
+    4,
+    4,
+    1,
+    6,
+    5,
+    1
+  ],
+  "used_after": 2,
+  "status": null,
+  "reason": null
+}

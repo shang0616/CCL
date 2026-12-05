@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-02\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\learner\\learner.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-02\\select-failure-denominator\\select\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "0",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_ms": 189.4397,
+  "peak_working_set_bytes": 7872512,
+  "stdout_log": "docs/evidence/experience-learning/directed-02/select-failure-denominator/select/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-02/select-failure-denominator/select/interpret.stderr.log"
+}

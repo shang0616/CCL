@@ -1,6 +1,6 @@
 {
   "client_date": "2026-12-04",
-  "scope": "独立预算内主动观察v0.1：v0.3.1协议、56双路径协议、66定向回合、冻结68来源/实际产物、8保留世界256逻辑回合、分别记账/环境隔离/失败清理及正常S6入口；旧Rust按未变身份沿用，不升级旧验收、D13、学习/认知目标或优势",
+  "scope": "有限跨回合经验样机v0.1：v0.2.1反馈/事务、F0/F1、288计划训练/768计划评价、初始与关闭状态只读检查、成本与实际选择/收益分开；历史验收与旧Rust来源沿用，不升级完整记忆/认知/递归自改或D13",
   "passed": true,
   "checks": [
     {
@@ -26,7 +26,7 @@
     {
       "check": "全部需求ID唯一",
       "passed": true,
-      "details": 899
+      "details": 900
     },
     {
       "check": "所有条款与各自来源及哈希一致",
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 429,
+        "links": 470,
         "errors": []
       }
     },
@@ -524,7 +524,7 @@
       "details": []
     },
     {
-      "check": "898旧条文身份保留且仅追加预算内主动求证任务",
+      "check": "已验收主动观察保留898旧条文身份及独立任务",
       "passed": true,
       "details": ""
     },
@@ -595,6 +595,101 @@
     },
     {
       "check": "预定指标后处理与256置换映射核查不新增实验",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "899旧ID条文身份保留且只增加有限经验任务",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "899旧完整状态及规范/完整阶段不因有限学习升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "51230份此前发布证据原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "F0源码规则预算训练表及产物身份保持",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "F1规定终点状态身份在生成保留集前固定",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "13项宿主测试71协议双路径及330澄清实跑通过",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "330全部范围先关系且证明预算版本约束有明确用例",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "真实经历影响与关闭更新分离且重放唯一提交",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "SELECT失败实际启动即计分母而无观察",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "六条训练链288有效结算与独立重算一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "完整提交链原始引用和六个S48快照逐字节核对",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "8未见基础图128实例6控制器768启动分母完整",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "384学习回合与实际所选固定策略观察轨迹一致",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "初始关闭及训练状态实际只读检查不冒充完整评价",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "独立进程CLI冷恢复F1链且零观察零更新",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "冻结前评价适配失败与旧F0保留不改标准或保留集",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "新实验不升级核心自改学习规则D13或参与者验收",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "描述性指标来源固定且无新增调参与反事实输入",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "128置换及768回合冻结目标预算种子与纯状态输入核对",
       "passed": true,
       "details": ""
     }

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-03\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\observer\\agent.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\real-observation-failure-fault\\transactions\\001\\observer\\step-00\\public-input.txt",
+    "--steps",
+    "20000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64",
+    "--fail-allocation",
+    "1"
+  ],
+  "exit_code": 1,
+  "timed_out": false,
+  "wall_ms": 234.1269,
+  "peak_working_set_bytes": 8036352,
+  "stdout_log": "docs/evidence/experience-learning/directed-03/real-observation-failure-fault/transactions/001/observer/step-00/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-03/real-observation-failure-fault/transactions/001/observer/step-00/interpret.stderr.log"
+}

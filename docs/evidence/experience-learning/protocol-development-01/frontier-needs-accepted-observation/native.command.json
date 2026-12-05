@@ -1,0 +1,21 @@
+{
+  "command": [
+    "target\\experience-learning\\development-03\\learner.exe",
+    "--input",
+    "docs\\evidence\\experience-learning\\protocol-development-01\\frontier-needs-accepted-observation\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 10.1695,
+  "peak_working_set_bytes": 5509120,
+  "stdout_log": "docs/evidence/experience-learning/protocol-development-01/frontier-needs-accepted-observation/native.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/protocol-development-01/frontier-needs-accepted-observation/native.stderr.log"
+}

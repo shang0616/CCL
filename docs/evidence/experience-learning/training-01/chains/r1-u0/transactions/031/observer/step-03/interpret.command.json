@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-04\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-04\\observer\\agent.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\training-01\\chains\\r1-u0\\transactions\\031\\observer\\step-03\\public-input.txt",
+    "--steps",
+    "19913937",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 154.822,
+  "peak_working_set_bytes": 8089600,
+  "stdout_log": "docs/evidence/experience-learning/training-01/chains/r1-u0/transactions/031/observer/step-03/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/training-01/chains/r1-u0/transactions/031/observer/step-03/interpret.stderr.log"
+}

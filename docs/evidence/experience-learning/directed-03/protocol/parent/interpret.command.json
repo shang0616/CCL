@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ccl\\target\\entry-build\\experience-directed-03\\bin\\ccl.exe",
+    "run",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\learner\\learner.cclng",
+    "--no-project",
+    "--json",
+    "--input",
+    "D:\\ccl\\docs\\evidence\\experience-learning\\directed-03\\protocol\\parent\\input.txt",
+    "--steps",
+    "1000000",
+    "--quota-bytes",
+    "16777216",
+    "--output-bytes",
+    "65536",
+    "--depth",
+    "64"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 213.1821,
+  "peak_working_set_bytes": 7884800,
+  "stdout_log": "docs/evidence/experience-learning/directed-03/protocol/parent/interpret.stdout.log",
+  "stderr_log": "docs/evidence/experience-learning/directed-03/protocol/parent/interpret.stderr.log"
+}

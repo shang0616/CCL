@@ -1,0 +1,92 @@
+{
+  "emit_ms": 166.264,
+  "gcc_ms": 4614.9681,
+  "binary_bytes": 223194,
+  "identity": {
+    "source_sha256": "feb850b848cc847b8a552daa4e45b0dc50831557690afee197d4739ad9ebe5cd",
+    "compiler_sha256": "6063982ed5ddd615fbee493f1785a541a7523bc660ae5c3c04372dfa1c8d869f",
+    "native_sha256": "e9c59d945fc38ce6567963da6633cdda709e1551fda9618324781cdb33ddee9c"
+  },
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fexcess-precision=standard",
+    "-Wl,--stack,8388608",
+    "-municode"
+  ],
+  "span_strategy": "eager",
+  "manual_ir": false,
+  "full_backend": false,
+  "function_sizes": [
+    {
+      "name": "fail",
+      "registers": 13
+    },
+    {
+      "name": "within",
+      "registers": 8
+    },
+    {
+      "name": "frames",
+      "registers": 141
+    },
+    {
+      "name": "header",
+      "registers": 125
+    },
+    {
+      "name": "shape",
+      "registers": 84
+    },
+    {
+      "name": "state_check",
+      "registers": 180
+    },
+    {
+      "name": "denominator",
+      "registers": 5
+    },
+    {
+      "name": "greedy",
+      "registers": 47
+    },
+    {
+      "name": "reason",
+      "registers": 20
+    },
+    {
+      "name": "choose",
+      "registers": 24
+    },
+    {
+      "name": "choice_check",
+      "registers": 49
+    },
+    {
+      "name": "feedback_ranges",
+      "registers": 68
+    },
+    {
+      "name": "feedback_identity",
+      "registers": 63
+    },
+    {
+      "name": "feedback_rules",
+      "registers": 179
+    },
+    {
+      "name": "output_error",
+      "registers": 47
+    },
+    {
+      "name": "respond",
+      "registers": 135
+    },
+    {
+      "name": "main",
+      "registers": 76
+    }
+  ]
+}
