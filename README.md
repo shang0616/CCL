@@ -1,6 +1,8 @@
-# CCL 首个运行子集 S0
+# CCL
 
 CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能数据与并行计算、GPU、证据驱动认知、持续学习和连续递归自改。技术借鉴与研究目标见 [有效规范索引](SPEC.md)及[差异化设计增补](docs/spec/25-differentiation-v1.md)。
+
+当前已验收交付基线为 **`67338ff54`：实际观察归属恢复补丁 v0.1.2**，限定于 **Windows GNU、单 crate 工作区**。语言仍为 S0 运行子集；有限应用实验、局部恢复补丁和完整语言／认知目标分别记录。该补丁已收尾，后续研究须另行定义任务。
 
 [D13文件命名推荐 v2](docs/adr/0013-file-naming-v2.md)保持Recommended，未Accepted。当前已接入`.cclng`源码、`.ccir` IR、最小`ccl.toml`、项目/文件/CLI locale选择及类型分流；`ccl.lock`生成、TOML语言包和缓存尚未实现。历史`.ccl`保留兼容。有限检索不是全球唯一性证明，见[生态检查v2](docs/audit/d13-extension-ecosystem-v2.md)。
 
@@ -15,6 +17,10 @@ CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能
 独立主动观察应用：[预算内主动求证样机](examples/active-observation/README.md)让 CCL 从公开历史选择下一次 `inspect`，环境只返回该节点的直接出边，再由 CCL 提交观察依据支持的非空路径或保留未知。正常命令行入口复用 S6，解释/本机配对执行；原搜索与证据核验继续复用，固定 BFS/DFS/LCG 不计学习。[启动稿](docs/cognition/active-observation-task-v0.3.1.md)和[报告](docs/reports/active-observation-v0.1-delivery.md)限定为有限环境控制闭环，不升级此前验收或长期目标。
 
 独立经验应用：[跨回合经验更新与策略选择学习样机](examples/experience-learning/README.md)由 CCL 依据实际反馈更新可恢复的有限计数，并选择既有观察策略；宿主只协调、保存恢复和唯一提交。两次冻结将训练与未见评价分开。无任务特征的冻结状态必然选同一策略，[报告](docs/reports/experience-learning-v0.1-delivery.md)分别判断更新恢复、真实选择变化、默认 BFS 差异及所选固定策略一致性，不外推完整持续学习、持久认知或递归自改。
+
+经验样机的[恢复修复 v0.1.1](docs/reports/experience-recovery-v0.1.1.md)补齐 F0 身份、待结算来源、同字节重放及旧成本核对；已验收的[归属补丁 v0.1.2](docs/reports/experience-recovery-v0.1.2.md)进一步在反馈投影和 APPLY 前核对实际观察策略与 SELECT 一致、回合身份与当前学习序列及更新模式一致，独立审计必须同时通过观察核验和来源绑定。错配时拒绝留痕，不执行 APPLY、不生成新经验版本；约定预算内的恢复和唯一提交约束已有定向验证。[只读恢复入口](examples/experience-learning/README.md)使用对应的新修复冻结，严格拒绝旧 F0 与新源码混用。
+
+全部成功、失败、超时及原始证据保留；原 288 次训练、768 次评价及原 37 项恢复回归沿用各自版本，没有为本补丁重新运行或迁移。工程通过不升级为完整持续学习、持久认知、递归自改或架构优势；S4–S6 五项范围说明、D13 Recommended 和长期目标状态不变。
 
 ## 构建与运行
 
@@ -62,6 +68,10 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 
 ## 评审与证据
 
+- [实际观察归属恢复补丁 v0.1.2](docs/reports/experience-recovery-v0.1.2.md)、[ADR0011](docs/adr/0011-experience-observation-attribution-v1.md)：交付基线 `67338ff54`；该版本 14 项相关单元、17 项定向回归和 157 项文档核验通过。30 次真实 CCL 执行分为 24 次夹具准备与 6 次正常 APPLY 重放；受控夹具、复制记录及拒绝阶段零调用分别计量。[新冻结](docs/evidence/experience-attribution/freeze-final-01/freeze.json)、[定向结果](docs/evidence/experience-attribution/final-01/results.json)和[最终文档核验](docs/evidence/experience-attribution/review-03/document-verification.json)保留各自身份，失败与超时见报告。本次自述修订不计为重新验证这些运行结果。
+- [恢复来源绑定 v0.1.1](docs/reports/experience-recovery-v0.1.1.md)：原 37 项回归与 final-01/final-02 及其冻结按原版本保留；最终输出关联 invocation-final-02，原 16.194s 外层计时明确注明来源未归档，不以内部耗时替代。
+- [跨回合经验样机 v0.1 交付](docs/reports/experience-learning-v0.1-delivery.md)：288 次训练与 768 次评价属于原实验；[F0](docs/evidence/experience-learning/freeze-training-02/freeze-training.json)和[F1](docs/evidence/experience-learning/freeze-states-01/freeze-states.json)未被修复版本覆盖。更新恢复、真实选择变化、未见任务收益分别判断。
+- [预算内主动观察样机 v0.1 交付](docs/reports/active-observation-v0.1-delivery.md)：有限环境中的主动观察与证据核验控制闭环；固定策略不计自主学习，原搜索／证明检查能力继续复用。
 - [证据微型样机v0.1交付](docs/reports/evidence-mini-v0.1-delivery.md)、[实施表](docs/planning/evidence-mini-plan-v0.1.md)：60定向+32冻结后保留、503查询，完整重算独立参照与双路径/错误/成本记录；不外推现实零幻觉或完整认知能力。
 
 - [独立宿主绑定整数统计交付](docs/reports/bound-input-delivery.md)、[实施表](docs/planning/bound-input-plan-v1.md)：复用S4–S6，运行时解析、CCL统计、双位置诊断及双路径资源对照；不是完整IO或新后端工程。
@@ -81,5 +91,3 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 - [初始工作区审计](docs/audit/workspace-audit.md)：保留初始只有规范时的观察，不作为当前实现状态。
 
 远端专用仓库为 [shang0616/CCL](https://github.com/shang0616/CCL)。原始 v0.1 文件保持哈希身份，设计变更记录在版本化 RFC/ADR 和规范增补中。研究实验完成和长期能力得到验证分别记录。
-
-经验样机当前有[恢复检查修复v0.1.1](docs/reports/experience-recovery-v0.1.1.md)：指定F0身份绑定、待结算来源与重放输入执行前核对。原288训练／768评价保持原版本归档，没有重跑或迁移；当前修复工具拒绝旧F0与新源码混用。[当前只读回归入口](examples/experience-learning/README.md)使用独立修复冻结。
