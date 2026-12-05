@@ -1,0 +1,18 @@
+PASS normal-replay-real-observation-valid-in-own-context
+PASS normal-sources-pass-both-independent-checks
+PASS wrong-actual-strategy-real-observation-valid-in-own-context
+PASS wrong-actual-strategy-before-projection
+PASS wrong-actual-strategy-independent-binding-rejects
+PASS wrong-actual-strategy-zero-APPLY-and-version
+PASS wrong-actual-round-real-observation-valid-in-own-context
+PASS wrong-actual-round-before-projection
+PASS wrong-actual-round-independent-binding-rejects
+PASS wrong-actual-round-zero-APPLY-and-version
+PASS failed-observation-cannot-pass-assess-even-with-valid-binding
+PASS failed-observation-zero-APPLY-and-version
+PASS candidate-recovery-keeps-parent
+PASS same-parent-feedback-bytes-cost-and-deadline-preserved
+PASS published-cold-recovery-only-one-commit
+PASS normal-replay-final-independent-audit
+PASS source-identities-remain-frozen
+{"passed": true, "checks": 17, "actual_calls": 30, "error": null}

@@ -7,8 +7,39 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'experiments/experience-learning/v1'))
+sys.path.insert(0,str(ROOT/'tools'))
+sys.path.insert(0,str(ROOT/'experiments/active-observation/v1'))
 import learning_wire as w
 from learning_store import Journal,JournalError,freeze_identity,read,save,sha
+
+class ObservationAttributionTests(unittest.TestCase):
+    """Small host fixtures only; the directed driver separately executes CCL."""
+    def project(self,state,public,argument=None):
+        from learning_runner import feedback
+        # No fake execution is accepted: matching attribution reaches the
+        # existing incomplete-observation diagnostic, never a 330 result.
+        return feedback(state,{'arm':2},public if argument is None else argument,
+            dict(public=public,steps=[],resources={}),ROOT/'target')
+    def test_matching_noninitial_sequence_reaches_cleanup_check(self):
+        state=w.initial(rep=3,enabled=0);state[5]=8
+        with self.assertRaisesRegex(JournalError,'observation incomplete'):
+            self.project(state,dict(strategy=2,round_id=30009))
+    def test_wrong_actual_strategy_precedes_projection(self):
+        with self.assertRaisesRegex(JournalError,'strategy differs'):
+            self.project(w.initial(),dict(strategy=1,round_id=11001))
+    def test_wrong_repetition_mode_or_sequence(self):
+        for rid in [21001,10001,11002]:
+            with self.subTest(round_id=rid),self.assertRaisesRegex(JournalError,'round identity differs'):
+                self.project(w.initial(),dict(strategy=2,round_id=rid))
+    def test_argument_cannot_mask_actual_public(self):
+        with self.assertRaisesRegex(JournalError,'projected public differs'):
+            self.project(w.initial(),dict(strategy=2,round_id=11001),dict(strategy=1,round_id=11001))
+    def test_recovery_audit_does_not_delegate_attribution(self):
+        # A separate actual-record driver checks independent rejection. This
+        # static guard prevents accidental reuse of the production checker.
+        import ast,inspect,learning_audit
+        imports=[n for n in ast.walk(ast.parse(inspect.getsource(learning_audit))) if isinstance(n,(ast.Import,ast.ImportFrom))]
+        self.assertFalse(any('learning_runner' in ast.unparse(n) for n in imports))
 
 class RecoveryBindingTests(unittest.TestCase):
     def fixture(self):

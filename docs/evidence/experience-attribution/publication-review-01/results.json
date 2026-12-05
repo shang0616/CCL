@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "publication and final report-link review; no CCL execution",
+  "local_links": {
+    "links": 593,
+    "errors": []
+  },
+  "frozen_sources": 91,
+  "frozen_changes": [],
+  "new_evidence_files": 361,
+  "new_evidence_bytes": 3559199,
+  "receipt_files_excluded_from_counts": true,
+  "modified": [
+    ".gitattributes",
+    "docs/audit/document-verification.json",
+    "docs/planning/risks-and-research.md",
+    "docs/planning/validation-catalog.md",
+    "docs/reports/experience-recovery-v0.1.1.md",
+    "docs/traceability/matrix-summary.json",
+    "docs/traceability/requirements.csv",
+    "docs/traceability/requirements.md",
+    "docs/traceability/source-map.json",
+    "examples/experience-learning/README.md",
+    "experiments/experience-learning/v1/learning_audit.py",
+    "experiments/experience-learning/v1/learning_runner.py",
+    "tests/test_experience_recovery.py",
+    "tools/document_check.py",
+    "tools/experience_recovery_checks.py",
+    "tools/experience_recovery_traceability.py",
+    "tools/traceability.py",
+    "tools/verify_experience_recovery.py"
+  ],
+  "new_outside_evidence": [
+    "docs/adr/0011-experience-observation-attribution-v1.md",
+    "docs/reports/experience-recovery-v0.1.2.md",
+    "tools/experience_attribution_checks.py",
+    "tools/verify_experience_attribution.py"
+  ],
+  "deleted_files": 0,
+  "binary_files": 0,
+  "source_or_runtime_changes": false
+}

@@ -45,6 +45,21 @@ class Counted:
         self.events.append(dict(mode=mode,folder=str(folder),input_sha256=sha(input_path),remaining_steps=remaining,result=r))
         return r
 
+def assess(j,folder,world,task,expected_identity):
+    """Independent recovery verdict requires both observation and binding checks."""
+    folder=Path(folder);q=int(folder.name)
+    c=read(j.root/f'commit-{q-1:03}.json');parent=audit.ints(j.root/c['state'])[2:]
+    selected=reference.parse(audit.ints(j.root/'selections'/f'{q:03}'/'input.txt'))
+    actual=read(folder/'observer/round.json')
+    facts=audit.settlement_facts(world,actual,folder/'observer');public=actual['public']
+    if facts['terminal'] is None:
+        return dict(passed=False,errors=['observation verification failed',*facts['errors']],settlement_facts=facts,binding=None)
+    values=[*parent[1:5],q,parent[5],selected['arm'],public['round_id'],1,public['nodes'],public['budget'],
+        len(actual['charges']),len(actual['history']),facts['terminal'],facts['detail'],int(facts['terminal']==1),1,1,1]
+    binding=audit.update_binding(j.root,folder,parent,selected,values,task,expected_identity)
+    return dict(passed=facts['passed'] and binding['passed'],errors=[*facts['errors'],*binding['errors']],
+        settlement_facts=facts,binding=binding)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--phase',choices=['freeze','run'],required=True)
     p.add_argument('--run-id',required=True);p.add_argument('--freeze',type=Path);a=p.parse_args()
@@ -92,18 +107,13 @@ def main():
                     if not audit.observed(WORLD,obs,folder/'observer')['passed']:raise RuntimeError('real regression observation invalid')
                     values,receipt=feedback(s,selected,public,obs,folder/'observer');j.feedback(folder,values,receipt)
                 return j,folder
-            def assess(j,folder):
-                c=read(j.root/f'commit-{int(folder.name)-1:03}.json');parent=audit.ints(j.root/c['state'])[2:]
-                selected=reference.parse(audit.ints(j.root/'selections/001/input.txt'))
-                actual=read(folder/'observer/round.json');facts=audit.settlement_facts(WORLD,actual,folder/'observer');public=actual['public']
-                values=[*parent[1:5],1,parent[5],selected['arm'],public['round_id'],1,2,1,len(actual['charges']),len(actual['history']),facts['terminal'],facts['detail'],int(facts['terminal']==1),1,1,1]
-                return audit.update_binding(j.root,folder,parent,selected,values,TASK,expected)
+            def assess_fixture(j,folder):return assess(j,folder,WORLD,TASK,expected)
             def clone(source,name):
                 root=out/name;shutil.copytree(source.root,root);j=Journal(root,expected);folder=root/'transactions/001'
                 receipt=read(folder/'terminal-receipt.json');receipt['raw_round']=str(folder/'observer/round.json');rewrite(folder/'terminal-receipt.json',receipt)
                 save(root/'regression-copy.json',dict(source=str(source.root),real_observations_added=0,description='copies real captured records; only receipt file path rebased, not new observed experience'))
                 with j.writer():pending_input(j,folder)
-                if not assess(j,folder)['passed']:raise RuntimeError('unmodified regression copy not valid')
+                if not assess_fixture(j,folder)['passed']:raise RuntimeError('unmodified regression copy not valid')
                 return j,folder
             # Real update Fault and byte-identical retries; original budgets remain.
             normal,folder=fixture('normal-replay');deadline=read(folder/'pending.json')['deadline_ns']
@@ -130,7 +140,7 @@ def main():
                 except JournalError:pass
                 else:raise RuntimeError('duplicate committed update accepted')
                 check('duplicate-after-publication-no-execution',len(events)==before and normal.current()['version']==1)
-            check('independent-audit-binds-real-replay',assess(Journal(normal.root,expected),folder)['passed'])
+            check('independent-audit-binds-real-replay',assess_fixture(Journal(normal.root,expected),folder)['passed'])
             report['positive'].append(dict(name='normal-replay',version=1,apply_attempts=3,original_deadline_ns=deadline,spent_steps=used))
             published,pf=fixture('published-recovery')
             with published.writer():
@@ -148,7 +158,7 @@ def main():
             def mutate(name,action,why,internally_valid=False,actor=None):
                 j,f=clone(source,name);before=len(events);original_version=j.recover()['version'];action(j,f)
                 legal=reference.expected(audit.ints(f/'apply-input.txt'))[0]==400
-                grade=assess(j,f)
+                grade=assess_fixture(j,f)
                 with j.writer():
                     try:apply_pending(actor or learner,j,f)
                     except JournalError as e:reason=str(e)

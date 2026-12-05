@@ -107,6 +107,8 @@ def update_binding(root,folder,parent_state,selected,expected_feedback,task,expe
         actual=load(folder/'observer/round.json');receipt=load(folder/'terminal-receipt.json')
         if actual['program_identity']!=identity['observer'] or receipt['round_sha256']!=sha(folder/'observer/round.json'):errors.append('observation identity or receipt differs')
         public=actual['public']
+        if public['strategy']!=selected['arm']:errors.append('actual observation strategy differs from verified SELECT')
+        if public['round_id']!=10000*parent_state[3]+1000*parent_state[4]+q:errors.append('actual observation round identity differs from committed sequence')
         if all(k in task for k in ['world','start','target','budget','seed']) and (public['nodes']!=task['world']['nodes'] or any(public[k]!=task[k] for k in ['start','target','budget','seed'])):errors.append('actual task differs from recorded task source')
         if receipt['values']!=expected_feedback or (receipt['terminal'],receipt['detail'])!=tuple(expected_feedback[13:15]) or load(folder/'launch-receipt.json')!=receipt['launch'] or receipt['launch']['public']!=actual['public'] or receipt['launch']['program_identity']!=identity['observer'] or receipt['launch']['first_executions']!=actual['steps'][0]['executions']:errors.append('terminal feedback source differs')
         if ints(folder/'feedback.txt')!=[330,19,*expected_feedback]:errors.append('330 feedback differs from verified observation')

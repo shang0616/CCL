@@ -1,0 +1,19 @@
+test_argument_cannot_mask_actual_public (test_experience_recovery.ObservationAttributionTests.test_argument_cannot_mask_actual_public) ... ok
+test_matching_noninitial_sequence_reaches_cleanup_check (test_experience_recovery.ObservationAttributionTests.test_matching_noninitial_sequence_reaches_cleanup_check) ... ok
+test_recovery_audit_does_not_delegate_attribution (test_experience_recovery.ObservationAttributionTests.test_recovery_audit_does_not_delegate_attribution) ... ok
+test_wrong_actual_strategy_precedes_projection (test_experience_recovery.ObservationAttributionTests.test_wrong_actual_strategy_precedes_projection) ... ok
+test_wrong_repetition_mode_or_sequence (test_experience_recovery.ObservationAttributionTests.test_wrong_repetition_mode_or_sequence) ... ok
+test_changed_select_source (test_experience_recovery.RecoveryBindingTests.test_changed_select_source) ... ok
+test_correct_snapshot_sources (test_experience_recovery.RecoveryBindingTests.test_correct_snapshot_sources) ... ok
+test_freeze_identity_uses_all_three_sources (test_experience_recovery.RecoveryBindingTests.test_freeze_identity_uses_all_three_sources) ... ok
+test_wrong_expected_chain_identity (test_experience_recovery.RecoveryBindingTests.test_wrong_expected_chain_identity) ... ok
+test_wrong_parent_commit (test_experience_recovery.RecoveryBindingTests.test_wrong_parent_commit) ... ok
+test_wrong_parent_state_digest (test_experience_recovery.RecoveryBindingTests.test_wrong_parent_state_digest) ... ok
+test_wrong_saved_choice (test_experience_recovery.RecoveryBindingTests.test_wrong_saved_choice) ... ok
+test_wrong_task_digest (test_experience_recovery.RecoveryBindingTests.test_wrong_task_digest) ... ok
+test_wrong_task_source (test_experience_recovery.RecoveryBindingTests.test_wrong_task_source) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.217s
+
+OK

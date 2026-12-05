@@ -1,0 +1,12 @@
+{
+  "version": "s0-v1",
+  "extensions": {"s0-bound-input-v1":["core.input.read_i64"]},
+  "en": {
+    "keywords": {"fn":"fn","let":"let","var":"var","return":"return","if":"if","else":"else","while":"while","for":"for","in":"in","read":"read","mut":"mut","take":"take","and":"and","or":"or","not":"not","true":"true","false":"false","I64":"I64","F64":"F64","Bool":"Bool","Unit":"Unit","Array":"Array","main":"main"},
+    "aliases": {"read_ints":["core.input.read_i64"],"len":["core.array.len"],"length":["core.array.len"],"sum":["core.array.sum"],"print":["core.io.print"],"get":["core.array.get"],"set":["core.array.set"],"clone":["core.array.clone"],"process":["core.collection.map","core.collection.filter"]}
+  },
+  "zh-CN": {
+    "keywords": {"函数":"fn","令":"let","变量":"var","返回":"return","如果":"if","否则":"else","当":"while","遍历":"for","在":"in","只读":"read","可变":"mut","消费":"take","且":"and","或":"or","非":"not","真":"true","假":"false","整数":"I64","浮点":"F64","布尔":"Bool","空型":"Unit","数组":"Array","主程序":"main"},
+    "aliases": {"读取整数输入":["core.input.read_i64"],"长度":["core.array.len"],"元素数":["core.array.len"],"总和":["core.array.sum"],"求和":["core.array.sum"],"输出":["core.io.print"],"读取项":["core.array.get"],"写入项":["core.array.set"],"复制":["core.array.clone"],"处理":["core.collection.map","core.collection.filter"]}
+  }
+}

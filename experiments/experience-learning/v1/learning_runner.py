@@ -56,6 +56,14 @@ def observation(executor,world,public,folder,timeout=120,flags=(),environment=No
 
 def feedback(state,selected,public,result,folder):
     """Project ONLY actual attributable termination into the published 330 schema."""
+    actual=result['public']
+    if actual['strategy']!=selected['arm']:
+        raise JournalError('actual observation strategy differs from SELECT arm')
+    q=state[5]+1
+    if actual['round_id']!=10000*state[3]+1000*state[4]+q:
+        raise JournalError('actual observation round identity differs from learning sequence')
+    if public!=actual:
+        raise JournalError('projected public differs from actual observation')
     if not result['steps'] or any(not l['stats_complete'] or not l['cleaned'] for l in result['resources'].values()):
         raise JournalError('observation incomplete; cannot settle')
     for step in result['steps']:
@@ -82,7 +90,6 @@ def feedback(state,selected,public,result,folder):
             elif values[2:7]!=request[2:]:detail=2
             else:detail=4
     else:raise JournalError('observation protocol/integrity failure; cannot settle')
-    q=state[5]+1
     values=[*state[1:5],q,state[5],selected['arm'],public['round_id'],1,public['nodes'],public['budget'],
         result['observations'],len(result['history']),terminal,detail,int(terminal==1),1,1,1]
     receipt=dict(launch=dict(program_identity=executor_identity(result),first_executions=result['steps'][0]['executions'],

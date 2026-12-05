@@ -66,16 +66,21 @@ for r in rows:
             reference_errors.append(r["id"]+" evidence:"+name)
 check("设计验证与证据引用存在", not reference_errors, reference_errors)
 links, link_errors = 0, []
+# Byte-preserved review snapshots retain the links of their original location.
+# Resolve those links there; do not rewrite archives or skip their links.
+review_snapshots = [ROOT / "docs/evidence/experience-recovery/eol-review-01/before",
+                    ROOT / "docs/evidence/experience-attribution/prior-review-source"]
 for p in ROOT.rglob("*.md"):
     if any(part in (".tools", "target", ".git") for part in p.parts) or p == BASE:
         continue
     text = p.read_text(encoding="utf-8-sig")
+    origin = next((ROOT / p.relative_to(base) for base in review_snapshots if p.is_relative_to(base)), p)
     for target in re.findall(r"\]\(([^)]+)\)", text):
         if "://" in target or target.startswith("#"):
             continue
         target = target.split("#")[0].strip("<>")
         links += 1
-        if not (p.parent / target).exists():
+        if not (origin.parent / target).exists():
             link_errors.append(str(p.relative_to(ROOT))+":"+target)
 check("本地评审链接可解析", not link_errors, dict(links=links, errors=link_errors))
 summary = json.loads((OUT / "matrix-summary.json").read_text(encoding="utf-8"))
@@ -333,7 +338,9 @@ import experience_document_checks
 experience_document_checks.verify(ROOT,rows,check,sha)
 import experience_recovery_checks
 experience_recovery_checks.verify(ROOT,rows,check,sha)
-report = dict(client_date="2026-12-04", scope="经验样机局部恢复修复v0.1.1：指定F0身份与待结算来源绑定、独立审计和真实回归；原288训练/768评价与F0/F1按3a0e0a19及归档核对而非修复源码产物；无主实验重跑、未见收益新验证或长期目标升级", passed=all(c["passed"] for c in checks), checks=checks)
+import experience_attribution_checks
+experience_attribution_checks.verify(ROOT,rows,check,sha)
+report = dict(client_date="2026-12-05", scope="实际观察归属补丁v0.1.2：独立策略/回合绑定与最终观察核验门槛；原37项按e3f741a7f及其归档核对，原288/768按3a0e0a19及F0/F1保留；无主实验重跑或目标升级", passed=all(c["passed"] for c in checks), checks=checks)
 path=ROOT / "docs/audit/document-verification.json"
 archive=path.with_name("initial-document-verification.json")
 if not archive.exists():

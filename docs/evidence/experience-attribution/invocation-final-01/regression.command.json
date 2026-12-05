@@ -1,0 +1,20 @@
+{
+  "command": [
+    "C:\\Users\\MECHREVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "tools/verify_experience_attribution.py",
+    "--phase",
+    "run",
+    "--run-id",
+    "final-01",
+    "--freeze",
+    "docs/evidence/experience-attribution/freeze-final-01/freeze.json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_ms": 5153.0528,
+  "peak_working_set_bytes": 47607808,
+  "stdout_log": "docs/evidence/experience-attribution/invocation-final-01/regression.stdout.log",
+  "stderr_log": "docs/evidence/experience-attribution/invocation-final-01/regression.stderr.log"
+}

@@ -2,6 +2,8 @@
 
 2026-12-04。评审基线3a0e0a19，Windows GNU、单crate。本轮只补来源身份绑定和待结算恢复一致性；不重跑主训练或保留评价，不改变语言、CCL学习／观察程序、奖励、探索和统计口径。[ADR0010](../adr/0010-experience-recovery-bindings-v1.md)记录设计与边界。
 
+2026-12-05关联校正：本报告保留e3f741a7f交付时的37项及原冻结结论，以下“当前源码”均指该版本。本次归属补丁另用新身份，见[v0.1.2报告](experience-recovery-v0.1.2.md)；只在本文校正final-02关联与缺失外层计时的说明。
+
 ## 两处缺口如何关闭
 
 1. `tools/experience_state.py`从指定F0的learner identity、observer identity和F0文件SHA-256构造预期链身份，再交给Journal。源码清单逐文件检查维持严格；链身份通过后验证两套真实产物，再调用CCL。错误以新的rejection.json记录阶段和原因；不会以链自身identity.json自证来源。`apply_pending`也先检查执行器与链的learner身份一致。
@@ -11,7 +13,7 @@
 
 ## 实际验证与证据类型
 
-[最终修复冻结](../evidence/experience-recovery/freeze-final-02/freeze.json)固定89项源码和旧的真实Rust前端／两个本机产物身份。CCL程序和产物未变，未重新编译；宿主修复和回归程序使用新源码身份。[最终批次](../evidence/experience-recovery/final-02/results.json)通过37项检查；原始外层命令和输出见[invocation-final-01](../evidence/experience-recovery/invocation-final-01/regression.stdout.log)。
+[最终修复冻结](../evidence/experience-recovery/freeze-final-02/freeze.json)固定89项源码和旧的真实Rust前端／两个本机产物身份。CCL程序和产物未变，未重新编译；宿主修复和回归程序使用新源码身份。[最终批次](../evidence/experience-recovery/final-02/results.json)通过37项检查；原始运行输出见[invocation-final-02](../evidence/experience-recovery/invocation-final-02/regression.stdout.log)；归档保留stdout/stderr，未保存该次外层command/计时记录。
 
 |检查|实际执行与边界|
 |---|---|
@@ -36,10 +38,10 @@
 python -X utf8 -m unittest discover -s tests -p test_experience_learning.py -v
 python -X utf8 -m unittest discover -s tests -p test_experience_recovery.py -v
 python -X utf8 tools/verify_experience_recovery.py --phase freeze --run-id freeze-final-02
-python -X utf8 tools/verify_experience_recovery.py --phase run --run-id final-01 --freeze docs/evidence/experience-recovery/freeze-final-02/freeze.json
+python -X utf8 tools/verify_experience_recovery.py --phase run --run-id final-02 --freeze docs/evidence/experience-recovery/freeze-final-02/freeze.json
 ```
 
-实际摘要：`Ran 13 tests ... OK`、`Ran 9 tests ... OK`；最终恢复`passed:true, checks:37, actual_calls:48`，退出0，外层命令wall16.194s（不是性能基准）。批次名均不可覆盖；复跑须换新名称并使用与之对应的新冻结。CLI独立恢复示例见[使用说明](../../examples/experience-learning/README.md)，新回归链仅v1，`training_complete:false`，不冒充S48。
+实际摘要：`Ran 13 tests ... OK`、`Ran 9 tests ... OK`；最终恢复`passed:true, checks:37, actual_calls:48`，退出0。此前记述的外层命令wall16.194s没有可核对的归档来源，明确标为未归档，不作为可复核测量；results.json的wall_ms仍仅为批次内部耗时，不能替代外层计时（均非性能基准）。批次名均不可覆盖；复跑须换新名称并使用与之对应的新冻结。CLI独立恢复示例见[使用说明](../../examples/experience-learning/README.md)，新回归链仅v1，`training_complete:false`，不冒充S48。
 
 ## 原主实验哪些结论保留
 

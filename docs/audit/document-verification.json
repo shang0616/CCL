@@ -1,6 +1,6 @@
 {
-  "client_date": "2026-12-04",
-  "scope": "经验样机局部恢复修复v0.1.1：指定F0身份与待结算来源绑定、独立审计和真实回归；原288训练/768评价与F0/F1按3a0e0a19及归档核对而非修复源码产物；无主实验重跑、未见收益新验证或长期目标升级",
+  "client_date": "2026-12-05",
+  "scope": "实际观察归属补丁v0.1.2：独立策略/回合绑定与最终观察核验门槛；原37项按e3f741a7f及其归档核对，原288/768按3a0e0a19及F0/F1保留；无主实验重跑或目标升级",
   "passed": true,
   "checks": [
     {
@@ -67,7 +67,7 @@
       "check": "本地评审链接可解析",
       "passed": true,
       "details": {
-        "links": 493,
+        "links": 589,
         "errors": []
       }
     },
@@ -709,7 +709,7 @@
       "details": []
     },
     {
-      "check": "修复独立冻结与当前源码及回归身份一致",
+      "check": "原v0.1.1修复冻结与e3f741a7f及inputs归档身份一致",
       "passed": true,
       "details": []
     },
@@ -750,6 +750,61 @@
     },
     {
       "check": "所有拒绝与故障源记录未删除且无目标升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "4047份恢复修复旧证据及final01/02原字节保留",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "901旧条文身份完整状态与完整阶段不因归属补丁升级",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "归属补丁91项当前源码与新冻结原始回归对应",
+      "passed": true,
+      "details": []
+    },
+    {
+      "check": "新修复身份保留旧产物且无主训练评价迁移",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "14相关单元与17定向回归有真实命令和原始输出",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "24次真实准备与6次APPLY执行分开计费",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "实际策略及回合错配独立拒绝且零APPLY零新版本",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "观察核验失败不能由合法terminal或来源绑定掩盖",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "同父反馈重放保留成本原期限及唯一提交",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "原37项报告关联final02且外层计时明确未归档",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "check": "仅归属恢复补丁不改变eager或D13及参与者状态",
       "passed": true,
       "details": ""
     }

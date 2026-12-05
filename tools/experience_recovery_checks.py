@@ -5,10 +5,11 @@ import json
 import subprocess
 
 BASELINE='3a0e0a19e73596e01470db8a7ff8f03978652c278c148a0179f1f57c1ede60a1'
+REPAIR_BASELINE='e3f741a7fbc57f2dd97a86304faca1f8709d6548dc171301a1e9aeb03c8086f0'
 
-def original_source_changes(root,manifest):
+def original_source_changes(root,manifest,baseline=BASELINE):
     names=list(manifest)
-    query=''.join(BASELINE+':'+p+'\n' for p in names).encode()
+    query=''.join(baseline+':'+p+'\n' for p in names).encode()
     data=subprocess.check_output(['git','cat-file','--batch'],input=query,cwd=root)
     cursor=0;changed=[]
     for name in names:
@@ -30,8 +31,8 @@ def verify(root,rows,check,sha):
     changed=[p for p,h in history['files'].items() if not (root/p).is_file() or sha(root/p).lower()!=h]
     check('113395份原始历史证据字节保留',len(history['files'])==113395 and not changed,changed)
     f0=load(base/'freeze-final-02/freeze.json');result=load(base/'final-02/results.json')
-    changed=[p for p,h in f0['source_manifest'].items() if sha(root/p).lower()!=h or sha(base/'freeze-final-02/inputs'/p).lower()!=h]
-    check('修复独立冻结与当前源码及回归身份一致',not changed and result['source_manifest']==f0['source_manifest'] and result['freeze_sha256']==sha(base/'freeze-final-02/freeze.json').lower(),changed)
+    changed=[p for p,h in f0['source_manifest'].items() if sha(base/'freeze-final-02/inputs'/p).lower()!=h]+original_source_changes(root,f0['source_manifest'],REPAIR_BASELINE)
+    check('原v0.1.1修复冻结与e3f741a7f及inputs归档身份一致',not changed and result['source_manifest']==f0['source_manifest'] and result['freeze_sha256']==sha(base/'freeze-final-02/freeze.json').lower(),changed)
     oldf0=load(root/'docs/evidence/experience-learning/freeze-training-02/freeze-training.json')
     check('复用未变真实CCL产物且不重跑主训练评价',f0['artifacts']==oldf0['artifacts'] and f0['original_experiment_freeze_sha256']==sha(root/'docs/evidence/experience-learning/freeze-training-02/freeze-training.json').lower() and result['passed'] and not result['full_training_rerun'] and not result['heldout_rerun'] and not result['new_unseen_results'])
     check('13旧宿主及9来源单元实跑并明确替身', 'Ran 13 tests' in (base/'unit-development-01/stderr.log').read_text('utf-8') and 'Ran 9 tests' in (base/'unit-development-02/unit.stderr.log').read_text('utf-8'))

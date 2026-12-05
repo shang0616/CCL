@@ -41,10 +41,10 @@ python -X utf8 tools/experience_state.py --chain docs/evidence/experience-learni
 当前v0.1.1工具的已验证入口使用独立修复冻结和已见任务回归链：
 
 ```powershell
-python -X utf8 tools/experience_state.py --chain docs/evidence/experience-recovery/final-02/normal-replay --freeze docs/evidence/experience-recovery/freeze-final-02/freeze.json --run-id my-repair-inspection
+python -X utf8 tools/experience_state.py --chain docs/evidence/experience-attribution/final-01/normal-replay --freeze docs/evidence/experience-attribution/freeze-final-01/freeze.json --run-id my-repair-inspection
 ```
 
-该回归链只有一次提交，输出版本1、BFS、`training_complete:false`，不冒充原S48。新修复验证命令为`tools/verify_experience_recovery.py --phase freeze/run`，具体参数、源码身份、真实执行与替身区分见[修复报告](../../docs/reports/experience-recovery-v0.1.1.md)。旧F0/F1及原始主实验仍留在原目录，不改写、不作为新源码产物。
+该回归链只有一次提交，输出版本1、BFS、`training_complete:false`，不冒充原S48。新修复验证命令为`tools/verify_experience_recovery.py --phase freeze/run`，原37项及其身份见[v0.1.1修复报告](../../docs/reports/experience-recovery-v0.1.1.md)；当前实际观察策略/回合归属补丁和定向命令见[v0.1.2报告](../../docs/reports/experience-recovery-v0.1.2.md)，使用`tools/verify_experience_attribution.py`新冻结/回归。旧修复F0只与e3f741a7f源码相符，当前入口不放宽摘要检查来使用旧F0。旧F0/F1及原始主实验仍留在原目录，不改写、不作为新源码产物。
 
 API层的待结算恢复由`learning_runner.apply_pending`实现：仅同父状态、同字节反馈的未提交计算可以在剩余预算内重放。原期限已过、统计缺失或观察未完整结束时停止；不自动重跑观察。源/配置不兼容时不迁移旧参数。所有尝试、Fault和文件保留。
 
