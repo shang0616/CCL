@@ -1,4 +1,10 @@
-# CCL
+# CCL 与初知（CHUZHI）
+
+**当前阶段为基础研究审阅，等待决策。** 初知是拟研究的持续成长智能系统，CCL 是其统一计算底座。优先研究证据修订、有限认知控制与中文语义接地。G2 归档待续，G3 未启动。
+
+从[唯一任务清单与授权](docs/planning/current.md)进入，查阅[能力审查与冻结档案](docs/reports/chuzhi-audit-v0.1.md)和[跨学科研究、依赖与实验设计](docs/cognition/chuzhi-foundations-v0.1.md)。
+
+## 既有语言与应用基线
 
 CCL 面向人类和 AI 共同使用。长期目标包括母语表达、高性能数据与并行计算、GPU、证据驱动认知、持续学习和连续递归自改。技术借鉴与研究目标见 [有效规范索引](SPEC.md)及[差异化设计增补](docs/spec/25-differentiation-v1.md)。
 
@@ -85,7 +91,7 @@ S0 的唯一具体规则见 [RFC 0001 v1](docs/rfc/0001-first-subset-v1.md)。�
 - [S1分阶段交付](docs/reports/s1-delivery.md)、[S1性能](docs/reports/s1-performance.md)、[真实初学者观察](docs/reports/s1-learnability.md)保留历史身份，当前参与者没有新增任务。
 - [历史D13纳入报告](docs/reports/d13-integration.md)：首次推荐及当时差距，当前进展见v2决策。
 - [S0 交付报告](docs/reports/s0-delivery.md)：首个运行子集、命令结果、未完成能力及后续计划。
-- [总体方案](docs/design/technical-proposal.md)与[P0/P1 当前实施表](docs/planning/p0-p1-plan.md)。
+- [总体方案](docs/design/technical-proposal.md)与[P0/P1 历史实施表](docs/planning/p0-p1-plan.md)。
 - [完整需求 CSV](docs/traceability/requirements.csv)、[阅读视图](docs/traceability/requirements.md)、[来源映射](docs/traceability/source-map.json)、[状态统计](docs/traceability/matrix-summary.json)。原有需求 ID 保持不变。
 - [验证目录](docs/planning/validation-catalog.md)、[风险与研究](docs/planning/risks-and-research.md)、[文档核验结果](docs/audit/document-verification.json)。
 - [初始工作区审计](docs/audit/workspace-audit.md)：保留初始只有规范时的观察，不作为当前实现状态。
