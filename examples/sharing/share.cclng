@@ -1,0 +1,207 @@
+#!ccl locale=en
+# R4. A row carries context, four packed observations, and a historical label.
+fn guess(x: I64, h: I64) -> I64:
+    if h < 2:
+        return h
+    if h == 2:
+        return x % 2
+    if h == 3:
+        return x / 2 % 2
+    return x / 4 % 2
+
+fn project(x: I64, m: I64) -> I64:
+    let low = x % 2 * (m % 2) + x / 2 % 2 * (m / 2 % 2) * 2
+    return low + x / 4 % 2 * (m / 4 % 2) * 4 + x / 8 * (m / 8) * 8
+
+fn bits(m: I64) -> I64:
+    return m % 2 + m / 2 % 2 + m / 4 % 2 + m / 8
+
+fn train(d: Array<I64>, omit: I64) -> I64:
+    var best = 0
+    var minimum = 100
+    for h in 0..5:
+        var errors = 0
+        for i in 0..8:
+            if i != omit:
+                for t in 0..8:
+                    let u = 2 + 45 * i + 3 * t
+                    if guess(d[u + 1], h) != d[u + 2]:
+                        errors = errors + 1
+        if errors < minimum:
+            best = h
+            minimum = errors
+    return best
+
+# Build one contingency table per projection, excluding a complete source.
+fn assess(d: Array<I64>, omit: I64, h: I64):
+    var counts = 0..32
+    for m in 0..16:
+        for j in 0..32:
+            set(mut counts, j, 1)
+        for i in 0..8:
+            if i != omit:
+                for t in 8..15:
+                    let u = 2 + 45 * i + 3 * t
+                    let x = d[u + 1]
+                    var z = 2 * project(x, m)
+                    if guess(x, h) != d[u + 2]:
+                        z = z + 1
+                    let next_count = counts[z] + 1
+                    set(mut counts, z, next_count)
+        var loss = 0
+        for t in 8..15:
+            let u = 2 + 45 * omit + 3 * t
+            let x = d[u + 1]
+            let z = 2 * project(x, m)
+            let n = counts[z] + counts[z + 1]
+            var err = counts[z]
+            if guess(x, h) == d[u + 2]:
+                err = counts[z + 1]
+            loss = loss + 1000000 * err * err / (n * n)
+        print(loss)
+
+fn choose(d: Array<I64>):
+    var best = 0
+    var minimum = 100000000
+    for m in 0..16:
+        var total = 0
+        for i in 0..8:
+            total = total + d[362 + i * 16 + m]
+        print(total)
+        if total < minimum or (total == minimum and bits(m) < bits(best)):
+            best = m
+            minimum = total
+    print(best)
+
+fn use_if(y: I64, a: I64, b: I64, cost: I64) -> I64:
+    if 4 * a > cost * b:
+        return y
+    return -1
+
+fn weight(a: I64, b: I64, p: I64, q: I64) -> I64:
+    var opposition = 0
+    if a > b:
+        opposition = q - p
+    if b > a:
+        opposition = p - q
+    if opposition >= 2:
+        return 0
+    if opposition == 1:
+        return 1
+    return 2
+
+fn emit(y: I64, cost: I64, a: I64, b: I64, p: I64, q: I64, w: I64):
+    print(use_if(y, 2 * (p + 1) + w * a, 2 * (q + 1) + w * b, cost))
+
+fn duplicate(d: Array<I64>, start: I64, i: I64) -> I64:
+    let u = start + i * 4
+    for j in 0..i:
+        let v = start + j * 4
+        if d[u] == d[v]:
+            for k in 1..4:
+                if d[u + k] != d[v + k]:
+                    return -1
+            return 1
+    return 0
+
+fn inc(mut table: Array<I64>, z: I64):
+    let n = table[z] + 1
+    set(mut table, z, n)
+
+# 0..9: direct, local, all, domain, hand, exact, selected, revised, wrong, spill.
+fn plan(d: Array<I64>):
+    let h = d[1]
+    let m = d[2]
+    let other = d[3]
+    let n = 56 + d[4]
+    let start = 6 + 3 * n
+    let end = start + 4 * d[5]
+    if h < 0 or h > 4 or m < 0 or m > 15 or other < 0 or other > 4 or (n != 56 and n != 112) or d[5] < 0 or d[5] > 5 or len(d) != end + 36:
+        print(900)
+        return
+    for i in 0..d[5]:
+        if duplicate(d, start, i) < 0:
+            print(900)
+            return
+    var t = 0..18
+    for j in 0..12:
+        for k in 0..18:
+            set(mut t, k, 0)
+        let head = end + 3 * j
+        let g = d[head]
+        let x = d[head + 1]
+        let cost = d[head + 2]
+        let y = guess(x, h)
+        let target = project(x, m)
+        for i in 0..n:
+            let u = 6 + 3 * i
+            let v = d[u + 1]
+            var z = 0
+            var rule = h
+            if i >= 56:
+                rule = other
+            if guess(v, rule) != d[u + 2]:
+                z = 1
+            inc(mut t, z)
+            if i < 56:
+                inc(mut t, 2 + z)
+                if d[u] == g:
+                    inc(mut t, 4 + z)
+                if v == x:
+                    inc(mut t, 6 + z)
+                let k = project(v, m)
+                if k == target:
+                    inc(mut t, 8 + z)
+                if k == m - target:
+                    inc(mut t, 10 + z)
+        for i in 0..d[5]:
+            if duplicate(d, start, i) == 0:
+                let u = start + 4 * i
+                let v = d[u + 2]
+                var z = 0
+                if guess(v, h) != d[u + 3]:
+                    z = 1
+                inc(mut t, z)
+                inc(mut t, 2 + z)
+                inc(mut t, 14 + z)
+                if d[u + 1] == g:
+                    inc(mut t, 4 + z)
+                if v == x:
+                    inc(mut t, 6 + z)
+                if project(v, m) == target:
+                    inc(mut t, 12 + z)
+        let a = t[8]
+        let b = t[9]
+        let p = t[12]
+        let q = t[13]
+        let w = weight(a, b, p, q)
+        print(y)
+        print(a)
+        print(b)
+        print(p)
+        print(q)
+        print(w)
+        print(y)
+        print(use_if(y, p + 1, q + 1, cost))
+        for i in 0..4:
+            print(use_if(y, t[2 * i] + 1, t[2 * i + 1] + 1, cost))
+        emit(y, cost, a, b, p, q, 2)
+        emit(y, cost, a, b, p, q, w)
+        emit(y, cost, t[10], t[11], p, q, 2)
+        emit(y, cost, a, b, t[14], t[15], weight(a, b, t[14], t[15]))
+
+fn main():
+    let d = read_ints()
+    if len(d) == 362 and d[0] == 0 and d[1] >= 0 and d[1] < 8:
+        let h = train(d, d[1])
+        print(h)
+        assess(d, d[1], h)
+    else:
+        if len(d) == 490 and d[0] == 1:
+            print(train(d, 8))
+            choose(d)
+        else:
+            if len(d) >= 210 and d[0] == 2:
+                plan(d)
+            else:
+                print(900)

@@ -1,0 +1,104 @@
+#!ccl locale=en
+# mode, n, m; transactions (word, station, features, left, right, low received)
+# tasks (same first five, local reply, grant, intent, issuer). No time or world labels.
+fn role(d: Array<I64>, i: I64) -> I64:
+    if (d[i + 4] < d[i + 3]) == (d[i + 5] == 1):
+        return 1
+    return 0
+
+fn evalrule(h: I64, c: I64) -> I64:
+    var y = h / 8
+    var a = h
+    var b = c
+    for j in 0..3:
+        y = y + a % 2 * (b % 2)
+        a = a / 2
+        b = b / 2
+    return y % 2
+
+fn plan(d: Array<I64>, q: I64):
+    var older = -1
+    var exact = -1
+    var ref = 0
+    var seen = 0
+    for j in 0..d[1]:
+        let i = 3 + 6 * j
+        if d[i] == d[q] and d[i + 1] == d[q + 1]:
+            let r = role(d, i)
+            if d[i + 2] < 0:
+                if older == -1:
+                    older = r
+                if older != r:
+                    older = -2
+            else:
+                seen = seen + 1
+                if d[i + 2] == d[q + 2]:
+                    exact = r
+                    ref = j + 1
+    var guess = -1
+    var basis = 0
+    var space = 0
+    if d[q + 5] >= 0:
+        guess = role(d, q)
+        basis = 4
+        ref = 0
+    else:
+        if exact >= 0:
+            guess = exact
+            basis = 2
+        else:
+            if older >= 0:
+                guess = older
+                basis = 1
+            else:
+                if d[0] == 0 and seen > 0:
+                    var flag = 1
+                    var common = -1
+                    for h in 0..16:
+                        var fits = true
+                        for j in 0..d[1]:
+                            let i = 3 + 6 * j
+                            if d[i] == d[q] and d[i + 1] == d[q + 1] and d[i + 2] >= 0:
+                                if evalrule(h, d[i + 2]) != role(d, i):
+                                    fits = false
+                        if fits:
+                            space = space + flag
+                            let val = evalrule(h, d[q + 2])
+                            if common == -1:
+                                common = val
+                            if common != val:
+                                common = -2
+                        flag = flag * 2
+                    if common >= 0:
+                        guess = common
+                        basis = 3
+    let cap = d[q + 6]
+    let intent = d[q + 7]
+    var action = 0
+    if intent == 2 and cap == 64:
+        action = 6
+    if intent == 1:
+        if guess >= 0 and cap / 16 % 4 == 3:
+            action = 4 + guess
+        else:
+            if cap / 2 % 2 == 1:
+                action = 1
+            else:
+                if cap / 4 % 2 == 1:
+                    action = 2
+                else:
+                    if cap / 8 % 2 == 1:
+                        action = 3
+    print(guess)
+    print(basis)
+    print(ref)
+    print(space)
+    print(action)
+
+fn main():
+    let d = read_ints()
+    if len(d) < 3 or d[1] < 1 or d[1] > 40 or d[2] < 1 or d[2] > 6 or len(d) != 3 + 6 * d[1] + 9 * d[2]:
+        print(9000)
+        return
+    for j in 0..d[2]:
+        plan(d, 3 + 6 * d[1] + 9 * j)

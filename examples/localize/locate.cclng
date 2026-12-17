@@ -1,0 +1,98 @@
+#!ccl locale=en
+# Masks 0 and 7 are the two original witnesses. No monotonicity is presumed for proof.
+fn subset(s: I64, t: I64) -> Bool:
+    var col = 1
+    for i in 0..3:
+        if s / col % 2 == 1 and t / col % 2 == 0:
+            return false
+        col = col * 2
+    return true
+
+fn single(m: I64) -> Bool:
+    return m == 1 or m == 2 or m == 4
+
+fn minimal(d: Array<I64>, m: I64) -> I64:
+    if d[m] == 1:
+        return 0
+    var uncertain = d[m] == -1
+    for j in 0..m:
+        if subset(j, m):
+            if d[j] == 0:
+                return 0
+            if d[j] == -1:
+                uncertain = true
+    if uncertain:
+        return -1
+    return 1
+
+fn predict(d: Array<I64>, m: I64, singles: Bool) -> I64:
+    var unknown = false
+    for k in 1..8:
+        if subset(k, m) and (single(k) or not singles):
+            if d[k] == 0:
+                return 0
+            if d[k] == -1:
+                unknown = true
+    if unknown:
+        return -1
+    return 1
+
+fn stage(d: Array<I64>, k: I64) -> I64:
+    if single(k):
+        return 1
+    if predict(d, k, true) == 0:
+        return 3
+    return 2
+
+fn main():
+    let x = read_ints()
+    if len(x) < 7 or len(x) != 7 + x[6] * 2:
+        print(9000)
+        return
+    var d = 0..8
+    for k in 1..7:
+        set(mut d, k, -1)
+    set(mut d, 0, 1)
+    set(mut d, 7, 0)
+    for i in 0..x[6]:
+        let k = x[7 + 2 * i]
+        let y = x[8 + 2 * i]
+        if k < 1 or k > 6 or d[k] != -1 or y < 0 or y > 1:
+            print(9000)
+            return
+        set(mut d, k, y)
+    var priority = 4
+    var probe = 0
+    for k in 1..7:
+        if d[k] == -1:
+            let rank = stage(d, k)
+            if rank < priority:
+                priority = rank
+                probe = k
+    print(probe)
+    print(priority)
+    var col = 1
+    for i in 0..3:
+        if probe / col % 2 == 1:
+            print(x[3 + i])
+        else:
+            print(x[i])
+        col = col * 2
+    for m in 0..8:
+        print(d[m])
+    for m in 0..8:
+        print(minimal(d, m))
+    # Single-factor and upward-closed predictions are hypotheses only.
+    for m in 0..8:
+        print(predict(d, m, true))
+    for m in 0..8:
+        print(predict(d, m, false))
+    for m in 0..8:
+        var bit = 1
+        var restored = 0
+        for j in 0..3:
+            if d[m] == 0 and m / bit % 2 == 0:
+                if d[m + bit] == 1:
+                    restored = restored + bit
+            bit = bit * 2
+        print(restored)

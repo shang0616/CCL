@@ -1,0 +1,1 @@
+{"exit":1,"stderr":"Traceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"D:\\ccl\\experiments\\desk\\trial.py\", line 28, in worker\r\n    resp=session.respond(line)\r\n         ^^^^^^^^^^^^^^^^^^^^^\r\n  File \"D:\\ccl\\experiments\\desk\\deskcore.py\", line 151, in respond\r\n    raise ValueError('实写与预览不符')\r\nValueError: 实写与预览不符\r\n"}

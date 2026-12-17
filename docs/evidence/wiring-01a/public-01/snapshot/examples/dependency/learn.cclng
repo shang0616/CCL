@@ -1,0 +1,93 @@
+#!ccl locale=en
+# Events [new root, availability bits, support] or [-old root,0,0].
+# Each minimal proof uses one or two of four local slots.
+fn size4(n: I64) -> I64:
+    return n % 2 + n / 2 % 2 + n / 4 % 2 + n / 8
+
+fn inside(p: I64, x: I64) -> Bool:
+    return p % 2 <= x % 2 and p / 2 % 2 <= x / 2 % 2 and p / 4 % 2 <= x / 4 % 2 and p / 8 <= x / 8
+
+fn supports(p: I64, q: I64, x: I64) -> Bool:
+    return inside(p, x) or (q > 0 and inside(q, x))
+
+fn swap_at(x: I64, a: I64, b: I64) -> I64:
+    return x + (x / a % 2 - x / b % 2) * (b - a)
+
+fn wiring(p: I64, q: I64):
+    var a = 1
+    for i in 0..3:
+        var b = a * 2
+        for j in 0..3:
+            if b <= 8:
+                let r = swap_at(p, a, b)
+                let s = swap_at(q, a, b)
+                if not ((r == p and s == q) or (r == q and s == p)):
+                    print(a)
+                    print(b)
+                    if s > 0 and r > s:
+                        print(s)
+                        print(r)
+                    else:
+                        print(r)
+                        print(s)
+                    return
+            b = b * 2
+        a = a * 2
+
+fn main():
+    let d = read_ints()
+    if len(d) < 1 or d[0] < 1 or d[0] > 10 or len(d) != 1 + 3 * d[0]:
+        print(900)
+        return
+    var active = 0..11
+    for i in 0..11:
+        set(mut active, i, 0)
+    for i in 0..d[0]:
+        let u = 1 + 3 * i
+        let id = d[u]
+        if id == 0 or id > 10 or id < -10:
+            print(900)
+            return
+        if id > 0:
+            if active[id] != 0 or d[u + 1] < 1 or d[u + 1] > 15 or d[u + 2] < 0 or d[u + 2] > 1:
+                print(900)
+                return
+            set(mut active, id, u)
+        else:
+            if active[0 - id] <= 0 or d[u + 1] != 0 or d[u + 2] != 0:
+                print(900)
+                return
+            set(mut active, 0 - id, -1)
+    var count = 0
+    var last_p = 0
+    var last_q = 0
+    var yes = 0..16
+    for i in 0..16:
+        set(mut yes, i, 0)
+    for p in 1..16:
+        for q in 0..16:
+            if size4(p) <= 2 and (q == 0 or (q > p and size4(q) <= 2 and not inside(p, q))):
+                var agree = true
+                for r in 1..11:
+                    let u = active[r]
+                    if u > 0 and supports(p, q, d[u + 1]) != (d[u + 2] == 1):
+                        agree = false
+                if agree:
+                    print(p)
+                    print(q)
+                    count = count + 1
+                    last_p = p
+                    last_q = q
+                    for x in 0..16:
+                        if supports(p, q, x):
+                            let n = yes[x] + 1
+                            set(mut yes, x, n)
+    print(100)
+    print(count)
+    for x in 0..16:
+        if count == 0 or (yes[x] > 0 and yes[x] < count):
+            print(-1)
+        else:
+            print(yes[x] / count)
+    if count == 1:
+        wiring(last_p, last_q)

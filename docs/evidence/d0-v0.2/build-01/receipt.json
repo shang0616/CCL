@@ -1,0 +1,7 @@
+{
+  "cmd": "powershell.exe -NoProfile -File tools/cargo.ps1 build --offline --locked --release --bin ccl --message-format=json-render-diagnostics",
+  "host": "1.100.1",
+  "sha256": "61F888198188EA2075FC0B8FEE17F99BBC3915761BCD01EEB85FC1A781731948",
+  "wall_ms": 3624.877,
+  "exit": 0
+}

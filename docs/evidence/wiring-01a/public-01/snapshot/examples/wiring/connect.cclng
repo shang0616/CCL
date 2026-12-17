@@ -1,0 +1,114 @@
+#!ccl locale=en
+# mode, row count, target count, four learned singleton masks,
+# then (left token, right token, root qualified) for each row and requested right tokens.
+fn idx(mask: I64) -> I64:
+    if mask == 1:
+        return 0
+    if mask == 2:
+        return 1
+    if mask == 4:
+        return 2
+    if mask == 8:
+        return 3
+    return -1
+
+fn norm(d: Array<I64>, y: I64) -> I64:
+    let t = idx(d[3 + y % 4])
+    return 4 * (y / 4) + t
+
+fn fits(d: Array<I64>, p: I64, q: I64) -> Bool:
+    let y = d[8 + 3 * p]
+    let x = d[7 + 3 * q]
+    if d[0] == 0:
+        return y / 4 == x / 4
+    if d[0] == 1:
+        return y == x
+    if d[0] == 3:
+        return y / 4 == x / 4 and (norm(d, y) % 4 + 1) % 4 == x % 4
+    return norm(d, y) == x
+
+fn requested(d: Array<I64>, r: I64) -> Bool:
+    for i in 0..d[2]:
+        if d[7 + 3 * d[1] + i] == d[8 + 3 * r]:
+            return true
+    return false
+
+fn forward(d: Array<I64>):
+    let n = d[1]
+    for i in 0..n:
+        if d[9 + 3 * i] == 1:
+            if requested(d, i):
+                print(i + 1)
+            for j in 0..n:
+                if d[9 + 3 * j] == 1 and fits(d, i, j):
+                    let part = (i + 1) * 16 + j + 1
+                    if requested(d, j):
+                        print(part)
+                    for k in 0..n:
+                        if d[9 + 3 * k] == 1 and fits(d, j, k) and requested(d, k):
+                            print(part * 16 + k + 1)
+
+# Prefix store is local to one version. Entries are ordered rule-row identifiers.
+# A miss is -200-key, a hit -300-key. Empty prefixes are remembered too.
+fn resolve(d: Array<I64>, key: I64, offset: I64, mut t: Array<I64>):
+    if d[0] == 5 and t[offset] >= 0:
+        print(-300 - key)
+        return
+    print(-200 - key)
+    var count = 0
+    for j in 0..d[1]:
+        if d[9 + 3 * j] == 1 and norm(d, d[8 + j * 3]) == key:
+            count = count + 1
+            set(mut t, offset + count, j + 1)
+            for i in 0..d[1]:
+                if d[9 + 3 * i] == 1 and fits(d, i, j):
+                    count = count + 1
+                    set(mut t, offset + count, (i + 1) * 16 + j + 1)
+    set(mut t, offset, count)
+
+fn backward(d: Array<I64>):
+    let keep = d[0] - 4
+    let cap = 160 * (1 + 15 * keep)
+    var t = 0..cap
+    for j in 0..16:
+        set(mut t, keep * j * 160, -1)
+    for u in 0..d[2]:
+        let goal = d[7 + d[1] * 3 + u]
+        print(-100 - goal)
+        let x = norm(d, goal)
+        let a = 160 * keep * x
+        resolve(d, x, a, mut t)
+        for j in 0..t[a]:
+            print(t[a + j + 1])
+        for k in 0..d[1]:
+            if d[9 + k * 3] == 1 and d[8 + k * 3] == goal:
+                let key = d[7 + k * 3]
+                let b = 160 * keep * key
+                resolve(d, key, b, mut t)
+                for j in 0..t[b]:
+                    let part = t[b + j + 1]
+                    if part >= 16:
+                        print(part * 16 + k + 1)
+
+fn main():
+    let d = read_ints()
+    if len(d) < 7 or d[0] < 0 or d[0] > 5 or d[1] < 1 or d[1] > 12 or d[2] < 1 or d[2] > 4 or len(d) != 7 + 3 * d[1] + d[2]:
+        print(9000)
+        return
+    for j in 0..4:
+        if idx(d[3 + j]) < 0:
+            print(9000)
+            return
+        for i in 0..j:
+            if d[3 + i] == d[3 + j]:
+                print(9000)
+                return
+    for i in 7..len(d):
+        if d[i] < 0 or d[i] >= 16:
+            print(9000)
+            return
+    if d[0] < 4:
+        forward(d)
+    else:
+        backward(d)
+    print(8000)

@@ -1,0 +1,134 @@
+#!ccl locale=en
+# Local experiments only. IDs 1..18 cover six comparisons of each unordered column pair.
+fn relation(k: I64, a: I64, b: I64, c: I64) -> Bool:
+    var x = a
+    var y = b
+    if k > 6:
+        y = c
+    if k > 12:
+        x = b
+    let op = (k - 1) % 6
+    if op == 0:
+        return x < y
+    if op == 1:
+        return x <= y
+    if op == 2:
+        return x == y
+    if op == 3:
+        return x > y
+    if op == 4:
+        return x >= y
+    return x != y
+
+fn canonical(x: I64, y: I64, z: I64) -> Bool:
+    if x != 1 and y != 1 and z != 1:
+        return false
+    if x == 3 or y == 3 or z == 3:
+        return x == 2 or y == 2 or z == 2
+    return true
+
+# The challenge is proposed, never acted on by this program.
+fn challenge(d: Array<I64>):
+    var i = 5
+    while i < len(d):
+        let value = d[1] * d[i] + d[2] * d[i + 1] + d[3] * d[i + 2]
+        for scale in 2..5:
+            if (scale * value >= d[4]) != (d[i + 3] == 1):
+                print((i - 5) / 4)
+                print(scale)
+                print(d[i] * scale)
+                print(d[i + 1] * scale)
+                print(d[i + 2] * scale)
+                print(1 - d[i + 3])
+                return
+        i = i + 4
+    print(-1)
+
+# 0: blocked at first, 1: blocked at second, 2: completed.
+fn stage(h: I64, a: I64, b: I64, c: I64) -> I64:
+    if not relation(h / 18 + 1, a, b, c):
+        return 0
+    if relation(h % 18 + 1, a, b, c):
+        return 2
+    return 1
+
+fn bit(h: I64, kind: I64, a: I64, b: I64, c: I64) -> I64:
+    if stage(h, a, b, c) >= 2 - kind:
+        return 1
+    return 0
+
+fn choose(v: Array<I64>, n: I64, mode: I64):
+    var q = -1
+    var best = 0
+    if n > 1 and mode < 3:
+        for code in 0..54:
+            let k = code / 27
+            let a = 1 + code / 9 % 3
+            let b = 1 + code / 3 % 3
+            let c = 1 + code % 3
+            if (mode != 0 or k == 0) and canonical(a, b, c):
+                var count = 0
+                for i in 0..n:
+                    count = count + bit(v[i], k, a, b, c)
+                if count > n - count:
+                    count = n - count
+                if count > best:
+                    best = count
+                    q = code
+                    if mode == 1:
+                        print(q)
+                        print(best)
+                        return
+    print(q)
+    print(best)
+
+fn solve(d: Array<I64>):
+    var bank = 0..324
+    var n = 0
+    let stop = 2 + d[1] * 5
+    for h in 0..324:
+        var ok = true
+        var j = 2
+        while j < stop and ok:
+            if bit(h, d[j], d[j + 1], d[j + 2], d[j + 3]) != d[j + 4]:
+                ok = false
+            j = j + 5
+        if ok:
+            set(mut bank, n, h)
+            n = n + 1
+    print(n)
+    for i in 0..n:
+        print(bank[i])
+    choose(bank, n, d[0])
+    var i = stop
+    while i < len(d):
+        var final = -2
+        var where = -2
+        for j in 0..n:
+            let s = stage(bank[j], d[i], d[i + 1], d[i + 2])
+            var outcome = 0
+            if s == 2:
+                outcome = 1
+            if j == 0:
+                final = outcome
+                where = s
+            else:
+                if final != outcome:
+                    final = -1
+                if where != s:
+                    where = -1
+        print(final)
+        print(where)
+        i = i + 3
+
+fn main():
+    let d = read_ints()
+    if len(d) >= 9 and d[0] == 4 and (len(d) - 5) % 4 == 0:
+        challenge(d)
+        return
+    if len(d) >= 7 and d[0] >= 0 and d[0] < 4 and d[1] >= 1 and d[1] <= 32:
+        let length = len(d) - 2 - d[1] * 5
+        if length >= 0 and length % 3 == 0:
+            solve(d)
+            return
+    print(9000)

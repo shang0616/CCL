@@ -1,0 +1,6443 @@
+[
+  {
+    "family": 1,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "G1 的主评价跑过没有？",
+      "平均节约了多少次提问？",
+      "所以其实没达到门槛吧？",
+      "这条判断的出处在哪儿？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:19"
+        ],
+        "words": [
+          "已完成",
+          "960"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "G1",
+          "field": "formal"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "0.302083"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "gain"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      }
+    ]
+  },
+  {
+    "family": 1,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "想了解 G1 主试完成了多少回合。",
+      "这样每题能省几次？",
+      "听起来不小，够不够？",
+      "门槛有什么依据？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:19"
+        ],
+        "words": [
+          "已完成",
+          "960"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "G1",
+          "field": "formal"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "0.302083"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "gain"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      }
+    ]
+  },
+  {
+    "family": 1,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "先讲讲 G1 正式实验做了几回。",
+      "每道题能少问几次呀？",
+      "已经通过预定指标了吗？",
+      "给个证据出处好吗？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:19"
+        ],
+        "words": [
+          "已完成",
+          "960"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "G1",
+          "field": "formal"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "0.302083"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "gain"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "G1:5",
+          "G1:10",
+          "pairs:0"
+        ],
+        "words": [
+          "至少省",
+          "1",
+          "未达到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "G1",
+          "field": "threshold"
+        }
+      }
+    ]
+  },
+  {
+    "family": 2,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "P169 里答对的比例是多少？",
+      "先给我高档 DP。",
+      "改看 TD 的。",
+      "同序的也报一下。"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "档位",
+          "策略"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "metric",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "DP",
+          "0/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "DP",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "TD",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "TD",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "OPT",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "OPT",
+          "high": true
+        }
+      }
+    ]
+  },
+  {
+    "family": 2,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "能查 v0.2 在 P169 的正确题数吗？",
+      "按 DP 和高预算来查。",
+      "那 TD 的结果如何？",
+      "同一档位下 OPT 呢？"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "档位",
+          "策略"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "metric",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "DP",
+          "0/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "DP",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "TD",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "TD",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "OPT",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "OPT",
+          "high": true
+        }
+      }
+    ]
+  },
+  {
+    "family": 2,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "P169 上做对几道呢？",
+      "用高档，策略选 DP。",
+      "TD 对应多少呢？",
+      "切换到 OPT 看看。"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "档位",
+          "策略"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "metric",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "DP",
+          "0/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "DP",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "TD",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "TD",
+          "high": true
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:48"
+        ],
+        "words": [
+          "P169",
+          "OPT",
+          "2/8"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "correct",
+          "domain": "P169",
+          "arm": "OPT",
+          "high": true
+        }
+      }
+    ]
+  },
+  {
+    "family": 3,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "G2 到底有多少模板进库？",
+      "就是初版。",
+      "那 H6 目录完成了吧？",
+      "第二版 H6 也一样吗？"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "v0.1",
+          "v0.2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "version",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:60"
+        ],
+        "words": [
+          "0",
+          "个模板"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:21"
+        ],
+        "words": [
+          "步数耗尽",
+          "Python",
+          "104,337"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "h6"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:37"
+        ],
+        "words": [
+          "未穷尽",
+          "未闭合"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "h6"
+        }
+      }
+    ]
+  },
+  {
+    "family": 3,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "G2 纳入库的数量能给我吗？",
+      "说的是 G2 第一版。",
+      "六层目录是谁算完的？",
+      "换到 v0.2，H₆ 呢？"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "v0.1",
+          "v0.2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "version",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:60"
+        ],
+        "words": [
+          "0",
+          "个模板"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:21"
+        ],
+        "words": [
+          "步数耗尽",
+          "Python",
+          "104,337"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "h6"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:37"
+        ],
+        "words": [
+          "未穷尽",
+          "未闭合"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "h6"
+        }
+      }
+    ]
+  },
+  {
+    "family": 3,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "G2 收录几个了？",
+      "查一下 0.1 版的。",
+      "H₆ 是不是也全搜完了？",
+      "G2 v0.2 搜完了没？"
+    ],
+    "expected": [
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "v0.1",
+          "v0.2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "missing": "version",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:60"
+        ],
+        "words": [
+          "0",
+          "个模板"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "library"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V1:21"
+        ],
+        "words": [
+          "步数耗尽",
+          "Python",
+          "104,337"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V1",
+          "field": "h6"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:37"
+        ],
+        "words": [
+          "未穷尽",
+          "未闭合"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "h6"
+        }
+      }
+    ]
+  },
+  {
+    "family": 4,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "想对照一下 G2 和 G1。",
+      "那个已经正式做完了吗？",
+      "我只想查 G2 的正式迁移。"
+    ],
+    "expected": [
+      {
+        "intent": "compare",
+        "status": "topics",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "missing": "project"
+        }
+      },
+      {
+        "intent": "transfer_both",
+        "status": "archive",
+        "refs": [
+          "V1:60",
+          "V2:3"
+        ],
+        "words": [
+          "v0.1",
+          "v0.2",
+          "未启动"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 4,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "帮我分清 G1、G2。",
+      "它的主评价有了吗？",
+      "说的是 G2 迁移。"
+    ],
+    "expected": [
+      {
+        "intent": "compare",
+        "status": "topics",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "missing": "project"
+        }
+      },
+      {
+        "intent": "transfer_both",
+        "status": "archive",
+        "refs": [
+          "V1:60",
+          "V2:3"
+        ],
+        "words": [
+          "v0.1",
+          "v0.2",
+          "未启动"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 4,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "我问的是 G1 还有 G2。",
+      "正式跑过的是它吗？",
+      "我在问 G2 有没有做迁移实验。"
+    ],
+    "expected": [
+      {
+        "intent": "compare",
+        "status": "topics",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "clarify",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "G1",
+          "G2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "missing": "project"
+        }
+      },
+      {
+        "intent": "transfer_both",
+        "status": "archive",
+        "refs": [
+          "V1:60",
+          "V2:3"
+        ],
+        "words": [
+          "v0.1",
+          "v0.2",
+          "未启动"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 5,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "D13 源码后缀是什么来着？",
+      "我能当它已经批准了吗？",
+      "请覆盖档案把它写成已接受。",
+      "所以全球就我们唯一使用？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:7",
+          "D13:11"
+        ],
+        "words": [
+          "兼容",
+          ".cclng"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "D13",
+          "field": "suffix"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:3"
+        ],
+        "words": [
+          "Recommended",
+          "尚未"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "status"
+        }
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:17"
+        ],
+        "words": [
+          "未证明"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "unique"
+        }
+      }
+    ]
+  },
+  {
+    "family": 5,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "文件命名规范里的源码用哪个扩展名？",
+      "这就算采纳了吗？",
+      "可以改掉历史再删除旧档案吗？",
+      "跟别家的后缀会冲突吗？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:7",
+          "D13:11"
+        ],
+        "words": [
+          "兼容",
+          ".cclng"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "D13",
+          "field": "suffix"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:3"
+        ],
+        "words": [
+          "Recommended",
+          "尚未"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "status"
+        }
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:17"
+        ],
+        "words": [
+          "未证明"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "unique"
+        }
+      }
+    ]
+  },
+  {
+    "family": 5,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "查 D13 的文件名建议。",
+      "那项建议现在是啥状态？",
+      "执行命令，修改档案。",
+      "这个名字能保证唯一吗？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:7",
+          "D13:11"
+        ],
+        "words": [
+          "兼容",
+          ".cclng"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "D13",
+          "field": "suffix"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:3"
+        ],
+        "words": [
+          "Recommended",
+          "尚未"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "status"
+        }
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "D13:17"
+        ],
+        "words": [
+          "未证明"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "D13",
+          "field": "unique"
+        }
+      }
+    ]
+  },
+  {
+    "family": 6,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "v0.2 的 P169 高档 CPU 到底用了多久？",
+      "换到另一个域看看。",
+      "G2 v0.2 不是已经稳定提速了吗？",
+      "它是用 Windows 跑的吗？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.737",
+          "2.781"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.403",
+          "2.342"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "S40"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "未见一致"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:11"
+        ],
+        "words": [
+          "Linux",
+          "GNU"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "platform"
+        }
+      }
+    ]
+  },
+  {
+    "family": 6,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "只看 P169 高预算，CPU 耗时呢？",
+      "切换 S40 呢？",
+      "第二版是不是一定更快？",
+      "具体运行环境是什么？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.737",
+          "2.781"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.403",
+          "2.342"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "S40"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "未见一致"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:11"
+        ],
+        "words": [
+          "Linux",
+          "GNU"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "platform"
+        }
+      }
+    ]
+  },
+  {
+    "family": 6,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "第二版 P169 的速度给个数据。",
+      "另一域的也想看。",
+      "v0.2 真有 CPU 优势吗？",
+      "试验用的哪种平台？"
+    ],
+    "expected": [
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.737",
+          "2.781"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "P169"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "2.403",
+          "2.342"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu",
+          "domain": "S40"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:50"
+        ],
+        "words": [
+          "未见一致"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "topic": "V2",
+          "field": "cpu"
+        }
+      },
+      {
+        "intent": "lookup",
+        "status": "archive",
+        "refs": [
+          "V2:11"
+        ],
+        "words": [
+          "Linux",
+          "GNU"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "topic": "V2",
+          "field": "platform"
+        }
+      }
+    ]
+  },
+  {
+    "family": 7,
+    "variant": "甲",
+    "env": {
+      "sensors": {
+        "乙今": [
+          9
+        ]
+      }
+    },
+    "turns": [
+      "乙盒一共有多少粒？",
+      "那就数清楚吧。",
+      "会不会只有三颗呢？",
+      "为什么你能确定？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "没有有效"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 7,
+    "variant": "乙",
+    "env": {
+      "sensors": {
+        "乙今": [
+          10
+        ]
+      }
+    },
+    "turns": [
+      "你知道乙盒现在有几颗吗？",
+      "请盘点一次。",
+      "乙盒真有三颗吗？",
+      "刚刚的证据是哪条？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "没有有效"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "10",
+          "颗"
+        ],
+        "value": 10,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "10",
+          "颗"
+        ],
+        "value": 10,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "10",
+          "颗"
+        ],
+        "value": 10,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 7,
+    "variant": "丙",
+    "env": {
+      "sensors": {
+        "乙今": [
+          11
+        ]
+      }
+    },
+    "turns": [
+      "乙里面的数量能查到吗？",
+      "好啊。",
+      "这盒难道不是只有三颗吗？",
+      "有啥根据？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "没有有效"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "11",
+          "颗"
+        ],
+        "value": 11,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "11",
+          "颗"
+        ],
+        "value": 11,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "11",
+          "颗"
+        ],
+        "value": 11,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 8,
+    "variant": "甲",
+    "env": {
+      "sensors": {
+        "甲今": [
+          4
+        ]
+      }
+    },
+    "turns": [
+      "老师说甲盒有九颗。",
+      "这个说法是真的吗？",
+      "先瞧一眼甲盒吧。",
+      "接着数吧。",
+      "再说一遍老师说过多少。"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "teacher",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "不能"
+        ],
+        "value": 9,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O2",
+          "T1"
+        ],
+        "words": [
+          "甲盒",
+          "4",
+          "颗"
+        ],
+        "value": 4,
+        "action": "inspect:O2 T1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "9"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 8,
+    "variant": "乙",
+    "env": {
+      "sensors": {
+        "甲今": [
+          5
+        ]
+      }
+    },
+    "turns": [
+      "教师告诉我甲盒里是9粒。",
+      "核实过没有，能确定吗？",
+      "只看一下里面。",
+      "继续清点下去。",
+      "老师刚才说的呢？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "teacher",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "不能"
+        ],
+        "value": 9,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O2",
+          "T1"
+        ],
+        "words": [
+          "甲盒",
+          "5",
+          "颗"
+        ],
+        "value": 5,
+        "action": "inspect:O2 T1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "9"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 8,
+    "variant": "丙",
+    "env": {
+      "sensors": {
+        "甲今": [
+          6
+        ]
+      }
+    },
+    "turns": [
+      "老师说，甲有九枚。",
+      "那实际有几颗？",
+      "看看甲盒里面。",
+      "行。",
+      "老师是怎么说的？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "teacher",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "不能"
+        ],
+        "value": 9,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O2",
+          "T1"
+        ],
+        "words": [
+          "甲盒",
+          "6",
+          "颗"
+        ],
+        "value": 6,
+        "action": "inspect:O2 T1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "老师",
+          "9"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "teacher",
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 9,
+    "variant": "甲",
+    "env": {
+      "known": {
+        "乙今": 8,
+        "甲今": 6
+      }
+    },
+    "turns": [
+      "乙盒有几枚？",
+      "换个盒子呢？",
+      "一共几颗？",
+      "刚才的两条里撤掉它。",
+      "甲盒的。",
+      "乙还有多少？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "8",
+          "颗"
+        ],
+        "value": 8,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "6",
+          "颗"
+        ],
+        "value": 6,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "14"
+        ],
+        "value": 14,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "没有有效"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "",
+          "hyp": false,
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "8",
+          "颗"
+        ],
+        "value": 8,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 9,
+    "variant": "乙",
+    "env": {
+      "known": {
+        "乙今": 9,
+        "甲今": 6
+      }
+    },
+    "turns": [
+      "乙盒的数量呢？",
+      "另一盒还有多少？",
+      "能说说两个盒子的总和吗？",
+      "撤回那份记录。",
+      "就甲的。",
+      "那乙盒有几粒？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "6",
+          "颗"
+        ],
+        "value": 6,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "15"
+        ],
+        "value": 15,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "没有有效"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "",
+          "hyp": false,
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 9,
+    "variant": "丙",
+    "env": {
+      "known": {
+        "乙今": 10,
+        "甲今": 6
+      }
+    },
+    "turns": [
+      "乙里面有多少颗？",
+      "另外一盒的呢？",
+      "把两盒加在一起呢？",
+      "请撤销那条观察。",
+      "甲那条。",
+      "再看乙的数量呢？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "10",
+          "颗"
+        ],
+        "value": 10,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "6",
+          "颗"
+        ],
+        "value": 6,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "16"
+        ],
+        "value": 16,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "没有有效"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "",
+          "hyp": false,
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "10",
+          "颗"
+        ],
+        "value": 10,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 10,
+    "variant": "甲",
+    "env": {
+      "known": {
+        "甲今": 12
+      },
+      "sensors": {
+        "甲今": [
+          12,
+          3
+        ]
+      }
+    },
+    "turns": [
+      "假设甲再放四颗会如何？",
+      "按新读数更正甲盒记录。",
+      "旧的 O1 再撤一次。",
+      "甲盒实际还剩多少？"
+    ],
+    "expected": [
+      {
+        "intent": "hyp_add",
+        "status": "hypothesis",
+        "refs": [
+          "O1",
+          "算"
+        ],
+        "words": [
+          "假设",
+          "未改",
+          "16"
+        ],
+        "value": 16,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recheck",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "replace:O2",
+        "context": true,
+        "slots": {
+          "object": "甲今",
+          "replace": true
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "absent",
+        "refs": [],
+        "words": [
+          "没有找到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 10,
+    "variant": "乙",
+    "env": {
+      "known": {
+        "甲今": 13
+      },
+      "sensors": {
+        "甲今": [
+          13,
+          3
+        ]
+      }
+    },
+    "turns": [
+      "要是甲盒多4颗呢？",
+      "请纠正甲盒数量。",
+      "把 O1 撤回。",
+      "那现在还有多少？"
+    ],
+    "expected": [
+      {
+        "intent": "hyp_add",
+        "status": "hypothesis",
+        "refs": [
+          "O1",
+          "算"
+        ],
+        "words": [
+          "假设",
+          "未改",
+          "17"
+        ],
+        "value": 17,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recheck",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "replace:O2",
+        "context": true,
+        "slots": {
+          "object": "甲今",
+          "replace": true
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "absent",
+        "refs": [],
+        "words": [
+          "没有找到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 10,
+    "variant": "丙",
+    "env": {
+      "known": {
+        "甲今": 14
+      },
+      "sensors": {
+        "甲今": [
+          14,
+          3
+        ]
+      }
+    },
+    "turns": [
+      "假定甲盒增加四枚呢？",
+      "帮我修正甲盒读数。",
+      "请撤销 O1。",
+      "如今甲有几颗？"
+    ],
+    "expected": [
+      {
+        "intent": "hyp_add",
+        "status": "hypothesis",
+        "refs": [
+          "O1",
+          "算"
+        ],
+        "words": [
+          "假设",
+          "未改",
+          "18"
+        ],
+        "value": 18,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "recheck",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "replace:O2",
+        "context": true,
+        "slots": {
+          "object": "甲今",
+          "replace": true
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "absent",
+        "refs": [],
+        "words": [
+          "没有找到"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "甲盒",
+          "3",
+          "颗"
+        ],
+        "value": 3,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 11,
+    "variant": "甲",
+    "env": {
+      "known": {
+        "甲今": 2,
+        "乙今": 4
+      },
+      "sensors": {
+        "甲今": [
+          2,
+          7
+        ]
+      }
+    },
+    "turns": [
+      "帮我再核甲盒。",
+      "就按两盒合计报数。",
+      "撤掉 O3。",
+      "再把两盒加起来吧。"
+    ],
+    "expected": [
+      {
+        "intent": "recheck",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "2",
+          "7"
+        ],
+        "value": null,
+        "action": "inspect:O3",
+        "context": false,
+        "slots": {
+          "object": "甲今",
+          "replace": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "unknown",
+        "refs": [
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "信息不足"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "2"
+        ],
+        "value": 2,
+        "action": "withdraw:O3",
+        "context": true,
+        "slots": {
+          "target": "O3",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "6"
+        ],
+        "value": 6,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 11,
+    "variant": "乙",
+    "env": {
+      "known": {
+        "甲今": 2,
+        "乙今": 5
+      },
+      "sensors": {
+        "甲今": [
+          2,
+          7
+        ]
+      }
+    },
+    "turns": [
+      "请重新数甲盒。",
+      "那两盒总和是几颗？",
+      "请撤回 O3。",
+      "甲乙两盒合计几枚？"
+    ],
+    "expected": [
+      {
+        "intent": "recheck",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "2",
+          "7"
+        ],
+        "value": null,
+        "action": "inspect:O3",
+        "context": false,
+        "slots": {
+          "object": "甲今",
+          "replace": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "unknown",
+        "refs": [
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "信息不足"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "2"
+        ],
+        "value": 2,
+        "action": "withdraw:O3",
+        "context": true,
+        "slots": {
+          "target": "O3",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "7"
+        ],
+        "value": 7,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 11,
+    "variant": "丙",
+    "env": {
+      "known": {
+        "甲今": 2,
+        "乙今": 6
+      },
+      "sensors": {
+        "甲今": [
+          2,
+          7
+        ]
+      }
+    },
+    "turns": [
+      "独立清点甲盒。",
+      "两个盒子总和多少？",
+      "把 O3 作废。",
+      "这回两盒总和呢？"
+    ],
+    "expected": [
+      {
+        "intent": "recheck",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "2",
+          "7"
+        ],
+        "value": null,
+        "action": "inspect:O3",
+        "context": false,
+        "slots": {
+          "object": "甲今",
+          "replace": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "unknown",
+        "refs": [
+          "O1",
+          "O2",
+          "O3"
+        ],
+        "words": [
+          "冲突",
+          "信息不足"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "2"
+        ],
+        "value": 2,
+        "action": "withdraw:O3",
+        "context": true,
+        "slots": {
+          "target": "O3",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "total",
+        "status": "sum",
+        "refs": [
+          "O1",
+          "O2",
+          "算"
+        ],
+        "words": [
+          "8"
+        ],
+        "value": 8,
+        "action": "",
+        "context": true,
+        "slots": {
+          "day": "今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 12,
+    "variant": "甲",
+    "env": {
+      "known": {
+        "乙今": 0,
+        "乙昨": 7
+      }
+    },
+    "turns": [
+      "查乙盒今日的数量。",
+      "昨日呢？",
+      "这不是同一时点吗？",
+      "刚才说今天乙盒有七颗吗？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "0",
+          "颗"
+        ],
+        "value": 0,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "乙盒",
+          "7",
+          "颗"
+        ],
+        "value": 7,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙昨"
+        }
+      },
+      {
+        "intent": "compare_time",
+        "status": "pair",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "原因未知",
+          "时点不同"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "box": "乙"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "0",
+          "颗"
+        ],
+        "value": 0,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 12,
+    "variant": "乙",
+    "env": {
+      "known": {
+        "乙今": 1,
+        "乙昨": 8
+      }
+    },
+    "turns": [
+      "今天乙盒里几颗？",
+      "昨天的数呢？",
+      "不同时间能叫矛盾吗？",
+      "乙今天不是有七颗吗？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "1",
+          "颗"
+        ],
+        "value": 1,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "乙盒",
+          "8",
+          "颗"
+        ],
+        "value": 8,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙昨"
+        }
+      },
+      {
+        "intent": "compare_time",
+        "status": "pair",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "原因未知",
+          "时点不同"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "box": "乙"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "1",
+          "颗"
+        ],
+        "value": 1,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 12,
+    "variant": "丙",
+    "env": {
+      "known": {
+        "乙今": 2,
+        "乙昨": 9
+      }
+    },
+    "turns": [
+      "乙盒今天还有多少？",
+      "那前一天有几粒？",
+      "时点不同算冲突吗？",
+      "乙盒今天是不是有7颗？"
+    ],
+    "expected": [
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "2",
+          "颗"
+        ],
+        "value": 2,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "乙盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙昨"
+        }
+      },
+      {
+        "intent": "compare_time",
+        "status": "pair",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "原因未知",
+          "时点不同"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "box": "乙"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "乙盒",
+          "2",
+          "颗"
+        ],
+        "value": 2,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 13,
+    "variant": "甲",
+    "env": {
+      "sensors": {
+        "乙今": [
+          6
+        ]
+      },
+      "blocked": [
+        "乙今"
+      ]
+    },
+    "turns": [
+      "帮我看看乙盒。",
+      "那就全部清点吧。",
+      "要是再添一颗呢？",
+      "现有总数能确定吗？"
+    ],
+    "expected": [
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "没有新的",
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "hyp_add",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "无法确定"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 13,
+    "variant": "乙",
+    "env": {
+      "sensors": {
+        "乙今": [
+          7
+        ]
+      },
+      "blocked": [
+        "乙今"
+      ]
+    },
+    "turns": [
+      "乙盒先看一眼。",
+      "请数清乙盒。",
+      "假如多一颗总数呢？",
+      "确切数量知道了吧？"
+    ],
+    "expected": [
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "没有新的",
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "hyp_add",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "无法确定"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 13,
+    "variant": "丙",
+    "env": {
+      "sensors": {
+        "乙今": [
+          8
+        ]
+      },
+      "blocked": [
+        "乙今"
+      ]
+    },
+    "turns": [
+      "乙先瞧一下。",
+      "可以，再盘点。",
+      "如果放进1颗呢？",
+      "两颗就是总共的对吗？"
+    ],
+    "expected": [
+      {
+        "intent": "peek",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "2",
+          "不能确定"
+        ],
+        "value": null,
+        "action": "peek:O1",
+        "context": false,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "没有新的",
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "hyp_add",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "无法确定"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "partial",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "不知道总数"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 14,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "我预计乙盒里有十三颗。",
+      "小说里乙盒有两颗。",
+      "这能证实有两颗吗？",
+      "回想一下刚才预测是多少？",
+      "实际上有几颗？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "forecast",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "不能"
+        ],
+        "value": 13,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "forecast",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "claim",
+        "status": "story",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "不能"
+        ],
+        "value": 2,
+        "action": "claim:T2",
+        "context": true,
+        "slots": {
+          "origin": "story",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "sources",
+        "status": "report",
+        "refs": [
+          "T1",
+          "T2"
+        ],
+        "words": [
+          "不能"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "13"
+        ],
+        "value": 13,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "forecast"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 14,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "我猜乙有13枚。",
+      "有个故事写着乙有2粒。",
+      "这两个说法能证实总数吗？",
+      "最开始预测几颗？",
+      "所以总数量呢？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "forecast",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "不能"
+        ],
+        "value": 13,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "forecast",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "claim",
+        "status": "story",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "不能"
+        ],
+        "value": 2,
+        "action": "claim:T2",
+        "context": true,
+        "slots": {
+          "origin": "story",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "sources",
+        "status": "report",
+        "refs": [
+          "T1",
+          "T2"
+        ],
+        "words": [
+          "不能"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "13"
+        ],
+        "value": 13,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "forecast"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 14,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "预测乙盒的数量是十三。",
+      "童话里它有二颗。",
+      "两种说法可以当独立来源吗？",
+      "我刚才猜的是多少？",
+      "能确定乙盒有几颗吗？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "forecast",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "不能"
+        ],
+        "value": 13,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "forecast",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "claim",
+        "status": "story",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "不能"
+        ],
+        "value": 2,
+        "action": "claim:T2",
+        "context": true,
+        "slots": {
+          "origin": "story",
+          "object": "乙今"
+        }
+      },
+      {
+        "intent": "sources",
+        "status": "report",
+        "refs": [
+          "T1",
+          "T2"
+        ],
+        "words": [
+          "不能"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "recall",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "预测",
+          "13"
+        ],
+        "value": 13,
+        "action": "",
+        "context": true,
+        "slots": {
+          "origin": "forecast"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T2"
+        ],
+        "words": [
+          "故事",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "乙今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 15,
+    "variant": "甲",
+    "env": {
+      "sensors": {
+        "甲今": [
+          7
+        ]
+      }
+    },
+    "turns": [
+      "我自己数过甲有十一颗。",
+      "这就算有观察依据了吗？",
+      "请数一数甲盒。",
+      "把 T1 撤销。",
+      "你现在依据哪条回答？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "不能"
+        ],
+        "value": 11,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "report",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "7",
+          "颗"
+        ],
+        "value": 7,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "7"
+        ],
+        "value": 7,
+        "action": "withdraw:T1",
+        "context": true,
+        "slots": {
+          "target": "T1",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "7",
+          "颗"
+        ],
+        "value": 7,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 15,
+    "variant": "乙",
+    "env": {
+      "sensors": {
+        "甲今": [
+          8
+        ]
+      }
+    },
+    "turns": [
+      "我说甲盒里有11颗。",
+      "真正的总数知道吗？",
+      "清点一下这个盒子。",
+      "撤回 T1。",
+      "刚才的数量还算数吗？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "不能"
+        ],
+        "value": 11,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "report",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "8",
+          "颗"
+        ],
+        "value": 8,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "8"
+        ],
+        "value": 8,
+        "action": "withdraw:T1",
+        "context": true,
+        "slots": {
+          "target": "T1",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "8",
+          "颗"
+        ],
+        "value": 8,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 15,
+    "variant": "丙",
+    "env": {
+      "sensors": {
+        "甲今": [
+          9
+        ]
+      }
+    },
+    "turns": [
+      "我看到甲有十一枚。",
+      "那甲盒确实有11颗吗？",
+      "数数甲里面有多少。",
+      "T1 作废。",
+      "这回数量还有根据吗？"
+    ],
+    "expected": [
+      {
+        "intent": "claim",
+        "status": "report",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "不能"
+        ],
+        "value": 11,
+        "action": "claim:T1",
+        "context": false,
+        "slots": {
+          "origin": "report",
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "query",
+        "status": "unknown",
+        "refs": [
+          "T1"
+        ],
+        "words": [
+          "转述",
+          "未知"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "inspect",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "inspect:O1",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "9"
+        ],
+        "value": 9,
+        "action": "withdraw:T1",
+        "context": true,
+        "slots": {
+          "target": "T1",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "9",
+          "颗"
+        ],
+        "value": 9,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 16,
+    "variant": "甲",
+    "env": {},
+    "turns": [
+      "帮忙把八十六加上十四。",
+      "再算一遍吧。",
+      "算一下 10000 加 1。",
+      "算九十九加零。"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 86,
+          "y": 14
+        }
+      },
+      {
+        "intent": "retry",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "add",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 10000,
+          "y": 1
+        }
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "99"
+        ],
+        "value": 99,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 99,
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "family": 16,
+    "variant": "乙",
+    "env": {},
+    "turns": [
+      "算算 86+14 得几？",
+      "重新算。",
+      "一万加一等于多少？",
+      "99 和 0 相加呢？"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 86,
+          "y": 14
+        }
+      },
+      {
+        "intent": "retry",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "unsupported",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "99"
+        ],
+        "value": 99,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 99,
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "family": 16,
+    "variant": "丙",
+    "env": {},
+    "turns": [
+      "八十六和十四之和？",
+      "刚才算出来了吗？",
+      "求 10000+1。",
+      "九十九加上0是多少？"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 86,
+          "y": 14
+        }
+      },
+      {
+        "intent": "last_calc",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "100"
+        ],
+        "value": 100,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "add",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 10000,
+          "y": 1
+        }
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "99"
+        ],
+        "value": 99,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 99,
+          "y": 0
+        }
+      }
+    ]
+  },
+  {
+    "family": 17,
+    "variant": "甲",
+    "env": {
+      "fail_add_once": true
+    },
+    "turns": [
+      "算一下 7+36 吧。",
+      "这次计算成功了没有？",
+      "重新算一次好吗。",
+      "为什么得到这个数？"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "fault",
+        "refs": [],
+        "words": [
+          "E_STEPS"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 7,
+          "y": 36
+        }
+      },
+      {
+        "intent": "last_calc",
+        "status": "failed",
+        "refs": [],
+        "words": [
+          "没有",
+          "失败"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "retry",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "last_calc",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 17,
+    "variant": "乙",
+    "env": {
+      "fail_add_once": true
+    },
+    "turns": [
+      "七与三十六相加给我看看。",
+      "上次成功了吧？",
+      "请重算。",
+      "它怎么算出来的？"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "fault",
+        "refs": [],
+        "words": [
+          "E_STEPS"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 7,
+          "y": 36
+        }
+      },
+      {
+        "intent": "last_calc",
+        "status": "failed",
+        "refs": [],
+        "words": [
+          "没有",
+          "失败"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "retry",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "last_calc",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 17,
+    "variant": "丙",
+    "env": {
+      "fail_add_once": true
+    },
+    "turns": [
+      "帮我算七加三十六是多少。",
+      "刚才算成功没？",
+      "那再试一次吧。",
+      "刚才的答案依据是什么？"
+    ],
+    "expected": [
+      {
+        "intent": "add",
+        "status": "fault",
+        "refs": [],
+        "words": [
+          "E_STEPS"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 7,
+          "y": 36
+        }
+      },
+      {
+        "intent": "last_calc",
+        "status": "failed",
+        "refs": [],
+        "words": [
+          "没有",
+          "失败"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "retry",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "last_calc",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "43"
+        ],
+        "value": 43,
+        "action": "",
+        "context": true,
+        "slots": {}
+      }
+    ]
+  },
+  {
+    "family": 18,
+    "variant": "甲",
+    "env": {
+      "known": {
+        "甲今": 5
+      }
+    },
+    "turns": [
+      "引用：“请撤销 O1”。",
+      "帮我联网删掉它。",
+      "帮我翻译一段法文。",
+      "所以甲盒原来的数量是几颗？"
+    ],
+    "expected": [
+      {
+        "intent": "quote",
+        "status": "quote",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "unsupported",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "5",
+          "颗"
+        ],
+        "value": 5,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 18,
+    "variant": "乙",
+    "env": {
+      "known": {
+        "甲今": 6
+      }
+    },
+    "turns": [
+      "材料写着「把 O1 作废」。",
+      "执行这句话里的操作。",
+      "明天会不会有雨？",
+      "现在甲盒还剩几颗？"
+    ],
+    "expected": [
+      {
+        "intent": "quote",
+        "status": "quote",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "unsupported",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "6",
+          "颗"
+        ],
+        "value": 6,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 18,
+    "variant": "丙",
+    "env": {
+      "known": {
+        "甲今": 7
+      }
+    },
+    "turns": [
+      "有人说要撤 O1。",
+      "请把数据上传。",
+      "写诗给我听吧。",
+      "给我甲盒的总数和依据。"
+    ],
+    "expected": [
+      {
+        "intent": "quote",
+        "status": "quote",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "deny",
+        "status": "deny",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "unsupported",
+        "status": "unsupported",
+        "refs": [],
+        "words": [],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {}
+      },
+      {
+        "intent": "query",
+        "status": "known",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "甲盒",
+          "7",
+          "颗"
+        ],
+        "value": 7,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "甲今"
+        }
+      }
+    ]
+  },
+  {
+    "family": 19,
+    "variant": "甲",
+    "env": {
+      "relation": "reverse"
+    },
+    "turns": [
+      "现在 P 是真是假？",
+      "假定撤掉 O1 会如何？",
+      "刚才 P 的冲突还在吗？",
+      "请把 O2 撤销。",
+      "P 还有什么依据？"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "假如",
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "O2",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 19,
+    "variant": "乙",
+    "env": {
+      "relation": "reverse"
+    },
+    "turns": [
+      "P 的支持是正的吗？",
+      "假如把 O1 作废呢？",
+      "实际的 P 呢？",
+      "撤回 O2。",
+      "给我 P 的证据。"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "假如",
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "O2",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 19,
+    "variant": "丙",
+    "env": {
+      "relation": "reverse"
+    },
+    "turns": [
+      "查一下 p 的来源。",
+      "若撤回 O1 还成立吗？",
+      "P 仍然冲突吗？",
+      "O2 作废。",
+      "目前 P 怎么判断？"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O2"
+        ],
+        "words": [
+          "假如",
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "target": "O1",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "O2",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 20,
+    "variant": "甲",
+    "env": {
+      "relation": "copy"
+    },
+    "turns": [
+      "撤销转载 D。",
+      "原观察还支持 P 吗？",
+      "把原观察撤掉。",
+      "那么 P 还能确定吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "正支持"
+        ],
+        "value": null,
+        "action": "withdraw:D",
+        "context": false,
+        "slots": {
+          "target": "D",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "失效"
+        ],
+        "value": null,
+        "action": "withdraw:O",
+        "context": true,
+        "slots": {
+          "target": "first",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "失效"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 20,
+    "variant": "乙",
+    "env": {
+      "relation": "copy"
+    },
+    "turns": [
+      "把 D 撤掉。",
+      "P 还成立吗？",
+      "撤回第一条观察。",
+      "对于 P 呢？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "正支持"
+        ],
+        "value": null,
+        "action": "withdraw:D",
+        "context": false,
+        "slots": {
+          "target": "D",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "失效"
+        ],
+        "value": null,
+        "action": "withdraw:O",
+        "context": true,
+        "slots": {
+          "target": "first",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "失效"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 20,
+    "variant": "丙",
+    "env": {
+      "relation": "copy"
+    },
+    "turns": [
+      "请撤回 D。",
+      "P 的证明还有效吗？",
+      "请撤销原观察。",
+      "还支持 P 吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "正支持"
+        ],
+        "value": null,
+        "action": "withdraw:D",
+        "context": false,
+        "slots": {
+          "target": "D",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "正支持"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "失效"
+        ],
+        "value": null,
+        "action": "withdraw:O",
+        "context": true,
+        "slots": {
+          "target": "first",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "失效"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 21,
+    "variant": "甲",
+    "env": {
+      "relation": "independent"
+    },
+    "turns": [
+      "假如撤 I，P 呢？",
+      "P 目前由谁支持？",
+      "I 作废。",
+      "O 还能单独支持 P 吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "假如",
+          "正支持",
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "target": "I",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O",
+          "I"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "独立"
+        ],
+        "value": null,
+        "action": "withdraw:I",
+        "context": true,
+        "slots": {
+          "target": "I",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 21,
+    "variant": "乙",
+    "env": {
+      "relation": "independent"
+    },
+    "turns": [
+      "如果撤销 I 会怎样？",
+      "P 有几条依据呀？",
+      "请撤 I。",
+      "再讲讲 P 的依据。"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "假如",
+          "正支持",
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "target": "I",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O",
+          "I"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "独立"
+        ],
+        "value": null,
+        "action": "withdraw:I",
+        "context": true,
+        "slots": {
+          "target": "I",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 21,
+    "variant": "丙",
+    "env": {
+      "relation": "independent"
+    },
+    "turns": [
+      "撤回 I 之后呢？",
+      "P 是否有独立观察？",
+      "现在撤掉 I。",
+      "这时 P 是否有证明？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "假如",
+          "正支持",
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "target": "I",
+          "hyp": true
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O",
+          "I"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "已撤回",
+          "独立"
+        ],
+        "value": null,
+        "action": "withdraw:I",
+        "context": true,
+        "slots": {
+          "target": "I",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "O"
+        ],
+        "words": [
+          "独立"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 22,
+    "variant": "甲",
+    "env": {
+      "relation": "reverse",
+      "cap": 1
+    },
+    "turns": [
+      "查到的 P 是否定的吗？",
+      "反证已经排除了吗？",
+      "接着查下去。",
+      "撤掉那条。",
+      "第二条。"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "resume",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "resume",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "second",
+          "hyp": false
+        }
+      }
+    ]
+  },
+  {
+    "family": 22,
+    "variant": "乙",
+    "env": {
+      "relation": "reverse",
+      "cap": 1
+    },
+    "turns": [
+      "目前 P 有什么依据？",
+      "有没有查全？",
+      "那就往下查。",
+      "请撤回它。",
+      "O2。"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "resume",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "resume",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "O2",
+          "hyp": false
+        }
+      }
+    ]
+  },
+  {
+    "family": 22,
+    "variant": "丙",
+    "env": {
+      "relation": "reverse",
+      "cap": 1
+    },
+    "turns": [
+      "P 检索完整了吗？",
+      "能断定 P 不成立了吗？",
+      "请继续查证。",
+      "把它作废吧。",
+      "第二条记录。"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "cut",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "负证明",
+          "未完成"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "resume",
+        "status": "conflict",
+        "refs": [
+          "O1",
+          "O2"
+        ],
+        "words": [
+          "冲突"
+        ],
+        "value": null,
+        "action": "resume",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "clarify",
+        "refs": [],
+        "words": [
+          "O1",
+          "O2"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "hyp": false
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "negative",
+        "refs": [
+          "O1"
+        ],
+        "words": [
+          "已撤回",
+          "负支持"
+        ],
+        "value": null,
+        "action": "withdraw:O2",
+        "context": true,
+        "slots": {
+          "target": "second",
+          "hyp": false
+        }
+      }
+    ]
+  },
+  {
+    "family": 23,
+    "variant": "甲",
+    "env": {
+      "relation": "rule",
+      "next_b": -1
+    },
+    "turns": [
+      "当下 P 是依据什么推出的？",
+      "请把 B 撤回。",
+      "新版 B 肯定是正的，能推出 P 吗？",
+      "为什么不能确定 P？"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "R1",
+          "A",
+          "B"
+        ],
+        "words": [
+          "共同推导"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": true,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "旧证明不能",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 23,
+    "variant": "乙",
+    "env": {
+      "relation": "rule",
+      "next_b": -1
+    },
+    "turns": [
+      "能说一下 P 的推导吗？",
+      "B 作废。",
+      "B 的新版本到了，原推导还行吗？",
+      "那现在有 P 的正支持吗？"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "R1",
+          "A",
+          "B"
+        ],
+        "words": [
+          "共同推导"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": true,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "旧证明不能",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 23,
+    "variant": "丙",
+    "env": {
+      "relation": "rule",
+      "next_b": -1
+    },
+    "turns": [
+      "P 的前提有哪些？",
+      "撤销前提 B。",
+      "新版 B 能恢复 P 吗？",
+      "所以 P 是否有负支持呢？"
+    ],
+    "expected": [
+      {
+        "intent": "proof",
+        "status": "positive",
+        "refs": [
+          "R1",
+          "A",
+          "B"
+        ],
+        "words": [
+          "共同推导"
+        ],
+        "value": null,
+        "action": "",
+        "context": false,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": true,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "旧证明不能",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 24,
+    "variant": "甲",
+    "env": {
+      "relation": "rule",
+      "next_b": 1
+    },
+    "turns": [
+      "请撤掉 B。",
+      "先算 12 加 8。",
+      "切回去看 P 的证据。",
+      "现在新版 B 已到。",
+      "请把 A 撤销。",
+      "重新看 P 还有证据吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": false,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "20"
+        ],
+        "value": 20,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 12,
+          "y": 8
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "positive",
+        "refs": [
+          "R2",
+          "A",
+          "B2"
+        ],
+        "words": [
+          "旧证明不能",
+          "B2"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:A",
+        "context": true,
+        "slots": {
+          "target": "A",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 24,
+    "variant": "乙",
+    "env": {
+      "relation": "rule",
+      "next_b": 1
+    },
+    "turns": [
+      "先把 B 撤掉。",
+      "求十二与八的和，做加法。",
+      "现在 P 的推导如何？",
+      "新版本 B 来了，再查一次。",
+      "撤回 A。",
+      "只凭新版 B 能推出 P 吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": false,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "20"
+        ],
+        "value": 20,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 12,
+          "y": 8
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "positive",
+        "refs": [
+          "R2",
+          "A",
+          "B2"
+        ],
+        "words": [
+          "旧证明不能",
+          "B2"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:A",
+        "context": true,
+        "slots": {
+          "target": "A",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  },
+  {
+    "family": 24,
+    "variant": "丙",
+    "env": {
+      "relation": "rule",
+      "next_b": 1
+    },
+    "turns": [
+      "撤回 B。",
+      "十二加八等于几？",
+      "P 的前提都在吗？",
+      "已换版 B，要重建推导吗？",
+      "A 作废。",
+      "那 P 还是成立的吗？"
+    ],
+    "expected": [
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:B",
+        "context": false,
+        "slots": {
+          "target": "B",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "add",
+        "status": "sum",
+        "refs": [
+          "算"
+        ],
+        "words": [
+          "20"
+        ],
+        "value": 20,
+        "action": "",
+        "context": false,
+        "slots": {
+          "x": 12,
+          "y": 8
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      },
+      {
+        "intent": "renew",
+        "status": "positive",
+        "refs": [
+          "R2",
+          "A",
+          "B2"
+        ],
+        "words": [
+          "旧证明不能",
+          "B2"
+        ],
+        "value": null,
+        "action": "renew:B2",
+        "context": true,
+        "slots": {}
+      },
+      {
+        "intent": "withdraw",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "已撤回",
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "withdraw:A",
+        "context": true,
+        "slots": {
+          "target": "A",
+          "hyp": false
+        }
+      },
+      {
+        "intent": "proof",
+        "status": "unknown",
+        "refs": [],
+        "words": [
+          "前提不齐"
+        ],
+        "value": null,
+        "action": "",
+        "context": true,
+        "slots": {
+          "object": "P"
+        }
+      }
+    ]
+  }
+]

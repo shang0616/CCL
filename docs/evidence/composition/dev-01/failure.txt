@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 75, in main
+    review(STORE/'public-01' if mode=='verify' else d,d,mode=='dev')
+  File "D:\ccl\experiments\composition\audit.py", line 209, in review
+    receive('guard',0,'denied',1,1,None)
+  File "D:\ccl\experiments\composition\audit.py", line 57, in receive
+    require(key not in seen and event==dict(request=r,ticket=ticket,reason=why,value=value,after=n),'read order')
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 19, in require
+    raise RuntimeError(why)
+RuntimeError: read order

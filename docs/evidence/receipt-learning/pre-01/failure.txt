@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 114, in main
+    files = sources()
+            ^^^^^^^^^
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 48, in sources
+    return {p.relative_to(ROOT).as_posix():digest(p.read_bytes()) for p in files}
+                                                  ^^^^^^^^^^^^^^
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MECHREVO\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ccl\\examples\\receipt-learning\\choose.cclng'

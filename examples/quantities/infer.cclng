@@ -1,0 +1,114 @@
+#!ccl locale=en
+# Infer primitive integer directions. Retain every admissible integer threshold.
+fn mag(x: I64) -> I64:
+    if x < 0:
+        return -x
+    return x
+
+fn vote(v: Array<I64>, n: I64, x: I64, y: I64, z: I64) -> I64:
+    var yes = false
+    var no = false
+    for i in 0..n:
+        let p = 5 * i
+        let value = v[p] * x + v[p + 1] * y + v[p + 2] * z
+        if value >= v[p + 3]:
+            yes = true
+        if value < v[p + 4]:
+            no = true
+        if yes and no:
+            return -1
+    if yes:
+        return 1
+    if no:
+        return 0
+    return -2
+
+fn learn(d: Array<I64>):
+    var bank = 0..625
+    var n = 0
+    var size = 0
+    var norm = 100
+    var bound = 0
+    var best = -1
+    for code in 0..125:
+        let a = code / 25 - 2
+        let b = code / 5 % 5 - 2
+        let c = code % 5 - 2
+        if a % 2 != 0 or b % 2 != 0 or c % 2 != 0:
+            var lo = -4096
+            var hi = 4096
+            var j = 2
+            while j < len(d) and lo <= hi:
+                let m = a * d[j] + b * d[j + 1] + c * d[j + 2]
+                if d[j + 3] == 1:
+                    if m < hi:
+                        hi = m
+                else:
+                    if m >= lo:
+                        lo = m + 1
+                j = j + 4
+            if lo <= hi and lo > -4096 and hi < 4096:
+                set(mut bank, 5 * n, a)
+                set(mut bank, 5 * n + 1, b)
+                set(mut bank, 5 * n + 2, c)
+                set(mut bank, 5 * n + 3, lo)
+                set(mut bank, 5 * n + 4, hi)
+                var t = 0
+                if lo > 0:
+                    t = lo
+                if hi < 0:
+                    t = hi
+                let cost = mag(a) + mag(b) + mag(c)
+                if cost < norm or (cost == norm and mag(t) < mag(bound)):
+                    norm = cost
+                    bound = t
+                    best = n
+                n = n + 1
+                size = size + hi - lo + 1
+    print(n)
+    print(size)
+    print(best)
+    print(bound)
+    for i in 0..n * 5:
+        print(bank[i])
+    if d[1] == 1 and size > 1:
+        for i in 0..216:
+            let x = 1 + i / 36
+            let y = 1 + i / 6 % 6
+            let z = 1 + i % 6
+            if vote(bank, n, x, y, z) == -1:
+                print(i)
+                return
+    print(-1)
+
+fn apply(d: Array<I64>):
+    let n = d[1]
+    let j = d[2] * 5 + 4
+    var bank = 0..625
+    for i in 0..n * 5:
+        set(mut bank, i, d[i + 4])
+    var p = n * 5 + 4
+    while p < len(d):
+        if n == 0:
+            print(-2)
+            print(-2)
+        else:
+            let x = d[p]
+            let y = d[p + 1]
+            let z = d[p + 2]
+            if d[j] * x + d[j + 1] * y + d[j + 2] * z >= d[3]:
+                print(1)
+            else:
+                print(0)
+            print(vote(bank, n, x, y, z))
+        p = p + 3
+
+fn main():
+    let d = read_ints()
+    if len(d) >= 6 and d[0] == 0 and (len(d) - 2) % 4 == 0:
+        learn(d)
+        return
+    if len(d) >= 4 and d[0] == 1 and d[1] >= 0 and d[1] <= 98 and (len(d) - 4 - 5 * d[1]) % 3 == 0:
+        apply(d)
+        return
+    print(9000)

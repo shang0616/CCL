@@ -1,0 +1,32 @@
+{"effect":[0,[[0,2,8,"bytes",8],[1,8,6,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,6,2,8,0],"key":"w00/teach/1"}
+{"effect":[1,[[0,1,2,"bytes",2],[1,2,2,"bytes",2]]],"fact":[0,2,1,2,1],"key":"g000/teach/1"}
+{"effect":[1,[[0,1,1,"bytes",1],[1,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g000/teach/2"}
+{"effect":[0,[[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g000/teach/3"}
+{"effect":[1,[[0,1,1,"bytes",1],[1,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g001/teach/1"}
+{"effect":[0,[[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g001/teach/2"}
+{"effect":[1,[[0,1,2,"bytes",2]]],"fact":[1,1,1,2,1],"key":"g001/teach/3"}
+{"effect":[1,[[0,1,2,"bytes",2],[1,2,2,"bytes",2]]],"fact":[0,2,1,2,1],"key":"g002/teach/1"}
+{"effect":[0,[[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[1,1,2,1,0],"key":"g002/teach/2"}
+{"effect":[1,[[0,1,1,"bytes",1],[1,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g002/teach/3"}
+{"effect":[0,[[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g002/teach/4"}
+{"effect":[0,[[1,8,6,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,6,2,8,0],"key":"w01/teach/1"}
+{"effect":[1,[[1,2,2,"bytes",2],[0,1,2,"bytes",2]]],"fact":[0,2,1,2,1],"key":"g010/teach/1"}
+{"effect":[1,[[1,1,1,"bytes",1],[0,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g010/teach/2"}
+{"effect":[0,[[1,1,2,"bytes",2],[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g010/teach/3"}
+{"effect":[1,[[1,1,1,"bytes",1],[0,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g011/teach/1"}
+{"effect":[0,[[1,1,2,"bytes",2],[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g011/teach/2"}
+{"effect":[0,[[1,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[1,1,1,2,0],"key":"g011/teach/3"}
+{"effect":[1,[[1,2,2,"bytes",2],[0,1,2,"bytes",2]]],"fact":[0,2,1,2,1],"key":"g012/teach/1"}
+{"effect":[1,[[1,1,1,"bytes",1]]],"fact":[1,1,2,1,1],"key":"g012/teach/2"}
+{"effect":[1,[[1,1,1,"bytes",1],[0,1,1,"bytes",1]]],"fact":[0,1,1,1,1],"key":"g012/teach/3"}
+{"effect":[0,[[1,1,2,"bytes",2],[0,2,1,"ValueError","memoryview assignment: lvalue and rvalue have different structures"]]],"fact":[0,2,2,1,0],"key":"g012/teach/4"}
+{"effect":[0,[[0,1,2,"index",0],[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g100/teach/1"}
+{"effect":[0,[[0,1,2,"index",0],[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g101/teach/1"}
+{"effect":[1,[[0,1,2,"index",0]]],"fact":[1,1,1,2,1],"key":"g101/teach/2"}
+{"effect":[0,[[0,1,2,"index",0],[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g102/teach/1"}
+{"effect":[1,[[0,1,2,"index",0]]],"fact":[1,1,1,2,1],"key":"g102/teach/2"}
+{"effect":[0,[[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g110/teach/1"}
+{"effect":[0,[[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g111/teach/1"}
+{"effect":[0,[[1,2,1,"IndexError","index out of range"]]],"fact":[1,1,1,2,0],"key":"g111/teach/2"}
+{"effect":[0,[[1,2,2,"IndexError","index out of range"]]],"fact":[0,2,1,2,0],"key":"g112/teach/1"}
+{"effect":[0,[[1,2,1,"IndexError","index out of range"]]],"fact":[1,1,1,2,0],"key":"g112/teach/2"}

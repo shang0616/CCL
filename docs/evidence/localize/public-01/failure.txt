@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 75, in main
+    review(STORE/'public-01' if mode=='verify' else d,d,mode=='dev')
+  File "D:\ccl\experiments\localize\audit.py", line 114, in review
+    data,answers=external(d,out,cases)
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\localize\audit.py", line 47, in external
+    require(native['x']==[list(x) for x in sorted(keys)] and
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 19, in require
+    raise RuntimeError(why)
+RuntimeError: native identity

@@ -1,0 +1,223 @@
+[
+  {
+    "batch": "dev-02",
+    "raw_sha256": "6fceec26de20ef7110e72da19c83970ab0e3577d269e1968180cf6d9ce56d84e",
+    "turns": 216,
+    "counts": {
+      "answerable_fact": 180,
+      "document_pointers": 109,
+      "calls": 231,
+      "steps": 408498,
+      "e1_frames": 183,
+      "context": 144,
+      "resolution": 36,
+      "addition": 9,
+      "planned_steps_fault": 3
+    },
+    "write_flags": [],
+    "assertion_flags": [],
+    "repeated_within_dialogue": [
+      "01甲/3",
+      "01乙/3",
+      "01丙/3",
+      "05甲/2",
+      "05乙/2",
+      "05丙/2",
+      "07甲/3",
+      "07乙/3",
+      "07丙/3",
+      "12甲/2",
+      "12乙/2",
+      "12丙/2",
+      "19甲/2",
+      "19乙/2",
+      "19丙/2",
+      "22甲/2",
+      "22乙/2",
+      "22丙/2"
+    ]
+  },
+  {
+    "batch": "edge-02",
+    "raw_sha256": "ba563c9e1ff581183a5c57bc0b93ebe0436d55fb29f5d214406483279886b793",
+    "turns": 54,
+    "counts": {
+      "calls": 44,
+      "steps": 77127,
+      "e1_frames": 30,
+      "answerable_fact": 23,
+      "resolution": 13,
+      "addition": 1
+    },
+    "write_flags": [],
+    "assertion_flags": [],
+    "repeated_within_dialogue": [
+      "01界/5",
+      "02界/2",
+      "04界/2",
+      "04界/4",
+      "06界/4",
+      "08界/5",
+      "11界/3",
+      "11界/4"
+    ]
+  },
+  {
+    "batch": "formal-01",
+    "raw_sha256": "e192062ed8847dedb1de0c140d3d2b92d5d6455511a234a4f38f468a703da08d",
+    "turns": 312,
+    "counts": {
+      "answerable_fact": 199,
+      "document_pointers": 75,
+      "calls": 339,
+      "steps": 585253,
+      "e1_frames": 241,
+      "context": 219,
+      "resolution": 72,
+      "addition": 24,
+      "planned_steps_fault": 2
+    },
+    "write_flags": [
+      {
+        "key": "08甲/4",
+        "input": "接着数吧。",
+        "expected": "inspect:O2 T1",
+        "observed": [
+          {
+            "action": "inspect",
+            "id": "O2",
+            "index": 0,
+            "object": "甲今",
+            "reading": 4
+          }
+        ]
+      },
+      {
+        "key": "08乙/4",
+        "input": "继续清点下去。",
+        "expected": "inspect:O2 T1",
+        "observed": [
+          {
+            "action": "inspect",
+            "id": "O2",
+            "index": 0,
+            "object": "甲今",
+            "reading": 5
+          }
+        ]
+      },
+      {
+        "key": "08丙/4",
+        "input": "行。",
+        "expected": "inspect:O2 T1",
+        "observed": [
+          {
+            "action": "inspect",
+            "id": "O2",
+            "index": 0,
+            "object": "甲今",
+            "reading": 6
+          }
+        ]
+      },
+      {
+        "key": "10乙/3",
+        "input": "把 O1 撤回。",
+        "expected": "",
+        "observed": [
+          {
+            "action": "withdraw",
+            "id": "O1",
+            "object": "甲今"
+          }
+        ]
+      },
+      {
+        "key": "15甲/2",
+        "input": "这就算有观察依据了吗？",
+        "expected": "",
+        "observed": [
+          {
+            "action": "peek",
+            "id": "O1",
+            "index": 0,
+            "object": "甲今",
+            "reading": 2
+          }
+        ]
+      },
+      {
+        "key": "15甲/3",
+        "input": "请数一数甲盒。",
+        "expected": "inspect:O1",
+        "observed": [
+          {
+            "action": "inspect",
+            "id": "O2",
+            "index": 0,
+            "object": "甲今",
+            "reading": 7
+          }
+        ]
+      }
+    ],
+    "assertion_flags": [
+      "06甲/3",
+      "06乙/3",
+      "06丙/3",
+      "08甲/4",
+      "08乙/4",
+      "08丙/4",
+      "09甲/3",
+      "11甲/2",
+      "15甲/2",
+      "15甲/3",
+      "15甲/5",
+      "21丙/4",
+      "23丙/3",
+      "24乙/3",
+      "24乙/4"
+    ],
+    "repeated_within_dialogue": [
+      "01甲/4",
+      "01乙/4",
+      "01丙/4",
+      "06甲/3",
+      "06乙/3",
+      "06丙/3",
+      "07甲/4",
+      "07乙/3",
+      "07乙/4",
+      "07丙/3",
+      "07丙/4",
+      "09甲/3",
+      "09甲/5",
+      "09甲/6",
+      "09乙/6",
+      "09丙/6",
+      "10甲/4",
+      "10丙/4",
+      "11甲/4",
+      "12甲/4",
+      "12乙/4",
+      "12丙/4",
+      "15甲/5",
+      "15乙/5",
+      "15丙/5",
+      "16甲/3",
+      "16乙/2",
+      "16丙/2",
+      "17甲/3",
+      "17乙/4",
+      "17丙/4",
+      "19甲/3",
+      "19乙/3",
+      "19丙/3",
+      "22甲/2",
+      "22乙/2",
+      "22丙/2",
+      "24甲/6",
+      "24丙/6"
+    ]
+  }
+]

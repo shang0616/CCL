@@ -1,0 +1,109 @@
+#!ccl locale=en
+# Only see real prefix, read budget, strategy and anonymous initial state.
+fn base(d: Array<I64>) -> I64:
+    var best = -1
+    var richness = -1
+    for j in 0..13:
+        let p = 3 + j * 4
+        var n = d[p]
+        if d[p + 1] > n:
+            n = d[p + 1]
+        if d[p + 2] > n:
+            n = d[p + 2]
+        if d[p + 3] == 1 and n > richness:
+            richness = n
+            best = p
+    return best
+
+fn width(i: I64) -> I64:
+    if i == 0:
+        return 253
+    if i == 1:
+        return 127
+    if i == 2:
+        return 4
+    return 259 - 3 * i
+
+fn distance(a: I64, b: I64) -> I64:
+    if a > b:
+        return a - b
+    return b - a
+
+fn far(d: Array<I64>, sample: Array<I64>, taken: I64) -> I64:
+    var best = -1
+    var pick = 0
+    for x in 4..256:
+        var gap = x - 3
+        for i in 0..d[2]:
+            for j in 0..3:
+                let g = distance(x, d[55 + 4 * i + j])
+                if g < gap:
+                    gap = g
+        for i in 0..taken:
+            let g = distance(x, sample[i])
+            if g < gap:
+                gap = g
+        if gap > best:
+            best = gap
+            pick = x
+    return pick
+
+fn propose(d: Array<I64>, b: I64):
+    var v = 0..3
+    var state = d[1]
+    for i in 0..3:
+        var x = width(d[2]) + i
+        if d[0] == 2:
+            var fresh = false
+            while not fresh:
+                state = state * 48271 % 2147483647
+                x = 1 + state % 255
+                fresh = true
+                for j in 0..i:
+                    if x == v[j]:
+                        fresh = false
+        if d[0] == 3:
+            x = far(d, v, i)
+        set(mut v, i, x)
+    for i in 0..3:
+        for j in 0..i:
+            if v[j] > v[i]:
+                let old = v[i]
+                let buf = v[j]
+                set(mut v, j, old)
+                set(mut v, i, buf)
+    for i in 0..3:
+        print(v[d[b + i] - 1])
+
+fn main():
+    let d = read_ints()
+    if len(d) < 55 or len(d) != 55 + 4 * d[2]:
+        print(-1)
+        return
+    let b = base(d)
+    if b < 0:
+        print(-1)
+        return
+    print((b - 3) / 4)
+    for j in 0..d[2]:
+        let p = 55 + 4 * j
+        if d[p + 3] != d[b + 3]:
+            if j + 1 == d[2]:
+                print(2)
+                for k in 0..3:
+                    print(d[p + k])
+            else:
+                var consistent = d[p + 3] == d[p + 7]
+                for k in 0..3:
+                    if d[p + k] != d[p + 4 + k]:
+                        consistent = false
+                if consistent:
+                    print(3)
+                else:
+                    print(4)
+            return
+    if d[0] == 0 or d[2] >= 5:
+        print(0)
+        return
+    print(1)
+    propose(d, b)

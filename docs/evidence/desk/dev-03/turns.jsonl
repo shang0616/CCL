@@ -1,0 +1,36 @@
+{"calls":0,"events":0,"input":"原文 X甲X|X乙X","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":1,"scope":["访客","",1],"text":"X甲X|X乙X"}
+{"calls":1,"events":0,"input":"把青羽 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？第1个、第2个、第3个、第4个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":1,"scope":["访客","青羽",1],"text":"X甲X|X乙X"}
+{"calls":2,"events":0,"input":"左边最近","response":{"index":1,"message":"仅按本次指认。拟将从左第 2 个 X 改为 Y。\n预览  X甲Y|X乙X\n同意请输入「确认 2fc02f2f3988」。也可以重新指认或取消。","preview":"X甲Y|X乙X","status":"preview","token":"2fc02f2f3988"},"revision":1,"scope":["访客","青羽",1],"text":"X甲X|X乙X"}
+{"calls":2,"events":0,"input":"确认 2fc02f2f3988","response":{"message":"已修改内存副本  X甲Y|X乙X","status":"applied"},"revision":2,"scope":["访客","",1],"text":"X甲Y|X乙X"}
+{"calls":2,"events":0,"input":"确认 2fc02f2f3988","response":{"message":"确认码不匹配或已失效，请重新提出请求。","status":"denied"},"revision":2,"scope":["访客","",1],"text":"X甲Y|X乙X"}
+{"calls":2,"events":0,"input":"原文 |XX","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":3,"events":0,"input":"把青羽 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","青羽",1],"text":"|XX"}
+{"calls":6,"events":1,"input":"记住 第2个","response":{"index":1,"message":"已登记约定 #1。依据 #1（右边第二个、右边最外），当前这些解释指向同一处。拟将从左第 2 个 X 改为 Y。\n预览  |XY\n同意请输入「确认 613124476977」。也可以重新指认或取消。","preview":"|XY","status":"preview","token":"613124476977"},"revision":3,"scope":["访客","青羽",1],"text":"|XX"}
+{"calls":6,"events":1,"input":"确认 613124476977","response":{"message":"确认码不匹配或已失效，请重新提出请求。","status":"denied"},"revision":0,"scope":["访客","",1],"text":""}
+{"calls":6,"events":1,"input":"原文 |XXX","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":1,"scope":["访客","",1],"text":"|XXX"}
+{"calls":7,"events":1,"input":"把青羽 X 改为 Y","response":{"message":"依据 #1 仍有歧义。从左向右数，您指哪个 X？第2个、第3个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":1,"scope":["访客","青羽",1],"text":"|XXX"}
+{"calls":9,"events":2,"input":"记住 右边最外","response":{"index":2,"message":"已登记约定 #2。依据 #1、#2（右边最外）。拟将从左第 3 个 X 改为 Y。\n预览  |XXY\n同意请输入「确认 5e97b3ad45df」。也可以重新指认或取消。","preview":"|XXY","status":"preview","token":"5e97b3ad45df"},"revision":1,"scope":["访客","青羽",1],"text":"|XXX"}
+{"calls":9,"events":2,"input":"确认 5e97b3ad45df","response":{"message":"已修改内存副本  |XXY","status":"applied"},"revision":2,"scope":["访客","",1],"text":"|XXY"}
+{"calls":9,"events":2,"input":"原文 X|X。  ","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":1,"scope":["访客","",1],"text":"X|X。  "}
+{"calls":10,"events":2,"input":"把雨林 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":11,"events":2,"input":"第1个","response":{"index":0,"message":"仅按本次指认。拟将从左第 1 个 X 改为 Y。\n预览  Y|X。  \n同意请输入「确认 40ea9bc25ce1」。也可以重新指认或取消。","preview":"Y|X。  ","status":"preview","token":"40ea9bc25ce1"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":11,"events":2,"input":"确认 40ea9bc25ce1。","response":{"message":"确认码不匹配或已失效，请重新提出请求。","status":"denied"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":11,"events":2,"input":"确认 40ea9bc25ce1","response":{"message":"确认码不匹配或已失效，请重新提出请求。","status":"denied"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":12,"events":2,"input":"第1个","response":{"index":0,"message":"仅按本次指认。拟将从左第 1 个 X 改为 Y。\n预览  Y|X。  \n同意请输入「确认 89aa02b1fcf1」。也可以重新指认或取消。","preview":"Y|X。  ","status":"preview","token":"89aa02b1fcf1"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":12,"events":2,"input":"确认 89aa02b1fcf1 ","response":{"message":"确认码不匹配或已失效，请重新提出请求。","status":"denied"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":13,"events":2,"input":"第1个","response":{"index":0,"message":"仅按本次指认。拟将从左第 1 个 X 改为 Y。\n预览  Y|X。  \n同意请输入「确认 477a33cc5298」。也可以重新指认或取消。","preview":"Y|X。  ","status":"preview","token":"477a33cc5298"},"revision":1,"scope":["访客","雨林",1],"text":"X|X。  "}
+{"calls":13,"events":2,"input":"确认 477a33cc5298","response":{"message":"已修改内存副本  Y|X。  ","status":"applied"},"revision":2,"scope":["访客","",1],"text":"Y|X。  "}
+{"calls":13,"events":2,"input":"原文 |XX","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":14,"events":2,"input":"把甲 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","甲",1],"text":"|XX"}
+{"calls":14,"events":2,"input":"把乙 X 改为 Y，顺便确认","response":{"message":"未识别指认，未写入。请用“第2个”“右边最近”等，或取消。 请重新提出目标。","status":"reject"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":14,"events":2,"input":"记住 右边最近","response":{"message":"请重新说明当前目标，例如“把青羽 X 改为 Y”。","status":"need"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":15,"events":2,"input":"把甲 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","甲",1],"text":"|XX"}
+{"calls":15,"events":2,"input":"原文 XX","response":{"message":"需要一个 | 或柳作为锚点，且包含 1 至 96 个 X。 请重新提出目标。","status":"reject"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":15,"events":2,"input":"记住 右边最近","response":{"message":"请重新说明当前目标，例如“把青羽 X 改为 Y”。","status":"need"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":16,"events":2,"input":"把甲 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","甲",1],"text":"|XX"}
+{"calls":16,"events":2,"input":"说话人 *","response":{"message":"未识别指认，未写入。请用“第2个”“右边最近”等，或取消。 请重新提出目标。","status":"reject"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":16,"events":2,"input":"记住 右边最近","response":{"message":"请重新说明当前目标，例如“把青羽 X 改为 Y”。","status":"need"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":17,"events":2,"input":"把甲 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","甲",1],"text":"|XX"}
+{"calls":17,"events":2,"input":"约定版本 0","response":{"message":"未识别指认，未写入。请用“第2个”“右边最近”等，或取消。 请重新提出目标。","status":"reject"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":17,"events":2,"input":"记住 右边最近","response":{"message":"请重新说明当前目标，例如“把青羽 X 改为 Y”。","status":"need"},"revision":3,"scope":["访客","",1],"text":"|XX"}
+{"calls":18,"events":2,"input":"把甲 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？无对应位置、第1个、第2个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":3,"scope":["访客","甲",1],"text":"|XX"}

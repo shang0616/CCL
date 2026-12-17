@@ -1,0 +1,29 @@
+#!ccl locale=en
+# 1: checked addition. 2: resolve the values attached to E1-qualified observations.
+fn main():
+    let d = read_ints()
+    if len(d) == 3 and d[0] == 1:
+        if d[1] < 0 or d[1] > 9999 or d[2] < 0 or d[2] > 9999:
+            print(900)
+            return
+        print(1)
+        print(d[1] + d[2])
+        return
+    if len(d) < 1 or len(d) > 17 or d[0] != 2:
+        print(900)
+        return
+    if len(d) == 1:
+        print(0)
+        return
+    var conflict = false
+    for i in 1..len(d):
+        if d[i] < 0 or d[i] > 9999:
+            print(900)
+            return
+        if d[i] != d[1]:
+            conflict = true
+    if conflict:
+        print(3)
+        return
+    print(1)
+    print(d[1])

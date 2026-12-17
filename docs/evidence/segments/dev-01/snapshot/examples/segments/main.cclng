@@ -1,0 +1,84 @@
+#!ccl locale=en
+fn width(h: I64, code: I64) -> I64:
+    if h / 2 == 0:
+        return 1
+    if h / 2 == 2:
+        if code < 65536:
+            return 1
+        return 2
+    if code < 128:
+        return 1
+    if code < 2048:
+        return 2
+    if code < 65536:
+        return 3
+    return 4
+
+fn fits(h: I64, a: I64, b: I64, start: I64, count: I64) -> Bool:
+    return width(h, a) + h % 2 == start and width(h, b) == count
+
+fn learn(d: Array<I64>):
+    var live = 0..6
+    var n = 0
+    for h in 0..6:
+        var ok = true
+        for j in 0..d[1]:
+            let p = 2 + 5 * j
+            if fits(h, d[p], d[p + 1], d[p + 2], d[p + 3]) != (d[p + 4] == 1):
+                ok = false
+        if ok:
+            set(mut live, n, h)
+            n = n + 1
+    print(n)
+    for j in 0..n:
+        print(live[j])
+    var best = 0
+    var next_card = -1
+    var start = 0
+    var count = 0
+    for j in 0..9:
+        let p = 2 + 5 * d[1] + j * 2
+        let a = d[p]
+        let b = d[p + 1]
+        for h in 0..6:
+            let k = width(h, a) + h % 2
+            let m = width(h, b)
+            var v = 0
+            for l in 0..n:
+                if fits(live[l], a, b, k, m):
+                    v = v + 1
+            if v > n - v:
+                v = n - v
+            if v > best and (d[0] == 1 or best == 0):
+                best = v
+                next_card = j
+                start = k
+                count = m
+    print(next_card)
+    print(start)
+    print(count)
+
+fn render(d: Array<I64>):
+    let h = d[1]
+    var pos = 2
+    while pos < len(d):
+        var start = h % 2
+        var count = 0
+        for k in 0..d[pos]:
+            start = start + width(h, d[pos + 2 + k])
+        for k in 0..d[pos + 1]:
+            count = count + width(h, d[pos + 2 + d[pos] + k])
+        print(start)
+        print(count)
+        pos = pos + 2 + d[pos] + d[pos + 1]
+
+fn main():
+    let d = read_ints()
+    if len(d) >= 2:
+        if d[0] == 2 and d[1] >= 0 and d[1] < 6:
+            render(d)
+            return
+        if len(d) == 20 + 5 * d[1]:
+            learn(d)
+            return
+    print(9000)

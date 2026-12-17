@@ -1,0 +1,793 @@
+{
+  "scope": "Post hoc descriptive audit of saved evidence only. No new trials.",
+  "sources": {
+    "docs/evidence/experience-learning/evaluation-01/results.json": "0e4ebadd93d57c98dcb518ce6b2b6e7c0f1dc0a385297dd47472f465cdd6ef88",
+    "docs/evidence/experience-learning/evaluation-01/holdout-manifest.json": "6e047f4386e4f9947b4d3eb5cae7df3d62aa724c61dbb34b4ac37f05ad40f0d8",
+    "docs/evidence/experience-learning/measurement-summary.json": "12f2074d9d5bb20ee37d8f2db76f6e75ef53f41e6f5c74f20e229b8c5d5a0b19",
+    "docs/reports/e1-cases-v0.1.csv": "0fe6e72aacc5d31b22767f036c509165d4630d65c502b5afa8a1b74eab0d288c",
+    "docs/evidence/d0-v0.4/public-02/log.jsonl.gz": "fcc0f75425df79c4670d23c76036e66c3ec81c36b25db8b1889e602df2429c6b",
+    "docs/evidence/l0a/public-02/events.jsonl.gz": "2804731c7e0c042928ff62e61c1cd35898500b8890b36b20b4314f962af71658"
+  },
+  "arm_order": [
+    "fixed-1",
+    "fixed-2",
+    "fixed-3"
+  ],
+  "success_patterns": {
+    "000": 33,
+    "001": 1,
+    "010": 1,
+    "011": 5,
+    "101": 4,
+    "110": 1,
+    "111": 83
+  },
+  "worlds": [
+    {
+      "key": [
+        0
+      ],
+      "n": 16,
+      "proofs": [
+        16,
+        16,
+        16
+      ],
+      "any": 16
+    },
+    {
+      "key": [
+        1
+      ],
+      "n": 16,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        2
+      ],
+      "n": 16,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        3
+      ],
+      "n": 16,
+      "proofs": [
+        12,
+        12,
+        16
+      ],
+      "any": 16
+    },
+    {
+      "key": [
+        4
+      ],
+      "n": 16,
+      "proofs": [
+        16,
+        16,
+        16
+      ],
+      "any": 16
+    },
+    {
+      "key": [
+        5
+      ],
+      "n": 16,
+      "proofs": [
+        16,
+        16,
+        15
+      ],
+      "any": 16
+    },
+    {
+      "key": [
+        6
+      ],
+      "n": 16,
+      "proofs": [
+        12,
+        14,
+        14
+      ],
+      "any": 15
+    },
+    {
+      "key": [
+        7
+      ],
+      "n": 16,
+      "proofs": [
+        16,
+        16,
+        16
+      ],
+      "any": 16
+    }
+  ],
+  "budget": [
+    {
+      "key": [
+        4
+      ],
+      "n": 40,
+      "proofs": [
+        24,
+        24,
+        24
+      ],
+      "any": 24
+    },
+    {
+      "key": [
+        8
+      ],
+      "n": 64,
+      "proofs": [
+        40,
+        42,
+        45
+      ],
+      "any": 47
+    },
+    {
+      "key": [
+        16
+      ],
+      "n": 24,
+      "proofs": [
+        24,
+        24,
+        24
+      ],
+      "any": 24
+    }
+  ],
+  "total": {
+    "key": [],
+    "n": 128,
+    "proofs": [
+      88,
+      90,
+      93
+    ],
+    "any": 95
+  },
+  "units": [
+    {
+      "key": [
+        0,
+        0,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        0,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        0,
+        1,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        0,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        1,
+        0,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        1,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        1,
+        1,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        1,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        2,
+        0,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        2,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        2,
+        1,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        2,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        0,
+        0
+      ],
+      "any": 0
+    },
+    {
+      "key": [
+        3,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        0,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        3,
+        0,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        3,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        3,
+        1,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        4,
+        0,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        4,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        4,
+        1,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        4,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        5,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        5,
+        0,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        5,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        3
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        5,
+        1,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        6,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        6,
+        0,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        6,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        0,
+        2,
+        2
+      ],
+      "any": 3
+    },
+    {
+      "key": [
+        6,
+        1,
+        16
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        7,
+        0,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        7,
+        0,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        7,
+        1,
+        4
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    },
+    {
+      "key": [
+        7,
+        1,
+        8
+      ],
+      "n": 4,
+      "proofs": [
+        4,
+        4,
+        4
+      ],
+      "any": 4
+    }
+  ],
+  "unit_upper": 94,
+  "target_upper": 94,
+  "world_upper": 94,
+  "unit_distinctions": [
+    [
+      3,
+      0,
+      8
+    ],
+    [
+      3,
+      1,
+      8
+    ],
+    [
+      5,
+      1,
+      8
+    ],
+    [
+      6,
+      1,
+      8
+    ]
+  ],
+  "e1_projection_differences": [
+    "01-2",
+    "02-2",
+    "03-2",
+    "07-2"
+  ],
+  "d0": {
+    "turns": 60,
+    "calls": 60,
+    "call_wall_sum": 9.168208600312937,
+    "no_calls": 13,
+    "distinct_sessions": 16,
+    "cases_with_repeated_full_sensor_index": [],
+    "linked_examples": [
+      {
+        "record": 2,
+        "session": "b0f5a738d868444984e04eacf3c0036e",
+        "turn": 2,
+        "input": "好。",
+        "revision": 1,
+        "scope": "session",
+        "real": [
+          {
+            "action": "inspect",
+            "id": "O1",
+            "index": 0,
+            "object": "甲今",
+            "reading": 3
+          }
+        ],
+        "simulated": [],
+        "e1_input": "ade8a4e2ae9a290ec216370d4fc71cedc3c706a9927766bcf31bff682b35c2c3",
+        "quantity_input": "fcb9cc30b0f3e4715d032f3a0ce158e4d6bea8c618bda0f5d1f167300a087b8a"
+      },
+      {
+        "record": 4,
+        "session": "0c7e9dae590d434eb8a81bce829234aa",
+        "turn": 1,
+        "input": "能帮我清点乙盒吗？",
+        "revision": 1,
+        "scope": "session",
+        "real": [
+          {
+            "action": "inspect",
+            "id": "O1",
+            "index": 0,
+            "object": "乙今",
+            "reading": 8
+          }
+        ],
+        "simulated": [],
+        "e1_input": "ade8a4e2ae9a290ec216370d4fc71cedc3c706a9927766bcf31bff682b35c2c3",
+        "quantity_input": "db57a7b51b6c5699ffda2d1e7fb896528e5902f7b4e7fc33d015c3abd544af0b"
+      },
+      {
+        "record": 36,
+        "session": "75893f3f11134ecba5ee4e7be4ecd9cd",
+        "turn": 1,
+        "input": "假如清点甲盒",
+        "revision": 0,
+        "scope": "hypothetical",
+        "real": [],
+        "simulated": [
+          {
+            "action": "inspect",
+            "id": "O1",
+            "index": 0,
+            "object": "甲今",
+            "reading": 3
+          }
+        ],
+        "e1_input": "ade8a4e2ae9a290ec216370d4fc71cedc3c706a9927766bcf31bff682b35c2c3",
+        "quantity_input": "fcb9cc30b0f3e4715d032f3a0ce158e4d6bea8c618bda0f5d1f167300a087b8a"
+      },
+      {
+        "record": 38,
+        "session": "75893f3f11134ecba5ee4e7be4ecd9cd",
+        "turn": 3,
+        "input": "请清点甲盒。",
+        "revision": 1,
+        "scope": "session",
+        "real": [
+          {
+            "action": "inspect",
+            "id": "O1",
+            "index": 0,
+            "object": "甲今",
+            "reading": 3
+          }
+        ],
+        "simulated": [],
+        "e1_input": "ade8a4e2ae9a290ec216370d4fc71cedc3c706a9927766bcf31bff682b35c2c3",
+        "quantity_input": "fcb9cc30b0f3e4715d032f3a0ce158e4d6bea8c618bda0f5d1f167300a087b8a"
+      }
+    ]
+  },
+  "l0a": {
+    "sets": 616,
+    "equal": 616,
+    "role_counts": {
+      "checkpoint": 6,
+      "views": 4,
+      "side-channel": 20,
+      "sets": 616,
+      "single": 4,
+      "predictions": 64,
+      "matching_baselines": 4,
+      "word_verdict": 4,
+      "order_sets": 10,
+      "order_item": 80,
+      "boundary": 3
+    },
+    "order_splits": {
+      "0101": {
+        "differenceu": 10,
+        "differencev": 10,
+        "requestu": 10,
+        "requestv": 10
+      },
+      "0110": {
+        "differenceu": 10,
+        "differencev": 10,
+        "requestu": 10,
+        "requestv": 10
+      }
+    }
+  },
+  "fixed_success_scope": "Same 128 instance indices, not new trials. Columns BFS/DFS/LCG, any = successes in union. Unit key = base_world, target_index, budget. No observation cost subtracted.",
+  "e1_scope": "Done cases only. Compare four-state outputs, original projection and candidate.",
+  "d0_scope": "Record numbers 1-based, public-02 raw compressed lines, not dialogue IDs. An index shared across separate sessions is not one event.",
+  "l0a_scope": "Read only. Set keys compared on original records, no solver execution.",
+  "verified_manifests": {
+    "e1-v0.1": 272,
+    "d0-v0.2": 65,
+    "d0-v0.3": 57,
+    "d0-v0.4": 17,
+    "l0a_per_batch": [
+      6,
+      6,
+      6
+    ],
+    "G_archives_zip_and_expanded_members": [
+      61,
+      74,
+      65
+    ]
+  }
+}

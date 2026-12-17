@@ -1,0 +1,3 @@
+{"calls":0,"events":0,"input":"原文 X甲X|X乙X","response":{"message":"已载入新原文，旧指认与确认码作废。请说明要改哪个 X。","status":"loaded"},"revision":1,"scope":["访客","",1],"text":"X甲X|X乙X"}
+{"calls":1,"events":0,"input":"把青羽 X 改为 Y","response":{"message":"没有这一用法的记录。从左向右数，您指哪个 X？第1个、第2个、第3个、第4个。也可说明其他位置。 直接指认只管本次。要保留约定，请明确说“记住 右边第二个”等。","status":"ask"},"revision":1,"scope":["访客","青羽",1],"text":"X甲X|X乙X"}
+{"calls":2,"events":0,"input":"左边最近","response":{"index":1,"message":"仅按本次指认。拟将从左第 2 个 X 改为 Y。\n预览  X甲Y|X乙X\n同意请输入「确认 21197cb5355f」。也可以重新指认或取消。","preview":"X甲Y|X乙X","status":"preview","token":"21197cb5355f"},"revision":1,"scope":["访客","青羽",1],"text":"X甲X|X乙X"}

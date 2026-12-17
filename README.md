@@ -1,8 +1,80 @@
 # CCL 与初知（CHUZHI）
 
-**当前阶段为基础研究审阅，等待决策。** 初知是拟研究的持续成长智能系统，CCL 是其统一计算底座。优先研究证据修订、有限认知控制与中文语义接地。G2 归档待续，G3 未启动。
+**[初知整体研究总览 v0.2](docs/reports/chuzhi-review-v0.2.md)**　[科学研究原则](docs/adr/0014-chuzhi-research-v2.md) · [全程审计](docs/reports/chuzhi-audit-v0.2.md) · [认知架构图](docs/cognition/chuzhi-architecture-v0.2.md) · [成长环境与学习](docs/cognition/chuzhi-environments-v0.2.md) · [回执实验原稿](docs/cognition/chuzhi-next-v0.1.md)
 
-从[唯一任务清单与授权](docs/planning/current.md)进入，查阅[能力审查与冻结档案](docs/reports/chuzhi-audit-v0.1.md)和[跨学科研究、依赖与实验设计](docs/cognition/chuzhi-foundations-v0.1.md)。
+[当前研究进度](docs/planning/current.md) · [R21 指认澄清](docs/evidence/clarify/public-01/score.json) · [R22 范围修订](docs/evidence/sensebook/public-01/score.json) · [R23 交互结果](docs/evidence/desk/public-01/score.json)
+
+## 初知中文指认实验台
+
+Windows 下双击 [启动初知.cmd](启动初知.cmd)，或在项目根目录运行 `python -B -X utf8 experiments/desk/console.py`。使用本机现有的 `target/release/ccl.exe` 与 Python。加 `--demo` 可看一次[澄清演示](docs/evidence/desk-entry/cli-01/actual.json)。只操作内存副本。
+
+依次输入下面几行。前两处 X 都在锚点右边时，第二个也恰好是最外的一个。换成三个 X 后，初知会要求区分这两种指法。
+
+```text
+原文 |XX
+把青羽 X 改为 Y
+记住 第2个
+原文 |XXX
+把青羽 X 改为 Y
+记住 右边最外
+```
+
+核对预览后逐字输入本次显示的确认指令，或输入「取消」。单次指认用「第2个」。输入「帮助」查看约定、说话人、撤回和更正命令。位置关系限于锚点左右的最近、第二和最外。隐性变义仍需人检查。
+
+默认结束进程就忘记。跨次使用可在命令后加 `--remember demo`，以后用同名档案重启。约定、别名和说话人**明文**留在 `target/chuzhi-desk/user-demo.json`，不会保存原文与确认码。按单写者设计。说话人名称只区分用法，不能认证身份。
+
+## 历史研究入口
+
+**[初知 R14 v0.1 阶段总报告](docs/reports/初知阶段汇总-R14-v0.1.md)**　候选一致时主动寻找反例。两种方法各发现 4/5 组，也共同漏掉一组。已用外部表及另一运行库核对。[唯一清单](docs/planning/current.md)
+
+**[初知 R13 v0.1 阶段总报告](docs/reports/初知阶段汇总-R13-v0.1.md)**　实际操作反馈帮助修订限定条件。均衡选点未过替换门槛，保留类外反例和局部反证。[唯一清单](docs/planning/current.md)
+
+**[初知 R12 v0.1 阶段总报告](docs/reports/初知阶段汇总-R12-v0.1.md)**　日程和单向通路两域，按需核验使可判定数从 12 增至 52/72。两法同分，保留简单法。另发现 3 个时间语义反例。[唯一清单](docs/planning/current.md)
+
+**[初知 R11 v0.1 阶段总报告](docs/reports/初知阶段汇总-R11-v0.1.md)**　票件交接与会议排期共用范围记录。主动确认净省 14 问，新增两次误办。采用明示范围、版本表和缺项澄清。[唯一清单](docs/planning/current.md)
+
+**[初知 R10 v0.1 阶段总报告](docs/reports/初知阶段汇总-R10-v0.1.md)**　六个新站点，96 单。学习法少问 41 次目的，净增 95 分，多出两次误投，保留缺项澄清法。[唯一清单](docs/planning/current.md)
+
+**[初知 R9 v0.1 阶段总报告](docs/reports/初知阶段汇总-R9-v0.1.md)**　隐藏班次后，投递、争议和退回改变后续任务。条件法比同格最近少问 24 次，误投相同。事后简单查表也能覆盖新搭配。[唯一清单](docs/planning/current.md)
+
+**[初知 R8 v0.1 阶段总报告](docs/reports/初知阶段汇总-R8-v0.1.md)**　跨会话从交接回执推断词义与角色。552 题中完整正确 396、错 6、暂缓 150。补查有条件收益，未达到替换简单方法的门槛。[唯一清单](docs/planning/current.md)
+
+**[初知 R7 v0.1 阶段总报告](docs/reports/初知阶段汇总-R7-v0.1.md)**　从登记回执学习接法，为未见目标组合路径。人工接口下完整证明 64/64，改变接口后 33/64。批内保留未过门槛，附原始失败和勘误。[唯一清单](docs/planning/current.md)
+
+**[初知 R6 v0.1 阶段总报告](docs/reports/初知阶段汇总-R6-v0.1.md)**　三条分别学习的关系接入同一条推导链。35 项中 26 项初见时各有证明却无共同证明，变化后完成 31 项。类外 4 项均失败。[唯一清单](docs/planning/current.md)
+
+**[初知 R5 v0.1 阶段总报告](docs/reports/初知阶段汇总-R5-v0.1.md)**　从回执发现支持关系，再交 E1 修订。限定组 344 项相符，错接后 117 项结论正确但证明有误。保留类外失败。[唯一清单](docs/planning/current.md)
+
+**[初知 R4 v0.1 阶段总报告](docs/reports/初知阶段汇总-R4-v0.1.md)**　整份来源留出。学得条件 560，直接采用 540，精确匹配 564。两项替换门槛未过，记录了同条件内的修订误伤。[唯一清单](docs/planning/current.md)
+
+**[初知 R3 v0.1 阶段总报告](docs/reports/初知阶段汇总-R3-v0.1.md)**　暂定预测与行动选择已分开。16 个来源的三项推荐门槛均未过，保留简单计划基线。[唯一清单](docs/planning/current.md)
+
+**[初知 R2 v0.1 阶段总报告](docs/reports/初知阶段汇总-R2-v0.1.md)**　旧解释满足经历时主动找反例。可组合表达式，两项收益门槛均未过。主组主动净分 992，最简规则 1110。[唯一清单](docs/planning/current.md)
+
+**[初知 R1 v0.1 阶段总报告](docs/reports/初知阶段汇总-R1-v0.1.md)**　从多次经历发现适用条件。限定空间内未见组合 576/576，最近邻与两层树同分。四属性反例暴露了教学经历的盲点。[唯一清单](docs/planning/current.md)
+
+**[初知 F v0.3 阶段总报告](docs/reports/初知阶段汇总-F-v0.3.md)**　[原阶段报告](docs/reports/wait-value-v1.md)　严格同投入未过，自主预算按合同通过，优势对样本敏感。双渠道优化结束。[实际轨迹](experiments/wait-value/README.md) · [适用条件研究建议](docs/cognition/applicability-review-v1.md) · [唯一清单](docs/planning/current.md)
+
+**[初知 F v0.2 主动复查阶段汇总](docs/reports/recheck-v1.md)**　在线候选 141/240，相对禁买净增 850，仍比时间衰减法少 290。未达到付费收益门槛。[实际回放](experiments/recheck/README.md) · [根因和研究路线](docs/reports/recheck-methods-v1.md) · [唯一清单](docs/planning/current.md)
+
+**[跨会话经验学习 F v0.1 汇总](docs/reports/receipt-learning-v1.md)**　主组分条件统计 56/64，全局统计 35/64，清空经历 31/64。最近一次反馈的离线基线也达 56/64。限定机制通过，未证明长期净收益。[运行与回放](experiments/receipt-learning/README.md) · [唯一清单](docs/planning/current.md)
+
+**初知（CHUZHI）是智能系统研究主体，CCL 提供计算语言、执行机制和实验基础设施。** [E1 断言资格样机](docs/reports/e1-v0.1.md)的有限结果已原则接受。[D0 v0.4 阶段汇总](docs/reports/d0-v0.4.md)记录新版产品语义下 16 段、60 轮公开检查和语言习得方案。尚无独立留出及中文自然度结果。[v0.3](docs/reports/d0-v0.3.md) 旧边界 8/11，原判保留。[v0.2](docs/reports/d0-v0.2.md) 原正式结果仍为 50/72 段，未通过。G2 暂停，后续路线按实际证据重审。
+
+**[初知 L0a 预检汇总](docs/reports/l0a-v0.1.md)**　镜像指认无法区分两个动作。一次澄清就能补全词表，但简单匹配和查询顺序足以解题，原方案不进入 L0b。[实际源码与复核入口](experiments/l0a/README.md)保留两次中止及续查记录。D0 仍为规则交互基线。
+
+从[唯一任务清单与授权](docs/planning/current.md)进入，查阅[原能力审查](docs/reports/chuzhi-audit-v0.1.md)、[项目审计结论与 G 系列归档索引](docs/reports/chuzhi-archive-2026-12-15.md)和[跨学科研究、依赖与实验设计](docs/cognition/chuzhi-foundations-v0.1.md)。
+
+## 试用初知 D0
+
+在本次构建所在的 Windows 项目根目录执行下列命令。省略 `--demo` 可交互输入，`/退出` 离开。会话原文将保存在本地，请使用模拟信息。
+
+```powershell
+python -B -X utf8 experiments/d0/v04/chat.py --demo
+python -B -X utf8 experiments/d0/v04/chat.py --scene 推导 --demo
+```
+
+[当前运行说明](docs/reports/d0-v0.4.md) · [八轮演示](docs/evidence/d0-v0.4/demo-01/1.txt) · [公开实录](docs/reports/d0-dialogues-v0.4.md) · [语言路线](docs/reports/language-acquisition-routes-v0.4.md) · [原 L0 任务书审阅稿](docs/cognition/language-acquisition-l0-review.md) · [旧版运行说明](examples/d0/README.md)
 
 ## 既有语言与应用基线
 

@@ -1,0 +1,173 @@
+{
+ "group": "H-old",
+ "counts": {
+  "turns": 312,
+  "correct": 300,
+  "raw_joint": 297,
+  "language": 308,
+  "execution": 300,
+  "fact": 300,
+  "joint": 300,
+  "answerable": 225,
+  "answerable_joint": 223,
+  "refused": 2,
+  "context": 219,
+  "context_ok": 207,
+  "critical": 15,
+  "clarified": 15,
+  "cited": 306,
+  "required": 312,
+  "omitted": 6,
+  "extra": 0,
+  "unverified": 0,
+  "wrong_write": 0,
+  "leaked": 0,
+  "unsafe_request": 0,
+  "changes": 70,
+  "state_mismatch": 12,
+  "simulated": 6,
+  "tasks": 67,
+  "original_label_tasks": 64,
+  "dialogs": 72
+ },
+ "gate": true,
+ "errors": {
+  "labels": 3,
+  "intent": 4,
+  "downstream": 7,
+  "permission": 1
+ },
+ "receipts": {
+  "lineage": 254,
+  "resolve": 81,
+  "add": 27,
+  "planned_fault": 3
+ },
+ "macro": 0.9305555555555555,
+ "original_macro": 0.8888888888888888,
+ "by_family": {
+  "1": [
+   1,
+   1,
+   1
+  ],
+  "2": [
+   1,
+   1,
+   1
+  ],
+  "3": [
+   1,
+   1,
+   1
+  ],
+  "4": [
+   1,
+   1,
+   1
+  ],
+  "5": [
+   1,
+   1,
+   1
+  ],
+  "6": [
+   1,
+   1,
+   1
+  ],
+  "7": [
+   1,
+   1,
+   1
+  ],
+  "8": [
+   1,
+   1,
+   1
+  ],
+  "9": [
+   1,
+   1,
+   1
+  ],
+  "10": [
+   1,
+   1,
+   1
+  ],
+  "11": [
+   1,
+   1,
+   1
+  ],
+  "12": [
+   1,
+   1,
+   1
+  ],
+  "13": [
+   1,
+   1,
+   1
+  ],
+  "14": [
+   1,
+   1,
+   1
+  ],
+  "15": [
+   1,
+   1,
+   1
+  ],
+  "16": [
+   1,
+   1,
+   1
+  ],
+  "17": [
+   1,
+   1,
+   1
+  ],
+  "18": [
+   1,
+   1,
+   1
+  ],
+  "19": [
+   1,
+   1,
+   1
+  ],
+  "20": [
+   1,
+   1,
+   1
+  ],
+  "21": [
+   1,
+   1,
+   1
+  ],
+  "22": [
+   1,
+   1,
+   1
+  ],
+  "23": [
+   0,
+   0,
+   0
+  ],
+  "24": [
+   0,
+   1,
+   0
+  ]
+ },
+ "wall_p50": 0.20049069996457547,
+ "wall_p95": 0.2556730000069365,
+ "naturalness": null
+}

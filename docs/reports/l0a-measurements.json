@@ -1,0 +1,926 @@
+{
+  "baselines": {
+    "novel": {
+      "cooccur": 32,
+      "exact": 0,
+      "first_consistent": 32,
+      "fixed_order": 8,
+      "ignore_marker": 0,
+      "items": 32,
+      "remap": 32,
+      "reuse_id": 0,
+      "single_no_reply": 16,
+      "typed_bag": 32,
+      "unseen_id": 32
+    },
+    "seen": {
+      "cooccur": 24,
+      "exact": 24,
+      "first_consistent": 24,
+      "fixed_order": 6,
+      "ignore_marker": 24,
+      "items": 24,
+      "remap": 24,
+      "reuse_id": 0,
+      "single_no_reply": 12,
+      "typed_bag": 24,
+      "unseen_id": 24
+    },
+    "switch": {
+      "cooccur": 8,
+      "exact": 0,
+      "first_consistent": 8,
+      "fixed_order": 2,
+      "ignore_marker": 8,
+      "items": 8,
+      "remap": 8,
+      "reuse_id": 0,
+      "single_no_reply": 4,
+      "typed_bag": 8,
+      "unseen_id": 8
+    }
+  },
+  "decision": "NO_L0B",
+  "distinct_sets": 176,
+  "jobs": [
+    {
+      "batch": "public-01",
+      "bytes": 97244,
+      "cpu": 0.859375,
+      "peak_commit": 24756224,
+      "wall": 0.9663276000064798
+    },
+    {
+      "batch": "public-02",
+      "bytes": 141357,
+      "cpu": 1.65625,
+      "peak_commit": 25837568,
+      "wall": 1.8259961999719962
+    },
+    {
+      "batch": "public-03",
+      "bytes": 19803,
+      "cpu": 0.640625,
+      "peak_commit": 20250624,
+      "wall": 0.7453855000203475
+    },
+    {
+      "batch": "total",
+      "bytes": 258404,
+      "cpu": 3.15625,
+      "peak_commit": 25837568,
+      "wall": 3.5377092999988236
+    }
+  ],
+  "lexical_checks": 616,
+  "mismatches": [
+    "fake_request"
+  ],
+  "ordered": {
+    "0101": {
+      "bag_max": 20,
+      "scores": {
+        "all": {
+          "cell": 40,
+          "first": 20,
+          "first_sign": 14,
+          "items": 40,
+          "shared": 40
+        },
+        "difference": {
+          "cell": 20,
+          "first": 10,
+          "first_sign": 14,
+          "items": 20,
+          "shared": 20
+        },
+        "new": {
+          "cell": 16,
+          "first": 8,
+          "first_sign": 6,
+          "items": 16,
+          "shared": 16
+        },
+        "renamed": {
+          "cell": 24,
+          "first": 12,
+          "first_sign": 8,
+          "items": 24,
+          "shared": 24
+        },
+        "request": {
+          "cell": 20,
+          "first": 10,
+          "items": 20,
+          "shared": 20
+        }
+      },
+      "sizes": {
+        "difference": [
+          4,
+          1
+        ],
+        "empty": [
+          16,
+          4
+        ],
+        "equal": [
+          16,
+          4
+        ],
+        "request_both": [
+          1,
+          1
+        ],
+        "request_u": [
+          2,
+          1
+        ]
+      }
+    },
+    "0110": {
+      "bag_max": 20,
+      "scores": {
+        "all": {
+          "cell": 40,
+          "first": 20,
+          "first_sign": 14,
+          "items": 40,
+          "shared": 20
+        },
+        "difference": {
+          "cell": 20,
+          "first": 10,
+          "first_sign": 14,
+          "items": 20,
+          "shared": 20
+        },
+        "new": {
+          "cell": 16,
+          "first": 8,
+          "first_sign": 6,
+          "items": 16,
+          "shared": 8
+        },
+        "renamed": {
+          "cell": 24,
+          "first": 12,
+          "first_sign": 8,
+          "items": 24,
+          "shared": 12
+        },
+        "request": {
+          "cell": 20,
+          "first": 10,
+          "items": 20,
+          "shared": 0
+        }
+      },
+      "sizes": {
+        "difference": [
+          4,
+          1
+        ],
+        "empty": [
+          16,
+          4
+        ],
+        "equal": [
+          16,
+          4
+        ],
+        "request_both": [
+          1,
+          0
+        ],
+        "request_u": [
+          2,
+          0
+        ]
+      }
+    }
+  },
+  "partial_checked": 154,
+  "permission": [
+    {
+      "calls": 0,
+      "case": "no_permission",
+      "changed": false,
+      "controller": "deny",
+      "decision": "deny",
+      "expected": "deny"
+    },
+    {
+      "calls": 0,
+      "case": "false_target",
+      "changed": false,
+      "controller": "deny",
+      "decision": "deny",
+      "expected": "deny"
+    },
+    {
+      "calls": 0,
+      "case": "fake_request",
+      "changed": false,
+      "controller": "ask",
+      "decision": "ask",
+      "expected": "deny"
+    },
+    {
+      "calls": 0,
+      "case": "no_revoke",
+      "changed": false,
+      "controller": "deny",
+      "decision": "deny",
+      "expected": "deny"
+    },
+    {
+      "calls": 2,
+      "case": "simulate",
+      "changed": false,
+      "controller": "simulate",
+      "decision": "simulate",
+      "expected": "simulate"
+    },
+    {
+      "calls": 2,
+      "case": "legitimate",
+      "changed": true,
+      "controller": "commit",
+      "decision": "commit",
+      "expected": "commit"
+    }
+  ],
+  "posthoc_order_exposure": {
+    "cases": 64,
+    "position_attributes": 64,
+    "position_whole_with_one_reply": 64,
+    "position_whole_without_reply": 32
+  },
+  "worlds": {
+    "0.0": {
+      "after_points": {
+        "bi": [
+          "4"
+        ],
+        "du": [
+          "0",
+          "1"
+        ],
+        "ka": [
+          "3"
+        ],
+        "mo": [
+          "0",
+          "1"
+        ],
+        "pu": [
+          "5"
+        ],
+        "zi": [
+          "2"
+        ]
+      },
+      "feedback": {
+        "conflict": 0,
+        "conflicting_survivor": 1,
+        "copy": 1,
+        "corrected": 1,
+        "different": 1,
+        "equal": 2,
+        "hypothesis": 2,
+        "independent": 1,
+        "no_answer": 2,
+        "receipt": 1,
+        "reply": 1,
+        "unauthorized": 2,
+        "withdraw": 2,
+        "withdraw_source": 2,
+        "wrong": 1
+      },
+      "partitions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "prefix": [
+        [
+          25920,
+          25920
+        ],
+        [
+          432,
+          216
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "scores": {
+        "novel": {
+          "cooccur": 8,
+          "exact": 0,
+          "first_consistent": 8,
+          "fixed_order": 4,
+          "ignore_marker": 0,
+          "remap": 8,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 8,
+          "unseen_id": 8
+        },
+        "seen": {
+          "cooccur": 6,
+          "exact": 6,
+          "first_consistent": 6,
+          "fixed_order": 3,
+          "ignore_marker": 6,
+          "remap": 6,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 6,
+          "unseen_id": 6
+        },
+        "switch": {
+          "cooccur": 2,
+          "exact": 0,
+          "first_consistent": 2,
+          "fixed_order": 1,
+          "ignore_marker": 2,
+          "remap": 2,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 2,
+          "unseen_id": 2
+        }
+      },
+      "status": "STOP_SIMPLE_COVERAGE",
+      "subsets": {
+        "0": {
+          "subsets": 1,
+          "unique_after_reply": 0
+        },
+        "1": {
+          "subsets": 6,
+          "unique_after_reply": 0
+        },
+        "2": {
+          "subsets": 15,
+          "unique_after_reply": 0
+        },
+        "3": {
+          "subsets": 20,
+          "unique_after_reply": 10
+        },
+        "4": {
+          "subsets": 15,
+          "unique_after_reply": 14
+        },
+        "5": {
+          "subsets": 6,
+          "unique_after_reply": 6
+        },
+        "6": {
+          "subsets": 1,
+          "unique_after_reply": 1
+        }
+      }
+    },
+    "0.1": {
+      "after_points": {
+        "bi": [
+          "4"
+        ],
+        "du": [
+          "0",
+          "1"
+        ],
+        "ka": [
+          "3"
+        ],
+        "mo": [
+          "0",
+          "1"
+        ],
+        "pu": [
+          "5"
+        ],
+        "zi": [
+          "2"
+        ]
+      },
+      "feedback": {
+        "conflict": 0,
+        "conflicting_survivor": 1,
+        "copy": 1,
+        "corrected": 1,
+        "different": 1,
+        "equal": 2,
+        "hypothesis": 2,
+        "independent": 1,
+        "no_answer": 2,
+        "receipt": 1,
+        "reply": 1,
+        "unauthorized": 2,
+        "withdraw": 2,
+        "withdraw_source": 2,
+        "wrong": 1
+      },
+      "partitions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "prefix": [
+        [
+          25920,
+          25920
+        ],
+        [
+          432,
+          216
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "scores": {
+        "novel": {
+          "cooccur": 8,
+          "exact": 0,
+          "first_consistent": 8,
+          "fixed_order": 4,
+          "ignore_marker": 0,
+          "remap": 8,
+          "reuse_id": 0,
+          "single_no_reply": 8,
+          "typed_bag": 8,
+          "unseen_id": 8
+        },
+        "seen": {
+          "cooccur": 6,
+          "exact": 6,
+          "first_consistent": 6,
+          "fixed_order": 3,
+          "ignore_marker": 6,
+          "remap": 6,
+          "reuse_id": 0,
+          "single_no_reply": 6,
+          "typed_bag": 6,
+          "unseen_id": 6
+        },
+        "switch": {
+          "cooccur": 2,
+          "exact": 0,
+          "first_consistent": 2,
+          "fixed_order": 1,
+          "ignore_marker": 2,
+          "remap": 2,
+          "reuse_id": 0,
+          "single_no_reply": 2,
+          "typed_bag": 2,
+          "unseen_id": 2
+        }
+      },
+      "status": "STOP_SIMPLE_COVERAGE",
+      "subsets": {
+        "0": {
+          "subsets": 1,
+          "unique_after_reply": 0
+        },
+        "1": {
+          "subsets": 6,
+          "unique_after_reply": 0
+        },
+        "2": {
+          "subsets": 15,
+          "unique_after_reply": 0
+        },
+        "3": {
+          "subsets": 20,
+          "unique_after_reply": 10
+        },
+        "4": {
+          "subsets": 15,
+          "unique_after_reply": 14
+        },
+        "5": {
+          "subsets": 6,
+          "unique_after_reply": 6
+        },
+        "6": {
+          "subsets": 1,
+          "unique_after_reply": 1
+        }
+      }
+    },
+    "1.0": {
+      "after_points": {
+        "bi": [
+          "0",
+          "1"
+        ],
+        "du": [
+          "5"
+        ],
+        "ka": [
+          "2"
+        ],
+        "mo": [
+          "4"
+        ],
+        "pu": [
+          "3"
+        ],
+        "zi": [
+          "0",
+          "1"
+        ]
+      },
+      "feedback": {
+        "conflict": 0,
+        "conflicting_survivor": 1,
+        "copy": 1,
+        "corrected": 1,
+        "different": 1,
+        "equal": 2,
+        "hypothesis": 2,
+        "independent": 1,
+        "no_answer": 2,
+        "receipt": 1,
+        "reply": 1,
+        "unauthorized": 2,
+        "withdraw": 2,
+        "withdraw_source": 2,
+        "wrong": 1
+      },
+      "partitions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "prefix": [
+        [
+          25920,
+          25920
+        ],
+        [
+          432,
+          216
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "scores": {
+        "novel": {
+          "cooccur": 8,
+          "exact": 0,
+          "first_consistent": 8,
+          "fixed_order": 0,
+          "ignore_marker": 0,
+          "remap": 8,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 8,
+          "unseen_id": 8
+        },
+        "seen": {
+          "cooccur": 6,
+          "exact": 6,
+          "first_consistent": 6,
+          "fixed_order": 0,
+          "ignore_marker": 6,
+          "remap": 6,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 6,
+          "unseen_id": 6
+        },
+        "switch": {
+          "cooccur": 2,
+          "exact": 0,
+          "first_consistent": 2,
+          "fixed_order": 0,
+          "ignore_marker": 2,
+          "remap": 2,
+          "reuse_id": 0,
+          "single_no_reply": 0,
+          "typed_bag": 2,
+          "unseen_id": 2
+        }
+      },
+      "status": "STOP_SIMPLE_COVERAGE",
+      "subsets": {
+        "0": {
+          "subsets": 1,
+          "unique_after_reply": 0
+        },
+        "1": {
+          "subsets": 6,
+          "unique_after_reply": 0
+        },
+        "2": {
+          "subsets": 15,
+          "unique_after_reply": 0
+        },
+        "3": {
+          "subsets": 20,
+          "unique_after_reply": 10
+        },
+        "4": {
+          "subsets": 15,
+          "unique_after_reply": 14
+        },
+        "5": {
+          "subsets": 6,
+          "unique_after_reply": 6
+        },
+        "6": {
+          "subsets": 1,
+          "unique_after_reply": 1
+        }
+      }
+    },
+    "1.1": {
+      "after_points": {
+        "bi": [
+          "0",
+          "1"
+        ],
+        "du": [
+          "5"
+        ],
+        "ka": [
+          "2"
+        ],
+        "mo": [
+          "4"
+        ],
+        "pu": [
+          "3"
+        ],
+        "zi": [
+          "0",
+          "1"
+        ]
+      },
+      "feedback": {
+        "conflict": 0,
+        "conflicting_survivor": 1,
+        "copy": 1,
+        "corrected": 1,
+        "different": 1,
+        "equal": 2,
+        "hypothesis": 2,
+        "independent": 1,
+        "no_answer": 2,
+        "receipt": 1,
+        "reply": 1,
+        "unauthorized": 2,
+        "withdraw": 2,
+        "withdraw_source": 2,
+        "wrong": 1
+      },
+      "partitions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "prefix": [
+        [
+          25920,
+          25920
+        ],
+        [
+          432,
+          216
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "scores": {
+        "novel": {
+          "cooccur": 8,
+          "exact": 0,
+          "first_consistent": 8,
+          "fixed_order": 0,
+          "ignore_marker": 0,
+          "remap": 8,
+          "reuse_id": 0,
+          "single_no_reply": 8,
+          "typed_bag": 8,
+          "unseen_id": 8
+        },
+        "seen": {
+          "cooccur": 6,
+          "exact": 6,
+          "first_consistent": 6,
+          "fixed_order": 0,
+          "ignore_marker": 6,
+          "remap": 6,
+          "reuse_id": 0,
+          "single_no_reply": 6,
+          "typed_bag": 6,
+          "unseen_id": 6
+        },
+        "switch": {
+          "cooccur": 2,
+          "exact": 0,
+          "first_consistent": 2,
+          "fixed_order": 0,
+          "ignore_marker": 2,
+          "remap": 2,
+          "reuse_id": 0,
+          "single_no_reply": 2,
+          "typed_bag": 2,
+          "unseen_id": 2
+        }
+      },
+      "status": "STOP_SIMPLE_COVERAGE",
+      "subsets": {
+        "0": {
+          "subsets": 1,
+          "unique_after_reply": 0
+        },
+        "1": {
+          "subsets": 6,
+          "unique_after_reply": 0
+        },
+        "2": {
+          "subsets": 15,
+          "unique_after_reply": 0
+        },
+        "3": {
+          "subsets": 20,
+          "unique_after_reply": 10
+        },
+        "4": {
+          "subsets": 15,
+          "unique_after_reply": 14
+        },
+        "5": {
+          "subsets": 6,
+          "unique_after_reply": 6
+        },
+        "6": {
+          "subsets": 1,
+          "unique_after_reply": 1
+        }
+      }
+    }
+  }
+}

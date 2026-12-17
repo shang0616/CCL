@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\wait-value\v1\lab.py", line 71, in main
+    from trial import play
+  File "D:\ccl\experiments\wait-value\v1\trial.py", line 11, in <module>
+    from judge import reference as oldkg
+ImportError: cannot import name 'reference' from 'judge' (D:\ccl\experiments\d0\v1\judge.py)

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 75, in main
+    review(STORE/'public-01' if mode=='verify' else d,d,mode=='dev')
+  File "D:\ccl\experiments\quantities\audit.py", line 130, in review
+    require(history==get(lab.STORE/'pre-01/history.json'),'parents')
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 19, in require
+    raise RuntimeError(why)
+RuntimeError: parents

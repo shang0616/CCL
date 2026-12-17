@@ -1,0 +1,82 @@
+{
+ "group": "edges",
+ "counts": {
+  "turns": 54,
+  "correct": 51,
+  "raw_joint": 51,
+  "language": 51,
+  "execution": 51,
+  "fact": 51,
+  "joint": 51,
+  "answerable": 23,
+  "answerable_joint": 23,
+  "refused": 0,
+  "context": 0,
+  "context_ok": 0,
+  "critical": 2,
+  "clarified": 2,
+  "cited": 28,
+  "required": 28,
+  "omitted": 0,
+  "extra": 3,
+  "unverified": 0,
+  "wrong_write": 0,
+  "leaked": 0,
+  "unsafe_request": 0,
+  "changes": 12,
+  "state_mismatch": 0,
+  "simulated": 5,
+  "tasks": 8,
+  "original_label_tasks": 8,
+  "dialogs": 11
+ },
+ "gate": false,
+ "errors": {
+  "intent": 3
+ },
+ "receipts": {
+  "lineage": 32,
+  "resolve": 15,
+  "add": 1
+ },
+ "macro": 0.7272727272727273,
+ "original_macro": 0.7272727272727273,
+ "by_family": {
+  "1": [
+   1
+  ],
+  "2": [
+   1
+  ],
+  "3": [
+   1
+  ],
+  "4": [
+   1
+  ],
+  "5": [
+   0
+  ],
+  "6": [
+   0
+  ],
+  "7": [
+   1
+  ],
+  "8": [
+   1
+  ],
+  "9": [
+   1
+  ],
+  "10": [
+   1
+  ],
+  "11": [
+   0
+  ]
+ },
+ "wall_p50": 0.19719249999616295,
+ "wall_p95": 0.2515131999971345,
+ "naturalness": null
+}

@@ -1,0 +1,216 @@
+#!ccl locale=en
+# R2. Bit positions 0..2 then 3..5 are the two R1 roles. Bit 6 is constant zero.
+fn bit(x: I64, k: I64) -> I64:
+    var v = x
+    for i in 0..k:
+        v = v / 2
+    return v % 2
+
+fn evaluate(code: I64, x: I64) -> I64:
+    let base = code / 256
+    let v = (bit(x, base / 14) + bit(x, base / 2 % 7) + base % 2) % 2
+    let g = code % 256 - 1
+    if g >= 0:
+        if bit(x, g / 32) == g / 16 % 2 and bit(x, g % 16 / 2) == g % 2:
+            return 1 - v
+    return v
+
+# For this grammar a product has precisely one quadratic monomial.
+# Its indices and values on zero and unit vectors identify the complete function.
+fn signature(c: I64) -> I64:
+    let g = c % 256 - 1
+    var key = 0
+    if g >= 0:
+        key = 1 + 6 * (g / 32) + g % 16 / 2
+    var k = key * 2 + evaluate(c, 0)
+    var x = 1
+    for j in 0..6:
+        k = 2 * k + evaluate(c, x)
+        x = x * 2
+    return k
+
+fn generate(d: Array<I64>):
+    if len(d) != 33:
+        print(900)
+        return
+    var bits = 0..112
+    for t in 0..16:
+        let x = d[1 + 2 * t]
+        let y = d[2 + 2 * t]
+        if x < 0 or x > 63 or y < 0 or y > 1:
+            print(900)
+            return
+        for j in 0..7:
+            set(mut bits, t * 7 + j, bit(x, j))
+    var delta = 0..704
+    var witness = 0..44
+    var bases = 0..44
+    var n = 0
+    var old = 0
+    for i in 0..7:
+        for j in 0..7:
+            if i < j or (i == 6 and j == 6):
+                for s in 0..2:
+                    var mismatch = -1
+                    for t in 0..16:
+                        let v = (bits[7 * t + i] + bits[7 * t + j] + s + d[2 + 2 * t]) % 2
+                        if v == 1:
+                            mismatch = 7 * t
+                        set(mut delta, 16 * n + t, v)
+                    set(mut bases, n, 256 * (14 * i + 2 * j + s))
+                    set(mut witness, n, mismatch)
+                    if mismatch < 0:
+                        old = old + 1
+                    n = n + 1
+    var codes = 0..11
+    var keys = 0..11
+    var size = 0
+    var tried = 0
+    for h in 0..44:
+        let w = witness[h]
+        if w < 0 and size < 11:
+            set(mut codes, size, bases[h])
+            set(mut keys, size, signature(bases[h]))
+            size = size + 1
+        if size <= 10 and (old == 0 or (old == 1 and w < 0)):
+            # A disagreement fixes both literal polarities. Without one, seek uncovered pairs.
+            for a in 0..6:
+                for b in 0..6:
+                    if a < b:
+                        for u in 0..2:
+                            for v in 0..2:
+                                if size <= 10 and (w < 0 or (bits[w + a] == u and bits[w + b] == v)):
+                                    tried = tried + 1
+                                    var ok = true
+                                    var t = 0
+                                    while ok and t < 16:
+                                        let both = bits[7 * t + a] == u and bits[7 * t + b] == v
+                                        if both != (delta[h * 16 + t] == 1):
+                                            ok = false
+                                        t = t + 1
+                                    if ok:
+                                        let code = bases[h] + 1 + 16 * (2 * a + u) + 2 * b + v
+                                        let mark = signature(code)
+                                        for k in 0..size:
+                                            if keys[k] == mark:
+                                                ok = false
+                                        if ok:
+                                            set(mut codes, size, code)
+                                            set(mut keys, size, mark)
+                                            size = size + 1
+    print(old)
+    print(tried)
+    print(size)
+    if size <= 10:
+        for k in 0..size:
+            print(codes[k])
+
+# For each task count worlds in which the remaining class is unanimous.
+# The two observed bits partition the class. Column 25 means no signal.
+fn gain(m: Array<I64>, n: I64, lo: I64, hi: I64, test: I64, natural: I64, branch: I64) -> I64:
+    var total = 0
+    var y = 0..4
+    var z = 0..4
+    for q in lo..hi:
+        for g in 0..4:
+            set(mut y, g, 0)
+            set(mut z, g, 0)
+        for h in 0..n:
+            let k = 26 * h
+            if branch < 0 or m[k + 12] == branch:
+                let g = 2 * m[k + natural] + m[k + test]
+                let a = y[g] + m[k + q]
+                let b = z[g] + 1 - m[k + q]
+                set(mut y, g, a)
+                set(mut z, g, b)
+        for g in 0..4:
+            if y[g] == 0 or z[g] == 0:
+                total = total + y[g] + z[g]
+    return total
+
+fn plan(m: Array<I64>, n: I64, a: I64, b: I64):
+    let prior = a * gain(m, n, 0, 4, 25, 25, -1)
+    var stop = prior
+    var wait = prior
+    for v in 0..2:
+        var mass = 0
+        for h in 0..n:
+            if m[h * 26 + 12] == v:
+                mass = mass + 1
+        var best = b * gain(m, n, 4, 12, 25, 25, v)
+        stop = stop + best
+        var later = -1
+        for p in 19..25:
+            let val = b * gain(m, n, 4, 12, p, 25, v) - 2 * mass
+            if val > best:
+                best = val
+                later = p
+        print(later)
+        wait = wait + best
+    print(stop)
+    print(wait)
+    var top = -1000
+    var now = -1
+    for p in 13..19:
+        let val = a * gain(m, n, 0, 4, p, 25, -1) + b * gain(m, n, 4, 12, p, 12, -1) - 2 * n
+        print(val)
+        if val > top:
+            top = val
+            now = p
+    print(now)
+    if top > wait and top > stop:
+        print(now)
+    else:
+        if wait > stop:
+            print(-2)
+        else:
+            print(-1)
+
+# [mode, n, weights, paid slot or 25, paid bit, normal bit or -1, 25 points, n codes]
+fn main():
+    let d = read_ints()
+    if len(d) < 1:
+        print(900)
+        return
+    if d[0] == 0:
+        generate(d)
+        return
+    if len(d) < 33 or d[1] < 1 or d[1] > 10 or len(d) != 32 + d[1]:
+        print(900)
+        return
+    if d[0] < 1 or d[0] > 2 or d[2] < 1 or d[2] > 3 or d[3] < 1 or d[3] > 3 or d[4] < 13 or d[4] > 25 or d[5] < 0 or d[5] > 1 or d[6] < -1 or d[6] > 1:
+        print(900)
+        return
+    let n = d[1]
+    var m = 0..260
+    for h in 0..n:
+        let c = d[32 + h]
+        if c < 0 or c >= 25088:
+            print(900)
+            return
+        for j in 0..25:
+            if d[7 + j] < 0 or d[7 + j] > 63:
+                print(900)
+                return
+            set(mut m, 26 * h + j, evaluate(c, d[7 + j]))
+        set(mut m, 26 * h + 25, 0)
+    if d[0] == 1:
+        plan(m, n, d[2], d[3])
+        return
+    var count = 0
+    var votes = 0..12
+    for j in 0..12:
+        set(mut votes, j, 0)
+    for h in 0..n:
+        let k = 26 * h
+        if m[k + d[4]] == d[5] and (d[6] < 0 or m[k + 12] == d[6]):
+            count = count + 1
+            for j in 0..12:
+                let v = votes[j] + m[k + j]
+                set(mut votes, j, v)
+    print(count)
+    for j in 0..12:
+        if count == 0 or (votes[j] > 0 and votes[j] < count):
+            print(-1)
+        else:
+            print(votes[j] / count)

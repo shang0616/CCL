@@ -1,0 +1,79 @@
+#!ccl locale=en
+fn width(h: I64, code: I64) -> I64:
+    if h / 2 == 0:
+        return 1
+    if h / 2 == 2:
+        if code < 65536:
+            return 1
+        return 2
+    if code < 128:
+        return 1
+    if code < 2048:
+        return 2
+    if code < 65536:
+        return 3
+    return 4
+
+fn render(d: Array<I64>):
+    let h = d[1]
+    var pos = 2
+    while pos < len(d):
+        var start = h % 2
+        var count = 0
+        for k in 0..d[pos]:
+            start = start + width(h, d[pos + 2 + k])
+        for k in 0..d[pos + 1]:
+            count = count + width(h, d[pos + 2 + d[pos] + k])
+        print(start)
+        print(count)
+        pos = pos + 2 + d[pos] + d[pos + 1]
+
+# -1 asks for a position, -2 conflicts, -3 has no referent.
+fn locate(k: I64, l: I64, r: I64) -> I64:
+    if k == 0 and l > 0:
+        return l - 1
+    if k == 1 and l >= 2:
+        return l - 2
+    if k == 2 and l > 0:
+        return 0
+    if k == 3 and r > 0:
+        return l
+    if k == 4 and r >= 2:
+        return l + 1
+    if k == 5 and r > 0:
+        return l + r - 1
+    return -3
+
+fn decide(d: Array<I64>):
+    var kept = 0
+    var choice = -2
+    var live = 0..6
+    for k in 0..6:
+        var ok = true
+        for j in 0..d[3]:
+            let t = 4 + j * 3
+            if d[t + 2] < 0 or locate(k, d[t], d[t+1]) != d[t+2]:
+                ok = false
+        if ok:
+            let y = locate(k, d[1], d[2])
+            if kept == 0:
+                choice = y
+            else:
+                if choice != y:
+                    choice = -1
+            set(mut live, kept, k)
+            kept = kept + 1
+    print(choice)
+    for j in 0..kept:
+        print(live[j])
+        print(locate(live[j], d[1], d[2]))
+
+fn main():
+    let d = read_ints()
+    if len(d) >= 4 and d[0] == 0 and len(d) == 4 + 3 * d[3]:
+        decide(d)
+        return
+    if len(d) >= 2 and d[0] == 2 and d[1] >= 0 and d[1] < 6:
+        render(d)
+        return
+    print(9000)

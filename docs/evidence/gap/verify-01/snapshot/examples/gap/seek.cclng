@@ -1,0 +1,155 @@
+#!ccl locale=en
+# rule, evidence, override, directory counts and reads left; 3 x 3 domains;
+# predicate templates (negative constants / positive variables), signed observations,
+# signed verified revisions and (predicate, first argument or 0, owner, readable).
+fn magnitude(v: I64) -> I64:
+    if v < 0:
+        return -v
+    return v
+
+fn arg(d: Array<I64>, row: I64, term: I64) -> I64:
+    if term < 0:
+        return -term
+    if term == 1:
+        return d[5 + row % 3]
+    if term == 2:
+        return d[8 + row / 3 % 3]
+    return d[11 + row / 9]
+
+fn check(d: Array<I64>, atom: I64) -> I64:
+    let offset = 14 + 3 * d[0]
+    var pos = false
+    var neg = false
+    for j in 0..d[1]:
+        let x = d[offset + j]
+        if x == atom:
+            pos = true
+        if x == -atom:
+            neg = true
+    for j in 0..d[2]:
+        let x = d[offset + d[1] + j]
+        if x == atom:
+            return 1
+        if x == -atom:
+            return -1
+    if neg:
+        if pos:
+            return 2
+        return -1
+    if pos:
+        return 1
+    return 0
+
+fn owner(d: Array<I64>, atom: I64) -> I64:
+    let offset = 14 + 3 * d[0] + d[1] + d[2]
+    var best = 0
+    for j in 0..d[3]:
+        let k = offset + 4 * j
+        if d[k] == atom / 1024 and (d[k + 1] == 0 or d[k + 1] == atom / 32 % 32) and d[k + 3] == 1:
+            if best == 0 or best > d[k + 2]:
+                best = d[k + 2]
+    return best
+
+fn inspect(d: Array<I64>, row: I64, mut table: Array<I64>):
+    let start = row * 10
+    var n = 0
+    var ok = true
+    for c in 1..4:
+        if arg(d, row, c) == 0:
+            ok = false
+    for j in 0..d[0]:
+        if ok:
+            let k = 14 + 3 * j
+            let a = arg(d, row, d[k + 1])
+            let b = arg(d, row, d[k + 2])
+            if d[k] == 0:
+                if a == b:
+                    ok = false
+            else:
+                let atom = 1024 * d[k] + 32 * a + b
+                let status = check(d, atom)
+                if status == -1:
+                    ok = false
+                if status == 0 or status == 2:
+                    var fresh = true
+                    for i in 0..n:
+                        if magnitude(table[start + i + 1]) == atom:
+                            fresh = false
+                    if fresh:
+                        n = n + 1
+                        if status == 2:
+                            set(mut table, start + n, -atom)
+                        else:
+                            set(mut table, start + n, atom)
+    if ok:
+        set(mut table, start, n)
+    else:
+        set(mut table, start, -1)
+
+fn count(table: Array<I64>, limit: I64, atom: I64) -> I64:
+    var n = 0
+    for j in 0..27:
+        if table[j * 10] == limit:
+            for i in 0..limit:
+                if table[j * 10 + 1 + i] == atom:
+                    n = n + 1
+    return n
+
+fn main():
+    let d = read_ints()
+    if len(d) < 14 or d[0] < 1 or d[0] > 9 or d[1] < 0 or d[2] < 0 or d[3] < 0 or len(d) != 14 + 3 * d[0] + d[1] + d[2] + 4 * d[3]:
+        print(9000)
+        return
+    var table = 0..270
+    var limit = 10
+    var open = false
+    var done = -1
+    for j in 0..27:
+        inspect(d, j, mut table)
+        let n = table[j * 10]
+        print(n)
+        if n >= 0:
+            open = true
+            var allowed = true
+            for i in 0..n:
+                let need = table[j * 10 + i + 1]
+                print(need)
+                if owner(d, magnitude(need)) == 0:
+                    allowed = false
+            if allowed:
+                if n < limit:
+                    limit = n
+                if n == 0 and done == -1:
+                    done = j
+            else:
+                set(mut table, j * 10, -2)
+    var state = 3
+    var pick = -1
+    var gap = 0
+    if done >= 0:
+        state = 1
+        pick = done
+    else:
+        if not open:
+            state = 2
+        else:
+            if limit == 10:
+                state = 4
+            else:
+                if d[4] == 0:
+                    state = 5
+    if state == 3:
+        var score = 0
+        for j in 0..27:
+            if table[j * 10] == limit:
+                for i in 0..limit:
+                    let test = table[j * 10 + i + 1]
+                    let weight = count(table, limit, test)
+                    if weight > score or (weight == score and magnitude(test) < magnitude(gap)):
+                        score = weight
+                        pick = j
+                        gap = test
+    print(state)
+    print(pick)
+    print(gap)
+    print(owner(d, magnitude(gap)))

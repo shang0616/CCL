@@ -1,0 +1,75 @@
+#!ccl locale=en
+# 32 calibration pairs, then local (speaker,desk,goal,bit,root), then open requests.
+# Return numerator, denominator, local root, choice and addressed object.
+fn resolve(d: Array<I64>, q: I64):
+    let kind = d[q + 3]
+    let dest = d[q + 4]
+    let allow = d[q + 5]
+    var p = 1
+    var den = 2
+    var ref = 0
+    if d[0] == 0:
+        for i in 0..32:
+            if d[3 + 2 * i] == 2 * d[q + 1] + d[q + 2]:
+                p = p + d[4 + 2 * i]
+                den = den + 1
+        for j in 0..d[1]:
+            let h = 67 + 5 * j
+            if d[h] == d[q] and d[h + 1] == d[q + 1] and d[h + 2] == d[q + 2]:
+                ref = d[h + 4]
+                p = 1 + 6 * d[h + 3]
+                den = 8
+    var act = 0
+    if kind != -1:
+        p = kind
+        den = 1
+        ref = 0
+        if kind == 0:
+            act = 1
+        if kind == 1 and allow == 1:
+            act = 2
+    else:
+        var fee = d[q + 6]
+        var clarify = 3
+        if d[q + 7] == 1:
+            fee = 1
+            clarify = 5
+        if d[0] == 1:
+            act = clarify
+        else:
+            var extra = 0
+            if dest == -1:
+                extra = 1
+            let answer = 8 * den - 12 * p
+            let deliver = 8 * p - d[q + 8] * (den - p) - extra * den
+            let info = 8 * (den - p) + allow * (8 - extra) * p - fee * den
+            var best = 0
+            if info > 0:
+                best = info
+                act = clarify
+            if answer > best:
+                best = answer
+                act = 1
+            if allow == 1 and deliver > best:
+                act = 2
+    var obj = 0
+    if act == 1:
+        obj = d[q + 9]
+    if act == 2:
+        if dest < 0:
+            act = 4
+        else:
+            obj = d[q + 10 + dest]
+    print(p)
+    print(den)
+    print(ref)
+    print(act)
+    print(obj)
+
+fn main():
+    let d = read_ints()
+    if len(d) < 67 or d[1] < 0 or d[1] > 16 or d[2] < 1 or d[2] > 4 or len(d) != 67 + d[1] * 5 + d[2] * 12:
+        print(9000)
+        return
+    for j in 0..d[2]:
+        resolve(d, 67 + 5 * d[1] + 12 * j)

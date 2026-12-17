@@ -1,0 +1,2048 @@
+{
+  "records": {
+    "1-graph-0": {
+      "call": 11,
+      "index": {
+        "0": {
+          "prefixes": [],
+          "queries": [
+            5
+          ],
+          "support": [],
+          "target": 5
+        },
+        "1": {
+          "prefixes": [
+            [
+              1,
+              3
+            ]
+          ],
+          "queries": [
+            2
+          ],
+          "support": [
+            [
+              1,
+              3
+            ]
+          ],
+          "target": 2
+        },
+        "2": {
+          "prefixes": [],
+          "queries": [
+            3
+          ],
+          "support": [],
+          "target": 3
+        },
+        "5": {
+          "prefixes": [],
+          "queries": [
+            1,
+            2
+          ],
+          "support": [],
+          "target": 1
+        },
+        "6": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 0
+        }
+      },
+      "retained_steps": 6391,
+      "stats": {
+        "cache_hits": 1,
+        "cross_two": 0,
+        "forward_saving": 0,
+        "goals_nonempty": 2,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 4,
+        "reused_paths": 0,
+        "step_delta": -1882,
+        "two_keys": 1,
+        "uses_two": 0,
+        "valid_pairs": 3,
+        "win": 0
+      },
+      "temporary_steps": 4509
+    },
+    "1-graph-1": {
+      "call": 21,
+      "index": {
+        "2": {
+          "prefixes": [
+            [
+              1,
+              3
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              1,
+              3
+            ]
+          ],
+          "target": 5
+        },
+        "7": {
+          "prefixes": [
+            [
+              3,
+              4
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              3,
+              4
+            ]
+          ],
+          "target": 6
+        },
+        "9": {
+          "prefixes": [],
+          "queries": [
+            3
+          ],
+          "support": [],
+          "target": 2
+        },
+        "13": {
+          "prefixes": [
+            [
+              9,
+              1
+            ]
+          ],
+          "queries": [
+            5,
+            4
+          ],
+          "support": [
+            [
+              9,
+              1
+            ]
+          ],
+          "target": 4
+        },
+        "14": {
+          "prefixes": [
+            [
+              4,
+              2
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              4,
+              2
+            ]
+          ],
+          "target": 7
+        },
+        "15": {
+          "prefixes": [
+            [
+              12,
+              9
+            ]
+          ],
+          "queries": [
+            4,
+            3
+          ],
+          "support": [
+            [
+              12,
+              9
+            ]
+          ],
+          "target": 3
+        }
+      },
+      "retained_steps": 19251,
+      "stats": {
+        "cache_hits": 2,
+        "cross_two": 2,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 2,
+        "raw_hits": 13,
+        "reused_paths": 2,
+        "step_delta": 1690,
+        "two_keys": 5,
+        "uses_two": 2,
+        "valid_pairs": 11,
+        "win": 1
+      },
+      "temporary_steps": 20941
+    },
+    "1-graph-2": {
+      "call": 31,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              9,
+              5
+            ]
+          ],
+          "queries": [
+            2,
+            1
+          ],
+          "support": [
+            [
+              9,
+              5
+            ]
+          ],
+          "target": 2
+        },
+        "1": {
+          "prefixes": [],
+          "queries": [
+            6
+          ],
+          "support": [],
+          "target": 6
+        },
+        "2": {
+          "prefixes": [
+            [
+              5,
+              4
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "queries": [
+            4,
+            1
+          ],
+          "support": [
+            [
+              5,
+              4
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          "target": 1
+        },
+        "3": {
+          "prefixes": [
+            [
+              2,
+              9
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "queries": [
+            2,
+            1
+          ],
+          "support": [
+            [
+              2,
+              9
+            ],
+            [
+              4,
+              9
+            ]
+          ],
+          "target": 0
+        },
+        "4": {
+          "prefixes": [
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "queries": [
+            4
+          ],
+          "support": [
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "target": 4
+        }
+      },
+      "retained_steps": 14246,
+      "stats": {
+        "cache_hits": 3,
+        "cross_two": 3,
+        "forward_saving": 1,
+        "goals_nonempty": 3,
+        "multi_goal_two_keys": 3,
+        "raw_hits": 12,
+        "reused_paths": 5,
+        "step_delta": 3224,
+        "two_keys": 4,
+        "uses_two": 3,
+        "valid_pairs": 9,
+        "win": 1
+      },
+      "temporary_steps": 17470
+    },
+    "1-graph-3": {
+      "call": 41,
+      "index": {
+        "4": {
+          "prefixes": [],
+          "queries": [
+            0,
+            2
+          ],
+          "support": [],
+          "target": 0
+        },
+        "5": {
+          "prefixes": [],
+          "queries": [
+            4
+          ],
+          "support": [],
+          "target": 4
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            5
+          ],
+          "support": [],
+          "target": 5
+        },
+        "8": {
+          "prefixes": [],
+          "queries": [
+            2
+          ],
+          "support": [],
+          "target": 2
+        }
+      },
+      "retained_steps": 8497,
+      "stats": {
+        "cache_hits": 1,
+        "forward_saving": 1,
+        "goals_nonempty": 1,
+        "raw_hits": 2,
+        "step_delta": -1895,
+        "valid_pairs": 1,
+        "win": 0
+      },
+      "temporary_steps": 6602
+    },
+    "1-graph-4": {
+      "call": 51,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              2,
+              10
+            ]
+          ],
+          "queries": [
+            8
+          ],
+          "support": [
+            [
+              2,
+              10
+            ]
+          ],
+          "target": 8
+        },
+        "1": {
+          "prefixes": [
+            [
+              8,
+              6
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              8,
+              6
+            ]
+          ],
+          "target": 6
+        },
+        "2": {
+          "prefixes": [
+            [
+              3,
+              8
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              3,
+              8
+            ]
+          ],
+          "target": 5
+        },
+        "3": {
+          "prefixes": [
+            [
+              4,
+              3
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              4,
+              3
+            ]
+          ],
+          "target": 4
+        },
+        "4": {
+          "prefixes": [
+            [
+              1,
+              5
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              1,
+              5
+            ]
+          ],
+          "target": 2
+        },
+        "7": {
+          "prefixes": [
+            [
+              6,
+              2
+            ]
+          ],
+          "queries": [
+            8,
+            7
+          ],
+          "support": [
+            [
+              6,
+              2
+            ]
+          ],
+          "target": 7
+        },
+        "8": {
+          "prefixes": [
+            [
+              5,
+              4
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              5,
+              4
+            ]
+          ],
+          "target": 3
+        }
+      },
+      "retained_steps": 18329,
+      "stats": {
+        "cache_hits": 1,
+        "cross_two": 1,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 1,
+        "raw_hits": 13,
+        "reused_paths": 1,
+        "step_delta": -741,
+        "two_keys": 7,
+        "uses_two": 1,
+        "valid_pairs": 12,
+        "win": 0
+      },
+      "temporary_steps": 17588
+    },
+    "1-graph-5": {
+      "call": 61,
+      "index": {
+        "0": {
+          "prefixes": [],
+          "queries": [
+            7
+          ],
+          "support": [],
+          "target": 7
+        },
+        "2": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 0
+        },
+        "3": {
+          "prefixes": [],
+          "queries": [
+            7
+          ],
+          "support": [],
+          "target": 6
+        },
+        "4": {
+          "prefixes": [],
+          "queries": [
+            5
+          ],
+          "support": [],
+          "target": 5
+        },
+        "5": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 1
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            4
+          ],
+          "support": [],
+          "target": 4
+        }
+      },
+      "retained_steps": 7245,
+      "stats": {
+        "cache_hits": 0,
+        "forward_saving": 0,
+        "goals_nonempty": 2,
+        "raw_hits": 2,
+        "step_delta": -2424,
+        "valid_pairs": 2,
+        "win": 0
+      },
+      "temporary_steps": 4821
+    },
+    "1-graph-6": {
+      "call": 77,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              3,
+              3
+            ]
+          ],
+          "queries": [
+            0,
+            0,
+            1
+          ],
+          "support": [
+            [
+              3,
+              3
+            ]
+          ],
+          "target": 0
+        },
+        "2": {
+          "prefixes": [],
+          "queries": [
+            3
+          ],
+          "support": [],
+          "target": 3
+        },
+        "3": {
+          "prefixes": [
+            [
+              3,
+              2
+            ]
+          ],
+          "queries": [
+            1
+          ],
+          "support": [
+            [
+              3,
+              2
+            ]
+          ],
+          "target": 1
+        },
+        "4": {
+          "prefixes": [],
+          "queries": [
+            4
+          ],
+          "support": [],
+          "target": 4
+        }
+      },
+      "retained_steps": 6271,
+      "stats": {
+        "cache_hits": 2,
+        "cross_two": 1,
+        "forward_saving": 0,
+        "goals_nonempty": 2,
+        "multi_goal_two_keys": 1,
+        "raw_hits": 4,
+        "reused_paths": 2,
+        "step_delta": -1322,
+        "two_keys": 2,
+        "uses_two": 2,
+        "valid_pairs": 2,
+        "win": 0
+      },
+      "temporary_steps": 4949
+    },
+    "1-graph-7": {
+      "call": 87,
+      "index": {
+        "1": {
+          "prefixes": [
+            [
+              2,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              2,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "target": 9
+        },
+        "2": {
+          "prefixes": [
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "queries": [
+            10,
+            10
+          ],
+          "support": [
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "target": 10
+        },
+        "4": {
+          "prefixes": [
+            [
+              10,
+              6
+            ]
+          ],
+          "queries": [
+            10
+          ],
+          "support": [
+            [
+              10,
+              6
+            ]
+          ],
+          "target": 6
+        },
+        "5": {
+          "prefixes": [
+            [
+              10,
+              11
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              10,
+              11
+            ]
+          ],
+          "target": 3
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            4,
+            7
+          ],
+          "support": [],
+          "target": 4
+        },
+        "8": {
+          "prefixes": [],
+          "queries": [
+            7
+          ],
+          "support": [],
+          "target": 7
+        },
+        "10": {
+          "prefixes": [],
+          "queries": [
+            10
+          ],
+          "support": [],
+          "target": 1
+        }
+      },
+      "retained_steps": 21334,
+      "stats": {
+        "cache_hits": 2,
+        "cross_two": 0,
+        "forward_saving": 1,
+        "goals_nonempty": 3,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 11,
+        "reused_paths": 4,
+        "step_delta": 2863,
+        "two_keys": 4,
+        "uses_two": 1,
+        "valid_pairs": 9,
+        "win": 1
+      },
+      "temporary_steps": 24197
+    },
+    "1-text-0": {
+      "call": 97,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              1,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              12,
+              3
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              1,
+              4
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              12,
+              3
+            ]
+          ],
+          "target": 7
+        },
+        "1": {
+          "prefixes": [
+            [
+              6,
+              8
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "queries": [
+            7,
+            6
+          ],
+          "support": [
+            [
+              6,
+              8
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ],
+          "target": 6
+        },
+        "3": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 0
+        },
+        "4": {
+          "prefixes": [
+            [
+              9,
+              6
+            ],
+            [
+              12,
+              6
+            ]
+          ],
+          "queries": [
+            5,
+            6
+          ],
+          "support": [
+            [
+              9,
+              6
+            ],
+            [
+              12,
+              6
+            ]
+          ],
+          "target": 5
+        },
+        "6": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 1
+        },
+        "7": {
+          "prefixes": [
+            [
+              7,
+              9
+            ]
+          ],
+          "queries": [
+            7,
+            5,
+            6
+          ],
+          "support": [
+            [
+              7,
+              9
+            ]
+          ],
+          "target": 2
+        }
+      },
+      "retained_steps": 21856,
+      "stats": {
+        "cache_hits": 4,
+        "cross_two": 4,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 3,
+        "raw_hits": 17,
+        "reused_paths": 7,
+        "step_delta": 9248,
+        "two_keys": 4,
+        "uses_two": 4,
+        "valid_pairs": 13,
+        "win": 1
+      },
+      "temporary_steps": 31104
+    },
+    "1-text-1": {
+      "call": 107,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "target": 6
+        },
+        "1": {
+          "prefixes": [
+            [
+              2,
+              12
+            ]
+          ],
+          "queries": [
+            4,
+            5
+          ],
+          "support": [
+            [
+              2,
+              12
+            ]
+          ],
+          "target": 4
+        },
+        "2": {
+          "prefixes": [
+            [
+              2,
+              9
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              2,
+              9
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "target": 5
+        },
+        "3": {
+          "prefixes": [
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "target": 7
+        },
+        "4": {
+          "prefixes": [
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "target": 3
+        },
+        "5": {
+          "prefixes": [],
+          "queries": [
+            4,
+            7,
+            5
+          ],
+          "support": [],
+          "target": 1
+        },
+        "6": {
+          "prefixes": [
+            [
+              2,
+              7
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              2,
+              7
+            ]
+          ],
+          "target": 2
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            3
+          ],
+          "support": [],
+          "target": 0
+        }
+      },
+      "retained_steps": 28428,
+      "stats": {
+        "cache_hits": 3,
+        "cross_two": 1,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 1,
+        "raw_hits": 16,
+        "reused_paths": 1,
+        "step_delta": 3581,
+        "two_keys": 6,
+        "uses_two": 1,
+        "valid_pairs": 13,
+        "win": 1
+      },
+      "temporary_steps": 32009
+    },
+    "1-text-2": {
+      "call": 117,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          "queries": [
+            8
+          ],
+          "support": [
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ]
+          ],
+          "target": 8
+        },
+        "1": {
+          "prefixes": [
+            [
+              1,
+              4
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              1,
+              4
+            ]
+          ],
+          "target": 4
+        },
+        "2": {
+          "prefixes": [
+            [
+              4,
+              2
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              4,
+              2
+            ]
+          ],
+          "target": 5
+        },
+        "3": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 1
+        },
+        "6": {
+          "prefixes": [
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "queries": [
+            8
+          ],
+          "support": [
+            [
+              2,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "target": 6
+        },
+        "8": {
+          "prefixes": [],
+          "queries": [
+            1,
+            0
+          ],
+          "support": [],
+          "target": 0
+        }
+      },
+      "retained_steps": 15448,
+      "stats": {
+        "cache_hits": 1,
+        "cross_two": 0,
+        "forward_saving": 1,
+        "goals_nonempty": 3,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 9,
+        "reused_paths": 0,
+        "step_delta": -1826,
+        "two_keys": 4,
+        "uses_two": 0,
+        "valid_pairs": 8,
+        "win": 0
+      },
+      "temporary_steps": 13622
+    },
+    "1-text-3": {
+      "call": 127,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              8,
+              6
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "queries": [
+            5
+          ],
+          "support": [
+            [
+              8,
+              6
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "target": 4
+        },
+        "1": {
+          "prefixes": [],
+          "queries": [
+            5,
+            6,
+            2,
+            1
+          ],
+          "support": [],
+          "target": 0
+        },
+        "4": {
+          "prefixes": [
+            [
+              9,
+              7
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              9,
+              7
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          "target": 6
+        },
+        "6": {
+          "prefixes": [],
+          "queries": [
+            2,
+            1
+          ],
+          "support": [],
+          "target": 1
+        },
+        "7": {
+          "prefixes": [
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "queries": [
+            5,
+            6
+          ],
+          "support": [
+            [
+              3,
+              12
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "target": 5
+        },
+        "8": {
+          "prefixes": [
+            [
+              5,
+              1
+            ]
+          ],
+          "queries": [
+            2
+          ],
+          "support": [
+            [
+              5,
+              1
+            ]
+          ],
+          "target": 2
+        }
+      },
+      "retained_steps": 22732,
+      "stats": {
+        "cache_hits": 5,
+        "cross_two": 1,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 1,
+        "raw_hits": 16,
+        "reused_paths": 2,
+        "step_delta": 5046,
+        "two_keys": 4,
+        "uses_two": 1,
+        "valid_pairs": 11,
+        "win": 1
+      },
+      "temporary_steps": 27778
+    },
+    "1-text-4": {
+      "call": 143,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              2,
+              3
+            ]
+          ],
+          "queries": [
+            7,
+            3
+          ],
+          "support": [
+            [
+              2,
+              3
+            ]
+          ],
+          "target": 2
+        },
+        "1": {
+          "prefixes": [],
+          "queries": [
+            0,
+            3
+          ],
+          "support": [],
+          "target": 0
+        },
+        "3": {
+          "prefixes": [
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          "target": 6
+        },
+        "5": {
+          "prefixes": [
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "target": 3
+        },
+        "6": {
+          "prefixes": [
+            [
+              2,
+              9
+            ]
+          ],
+          "queries": [
+            4
+          ],
+          "support": [
+            [
+              2,
+              9
+            ]
+          ],
+          "target": 4
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            4
+          ],
+          "support": [],
+          "target": 1
+        },
+        "8": {
+          "prefixes": [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              12,
+              6
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              12,
+              6
+            ]
+          ],
+          "target": 7
+        }
+      },
+      "retained_steps": 23354,
+      "stats": {
+        "cache_hits": 2,
+        "cross_two": 1,
+        "forward_saving": 1,
+        "goals_nonempty": 3,
+        "multi_goal_two_keys": 1,
+        "raw_hits": 11,
+        "reused_paths": 1,
+        "step_delta": 1507,
+        "two_keys": 5,
+        "uses_two": 1,
+        "valid_pairs": 9,
+        "win": 1
+      },
+      "temporary_steps": 24861
+    },
+    "1-text-5": {
+      "call": 153,
+      "index": {
+        "0": {
+          "prefixes": [],
+          "queries": [
+            7
+          ],
+          "support": [],
+          "target": 1
+        },
+        "1": {
+          "prefixes": [],
+          "queries": [
+            6,
+            0
+          ],
+          "support": [],
+          "target": 0
+        },
+        "2": {
+          "prefixes": [
+            [
+              5,
+              11
+            ]
+          ],
+          "queries": [
+            7
+          ],
+          "support": [
+            [
+              5,
+              11
+            ]
+          ],
+          "target": 7
+        },
+        "3": {
+          "prefixes": [],
+          "queries": [
+            8
+          ],
+          "support": [],
+          "target": 8
+        },
+        "7": {
+          "prefixes": [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ]
+          ],
+          "target": 5
+        },
+        "8": {
+          "prefixes": [
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "target": 6
+        }
+      },
+      "retained_steps": 18731,
+      "stats": {
+        "cache_hits": 1,
+        "cross_two": 0,
+        "forward_saving": 1,
+        "goals_nonempty": 2,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 7,
+        "reused_paths": 0,
+        "step_delta": -1655,
+        "two_keys": 3,
+        "uses_two": 0,
+        "valid_pairs": 6,
+        "win": 0
+      },
+      "temporary_steps": 17076
+    },
+    "1-text-6": {
+      "call": 163,
+      "index": {
+        "0": {
+          "prefixes": [
+            [
+              9,
+              8
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              9,
+              8
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "target": 6
+        },
+        "1": {
+          "prefixes": [],
+          "queries": [
+            7,
+            1,
+            6,
+            4
+          ],
+          "support": [],
+          "target": 0
+        },
+        "2": {
+          "prefixes": [
+            [
+              1,
+              2
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "queries": [
+            4
+          ],
+          "support": [
+            [
+              1,
+              2
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "target": 3
+        },
+        "3": {
+          "prefixes": [],
+          "queries": [
+            7
+          ],
+          "support": [],
+          "target": 7
+        },
+        "4": {
+          "prefixes": [],
+          "queries": [
+            1
+          ],
+          "support": [],
+          "target": 1
+        },
+        "6": {
+          "prefixes": [
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "queries": [
+            4
+          ],
+          "support": [
+            [
+              2,
+              3
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "target": 4
+        },
+        "8": {
+          "prefixes": [
+            [
+              3,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              3,
+              9
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "target": 5
+        }
+      },
+      "retained_steps": 24615,
+      "stats": {
+        "cache_hits": 3,
+        "cross_two": 0,
+        "forward_saving": 1,
+        "goals_nonempty": 4,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 13,
+        "reused_paths": 0,
+        "step_delta": -136,
+        "two_keys": 4,
+        "uses_two": 0,
+        "valid_pairs": 10,
+        "win": 0
+      },
+      "temporary_steps": 24479
+    },
+    "1-text-7": {
+      "call": 173,
+      "index": {
+        "0": {
+          "prefixes": [],
+          "queries": [
+            1,
+            0
+          ],
+          "support": [],
+          "target": 0
+        },
+        "1": {
+          "prefixes": [
+            [
+              9,
+              11
+            ]
+          ],
+          "queries": [
+            3
+          ],
+          "support": [
+            [
+              9,
+              11
+            ]
+          ],
+          "target": 3
+        },
+        "2": {
+          "prefixes": [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              9,
+              8
+            ]
+          ],
+          "target": 5
+        },
+        "7": {
+          "prefixes": [],
+          "queries": [
+            1,
+            6,
+            3
+          ],
+          "support": [],
+          "target": 1
+        },
+        "8": {
+          "prefixes": [
+            [
+              7,
+              12
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "queries": [
+            6
+          ],
+          "support": [
+            [
+              7,
+              12
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "target": 6
+        }
+      },
+      "retained_steps": 18180,
+      "stats": {
+        "cache_hits": 3,
+        "cross_two": 0,
+        "forward_saving": 1,
+        "goals_nonempty": 3,
+        "multi_goal_two_keys": 0,
+        "raw_hits": 11,
+        "reused_paths": 0,
+        "step_delta": 2330,
+        "two_keys": 3,
+        "uses_two": 0,
+        "valid_pairs": 8,
+        "win": 1
+      },
+      "temporary_steps": 20510
+    }
+  },
+  "resources": {
+    "calls": 298,
+    "cpu": 20.546875,
+    "peak": 23228416,
+    "volume": 6782942,
+    "wall": 20.590053999912925
+  },
+  "scope": "local source and evidence version only",
+  "stats": {
+    "graph": {
+      "cache_hits": 12,
+      "cross_two": 7,
+      "forward_saving": 5,
+      "goals_nonempty": 21,
+      "multi_goal_two_keys": 7,
+      "raw_hits": 61,
+      "reused_paths": 14,
+      "step_delta": -487,
+      "two_keys": 23,
+      "uses_two": 9,
+      "valid_pairs": 49,
+      "win": 3
+    },
+    "text": {
+      "cache_hits": 22,
+      "cross_two": 7,
+      "forward_saving": 8,
+      "goals_nonempty": 27,
+      "multi_goal_two_keys": 6,
+      "raw_hits": 100,
+      "reused_paths": 11,
+      "step_delta": 18095,
+      "two_keys": 33,
+      "uses_two": 7,
+      "valid_pairs": 78,
+      "win": 5
+    },
+    "total": {
+      "cache_hits": 34,
+      "cross_two": 14,
+      "forward_saving": 13,
+      "goals_nonempty": 48,
+      "multi_goal_two_keys": 13,
+      "raw_hits": 161,
+      "reused_paths": 25,
+      "step_delta": 17608,
+      "two_keys": 56,
+      "uses_two": 16,
+      "valid_pairs": 127,
+      "win": 8
+    }
+  }
+}

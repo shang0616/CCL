@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 73, in main
+    play(s,mode=='dev')
+  File "D:\ccl\experiments\handover\trial.py", line 14, in play
+    require(proc.returncode==0,'worker '+str(n))
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 19, in require
+    raise RuntimeError(why)
+RuntimeError: worker 0

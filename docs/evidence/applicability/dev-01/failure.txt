@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 73, in main
+    play(s,mode=='dev')
+  File "D:\ccl\experiments\applicability\trial.py", line 131, in play
+    decide(s,w,'main',h,goals)
+  File "D:\ccl\experiments\applicability\trial.py", line 69, in decide
+    call,out=s.call('learn',w+'/'+stage,frame)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 81, in call
+    out = list(map(int,self.bridge.run(APP,values)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\d0\v1\engine.py", line 64, in run
+    raise Failure((raw.get('fault') or {}).get('code','process'))
+engine.Failure: process

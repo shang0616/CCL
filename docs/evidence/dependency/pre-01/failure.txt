@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 66, in main
+    check(d)
+  File "D:\ccl\experiments\dependency\preflight.py", line 57, in check
+    require(aliases>0 and sum(delta.values())>0 and delta['disjoint']>0,'no contrast')
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 19, in require
+    raise RuntimeError(why)
+RuntimeError: no contrast

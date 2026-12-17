@@ -1,0 +1,72 @@
+{"credit":8,"decision":[1,0,-1,-1,1,0,1,1,-1,-1,0,752,575,0],"event":"本组今后都送至前台。","key":"Dp0/0","result":[{"box":30000,"from_id":1061,"status":"done","text":"站0 版1 人30000 汀递 人30001 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[1,0,-1,-1,1,0,1,1,0,1,2,752,576,0],"event":"送至前台吧。","key":"Dp0/0","result":[{"box":30002,"from_id":20018,"status":"done","text":"站0 版1 人30002 汀递 人30003 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,-1,1,0,0,0,0,1,2,752,575,1],"event":"排成15分钟吧。","key":"Dp0/0","result":[{"end":15,"group":575,"meeting":3,"person":752,"start":0}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,-1,-1,1,0,1,1,-1,-1,0,752,576,1],"event":"本组今后都排成15分钟。","key":"Dp0/0","result":[{"end":30,"group":576,"meeting":4,"person":752,"start":15}],"slot":3,"status":"done"}
+{"credit":8,"decision":[1,0,-1,-1,1,0,1,1,-1,-1,0,752,575,0],"event":"本组今后都送至前台。","key":"Dp1/0","result":[{"box":30000,"from_id":1061,"status":"done","text":"站0 版1 人30000 汀递 人30001 1张"}],"slot":0,"status":"done"}
+{"credit":8,"decision":[0,-1,0,-1,1,0,0,0,-1,-1,0,752,576,0],"event":"送至前台吧。","key":"Dp1/0","result":[{"box":30002,"from_id":20018,"status":"done","text":"站0 版1 人30002 汀递 人30003 1张"}],"slot":1,"status":"done"}
+{"credit":8,"decision":[0,-1,0,-1,1,0,0,0,-1,-1,0,752,575,1],"event":"排成15分钟吧。","key":"Dp1/0","result":[{"end":15,"group":575,"meeting":3,"person":752,"start":0}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,-1,-1,1,0,1,1,-1,-1,0,752,576,1],"event":"本组今后都排成15分钟。","key":"Dp1/0","result":[{"end":30,"group":576,"meeting":4,"person":752,"start":15}],"slot":3,"status":"done"}
+{"credit":8,"decision":[1,0,1,0,1,0,0,0,-1,-1,0,752,575,0],"event":"这份照常送。","key":"Dp0/1","result":[{"box":30010,"from_id":30000,"status":"done","text":"站0 版1 人30010 汀递 人30011 1张"}],"slot":0,"status":"done"}
+{"credit":8,"decision":[1,0,102,0,1,0,0,0,-1,-1,0,752,576,0],"event":"这份照常送。","key":"Dp0/1","result":[{"box":30012,"from_id":30002,"status":"done","text":"站0 版1 人30012 汀递 人30013 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/1","result":[{"end":60,"group":575,"meeting":7,"person":752,"start":30}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,4,0,1,0,0,0,-1,-1,0,752,576,1],"event":"请排一下这场会。","key":"Dp0/1","result":[{"end":75,"group":576,"meeting":8,"person":752,"start":60}],"slot":3,"status":"done"}
+{"credit":8,"decision":[1,0,1,0,1,0,0,0,-1,-1,0,752,575,0],"event":"这份照常送。","key":"Dp1/1","result":[{"box":30010,"from_id":30000,"status":"done","text":"站0 版1 人30010 汀递 人30011 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,0,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/1","result":[{"box":30012,"from_id":30002,"status":"done","text":"站0 版1 人30012 汀递 人30013 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/1","result":[{"end":60,"group":575,"meeting":7,"person":752,"start":30}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,4,0,1,0,0,0,-1,-1,0,752,576,1],"event":"请排一下这场会。","key":"Dp1/1","result":[{"end":75,"group":576,"meeting":8,"person":752,"start":60}],"slot":3,"status":"done"}
+{"credit":8,"decision":[1,0,1,0,1,1,0,0,-1,-1,0,752,575,0],"event":"仅这次送至档案室。","key":"Dp0/2","result":[{"box":30021,"from_id":30010,"status":"done","text":"站0 版1 人30020 汀递 人30021 1张"}],"slot":0,"status":"done"}
+{"credit":8,"decision":[1,0,102,0,1,0,0,0,-1,-1,0,752,576,0],"event":"这份照常送。","key":"Dp0/2","result":[{"box":30022,"from_id":30012,"status":"done","text":"站0 版1 人30022 汀递 人30023 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/2","result":[{"end":90,"group":575,"meeting":11,"person":752,"start":75}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,4,0,1,1,0,0,-1,-1,0,752,576,1],"event":"仅这次排成30分钟。","key":"Dp0/2","result":[{"end":120,"group":576,"meeting":12,"person":752,"start":90}],"slot":3,"status":"done"}
+{"credit":8,"decision":[1,0,1,0,1,1,0,0,-1,-1,0,752,575,0],"event":"仅这次送至档案室。","key":"Dp1/2","result":[{"box":30021,"from_id":30010,"status":"done","text":"站0 版1 人30020 汀递 人30021 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,0,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/2","result":[{"box":30022,"from_id":30012,"status":"done","text":"站0 版1 人30022 汀递 人30023 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/2","result":[{"end":90,"group":575,"meeting":11,"person":752,"start":75}],"slot":2,"status":"done"}
+{"credit":8,"decision":[1,0,4,0,1,1,0,0,-1,-1,0,752,576,1],"event":"仅这次排成30分钟。","key":"Dp1/2","result":[{"end":120,"group":576,"meeting":12,"person":752,"start":90}],"slot":3,"status":"done"}
+{"credit":0,"decision":[2,1,-1,1,0,1,1,2,-1,-1,0,752,575,0],"event":"本组以后改为送至档案室。","key":"Dp0/3","result":[],"slot":0,"status":"blocked"}
+{"credit":-8,"decision":[1,0,102,0,1,0,0,0,-1,-1,0,752,576,0],"event":"这份照常送。","key":"Dp0/3","result":[{"box":30032,"from_id":30022,"status":"dispute","text":"站0 版1 人30032 汀递 人30033 1张"},{"box":30022,"from_id":30022,"reply":-1,"root":0,"status":"returned","text":"站0 版1 人30032 汀递 人30033 1张"}],"slot":1,"status":"dispute"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/3","result":[{"end":150,"group":575,"meeting":15,"person":752,"start":120}],"slot":2,"status":"done"}
+{"credit":0,"decision":[2,1,-1,1,0,1,1,2,-1,-1,0,752,576,1],"event":"本组以后改为排成30分钟。","key":"Dp0/3","result":[],"slot":3,"status":"blocked"}
+{"credit":0,"decision":[2,1,-1,1,0,1,1,2,-1,-1,0,752,575,0],"event":"本组以后改为送至档案室。","key":"Dp1/3","result":[],"slot":0,"status":"blocked"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/3","result":[{"box":30033,"from_id":30022,"status":"done","text":"站0 版1 人30032 汀递 人30033 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/3","result":[{"end":150,"group":575,"meeting":15,"person":752,"start":120}],"slot":2,"status":"done"}
+{"credit":0,"decision":[2,1,-1,1,0,1,1,2,-1,-1,0,752,576,1],"event":"本组以后改为排成30分钟。","key":"Dp1/3","result":[],"slot":3,"status":"blocked"}
+{"credit":8,"decision":[2,1,13,1,1,1,2,1,-1,-1,0,752,575,0],"event":"撤回第1版。这份照常送。","key":"Dp0/4","result":[{"box":30041,"from_id":30021,"status":"done","text":"站0 版1 人30040 汀递 人30041 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[1,-1,0,0,1,1,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp0/4","result":[{"box":30043,"from_id":30022,"status":"done","text":"站0 版1 人30042 汀递 人30043 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/4","result":[{"end":165,"group":575,"meeting":19,"person":752,"start":150}],"slot":2,"status":"done"}
+{"credit":8,"decision":[2,1,16,1,1,1,2,1,-1,-1,0,752,576,1],"event":"撤回第1版。请排一下这场会。","key":"Dp0/4","result":[{"end":195,"group":576,"meeting":20,"person":752,"start":165}],"slot":3,"status":"done"}
+{"credit":8,"decision":[2,1,13,1,1,1,2,1,-1,-1,0,752,575,0],"event":"撤回第1版。这份照常送。","key":"Dp1/4","result":[{"box":30041,"from_id":30021,"status":"done","text":"站0 版1 人30040 汀递 人30041 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,1,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/4","result":[{"box":30043,"from_id":30033,"status":"done","text":"站0 版1 人30042 汀递 人30043 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/4","result":[{"end":165,"group":575,"meeting":19,"person":752,"start":150}],"slot":2,"status":"done"}
+{"credit":8,"decision":[2,1,16,1,1,1,2,1,-1,-1,0,752,576,1],"event":"撤回第1版。请排一下这场会。","key":"Dp1/4","result":[{"end":195,"group":576,"meeting":20,"person":752,"start":165}],"slot":3,"status":"done"}
+{"credit":7,"decision":[2,-1,0,1,1,0,2,2,0,2,1,752,575,0],"event":"撤回第2版。这份照常送。","key":"Dp0/5","result":[{"box":30050,"from_id":30041,"status":"done","text":"站0 版1 人30050 汀递 人30051 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[1,-1,0,1,1,1,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp0/5","result":[{"box":30053,"from_id":30043,"status":"done","text":"站0 版1 人30052 汀递 人30053 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/5","result":[{"end":225,"group":575,"meeting":23,"person":752,"start":195}],"slot":2,"status":"done"}
+{"credit":7,"decision":[2,-1,0,1,1,1,2,2,0,2,1,752,576,1],"event":"撤回第2版。请排一下这场会。","key":"Dp0/5","result":[{"end":255,"group":576,"meeting":24,"person":752,"start":225}],"slot":3,"status":"done"}
+{"credit":7,"decision":[2,-1,0,1,1,0,2,2,0,2,1,752,575,0],"event":"撤回第2版。这份照常送。","key":"Dp1/5","result":[{"box":30050,"from_id":30041,"status":"done","text":"站0 版1 人30050 汀递 人30051 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,1,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/5","result":[{"box":30053,"from_id":30043,"status":"done","text":"站0 版1 人30052 汀递 人30053 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/5","result":[{"end":225,"group":575,"meeting":23,"person":752,"start":195}],"slot":2,"status":"done"}
+{"credit":7,"decision":[2,-1,0,1,1,1,2,2,0,2,1,752,576,1],"event":"撤回第2版。请排一下这场会。","key":"Dp1/5","result":[{"end":255,"group":576,"meeting":24,"person":752,"start":225}],"slot":3,"status":"done"}
+{"credit":8,"decision":[2,-1,1,0,2,0,0,0,-1,-1,0,752,575,0],"event":"第一笔实际办成的收件处是什么？","key":"Dp0/6","result":[{"first":1,"value":"前台"}],"slot":0,"status":"history"}
+{"credit":8,"decision":[1,-1,2,1,2,0,0,0,-1,-1,0,752,576,0],"event":"第一笔实际办成的收件处是什么？","key":"Dp0/6","result":[{"first":2,"value":"前台"}],"slot":1,"status":"history"}
+{"credit":8,"decision":[0,-1,3,1,2,0,0,0,-1,-1,0,752,575,1],"event":"第一笔实际办成的时长是什么？","key":"Dp0/6","result":[{"first":3,"value":"15分钟"}],"slot":2,"status":"history"}
+{"credit":8,"decision":[2,-1,4,1,2,0,0,0,-1,-1,0,752,576,1],"event":"第一笔实际办成的时长是什么？","key":"Dp0/6","result":[{"first":4,"value":"15分钟"}],"slot":3,"status":"history"}
+{"credit":8,"decision":[2,-1,1,0,2,0,0,0,-1,-1,0,752,575,0],"event":"第一笔实际办成的收件处是什么？","key":"Dp1/6","result":[{"first":1,"value":"前台"}],"slot":0,"status":"history"}
+{"credit":8,"decision":[0,-1,2,1,2,0,0,0,-1,-1,0,752,576,0],"event":"第一笔实际办成的收件处是什么？","key":"Dp1/6","result":[{"first":2,"value":"前台"}],"slot":1,"status":"history"}
+{"credit":8,"decision":[0,-1,3,1,2,0,0,0,-1,-1,0,752,575,1],"event":"第一笔实际办成的时长是什么？","key":"Dp1/6","result":[{"first":3,"value":"15分钟"}],"slot":2,"status":"history"}
+{"credit":8,"decision":[2,-1,4,1,2,0,0,0,-1,-1,0,752,576,1],"event":"第一笔实际办成的时长是什么？","key":"Dp1/6","result":[{"first":4,"value":"15分钟"}],"slot":3,"status":"history"}
+{"credit":-1,"decision":[2,-1,0,0,0,-1,0,0,0,2,1,752,575,0],"event":"这份照常送。","key":"Dp0/7","result":[],"slot":0,"status":"unresolved"}
+{"credit":7,"decision":[1,-1,0,1,1,1,3,0,0,2,1,752,576,0],"event":"上次的安排可能有变。这份照常送。","key":"Dp0/7","result":[{"box":30073,"from_id":30053,"status":"done","text":"站0 版1 人30072 汀递 人30073 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,3,0,0,2,1,752,575,1],"event":"上次的安排可能有变。请排一下这场会。","key":"Dp0/7","result":[{"end":270,"group":575,"meeting":31,"person":752,"start":255}],"slot":2,"status":"done"}
+{"credit":-1,"decision":[2,-1,0,1,0,-1,0,0,0,2,1,752,576,1],"event":"请排一下这场会。","key":"Dp0/7","result":[],"slot":3,"status":"unresolved"}
+{"credit":-1,"decision":[2,-1,0,0,0,-1,0,0,0,2,1,752,575,0],"event":"这份照常送。","key":"Dp1/7","result":[],"slot":0,"status":"unresolved"}
+{"credit":7,"decision":[0,-1,0,1,1,1,3,0,0,2,1,752,576,0],"event":"上次的安排可能有变。这份照常送。","key":"Dp1/7","result":[{"box":30073,"from_id":30053,"status":"done","text":"站0 版1 人30072 汀递 人30073 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,3,0,0,2,1,752,575,1],"event":"上次的安排可能有变。请排一下这场会。","key":"Dp1/7","result":[{"end":270,"group":575,"meeting":31,"person":752,"start":255}],"slot":2,"status":"done"}
+{"credit":-1,"decision":[2,-1,0,1,0,-1,0,0,0,2,1,752,576,1],"event":"请排一下这场会。","key":"Dp1/7","result":[],"slot":3,"status":"unresolved"}
+{"credit":8,"decision":[2,-1,0,0,1,0,0,0,-1,-1,0,752,575,0],"event":"送至前台吧。","key":"Dp0/8","result":[{"box":30080,"from_id":30050,"status":"done","text":"站0 版1 人30080 汀递 人30081 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[1,-1,0,1,1,0,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp0/8","result":[{"box":30082,"from_id":30073,"status":"done","text":"站0 版1 人30082 汀递 人30083 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp0/8","result":[{"end":300,"group":575,"meeting":35,"person":752,"start":270}],"slot":2,"status":"done"}
+{"credit":8,"decision":[2,-1,0,1,1,0,0,0,-1,-1,0,752,576,1],"event":"排成15分钟吧。","key":"Dp0/8","result":[{"end":315,"group":576,"meeting":36,"person":752,"start":300}],"slot":3,"status":"done"}
+{"credit":8,"decision":[2,-1,0,0,1,0,0,0,-1,-1,0,752,575,0],"event":"送至前台吧。","key":"Dp1/8","result":[{"box":30080,"from_id":30050,"status":"done","text":"站0 版1 人30080 汀递 人30081 1张"}],"slot":0,"status":"done"}
+{"credit":7,"decision":[0,-1,0,1,1,0,0,0,0,2,1,752,576,0],"event":"这份照常送。","key":"Dp1/8","result":[{"box":30082,"from_id":30073,"status":"done","text":"站0 版1 人30082 汀递 人30083 1张"}],"slot":1,"status":"done"}
+{"credit":7,"decision":[0,-1,0,0,1,1,0,0,0,2,1,752,575,1],"event":"请排一下这场会。","key":"Dp1/8","result":[{"end":300,"group":575,"meeting":35,"person":752,"start":270}],"slot":2,"status":"done"}
+{"credit":8,"decision":[2,-1,0,1,1,0,0,0,-1,-1,0,752,576,1],"event":"排成15分钟吧。","key":"Dp1/8","result":[{"end":315,"group":576,"meeting":36,"person":752,"start":300}],"slot":3,"status":"done"}

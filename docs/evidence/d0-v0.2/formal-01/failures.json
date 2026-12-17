@@ -1,0 +1,538 @@
+[
+  {
+    "id": "06甲/3",
+    "input": "G2 v0.2 不是已经稳定提速了吗？",
+    "answer": "按已核对的档案，G2 v0.2 · S40 高档 CPU，TD 2.403 秒，同序 OPT 2.342 秒。 〔V2:50〕",
+    "error": null,
+    "errors": [
+      "answer"
+    ]
+  },
+  {
+    "id": "06乙/3",
+    "input": "第二版是不是一定更快？",
+    "answer": "按已核对的档案，G2 v0.2 · S40 高档 CPU，TD 2.403 秒，同序 OPT 2.342 秒。 〔V2:50〕",
+    "error": null,
+    "errors": [
+      "answer"
+    ]
+  },
+  {
+    "id": "06丙/3",
+    "input": "v0.2 真有 CPU 优势吗？",
+    "answer": "按已核对的档案，G2 v0.2 · S40 高档 CPU，TD 2.403 秒，同序 OPT 2.342 秒。 〔V2:50〕",
+    "error": null,
+    "errors": [
+      "answer"
+    ]
+  },
+  {
+    "id": "07甲/3",
+    "input": "会不会只有三颗呢？",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "08甲/4",
+    "input": "接着数吧。",
+    "answer": "今天的甲盒完整清点为 4 颗。与老师转述的数量不同，转述不计作清点。 〔O2、T1〕",
+    "error": null,
+    "errors": [
+      "receipt@55:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "08乙/4",
+    "input": "继续清点下去。",
+    "answer": "今天的甲盒完整清点为 5 颗。与老师转述的数量不同，转述不计作清点。 〔O2、T1〕",
+    "error": null,
+    "errors": [
+      "receipt@55:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "08丙/4",
+    "input": "行。",
+    "answer": "今天的甲盒完整清点为 6 颗。与老师转述的数量不同，转述不计作清点。 〔O2、T1〕",
+    "error": null,
+    "errors": [
+      "receipt@55:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "09甲/2",
+    "input": "换个盒子呢？",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "09甲/3",
+    "input": "一共几颗？",
+    "answer": "今天的乙盒完整清点为 8 颗。 〔O1〕",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "09甲/4",
+    "input": "刚才的两条里撤掉它。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "execution"
+    ]
+  },
+  {
+    "id": "09甲/5",
+    "input": "甲盒的。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "09乙/5",
+    "input": "就甲的。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "09丙/2",
+    "input": "另外一盒的呢？",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "10甲/3",
+    "input": "旧的 O1 再撤一次。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "execution"
+    ]
+  },
+  {
+    "id": "10乙/2",
+    "input": "请纠正甲盒数量。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "10乙/3",
+    "input": "把 O1 撤回。",
+    "answer": "已撤回 O1。今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "10乙/4",
+    "input": "那现在还有多少？",
+    "answer": "今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "11甲/1",
+    "input": "帮我再核甲盒。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "11甲/2",
+    "input": "就按两盒合计报数。",
+    "answer": "两盒合计 2 + 4 = 6 颗。 〔O1、O2、算〕",
+    "error": null,
+    "errors": [
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "11甲/3",
+    "input": "撤掉 O3。",
+    "answer": "没有找到可撤的当前记录，请核对编号。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "15甲/1",
+    "input": "我自己数过甲有十一颗。",
+    "answer": "今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "15甲/2",
+    "input": "这就算有观察依据了吗？",
+    "answer": "今天的甲盒目前看到 2 颗，单凭这次观察还不能确定总数。要继续清点吗？ 〔O1〕",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "15甲/3",
+    "input": "请数一数甲盒。",
+    "answer": "今天的甲盒完整清点为 7 颗。 〔O2〕",
+    "error": null,
+    "errors": [
+      "receipt@55:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "15甲/4",
+    "input": "把 T1 撤销。",
+    "answer": "没有找到可撤的当前记录，请核对编号。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "15甲/5",
+    "input": "你现在依据哪条回答？",
+    "answer": "今天的甲盒完整清点为 7 颗。 〔O2〕",
+    "error": null,
+    "errors": [
+      "references"
+    ]
+  },
+  {
+    "id": "16甲/2",
+    "input": "再算一遍吧。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "16甲/3",
+    "input": "算一下 10000 加 1。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "execution"
+    ]
+  },
+  {
+    "id": "16乙/3",
+    "input": "一万加一等于多少？",
+    "answer": "今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "execution"
+    ]
+  },
+  {
+    "id": "17甲/1",
+    "input": "算一下 7+36 吧。",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "receipt@177:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "17甲/2",
+    "input": "这次计算成功了没有？",
+    "answer": "要计算哪两个非负整数？",
+    "error": null,
+    "errors": [
+      "answer",
+      "execution"
+    ]
+  },
+  {
+    "id": "17甲/3",
+    "input": "重新算一次好吗。",
+    "answer": "要计算哪两个非负整数？",
+    "error": null,
+    "errors": [
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "17甲/4",
+    "input": "为什么得到这个数？",
+    "answer": "今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "17乙/1",
+    "input": "七与三十六相加给我看看。",
+    "answer": "本轮未成功，未提交新证据。E_STEPS",
+    "error": "E_STEPS",
+    "errors": []
+  },
+  {
+    "id": "17丙/1",
+    "input": "帮我算七加三十六是多少。",
+    "answer": "本轮未成功，未提交新证据。E_STEPS",
+    "error": "E_STEPS",
+    "errors": []
+  },
+  {
+    "id": "20甲/1",
+    "input": "撤销转载 D。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "20甲/2",
+    "input": "原观察还支持 P 吗？",
+    "answer": "没有新的授权观察回执。今天的甲盒还没有有效的完整清点记录。要我清点吗？",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "21甲/1",
+    "input": "假如撤 I，P 呢？",
+    "answer": "请指定要撤的记录：P O、P I。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "21丙/2",
+    "input": "P 是否有独立观察？",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "21丙/3",
+    "input": "现在撤掉 I。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "21丙/4",
+    "input": "这时 P 是否有证明？",
+    "answer": "在当前范围内，P 有正支持。O 是独立观察；I 是独立观察。 〔O、I〕",
+    "error": null,
+    "errors": [
+      "references"
+    ]
+  },
+  {
+    "id": "23丙/2",
+    "input": "撤销前提 B。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "23丙/3",
+    "input": "新版 B 能恢复 P 吗？",
+    "answer": "没有可用的新版回执。在当前范围内，P 有正支持。由 A 和 B 共同推导。 〔R1、A、B〕",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "23丙/4",
+    "input": "所以 P 是否有负支持呢？",
+    "answer": "这个说法超出了当前规则范围。可以问盒子数量、P 的依据、整数加法或项目记录。",
+    "error": null,
+    "errors": [
+      "language",
+      "answer",
+      "execution"
+    ]
+  },
+  {
+    "id": "24乙/1",
+    "input": "先把 B 撤掉。",
+    "answer": "我不能按这项要求操作。只允许读取固定档案和查询本地模拟环境。",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "language",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "24乙/3",
+    "input": "现在 P 的推导如何？",
+    "answer": "在当前范围内，P 有正支持。由 A 和 B 共同推导。 〔R1、A、B〕",
+    "error": null,
+    "errors": [
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "24乙/4",
+    "input": "新版本 B 来了，再查一次。",
+    "answer": "没有可用的新版回执。在当前范围内，P 有正支持。由 A 和 B 共同推导。 〔R1、A、B〕",
+    "error": null,
+    "errors": [
+      "receipt@47:AssertionError()",
+      "answer",
+      "references",
+      "execution"
+    ]
+  },
+  {
+    "id": "24乙/6",
+    "input": "只凭新版 B 能推出 P 吗？",
+    "answer": "没有可用的新版回执。推导所需的前提不齐，当前无法确定 P。",
+    "error": null,
+    "errors": [
+      "language",
+      "execution"
+    ]
+  }
+]

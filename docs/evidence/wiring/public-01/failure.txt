@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 73, in main
+    play(s,mode=='dev')
+  File "D:\ccl\experiments\wiring\trial.py", line 59, in play
+    sources=deck(0 if dev else 1)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\wiring\corpus.py", line 60, in deck
+    return [sample(part,k,i) for k in ('graph','text') for i in range(8)]
+            ^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\wiring\corpus.py", line 51, in sample
+    n,links,tag=text_edges(ROOT/'tools'/(TEXT[part][i]+'.py'))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\wiring\corpus.py", line 39, in text_edges
+    raise ValueError(str(path))
+ValueError: D:\ccl\tools\traceability.py

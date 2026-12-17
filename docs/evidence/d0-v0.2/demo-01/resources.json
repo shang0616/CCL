@@ -1,0 +1,184 @@
+[
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "盒子",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\1.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 0.046875,
+      "wall": 0.00033300003269687295,
+      "peak_commit": 8761344
+    },
+    "end": {
+      "cpu": 1.953125,
+      "wall": 1.9960351000190713,
+      "peak_commit": 25731072
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "推导",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\2.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 1.953125,
+      "wall": 1.9962687999941409,
+      "peak_commit": 25731072
+    },
+    "end": {
+      "cpu": 2.859375,
+      "wall": 2.895659300033003,
+      "peak_commit": 25743360
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "截断",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\3.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 2.859375,
+      "wall": 2.8957096000085585,
+      "peak_commit": 25743360
+    },
+    "end": {
+      "cpu": 3.578125,
+      "wall": 3.608233700040728,
+      "peak_commit": 26288128
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "清单",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\4.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 3.578125,
+      "wall": 3.6082973000011407,
+      "peak_commit": 26288128
+    },
+    "end": {
+      "cpu": 6.25,
+      "wall": 6.2999670000281185,
+      "peak_commit": 26288128
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "独立",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\5.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 6.25,
+      "wall": 6.300149600021541,
+      "peak_commit": 26288128
+    },
+    "end": {
+      "cpu": 6.921875,
+      "wall": 6.982522400037851,
+      "peak_commit": 26288128
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "转载",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\6.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 6.921875,
+      "wall": 6.982574800029397,
+      "peak_commit": 26288128
+    },
+    "end": {
+      "cpu": 7.640625,
+      "wall": 7.714531200006604,
+      "peak_commit": 26664960
+    }
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v1/chat.py",
+      "--scene",
+      "冲突",
+      "--demo",
+      "--log",
+      "docs\\evidence\\d0-v0.2\\demo-01\\7.jsonl"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "start": {
+      "cpu": 7.640625,
+      "wall": 7.714585600013379,
+      "peak_commit": 26664960
+    },
+    "end": {
+      "cpu": 8.625,
+      "wall": 8.692381900036708,
+      "peak_commit": 26664960
+    }
+  }
+]

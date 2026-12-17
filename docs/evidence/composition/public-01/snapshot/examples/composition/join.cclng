@@ -1,0 +1,123 @@
+#!ccl locale=en
+# [nx,ny,nz,qualified now,planned availability,normal channel,choose, ...rules]
+# Each learned rule is a pair of path masks. Zero marks an unused second path.
+fn eligible(p: I64, v: I64) -> Bool:
+    return p % 2 <= v % 2 and p / 2 % 2 <= v / 2 % 2 and p / 4 % 2 <= v / 4 % 2 and p / 8 <= v / 8 % 2
+
+fn child(d: Array<I64>, off: I64, i: I64, needed: Bool, enabled: Bool, v: I64) -> I64:
+    if i == 0:
+        if not needed:
+            return 0
+    else:
+        let p = d[off + i - 1]
+        if needed and enabled and p > 0 and eligible(p, v):
+            return p
+    return -1
+
+# A certificate names the top path and both local paths, even with shared leaves.
+fn compose(d: Array<I64>, v: I64, mut table: Array<I64>):
+    let n = d[0] * d[1]
+    let base_y = 7 + 2 * d[0]
+    let base_z = base_y + 2 * d[1]
+    for u in 0..n:
+        let off = u * 10
+        var count = 0
+        for k in 0..2:
+            let z = d[base_z + k]
+            if z > 0 and v / 256 == 1 and z / 4 % 2 <= v / 16 % 2 and z / 8 <= v / 32 % 2:
+                for a in 0..3:
+                    let x = child(d, 7 + 2 * (u / d[1]), a, z % 2 == 1, v / 64 % 2 == 1, v)
+                    if x >= 0:
+                        for b in 0..3:
+                            let y = child(d, base_y + 2 * (u % d[1]), b, z / 2 % 2 == 1, v / 128 % 2 == 1, v)
+                            if y >= 0:
+                                count = count + 1
+                                set(mut table, off + count, 256 * z + 16 * x + y)
+        set(mut table, off, count)
+        print(count)
+        for j in 0..count:
+            print(table[off + 1 + j])
+
+fn same(i: I64, j: I64, ny: I64, split: I64) -> Bool:
+    return (split % 2 == 0 or i / ny == j / ny) and (split / 2 == 0 or i % ny == j % ny)
+
+fn present(t: Array<I64>, row: I64, code: I64) -> Bool:
+    for j in 0..t[10 * row]:
+        if t[10 * row + 1 + j] == code:
+            return true
+    return false
+
+# 0 none, 1 split, 2 every candidate has a proof but no common proof,
+# 3 common subset, 4 identical nonempty proof sets, 5 no candidate.
+fn status(t: Array<I64>, n: I64, ny: I64, split: I64, anchor: I64, emit: Bool) -> I64:
+    var low = 9
+    var high = 0
+    for i in 0..n:
+        if same(i, anchor, ny, split):
+            let k = t[10 * i]
+            if k < low:
+                low = k
+            if k > high:
+                high = k
+    var common = 0
+    for p in 0..t[10 * anchor]:
+        let code = t[10 * anchor + 1 + p]
+        var ok = true
+        for j in 0..n:
+            if same(j, anchor, ny, split) and not present(t, j, code):
+                ok = false
+        if ok:
+            common = common + 1
+            if emit:
+                print(code)
+    if emit:
+        print(-2)
+    if high == 0:
+        return 0
+    if low == 0:
+        return 1
+    if common == 0:
+        return 2
+    if common == high:
+        return 4
+    return 3
+
+fn enough(t: Array<I64>, n: I64, ny: I64, split: I64) -> Bool:
+    for i in 0..n:
+        let s = status(t, n, ny, split, i, false)
+        if s == 1 or s == 2:
+            return false
+    return true
+
+fn separates(d: Array<I64>, base: I64) -> Bool:
+    let one = eligible(d[base], 12) or (d[base + 1] > 0 and eligible(d[base + 1], 12))
+    let two = eligible(d[base + 2], 12) or (d[base + 3] > 0 and eligible(d[base + 3], 12))
+    return one != two
+
+fn main():
+    let d = read_ints()
+    if len(d) < 7 or d[0] < 0 or d[0] > 2 or d[1] < 0 or d[1] > 2 or d[2] < 0 or d[2] > 1 or len(d) != 7 + 2 * (d[0] + d[1] + d[2]):
+        print(900)
+        return
+    if d[0] * d[1] * d[2] == 0:
+        print(5)
+        return
+    if (d[0] == 2 and not separates(d, 7)) or (d[1] == 2 and not separates(d, 7 + 2 * d[0])):
+        print(900)
+        return
+    let ny = d[1]
+    let n = d[0] * ny
+    var t = 0..40
+    compose(d, d[3], mut t)
+    let current = status(t, n, ny, 0, 0, true)
+    print(current)
+    if d[6] == 1:
+        compose(d, d[4], mut t)
+        let future = status(t, n, ny, 0, 0, true)
+        print(future)
+        if not enough(t, n, ny, d[5]):
+            for arm in 1..3:
+                if d[arm - 1] == 2 and d[5] != arm and enough(t, n, ny, d[5] + arm):
+                    print(arm)
+                    return
+    print(0)

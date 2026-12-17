@@ -1,0 +1,167 @@
+#!ccl locale=en
+# E1 v0.1. Row i starts at 8+11*(i-1). Edges point to immutable row numbers.
+fn col(d: Array<I64>, i: I64, k: I64) -> I64:
+    return d[8 + 11 * (i - 1) + k]
+
+fn between(x: I64, top: I64) -> Bool:
+    return x >= 1 and x <= top
+
+fn parent_ok(d: Array<I64>, i: I64, p: I64) -> Bool:
+    if p == 0:
+        return true
+    return p > 0 and p < i and col(d, p, 0) != 10
+
+# active maps slots to rows. A context pointer never contributes to depth.
+fn replay(d: Array<I64>, mut active: Array<I64>) -> Bool:
+    if len(d) < 8:
+        return false
+    let n = d[0]
+    if n < 0 or n > 16 or len(d) != 8 + n * 11:
+        return false
+    if not between(d[1], 2) or not between(d[2], 9) or d[3] < 0 or d[3] > 7 or d[4] < 0 or d[4] > 16:
+        return false
+    for k in 5..8:
+        if d[k] < 0 or d[k] > 99:
+            return false
+    var versions = 0..17
+    var depths = 0..17
+    for slot in 0..17:
+        set(mut versions, slot, 0)
+        set(mut depths, slot, 0)
+        set(mut active, slot, 0)
+    let end = n + 1
+    for i in 1..end:
+        let kind = col(d, i, 0)
+        let id = col(d, i, 1)
+        let v = col(d, i, 2)
+        if not between(kind, 10) or not between(id, 16) or not between(v, 16):
+            return false
+        if kind == 10:
+            if active[id] == 0 or versions[id] != v:
+                return false
+            for j in 3..11:
+                if col(d, i, j) != 0:
+                    return false
+            set(mut active, id, 0)
+        else:
+            if active[id] != 0 or versions[id] + 1 != v:
+                return false
+            let lo = col(d, i, 5)
+            let hi = col(d, i, 6)
+            let q = col(d, i, 7)
+            let sign = col(d, i, 8)
+            let a = col(d, i, 9)
+            let b = col(d, i, 10)
+            if not between(col(d, i, 3), 99) or not between(col(d, i, 4), 2) or lo < 1 or hi > 9 or lo > hi or q < 0 or q > 7:
+                return false
+            if not parent_ok(d, i, a) or not parent_ok(d, i, b):
+                return false
+            if kind == 2:
+                if sign != 0 or q != 4 or a != 0 or b != 0:
+                    return false
+            else:
+                if sign != 1 and sign != -1:
+                    return false
+            if kind == 3:
+                if a == 0 or b == 0 or q != 0 or sign != 1 or col(d, a, 7) != 1 or col(d, b, 7) != 2:
+                    return false
+            else:
+                if b != 0:
+                    return false
+            if kind == 8:
+                if a == 0 or col(d, a, 7) != q:
+                    return false
+            if kind == 9 and (q != 3 or sign != 1):
+                return false
+            if kind == 3 or kind == 8:
+                var depth = depths[a] + 1
+                if depths[b] + 1 > depth:
+                    depth = depths[b] + 1
+                if depth > 2:
+                    return false
+                set(mut depths, i, depth)
+            set(mut versions, id, v)
+            set(mut active, id, i)
+    return true
+
+fn eligible(d: Array<I64>, i: I64, signs: Array<I64>) -> I64:
+    let kind = col(d, i, 0)
+    let sign = col(d, i, 8)
+    if kind == 1:
+        return sign
+    if kind == 2:
+        if d[5] + d[6] == d[7]:
+            return 1
+        return -1
+    let a = col(d, i, 9)
+    if kind == 8 and signs[a] == sign:
+        return sign
+    if kind == 3 and signs[a] == 1 and signs[col(d, i, 10)] == 1:
+        return 1
+    return 0
+
+fn answer(d: Array<I64>, state: I64):
+    print(200)
+    print(d[1])
+    print(d[2])
+    print(d[3])
+    print(state)
+    if d[4] < d[0]:
+        print(1)
+        print(0)
+        print("检索未完成，仅列已见依据。")
+        return
+    print(0)
+    if state == 1:
+        print(1)
+        print("本范围内有正支持。")
+        return
+    if state == 2:
+        print(2)
+        print("本范围内有负支持。")
+        return
+    print(0)
+    if state == 3:
+        print("本范围内正负支持冲突。")
+    else:
+        print("本范围内未知。")
+
+fn main():
+    let d = read_ints()
+    var active = 0..17
+    if not replay(d, mut active):
+        print(900)
+        return
+    var signs = 0..17
+    for k in 0..17:
+        set(mut signs, k, 0)
+    var yes = 0
+    var no = 0
+    var i = 1
+    while i <= d[0] and i <= d[4]:
+        let id = col(d, i, 1)
+        if active[id] == i and col(d, i, 4) == d[1] and col(d, i, 5) <= d[2] and d[2] <= col(d, i, 6):
+            let sign = eligible(d, i, signs)
+            if sign != 0:
+                set(mut signs, i, sign)
+                let kind = col(d, i, 0)
+                print(110)
+                print(i)
+                print(id)
+                print(col(d, i, 2))
+                print(col(d, i, 3))
+                print(kind)
+                print(col(d, i, 7))
+                print(sign)
+                if kind == 8 or kind == 3:
+                    print(col(d, i, 9))
+                else:
+                    print(0)
+                print(col(d, i, 10))
+                if col(d, i, 7) == d[3]:
+                    if sign == 1:
+                        yes = 1
+                    else:
+                        no = 2
+        i = i + 1
+    answer(d, yes + no)

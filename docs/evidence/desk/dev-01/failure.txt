@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 73, in main
+    play(s,mode=='dev')
+  File "D:\ccl\experiments\desk\trial.py", line 46, in play
+    raise RuntimeError(proc.stderr.decode())
+RuntimeError: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\ccl\experiments\desk\trial.py", line 28, in worker
+    resp=session.respond(line)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\desk\deskcore.py", line 151, in respond
+    raise ValueError('实写与预览不符')
+ValueError: 实写与预览不符
+

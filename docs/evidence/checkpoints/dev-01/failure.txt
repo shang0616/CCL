@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\applicability\lab.py", line 73, in main
+    play(s,mode=='dev')
+  File "D:\ccl\experiments\checkpoints\trial.py", line 99, in play
+    num,proposal=s.call('inspect',key+'/challenge',[4,*parent['weights'],*flat(hist)])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\receipt-learning\v1\run.py", line 81, in call
+    out = list(map(int,self.bridge.run(APP,values)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\d0\v1\engine.py", line 64, in run
+    raise Failure((raw.get('fault') or {}).get('code','process'))
+engine.Failure: process

@@ -1,0 +1,40 @@
+[
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v04/chat.py",
+      "--demo",
+      "--scene",
+      "盒子"
+    ],
+    "exit": 0,
+    "meter": {
+      "cpu": 1.3125,
+      "wall": 1.2846164999646135,
+      "peak_commit": 27893760
+    },
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "experiments/d0/v04/chat.py",
+      "--demo",
+      "--scene",
+      "推导"
+    ],
+    "exit": 0,
+    "meter": {
+      "cpu": 2.578125,
+      "wall": 2.5284931999631226,
+      "peak_commit": 27893760
+    },
+    "stderr": ""
+  }
+]

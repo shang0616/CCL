@@ -1,0 +1,198 @@
+#!ccl locale=en
+# Frame: number of audit records, then 8 fit, n audit, 6 offers and
+# 12 targets. Each row has a source root, context, five forecasts and a
+# historical outcome (-1 for offers/targets). Last 12 entries are losses.
+fn pos(x: I64) -> I64:
+    if x > 0:
+        return x
+    return 0
+
+fn use_if(v: I64, a: I64, b: I64, loss: I64) -> I64:
+    if 4 * a > loss * b:
+        return v
+    return -1
+
+fn earlier(d: Array<I64>, t: I64) -> Bool:
+    for k in 0..t:
+        if d[1 + 8 * t] == d[1 + 8 * k]:
+            return true
+    return false
+
+fn ok(d: Array<I64>) -> Bool:
+    if len(d) < 1 or d[0] < 7 or d[0] > 9 or len(d) != 221 + 8 * d[0]:
+        return false
+    let n = 26 + d[0]
+    for t in 0..n:
+        let u = 1 + t * 8
+        if d[u] < 1 or d[u + 1] < 0 or d[u + 1] > 2:
+            return false
+        for j in 2..7:
+            if d[u + j] < 0 or d[u + j] > 1:
+                return false
+        if t < 8 + d[0]:
+            if d[u + 7] < 0 or d[u + 7] > 1:
+                return false
+        else:
+            if d[u + 7] != -1:
+                return false
+        for k in 0..t:
+            let v = 1 + k * 8
+            if d[u] == d[v]:
+                if k < 8 or k >= 8 + d[0] or t >= 14 + d[0]:
+                    return false
+                for j in 1..8:
+                    if (j < 7 or t < 8 + d[0]) and d[u + j] != d[v + j]:
+                        return false
+    for i in 0..12:
+        let x = d[1 + n * 8 + i]
+        if x != 1 and x != 3 and x != 4 and x != 12:
+            return false
+    return true
+
+# Context 3 means pooled. Error counts are independent of the decision loss.
+fn select_rule(d: Array<I64>, g: I64, complexity: Bool, mut scores: Array<I64>) -> I64:
+    var pick = 0
+    var minimum = 1000
+    for k in 0..5:
+        var cost = 0
+        if complexity and k >= 2:
+            cost = 1
+            if k >= 3:
+                cost = 2
+        for j in 0..8:
+            let u = 1 + 8 * j
+            if d[u + 2 + k] != d[u + 7]:
+                cost = cost + 2
+                if d[u + 1] == g:
+                    cost = cost + 4
+        set(mut scores, k, cost)
+        if cost < minimum:
+            minimum = cost
+            pick = k
+    return pick
+
+fn good(d: Array<I64>, g: I64, h: I64, match: Bool) -> I64:
+    var count = 1
+    let n = 8 + d[0]
+    for t in 8..n:
+        let u = 1 + 8 * t
+        if (g == 3 or d[u + 1] == g) and not earlier(d, t):
+            if (d[u + 2 + h] == d[u + 7]) == match:
+                count = count + 1
+    return count
+
+fn gap_rank(m: Array<I64>, p: I64, q: I64) -> Bool:
+    return m[p + 8] * m[q + 9] > m[q + 8] * m[p + 9]
+
+fn main():
+    let d = read_ints()
+    if not ok(d):
+        print(900)
+        return
+    let off = 1 + 8 * (8 + d[0])
+    let targets = off + 48
+    let losses = targets + 96
+    var m = 0..48
+    var tmp = 0..5
+    var scores = 0..5
+    var ties = 0..15
+    let erm = select_rule(d, 3, false, mut tmp)
+    let pool = select_rule(d, 3, true, mut tmp)
+    let pg = good(d, 3, pool, true)
+    let pb = good(d, 3, pool, false)
+    print(erm)
+    print(pool)
+    print(pg)
+    print(pb)
+    for g in 0..3:
+        let h = select_rule(d, g, true, mut scores)
+        let plain = select_rule(d, g, false, mut tmp)
+        let a = good(d, g, h, true)
+        let b = good(d, g, h, false)
+        let n = a + b
+        let k = 12 * g
+        set(mut m, k, h)
+        set(mut m, k + 1, a)
+        set(mut m, k + 2, b)
+        set(mut m, k + 3, plain)
+        set(mut m, k + 4, good(d, g, plain, true))
+        set(mut m, k + 5, good(d, g, plain, false))
+        # The next audit result is legal only on a separately granted read.
+        var delta = 0
+        var volume = 0
+        for q in 0..12:
+            if d[targets + 8 * q + 1] == g:
+                let loss = d[losses + q]
+                let v = 4 * a - loss * b
+                delta = delta + a * pos(v + 4) + b * pos(v - loss) - (n + 1) * pos(v)
+                volume = volume + 1
+        set(mut m, k + 6, delta)
+        set(mut m, k + 7, n * (n + 1))
+        set(mut m, k + 8, volume)
+        set(mut m, k + 9, n - 1)
+        for j in 0..10:
+            print(m[k + j])
+        for j in 0..5:
+            print(scores[j])
+            var same = 0
+            if scores[j] == scores[h]:
+                same = 1
+            set(mut ties, g * 5 + j, same)
+    var need = 0
+    var split = 0
+    var disagreement = -1
+    var top = 0
+    for j in 0..6:
+        let u = off + j * 8
+        let k = 12 * d[u + 1]
+        let old = 12 * d[off + top * 8 + 1]
+        let l = m[k + 6] * m[old + 7]
+        let r = m[old + 6] * m[k + 7]
+        if l > r or (l == r and gap_rank(m, k, old)):
+            top = j
+        if gap_rank(m, k, 12 * d[off + need * 8 + 1]):
+            need = j
+        var yes = 0
+        for h in 0..5:
+            yes = yes + d[u + 2 + h]
+        if yes * (5 - yes) > disagreement:
+            disagreement = yes * (5 - yes)
+            split = j
+    let win = 12 * d[off + top * 8 + 1]
+    print(need)
+    print(split)
+    print(top)
+    if m[win + 6] > 2 * m[win + 7]:
+        print(top)
+    else:
+        print(-1)
+    for q in 0..12:
+        let u = targets + q * 8
+        let g = d[u + 1]
+        let k = 12 * g
+        let x = u + 2
+        let h = m[k]
+        let a = m[k + 1]
+        let b = m[k + 2]
+        let loss = d[losses + q]
+        let v = d[x + h]
+        var agreed = v
+        var support = 0
+        for j in 0..5:
+            if d[x + j] == v:
+                support = support + 1
+            else:
+                if ties[g * 5 + j] == 1:
+                    agreed = -1
+        print(use_if(v, a, b, loss))
+        print(d[x + erm])
+        print(v)
+        print(agreed)
+        print(use_if(d[x + m[k + 3]], m[k + 4], m[k + 5], loss))
+        print(use_if(d[x + pool], pg, pb, loss))
+        print(0)
+        print(use_if(v, support, 5 - support, loss))
+        print(use_if(v, a, b, 1))
+        print(use_if(v, a, b, 3))
+        print(use_if(v, a, b, 4))
+        print(use_if(v, a, b, 12))

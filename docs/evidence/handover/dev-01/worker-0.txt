@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\handover\episode.py", line 6, in <module>
+    from chain import evidence
+  File "D:\ccl\experiments\receipt-learning\v1\chain.py", line 4, in <module>
+    from world import World, tape
+ImportError: cannot import name 'World' from 'world' (D:\ccl\experiments\handover\world.py)
