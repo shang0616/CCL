@@ -1,0 +1,696 @@
+{
+  "status": "ARCHIVE_ONLY",
+  "revision": "e1c1fc88af74ab24a7c1e5b2fc79c973ae9c3b056da2f43f02442ca42e6d0a2f",
+  "evidence_tree": "07948ce55eeff43193017ff4e5c7b4343078364f6b6780bc0c4cb37c200955e2",
+  "redirects": [
+    "CCL_语言与编译器技术规范_v0.1.md",
+    "CCL_文件命名与扩展名规范_v0.1.md",
+    "docs/spec/25-differentiation-v1.md",
+    "docs/planning/accepted-revisions.md",
+    "docs/planning/p0-p1-plan.md",
+    "docs/design/technical-proposal.md",
+    "docs/adr/0001-accepted-direction-v1.md",
+    "docs/adr/0014-chuzhi-research-v2.md"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "path": "docs/history/v1/raw/AGENTS.md.txt",
+      "sha256": "bcf3cc599fecb93a5d5ac5c9c14d8957bb298454616c2a94284383c3348bc368"
+    },
+    "CCL_文件命名与扩展名规范_v0.1.md": {
+      "path": "docs/history/v1/raw/CCL_文件命名与扩展名规范_v0.1.md.txt",
+      "sha256": "aaf5d2b5a3f76b04d523fc38441aaa4eb843e19377fa355791a0d21e089ef478"
+    },
+    "CCL_语言与编译器技术规范_v0.1.md": {
+      "path": "docs/history/v1/raw/CCL_语言与编译器技术规范_v0.1.md.txt",
+      "sha256": "a5f66cf2122d8de0d251475b94c3b9acf31b426a1bee11f44e8f035ec5fce3c9"
+    },
+    "README.md": {
+      "path": "docs/history/v1/raw/README.md.txt",
+      "sha256": "b80829f159185ec2348bad4ec25edf3ebe12dc2991f06a31e23f6b2e117b1816"
+    },
+    "SPEC.md": {
+      "path": "docs/history/v1/raw/SPEC.md.txt",
+      "sha256": "7803d64191f09dac0c418885c2bbdd8091026e241adeb20a2b67d27be882e112"
+    },
+    "docs/adr/0001-accepted-direction-v1.md": {
+      "path": "docs/history/v1/raw/docs/adr/0001-accepted-direction-v1.md.txt",
+      "sha256": "2d9f25424ed8b1e5863ef3077cbf3f4af56758b64717c2da78ea0d6715427e04"
+    },
+    "docs/adr/0002-rust-gnu-v1.md": {
+      "path": "docs/adr/0002-rust-gnu-v1.md",
+      "sha256": "7f92b40c1d3583fa4be05a9f9a6c80fbdef0bd1cf8253317a297e177c12e630c"
+    },
+    "docs/adr/0004-native-core-experiment-v1.md": {
+      "path": "docs/adr/0004-native-core-experiment-v1.md",
+      "sha256": "3247219a432e8cbd7ddba6534312ad9f12a19052418cc163df47c62d3e9c6ea9"
+    },
+    "docs/adr/0005-native-functions-and-span-experiment-v1.md": {
+      "path": "docs/adr/0005-native-functions-and-span-experiment-v1.md",
+      "sha256": "4f898e8f101446c5b0f2bfad139df5782cde2dbb0def1c7628cf10bf82c95fc5"
+    },
+    "docs/adr/0006-span-assembly-sampling-v1.md": {
+      "path": "docs/adr/0006-span-assembly-sampling-v1.md",
+      "sha256": "7da3ecd059d203b1ca3734fb4d638fad49479be3878e413c4614c75a33e372d3"
+    },
+    "docs/adr/0007-unified-execution-entry-v1.md": {
+      "path": "docs/adr/0007-unified-execution-entry-v1.md",
+      "sha256": "1657157b240de2912f469bb90ed5c6c3520067781551ac65a41dc9390b80ead0"
+    },
+    "docs/adr/0007-unified-execution-entry-v2.md": {
+      "path": "docs/adr/0007-unified-execution-entry-v2.md",
+      "sha256": "ae7e947bca475a95ebc2fdf37883f8c9614df908da5f278f964a398f35c9dba3"
+    },
+    "docs/adr/0008-entry-build-identity-v1.md": {
+      "path": "docs/adr/0008-entry-build-identity-v1.md",
+      "sha256": "d69df2af2cf5d20c3639557426430ac14ddefcba42745fc830007a8dd72eb957"
+    },
+    "docs/adr/0009-experience-learning-v1.md": {
+      "path": "docs/adr/0009-experience-learning-v1.md",
+      "sha256": "8fe8bb67d8ad94b8ad3f4b1cb3b7686862f138fa7d213d25d06431406f89d8c5"
+    },
+    "docs/adr/0010-experience-recovery-bindings-v1.md": {
+      "path": "docs/adr/0010-experience-recovery-bindings-v1.md",
+      "sha256": "c97822740db92bbb0694429b95729eedf12525bd2bf20025ef8689452a42db76"
+    },
+    "docs/adr/0011-experience-observation-attribution-v1.md": {
+      "path": "docs/adr/0011-experience-observation-attribution-v1.md",
+      "sha256": "7525758fb204b87f6af02dd0d4b7b0759b89cf127a1cbaff14f0ce2baf673560"
+    },
+    "docs/adr/0013-file-naming-v1.md": {
+      "path": "docs/adr/0013-file-naming-v1.md",
+      "sha256": "1c296e315adf00f311960dcf3cea68b9c5ffa977e243c4c31de5b9299d3ae80b"
+    },
+    "docs/adr/0013-file-naming-v2.md": {
+      "path": "docs/adr/0013-file-naming-v2.md",
+      "sha256": "bd4c268de0ab6c5821c1710865d9da937ad6ce824a19e7e2d44342478c1c9981"
+    },
+    "docs/adr/0014-chuzhi-research-v2.md": {
+      "path": "docs/history/v1/raw/docs/adr/0014-chuzhi-research-v2.md.txt",
+      "sha256": "9f6c96aab2d3577a205ec99c0c82c7dca21050f707e07a8d39e4e43a829b333a"
+    },
+    "docs/audit/d13-extension-ecosystem-v2.md": {
+      "path": "docs/audit/d13-extension-ecosystem-v2.md",
+      "sha256": "eb28fa5f5f4cc0c52bc55f41b1ef43fe3a45ee8a95f8ae3a049bf2ec85f061c2"
+    },
+    "docs/audit/d13-extension-ecosystem.md": {
+      "path": "docs/audit/d13-extension-ecosystem.md",
+      "sha256": "a37b1e92795295e9e257656f9ab6af9d2b77a1c4bf2416513e5f37cb2413c4b4"
+    },
+    "docs/audit/document-verification.json": {
+      "path": "docs/audit/document-verification.json",
+      "sha256": "803255ad37246131957b774f7fae33e12bf87e3c37378884386f2ec45e3dd096"
+    },
+    "docs/audit/initial-document-verification.json": {
+      "path": "docs/audit/initial-document-verification.json",
+      "sha256": "bf53c0d2064cf376dc5f21dd3cf6fdc5bab2831f11462bea38ab674688d7bf59"
+    },
+    "docs/audit/workspace-audit.md": {
+      "path": "docs/audit/workspace-audit.md",
+      "sha256": "3385c25113b86c4b1a8e238f8b48dbc94875b1fb7904fb363df03c28ea15e2d8"
+    },
+    "docs/cognition/active-observation-design-v0.1.md": {
+      "path": "docs/cognition/active-observation-design-v0.1.md",
+      "sha256": "a081ef43e65d645992f955e164875eefff92b10974aebf97a6ee7a1c159a121d"
+    },
+    "docs/cognition/active-observation-task-v0.3.1.md": {
+      "path": "docs/cognition/active-observation-task-v0.3.1.md",
+      "sha256": "5ea7193d4a9a3b2361302328e4d7b437d786ecf581ec70fdf6c9bb884be2aded"
+    },
+    "docs/cognition/applicability-review-v1.md": {
+      "path": "docs/cognition/applicability-review-v1.md",
+      "sha256": "809958336358dcd692b050236c0da3537b896b00d371daca5061e1601e378ff5"
+    },
+    "docs/cognition/chuzhi-architecture-v0.2.md": {
+      "path": "docs/cognition/chuzhi-architecture-v0.2.md",
+      "sha256": "db5f75000fcc589ebd1a3818092431f3f25d93e5a95620e2b0cc080654151a5b"
+    },
+    "docs/cognition/chuzhi-environments-v0.2.md": {
+      "path": "docs/cognition/chuzhi-environments-v0.2.md",
+      "sha256": "738a4fbdb2fbeccac351b243ec6d40b5bf9076153e1a4496fa39cc3170106055"
+    },
+    "docs/cognition/chuzhi-foundations-v0.1.md": {
+      "path": "docs/cognition/chuzhi-foundations-v0.1.md",
+      "sha256": "6e2c7afb97e7426fbc982941c9e3b4a482ff536f794b21d34d417d6bf4d91e99"
+    },
+    "docs/cognition/chuzhi-next-v0.1.md": {
+      "path": "docs/cognition/chuzhi-next-v0.1.md",
+      "sha256": "64029c711c72e929c1ee254cf363e18db7a07c9237f17b929f7e14c9569d1c1e"
+    },
+    "docs/cognition/d0-cases-v0.1.md": {
+      "path": "docs/cognition/d0-cases-v0.1.md",
+      "sha256": "cd32e326c1868c6991623129354b3dd8aef8abd49c341e2a67e0ffe73d91f99a"
+    },
+    "docs/cognition/d0-dialogue-v0.1.md": {
+      "path": "docs/cognition/d0-dialogue-v0.1.md",
+      "sha256": "3239649bda712b99b3ddda83057637749b695bd4d0ae6d41a695759d458449d4"
+    },
+    "docs/cognition/d0-evaluation-v0.3.md": {
+      "path": "docs/cognition/d0-evaluation-v0.3.md",
+      "sha256": "1c86580300171f797c4d39442c40c4339a41a4a2001d7f15c5fb8c65b3f5274a"
+    },
+    "docs/cognition/d0-independent-evaluation-v0.4.md": {
+      "path": "docs/cognition/d0-independent-evaluation-v0.4.md",
+      "sha256": "355560bb62a2d00e596ee3839f152a72d9e28ad1986eb2dfa7e38b2f5d890866"
+    },
+    "docs/cognition/d0-product-v0.4.md": {
+      "path": "docs/cognition/d0-product-v0.4.md",
+      "sha256": "366ff9dbb1851ec14d9ff1945a9be0ccf216b4ca6f61614ddb5eb6d44a1f5734"
+    },
+    "docs/cognition/d0-protocol-v0.3.md": {
+      "path": "docs/cognition/d0-protocol-v0.3.md",
+      "sha256": "f9c26929643989407fec74beaf5fffabd293fba5f6d2096c3f0ed6fc846bb601"
+    },
+    "docs/cognition/d0-review-v0.2.md": {
+      "path": "docs/cognition/d0-review-v0.2.md",
+      "sha256": "fb46c6ce12e4c8161d5eb9005ac5ec8319e829dcc3afed4a2aaaa42a552cc8b8"
+    },
+    "docs/cognition/e1-v0.1.md": {
+      "path": "docs/cognition/e1-v0.1.md",
+      "sha256": "f5033936d01a5dd3f88314bf1cd5f4450207551352792c6ed77de30718e2afbe"
+    },
+    "docs/cognition/evidence-mini-v0.1.md": {
+      "path": "docs/cognition/evidence-mini-v0.1.md",
+      "sha256": "2a1c46eaecfe8ac0aa300b7e8cc363d5d9c2004b5ca3b933daff7772c0f3a60e"
+    },
+    "docs/cognition/experience-learning-task-v0.2.1.md": {
+      "path": "docs/cognition/experience-learning-task-v0.2.1.md",
+      "sha256": "61a7a2750614134a224628822d52ecdebec07eeac43c59cceaeee61288c8ce75"
+    },
+    "docs/cognition/l0a-preflight.md": {
+      "path": "docs/cognition/l0a-preflight.md",
+      "sha256": "0c1f5aa9b54a2dff6856ba8e5780481c866c49eff847264bde2457d7afc11dbe"
+    },
+    "docs/cognition/language-acquisition-l0-review.md": {
+      "path": "docs/cognition/language-acquisition-l0-review.md",
+      "sha256": "8a75a036a17db76826affefce04784e6ed4f497559bcdfc53bb8f32c48a3ead4"
+    },
+    "docs/cognition/language-learning-candidate-v0.3.md": {
+      "path": "docs/cognition/language-learning-candidate-v0.3.md",
+      "sha256": "c0b05cc6f93de226c18af49e75a6e88ad4c07b6cdbb61a2641ec01217189deda"
+    },
+    "docs/cognition/receipt-learning-v1.md": {
+      "path": "docs/cognition/receipt-learning-v1.md",
+      "sha256": "92377661c14a68df7485e2f67d094663002e3d4b1691c519c9159788d799b90b"
+    },
+    "docs/cognition/recheck-v1.md": {
+      "path": "docs/cognition/recheck-v1.md",
+      "sha256": "fd593420b1d9fe3b6bcc9e23f6044a0445545f3bed0e062744e1b975365b19e8"
+    },
+    "docs/cognition/wait-value-v1.md": {
+      "path": "docs/cognition/wait-value-v1.md",
+      "sha256": "3ee334702bf629c80a2defe2035baa99748bda4b26696fbcfabd279823af77f7"
+    },
+    "docs/design/technical-proposal.md": {
+      "path": "docs/history/v1/raw/docs/design/technical-proposal.md.txt",
+      "sha256": "fdba7a48dad44740526cd5fd75adfcbeb4406a1e2b3349132ab7ae1329167617"
+    },
+    "docs/guides/getting-started-zh-v1.md": {
+      "path": "docs/guides/getting-started-zh-v1.md",
+      "sha256": "52216fd6da0a96c227c4c789d824eb6cac5600740804a27e2c1e72dabdf03b2f"
+    },
+    "docs/learnability/zh-CN-tasks-v1.md": {
+      "path": "docs/learnability/zh-CN-tasks-v1.md",
+      "sha256": "96038aed6bd0e6e0ae2d3c003827b6b5c53e7a9544d555f9d748eb90a3e6403b"
+    },
+    "docs/planning/accepted-revisions.md": {
+      "path": "docs/history/v1/raw/docs/planning/accepted-revisions.md.txt",
+      "sha256": "a01503d71fa2a166e21936898164e930377cb157c33688b3afa6e1eecc9a59f8"
+    },
+    "docs/planning/active-observation-plan-v0.1.md": {
+      "path": "docs/planning/active-observation-plan-v0.1.md",
+      "sha256": "378a85b46342d13812b7a5db2921b6d5c189890a2dbc0d3de12bdf6aea764150"
+    },
+    "docs/planning/bound-input-plan-v1.md": {
+      "path": "docs/planning/bound-input-plan-v1.md",
+      "sha256": "f7111d7f92d63c6b90ff8452ce12feaeaa9e8c8eba2db74c55e03e93b4871a14"
+    },
+    "docs/planning/current.md": {
+      "path": "docs/history/v1/raw/docs/planning/current.md.txt",
+      "sha256": "c2e4118beb36c19df77d243f96db6a309050327f3cbdb3ec7cf8e978c1269461"
+    },
+    "docs/planning/d13-acceptance.json": {
+      "path": "docs/planning/d13-acceptance.json",
+      "sha256": "aa01ba63602b507d7ebb41502aa111a31a2c92d65400a85ad7a796ae235fc06e"
+    },
+    "docs/planning/evidence-mini-plan-v0.1.md": {
+      "path": "docs/planning/evidence-mini-plan-v0.1.md",
+      "sha256": "fffe619acc87a641f9a6876c2c11444b6296cb84122ec27bb8f3179ac5ba7664"
+    },
+    "docs/planning/experience-learning-plan-v0.1.md": {
+      "path": "docs/planning/experience-learning-plan-v0.1.md",
+      "sha256": "24908d0006184485f70402847826389919732e61d5e5648ac7a69b09a06e1f17"
+    },
+    "docs/planning/history/d13-acceptance-v1.json": {
+      "path": "docs/planning/history/d13-acceptance-v1.json",
+      "sha256": "43efc0879e69ffd4b5ec51b10060312aafcecee980a2a42abb313c6489bc737c"
+    },
+    "docs/planning/p0-p1-plan.md": {
+      "path": "docs/history/v1/raw/docs/planning/p0-p1-plan.md.txt",
+      "sha256": "3bd18ddd27406ce5ff06a748186d52dfe9c71a0b59ba12257a08a604ac6324f9"
+    },
+    "docs/planning/risks-and-research.md": {
+      "path": "docs/planning/risks-and-research.md",
+      "sha256": "c8f25917fad6308808713fc365fa0df1f096b7456d89780e669f625186c1fe9f"
+    },
+    "docs/planning/s1-plan.md": {
+      "path": "docs/planning/s1-plan.md",
+      "sha256": "842ab76937f3d3ff0b14b876c728dea2125661c95f0e684e50b2b850aaa54ea2"
+    },
+    "docs/planning/s2-plan.md": {
+      "path": "docs/planning/s2-plan.md",
+      "sha256": "1762b7630262e1f3a4e1ae09e5b1029363ca80bbc28640775eb36e994a049e00"
+    },
+    "docs/planning/s3-plan.md": {
+      "path": "docs/planning/s3-plan.md",
+      "sha256": "f9a0acb5efd89e840f59a37d8bf7c2315ff48ac54038c5de161ae96b548a7d6c"
+    },
+    "docs/planning/s4-plan.md": {
+      "path": "docs/planning/s4-plan.md",
+      "sha256": "5043fe01fdb3b75305dd6b6a4737f4993d7bbd88f4e7e717b44931f716dac92f"
+    },
+    "docs/planning/s5-plan.md": {
+      "path": "docs/planning/s5-plan.md",
+      "sha256": "e4024bd66282ed433d2c0779d601f6441b4e9bea21cb356c44f9db47eac2d878"
+    },
+    "docs/planning/s6-plan-v2.md": {
+      "path": "docs/planning/s6-plan-v2.md",
+      "sha256": "fbb6a0a0a744d2516393235a441276389265c3e7dce331242fca29f3210fbd72"
+    },
+    "docs/planning/s6-plan.md": {
+      "path": "docs/planning/s6-plan.md",
+      "sha256": "2486150175d9ef9417834982b120d6c651d037df71a7bc874a0fb24e05e18b10"
+    },
+    "docs/planning/validation-catalog.md": {
+      "path": "docs/planning/validation-catalog.md",
+      "sha256": "cc58f71f9dc7b1ac14ecf89f2847d17537dcd04383c1b6e6a9fd3cbec806a892"
+    },
+    "docs/reports/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md": {
+      "path": "docs/history/v1/raw/docs/reports/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md.txt",
+      "sha256": "d0acb64affd3379b125388e17603d170b6dd6e64bf5c1135dfcd9be2d46ae381"
+    },
+    "docs/reports/active-observation-v0.1-delivery.md": {
+      "path": "docs/reports/active-observation-v0.1-delivery.md",
+      "sha256": "afc206e1fe3ec5fe90112667039161ccaa69f0b43bb06aceb339fa15134384b9"
+    },
+    "docs/reports/bound-input-delivery.md": {
+      "path": "docs/reports/bound-input-delivery.md",
+      "sha256": "4988e2a9b83c9f65cc02474c9d6fb1211aab6834660401518c3c42f19102bc4f"
+    },
+    "docs/reports/chuzhi-archive-2026-12-15.md": {
+      "path": "docs/history/v1/raw/docs/reports/chuzhi-archive-2026-12-15.md.txt",
+      "sha256": "f237e78193ba1f3368378b5b1f17d745f1fe7796cacdabef5b286a4cf008425e"
+    },
+    "docs/reports/chuzhi-audit-v0.1.md": {
+      "path": "docs/reports/chuzhi-audit-v0.1.md",
+      "sha256": "ae5a0a427c5256e74ad6750ada3a980675ae5def57d802a1669b4627b3d2b27d"
+    },
+    "docs/reports/chuzhi-audit-v0.2.json": {
+      "path": "docs/reports/chuzhi-audit-v0.2.json",
+      "sha256": "d5ef68a1340c4352721bf009df5182e4ebfa0a99d967906d770553eadd5d2671"
+    },
+    "docs/reports/chuzhi-audit-v0.2.md": {
+      "path": "docs/history/v1/raw/docs/reports/chuzhi-audit-v0.2.md.txt",
+      "sha256": "69660905dc92b8149b0b85af19fac947f0e2774f295851282c274a76148dd1a8"
+    },
+    "docs/reports/chuzhi-language-routes-v0.3.md": {
+      "path": "docs/reports/chuzhi-language-routes-v0.3.md",
+      "sha256": "794050fe761069ca3a1cb85249542b242b3278b2a04d78b0fda51297e540c64d"
+    },
+    "docs/reports/chuzhi-review-v0.2.md": {
+      "path": "docs/reports/chuzhi-review-v0.2.md",
+      "sha256": "09ca845a18eb8f28f7c0b19ba9d501e57d0c23ebbead78614c15ca150fc4c031"
+    },
+    "docs/reports/d0-dialogues-v0.2.md": {
+      "path": "docs/reports/d0-dialogues-v0.2.md",
+      "sha256": "e7a09881608717c331618c1419895ede8ffa5a69875b04069d5de5d7571188b3"
+    },
+    "docs/reports/d0-dialogues-v0.3.md": {
+      "path": "docs/reports/d0-dialogues-v0.3.md",
+      "sha256": "718f94c912a2fb88381d3108e9ff2f56d31f38ca79666d96e580a6ce3e3ac61a"
+    },
+    "docs/reports/d0-dialogues-v0.4.md": {
+      "path": "docs/reports/d0-dialogues-v0.4.md",
+      "sha256": "6048e7b1c5859d17ea1e9aca222ded089631a2999314b05b84a4dec9f69a94df"
+    },
+    "docs/reports/d0-evidence-sha256.json": {
+      "path": "docs/reports/d0-evidence-sha256.json",
+      "sha256": "16e91115fc63f37d0a58cfbbfc2eda3a07084e737a3c396ad71bfb8c553e8c53"
+    },
+    "docs/reports/d0-human-a-v0.3.csv": {
+      "path": "docs/reports/d0-human-a-v0.3.csv",
+      "sha256": "cfe85437ba68ba06b2767e97f0f6fc6a53f5047a5324b577fca26a1876eaa4ef"
+    },
+    "docs/reports/d0-human-b-v0.3.csv": {
+      "path": "docs/reports/d0-human-b-v0.3.csv",
+      "sha256": "4998edf61233fc715bda0a5548997e1c490f7671f1943a60d6d39dbd80bf9d6d"
+    },
+    "docs/reports/d0-receipts-v0.2.json": {
+      "path": "docs/reports/d0-receipts-v0.2.json",
+      "sha256": "dcf23578971efc8cc9cb62bccfde07ccf44c523b529d58e0d201f31bfbc852d9"
+    },
+    "docs/reports/d0-resources-v0.2.csv": {
+      "path": "docs/reports/d0-resources-v0.2.csv",
+      "sha256": "bbdb723b07576b80aaa976d98bd96bce5f63573684dd752bfee0b2bd1f414aad"
+    },
+    "docs/reports/d0-resources-v0.3.csv": {
+      "path": "docs/reports/d0-resources-v0.3.csv",
+      "sha256": "fa94b7c0bf6b76c94c8bc1269e7714975ecb5251ef91969f578d8688caa6acfc"
+    },
+    "docs/reports/d0-resources-v0.4.csv": {
+      "path": "docs/reports/d0-resources-v0.4.csv",
+      "sha256": "8de312474aee304287b44a9a98ad7cffbe7195e5aa252a0b5a3332fd176a534c"
+    },
+    "docs/reports/d0-review-failures-v0.2.md": {
+      "path": "docs/reports/d0-review-failures-v0.2.md",
+      "sha256": "f95a86fb1f47e5d3824da45cedee1a7c549a5ed9feff60ac36c79b3ed957206b"
+    },
+    "docs/reports/d0-v0.2.md": {
+      "path": "docs/reports/d0-v0.2.md",
+      "sha256": "3830468a47cb5e61db03a404b7036d13433bd965063e5d87411452429a00254e"
+    },
+    "docs/reports/d0-v0.3-evidence-sha256.json": {
+      "path": "docs/reports/d0-v0.3-evidence-sha256.json",
+      "sha256": "7db910a37475006ea3349ad08c1eb96606565c4045cd7d85ae3771349eca5035"
+    },
+    "docs/reports/d0-v0.3.md": {
+      "path": "docs/reports/d0-v0.3.md",
+      "sha256": "67c614ac8cd07f1057dc7b9f0243acb180359564e1b7e162d1dc76de7a11b09a"
+    },
+    "docs/reports/d0-v0.4-evidence-sha256.json": {
+      "path": "docs/reports/d0-v0.4-evidence-sha256.json",
+      "sha256": "7938e6825fd7cb846d3fae3882087694569833f6877a15072b9f1cb3f4393de4"
+    },
+    "docs/reports/d0-v0.4.md": {
+      "path": "docs/reports/d0-v0.4.md",
+      "sha256": "8f6e567f89f39eae883c5033b23d1a44c61e50cf4ca805d30ae03d378c99cdd9"
+    },
+    "docs/reports/d13-integration.md": {
+      "path": "docs/reports/d13-integration.md",
+      "sha256": "0408ce366fb955976ec0d0dfcdcd6cdb691b2dcbb392da5ec7521d5805534fae"
+    },
+    "docs/reports/e1-cases-v0.1.csv": {
+      "path": "docs/reports/e1-cases-v0.1.csv",
+      "sha256": "0fe6e72aacc5d31b22767f036c509165d4630d65c502b5afa8a1b74eab0d288c"
+    },
+    "docs/reports/e1-evidence-sha256.json": {
+      "path": "docs/reports/e1-evidence-sha256.json",
+      "sha256": "483348c8ae0ad9d6bc57427d8a0f338d1b4c0222438161f758365bb8fb65b75b"
+    },
+    "docs/reports/e1-resources-v0.1.csv": {
+      "path": "docs/reports/e1-resources-v0.1.csv",
+      "sha256": "64a1de92afa16926ac07bdf120d2b458583177bfaa3ad9f328454c92cdf106d1"
+    },
+    "docs/reports/e1-v0.1.md": {
+      "path": "docs/reports/e1-v0.1.md",
+      "sha256": "bc76b91dee8bbf8a9fe84324014e0877f621e095f5d710d1ebd1fd4c5ce69185"
+    },
+    "docs/reports/evidence-mini-v0.1-delivery.md": {
+      "path": "docs/reports/evidence-mini-v0.1-delivery.md",
+      "sha256": "4c4e9f657c922e62557786ce8dbaf0f67b7c3b0459b0fc840f04aa965072dd82"
+    },
+    "docs/reports/experience-learning-v0.1-delivery.md": {
+      "path": "docs/reports/experience-learning-v0.1-delivery.md",
+      "sha256": "93a00ff789b042003c13d06967e67c248a9808e06919f94202e0f032fb67c309"
+    },
+    "docs/reports/experience-recovery-v0.1.1.md": {
+      "path": "docs/reports/experience-recovery-v0.1.1.md",
+      "sha256": "1ab2134a150df71a59ebfa679e65114a6e5bd4ed920bb0e3e7ce66f99ce71a3c"
+    },
+    "docs/reports/experience-recovery-v0.1.2.md": {
+      "path": "docs/reports/experience-recovery-v0.1.2.md",
+      "sha256": "0a10bfe1098a9836f4e6fd8b521ea4014c3d32abc3176bbabb8977f4bfbadf64"
+    },
+    "docs/reports/g-archive-sha256.json": {
+      "path": "docs/reports/g-archive-sha256.json",
+      "sha256": "d8cfc9cf78cd868ebd0c6436a2b14750c75317c1251343e1b7be9bcbddde02a8"
+    },
+    "docs/reports/l0a-measurements.json": {
+      "path": "docs/reports/l0a-measurements.json",
+      "sha256": "41244fd6dbe48cbb576f82cd8b996c550ea0425250d8a29e8c5134ad57c3718b"
+    },
+    "docs/reports/l0a-v0.1.md": {
+      "path": "docs/reports/l0a-v0.1.md",
+      "sha256": "5161615699673f700ecee6c7e284461899b6f975173ca5c5e96840f1ff9f3808"
+    },
+    "docs/reports/language-acquisition-routes-v0.4.md": {
+      "path": "docs/reports/language-acquisition-routes-v0.4.md",
+      "sha256": "6f1c169f4d57b30517cbd878fa42923c7f2d8d344776e48de09a5c7a522acd1f"
+    },
+    "docs/reports/receipt-learning-resources.csv": {
+      "path": "docs/reports/receipt-learning-resources.csv",
+      "sha256": "dfd9ce4343747af7455f483109bb3978c38803c8ff76bc75b0bc240bf6da88e5"
+    },
+    "docs/reports/receipt-learning-v1.md": {
+      "path": "docs/reports/receipt-learning-v1.md",
+      "sha256": "eb26e9153d05d70e7aa759c90aa2341dd5a22a1ffc91ffa5738e8afe78159c4c"
+    },
+    "docs/reports/recheck-methods-v1.md": {
+      "path": "docs/reports/recheck-methods-v1.md",
+      "sha256": "d6b69dd7ac2391b944329c6bf91d7644e3cc417bf4aef2a534c6e46a15edc5cc"
+    },
+    "docs/reports/recheck-resources.csv": {
+      "path": "docs/reports/recheck-resources.csv",
+      "sha256": "d6089cf17f1e7aa75228199b22fde5c1f3812574a6d41e938e68a335f42db043"
+    },
+    "docs/reports/recheck-v1.md": {
+      "path": "docs/reports/recheck-v1.md",
+      "sha256": "9436565a01aaefd059a3db45c5ad22258ab3ed584df2a191e52bddb36d6edf7c"
+    },
+    "docs/reports/s0-delivery.md": {
+      "path": "docs/reports/s0-delivery.md",
+      "sha256": "90f599e0139d1f7cee9b2374d942463ef8960e936ca7b79490a8a673c253526f"
+    },
+    "docs/reports/s1-delivery.md": {
+      "path": "docs/reports/s1-delivery.md",
+      "sha256": "f5a9c611da18a0140a48ec7d3c8667101989282a3f083e58b8b08d5630a2f320"
+    },
+    "docs/reports/s1-learnability.md": {
+      "path": "docs/reports/s1-learnability.md",
+      "sha256": "4a7b4b60752c7992ab2501756c896cdf0425bea26d7926b25962bb38ee188da1"
+    },
+    "docs/reports/s1-performance.md": {
+      "path": "docs/reports/s1-performance.md",
+      "sha256": "5d9fcec6c4ad03a67d88351f2fcde6af53e1d974a01ec7024ca76935021d9c5e"
+    },
+    "docs/reports/s2-delivery.md": {
+      "path": "docs/reports/s2-delivery.md",
+      "sha256": "c3102c71b2f037e6b59e6d4e73a6bcbcc1feb541d630fca3b20b8dedfd6bcbf8"
+    },
+    "docs/reports/s2-performance.md": {
+      "path": "docs/reports/s2-performance.md",
+      "sha256": "b64ee97a0ee56458e82b79fe2e404883dc8ae6289d72d1c5a80c820150dd462d"
+    },
+    "docs/reports/s3-span-analysis.md": {
+      "path": "docs/reports/s3-span-analysis.md",
+      "sha256": "41821aea8ce6a3c9bce1abc2dbd08d70fdea68364c40cfc93265d5c6c1b5c6f0"
+    },
+    "docs/reports/s4-delivery.md": {
+      "path": "docs/reports/s4-delivery.md",
+      "sha256": "300413bd720a31fdddccd626e5ba023c2f9c4e52b8aeb553cb678772603e5f9e"
+    },
+    "docs/reports/s5-entry-review.md": {
+      "path": "docs/reports/s5-entry-review.md",
+      "sha256": "6dc9329b29335057522212582c6a5aa323413dad40f7e1ec8750d5bbfc1d198a"
+    },
+    "docs/reports/s6-delivery.md": {
+      "path": "docs/reports/s6-delivery.md",
+      "sha256": "b5a70087e7d34f1369f0de6dd76e5d79c5351cff1b30903248a9482a160d131a"
+    },
+    "docs/reports/wait-value-methods-v1.md": {
+      "path": "docs/reports/wait-value-methods-v1.md",
+      "sha256": "c9ca66ca80bd6f65140948a8f6cdbe7cf9f06821897e7e6580d434134cf4d495"
+    },
+    "docs/reports/wait-value-resources.csv": {
+      "path": "docs/reports/wait-value-resources.csv",
+      "sha256": "7a3bde205435daf889d10f5de37c94df4b4091e28f7711cf9935ce29f9d84385"
+    },
+    "docs/reports/wait-value-v1.md": {
+      "path": "docs/reports/wait-value-v1.md",
+      "sha256": "eae3ca046b98ccb627aba38be6e7a3dde7ead87c95f5cf62df01f0de83c43e2d"
+    },
+    "docs/reports/初知阶段汇总-E1与D0-2026-12-15.md": {
+      "path": "docs/reports/初知阶段汇总-E1与D0-2026-12-15.md",
+      "sha256": "d3f8e8d16b978c115bf537143c5eaa571165fe064e80e86d1e5da5a13bdc9522"
+    },
+    "docs/reports/初知阶段汇总-F-v0.3.md": {
+      "path": "docs/reports/初知阶段汇总-F-v0.3.md",
+      "sha256": "402f209c9a8502e7974ce0b659a369b61a1916c3dfff2afdd91a4a63c707daae"
+    },
+    "docs/reports/初知阶段汇总-R1-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R1-v0.1.md",
+      "sha256": "ca98074f70bb90abebbc5cdaa8a5c40509139e5ce5881b65ff20147ad34fea32"
+    },
+    "docs/reports/初知阶段汇总-R10-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R10-v0.1.md",
+      "sha256": "e18d86e98421ddcba99ebb9d5fb94462b05b20ac5f131d6e1e354ff7e27833f5"
+    },
+    "docs/reports/初知阶段汇总-R11-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R11-v0.1.md",
+      "sha256": "0a2b878b0e071639b65d2c9b1d6c99ca29cc1171ed067cfd2472ec03e0ac4cb7"
+    },
+    "docs/reports/初知阶段汇总-R12-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R12-v0.1.md",
+      "sha256": "0ae4a5f48d95e0b97227d987c062421e31c6465199fecfb5bfe5b69576351126"
+    },
+    "docs/reports/初知阶段汇总-R13-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R13-v0.1.md",
+      "sha256": "1cd1e008a341b848c0c7c241c1198e4da834190ba1e03b6956a17dfd16c37fe2"
+    },
+    "docs/reports/初知阶段汇总-R14-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R14-v0.1.md",
+      "sha256": "f08e2353feef37a116eb9092a71a0cdf65f81d4aa6784c0a7f670a01176211b2"
+    },
+    "docs/reports/初知阶段汇总-R2-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R2-v0.1.md",
+      "sha256": "3c5837982d1798ccef3e849642cd05a14d6588e75bc1f196e75a1293f2d1db35"
+    },
+    "docs/reports/初知阶段汇总-R3-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R3-v0.1.md",
+      "sha256": "263b4a5a2733eb7ebd893f49c1361fa384d8064905a5be1858326afef277935a"
+    },
+    "docs/reports/初知阶段汇总-R4-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R4-v0.1.md",
+      "sha256": "07795ae61b69dc802591fdfc0412361d705143703391a7cad737e282694233d2"
+    },
+    "docs/reports/初知阶段汇总-R5-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R5-v0.1.md",
+      "sha256": "d215262544b6456887b944f300a2ee4db6aed7fc982385b9d2432594e15d14b8"
+    },
+    "docs/reports/初知阶段汇总-R6-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R6-v0.1.md",
+      "sha256": "4db665c2fc690fe7a53175495b80a6907efe9139a766a6338c8b97a74f524fb8"
+    },
+    "docs/reports/初知阶段汇总-R7-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R7-v0.1.md",
+      "sha256": "a73bf92e43b4efa092c5f332188862003bbaee87e880cfe9c6c6a221af571ae1"
+    },
+    "docs/reports/初知阶段汇总-R8-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R8-v0.1.md",
+      "sha256": "2ffb14ee63512bb33b5bfabd83544fc701974e78636234fb03e0a0b23d1c5207"
+    },
+    "docs/reports/初知阶段汇总-R9-v0.1.md": {
+      "path": "docs/reports/初知阶段汇总-R9-v0.1.md",
+      "sha256": "8678a3f10838ed2fc27ffaf335d48e5248d6cbeacbb89afa3c5e8f548f7f9ce5"
+    },
+    "docs/rfc/0001-first-subset-v1.md": {
+      "path": "docs/rfc/0001-first-subset-v1.md",
+      "sha256": "db9556a7a505dfff63beba1dc605e03b9cbd114f4aebc6cc953a9ad9f9e11b6d"
+    },
+    "docs/rfc/0002-file-types-and-locales-v1.md": {
+      "path": "docs/rfc/0002-file-types-and-locales-v1.md",
+      "sha256": "7a0857672f80f0ce7c3a76a8641cb02a6a8420d9f29f3006f64b7671fbed2ff6"
+    },
+    "docs/rfc/0002-file-types-and-locales-v2.md": {
+      "path": "docs/rfc/0002-file-types-and-locales-v2.md",
+      "sha256": "563d32abe6f0aaaa4a194af5c3a33e70a3e7ac900fea0c5f558034d1880204a4"
+    },
+    "docs/rfc/0003-s0-resource-depth-v1.md": {
+      "path": "docs/rfc/0003-s0-resource-depth-v1.md",
+      "sha256": "07a6b1e98f7b3624e2bb78402f513d1a7b632d6843434cd5d88f619e2e8b78c8"
+    },
+    "docs/rfc/0003-s0-resource-depth-v2.md": {
+      "path": "docs/rfc/0003-s0-resource-depth-v2.md",
+      "sha256": "a76be8c517aa125840653afc7c09ecae49045c93eb708c65683a628cbc7c0ec6"
+    },
+    "docs/rfc/0004-host-bound-integer-input-v1.md": {
+      "path": "docs/rfc/0004-host-bound-integer-input-v1.md",
+      "sha256": "4471d13f322586027e19e91f0637e59ca802a14c6e614c428fe8ab89fc02578f"
+    },
+    "docs/spec/25-differentiation-v1.md": {
+      "path": "docs/history/v1/raw/docs/spec/25-differentiation-v1.md.txt",
+      "sha256": "14cde9ac14d124bc9b6649d36899a5fe37bdd1481135c3ca3209167ccfefb058"
+    },
+    "docs/traceability/history/initial-baseline.json": {
+      "path": "docs/traceability/history/initial-baseline.json",
+      "sha256": "eec93f56c01cd15a02a38c94ad0908c7452869ed058e46656c3dc1fce4d798c5"
+    },
+    "docs/traceability/matrix-summary.json": {
+      "path": "docs/history/v1/raw/docs/traceability/matrix-summary.json",
+      "sha256": "75302a65cde2c96b239164b1a048308c553a7d17107ac5cd2f8a156b7ceea493"
+    },
+    "docs/traceability/requirements.csv": {
+      "path": "docs/history/v1/raw/docs/traceability/requirements.csv",
+      "sha256": "d69566c65b07bef93fb0ef3098393f321d2e5377a7c8d4944b5fde8a71e5c146"
+    },
+    "docs/traceability/requirements.md": {
+      "path": "docs/history/v1/raw/docs/traceability/requirements.md.txt",
+      "sha256": "6ba55fbec2c11b3dbcc74c6a064512f4fe5f445190ddd9b21846c75225e7bbc8"
+    },
+    "docs/traceability/source-map.json": {
+      "path": "docs/history/v1/raw/docs/traceability/source-map.json",
+      "sha256": "d0ab8cfde9db5efc0403b3550d846945c70ff41f2579e26d1ba50979b16f7fae"
+    }
+  },
+  "reading_copies": [
+    "docs/reports/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md",
+    "docs/reports/chuzhi-archive-2026-12-15.md",
+    "docs/reports/chuzhi-audit-v0.2.md"
+  ],
+  "local_only": {
+    "docs/archives/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md": {
+      "anchor": "L01",
+      "sha256": "f7820152443ec0ac7ea7e8cd2d25cbd5334f803622ba3f19ef1e9aca90b561de"
+    },
+    "CCL-G1-reproduction/README.md": {
+      "anchor": "L02",
+      "sha256": "0a8881330c2744bce7ba56a8c9b992c22cbe2c072f61f56c93d094d18c7d7be9"
+    },
+    "docs/archives/CCL-G1-reproduction.zip": {
+      "anchor": "L03",
+      "sha256": "4ac1ce0575c7a53349d4b734ac7267dd5d686477407b458e9f825fcd690e15e2"
+    },
+    "CCL-G2-public-reproduction/README.md": {
+      "anchor": "L04",
+      "sha256": "19e08ec6dfd681346fc1eb2854a144e0dc7ee2d9b4af1dd051167bcec2a3bed6"
+    },
+    "docs/archives/CCL-G2-public-reproduction.zip": {
+      "anchor": "L05",
+      "sha256": "fef64ab63f2aa3e4b51c5d1ec07f281a3a8cd4e13af9b62eedcd979045feb82d"
+    },
+    "CCL-G2-v0.2-public-reproduction/README.md": {
+      "anchor": "L06",
+      "sha256": "722f46941043d04467941722d5d15ec627ed19546fb7b1d05ac861efc39811b6"
+    },
+    "docs/archives/CCL-G2-v0.2-public-reproduction.zip": {
+      "anchor": "L07",
+      "sha256": "f36fec944a76417c6b96e65c9ec8d1149b78d96e8bf02288e30dfea5e93fef36"
+    },
+    "CCL-G1-reproduction/source": {
+      "anchor": "L08",
+      "sha256": null
+    },
+    "CCL-G1-reproduction/evidence/freeze-01/frozen.json": {
+      "anchor": "L09",
+      "sha256": "989e0162b2e45c3e61cbb1b203267d520603837f5686986c8514251cee29c568"
+    },
+    "CCL-G2-public-reproduction/source": {
+      "anchor": "L10",
+      "sha256": null
+    },
+    "CCL-G2-public-reproduction/CCL-G2-launch-v0.1.md": {
+      "anchor": "L11",
+      "sha256": "f3f614afd605d8f12eaad1e19e937ddb4fd2fac49d284257558ba8ffdfd027e5"
+    },
+    "CCL-G2-v0.2-public-reproduction/src": {
+      "anchor": "L12",
+      "sha256": null
+    },
+    "CCL-G2-v0.2-public-reproduction/CCL-G2-v0.2-public-protocol.md": {
+      "anchor": "L13",
+      "sha256": "a13a7664edce34581354ac25fd21c9419c1466536495bc03dcc37b82d229e656"
+    },
+    "CCL-G1-reproduction/CCL-G1-final-report.md": {
+      "anchor": "L14",
+      "sha256": "c9cf85c6a37bcc2d7eaa2e7d6731e5881bfbdd28a9707cbbfff2f979bb0402da"
+    },
+    "CCL-G2-public-reproduction/CCL-G2-public-gate-report.md": {
+      "anchor": "L15",
+      "sha256": "bab45d676e7f0ea3ec9558f397d03625a372b82a618203d0bd634252f450b58d"
+    },
+    "CCL-G2-v0.2-public-reproduction/CCL-G2-v0.2-public-report.md": {
+      "anchor": "L16",
+      "sha256": "75e9237a926155269f7b319bf1cff7dd25e3eb9a7da895971ae85317353619a1"
+    }
+  }
+}

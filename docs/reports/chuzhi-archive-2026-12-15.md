@@ -1,16 +1,18 @@
 # CCL／初知项目审计结论与 G 系列归档索引
 
+> ARCHIVE_ONLY · [原件](../history/v1/raw/docs/reports/chuzhi-archive-2026-12-15.md.txt) · [现行规范](../../SPEC.md) · 仅本地材料的链接转至位置与身份索引。原文指示仅属历史。
+
 依据 2026-12-15 已审阅的[《CCL／初知：只读项目审计与研究路线重构》](CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md)，审计基线为 `cdbf7139545a0df3cca4ecca5c13ab43a56a832f3fc8fa97aab907fe48fa73a3`。本页补充[原审查的本地取证范围](chuzhi-audit-v0.1.md)，保留其当时未见 G1、G2 v0.1 原包的记录。授权只查[唯一任务清单](../planning/current.md)。
 
 ## 原件位置与身份
 
-三个原始 ZIP 与[审计原稿](../archives/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md)统一保存在项目的 `docs/archives/`。展开目录沿用各包原名，位于项目根目录。读取源码、冻结记录和运行日志均可直接使用本地文件。原稿保留审计时的位置说明，当前状态以下表为准。
+三个原始 ZIP 与[审计原稿](../history/local-assets.md#l01)统一保存在项目的 `docs/archives/`。展开目录沿用各包原名，位于项目根目录。读取源码、冻结记录和运行日志均可直接使用本地文件。原稿保留审计时的位置说明，当前状态以下表为准。
 
 |版本与展开目录|原始 ZIP|字节数|ZIP SHA-256|清单匹配|
 |---|---|---:|---|---|
-|[G1](../../CCL-G1-reproduction/README.md)|[CCL-G1-reproduction.zip](../archives/CCL-G1-reproduction.zip)|3,764,169|`4ac1ce0575c7a53349d4b734ac7267dd5d686477407b458e9f825fcd690e15e2`|60/60|
-|[G2 v0.1](../../CCL-G2-public-reproduction/README.md)|[CCL-G2-public-reproduction.zip](../archives/CCL-G2-public-reproduction.zip)|1,358,938|`fef64ab63f2aa3e4b51c5d1ec07f281a3a8cd4e13af9b62eedcd979045feb82d`|73/73|
-|[G2 v0.2](../../CCL-G2-v0.2-public-reproduction/README.md)|[CCL-G2-v0.2-public-reproduction.zip](../archives/CCL-G2-v0.2-public-reproduction.zip)|10,759,282|`f36fec944a76417c6b96e65c9ec8d1149b78d96e8bf02288e30dfea5e93fef36`|64/64|
+|[G1](../history/local-assets.md#l02)|[CCL-G1-reproduction.zip](../history/local-assets.md#l03)|3,764,169|`4ac1ce0575c7a53349d4b734ac7267dd5d686477407b458e9f825fcd690e15e2`|60/60|
+|[G2 v0.1](../history/local-assets.md#l04)|[CCL-G2-public-reproduction.zip](../history/local-assets.md#l05)|1,358,938|`fef64ab63f2aa3e4b51c5d1ec07f281a3a8cd4e13af9b62eedcd979045feb82d`|73/73|
+|[G2 v0.2](../history/local-assets.md#l06)|[CCL-G2-v0.2-public-reproduction.zip](../history/local-assets.md#l07)|10,759,282|`f36fec944a76417c6b96e65c9ec8d1149b78d96e8bf02288e30dfea5e93fef36`|64/64|
 
 清单共 197 项，另有三份清单自身。共 200 个展开文件与 ZIP 逐字节一致。G2 v0.2 沿用已有展开目录。其清单 SHA-256 为 `736c3e8549f09049cef8fcab6d9d4a1d0a636f903625e09444097e558f69a920`。三个包足以查阅下列历史结果，原隔离工作树的完整历史和包外资产仍无法确认。
 
@@ -29,9 +31,9 @@
 |对象|定位与身份|核验入口|
 |---|---|---|
 |Windows 主工程|[前端](../../compiler/)、[解释器](../../runtime/interpreter.rs)、[已有证据应用](../../examples/evidence-mini/)。当前工作树从 cdbf71395 出发，语言核心、运行时与 67338ff54 一致|[旧验收](experience-recovery-v0.1.2.md)及[原能力审查](chuzhi-audit-v0.1.md)，不继承 Linux 结果|
-|G1|[应用和参照](../../CCL-G1-reproduction/source/)，[冻结](../../CCL-G1-reproduction/evidence/freeze-01/frozen.json) SHA-256 `989e0162b2e45c3e61cbb1b203267d520603837f5686986c8514251cee29c568`|[原复核说明](../../CCL-G1-reproduction/README.md)，source/audit.py，formal-01|
-|G2 v0.1|[应用和模板](../../CCL-G2-public-reproduction/source/)，[公开启动稿](../../CCL-G2-public-reproduction/CCL-G2-launch-v0.1.md) SHA-256 `f3f614afd605d8f12eaad1e19e937ddb4fd2fac49d284257558ba8ffdfd027e5`。无正式冻结|[原复核说明](../../CCL-G2-public-reproduction/README.md)，source/verify_saved.py，保留 warm-07 失败及 warm-08|
-|G2 v0.2|[按需应用及对照](../../CCL-G2-v0.2-public-reproduction/src/)，[公开协议](../../CCL-G2-v0.2-public-reproduction/CCL-G2-v0.2-public-protocol.md) SHA-256 `a13a7664edce34581354ac25fd21c9419c1466536495bc03dcc37b82d229e656`。未冻结正式迁移|[原复核说明](../../CCL-G2-v0.2-public-reproduction/README.md)，src/verify.py，run-01 与 supplement-02 分批|
+|G1|[应用和参照](../history/local-assets.md#l08)，[冻结](../history/local-assets.md#l09) SHA-256 `989e0162b2e45c3e61cbb1b203267d520603837f5686986c8514251cee29c568`|[原复核说明](../history/local-assets.md#l02)，source/audit.py，formal-01|
+|G2 v0.1|[应用和模板](../history/local-assets.md#l10)，[公开启动稿](../history/local-assets.md#l11) SHA-256 `f3f614afd605d8f12eaad1e19e937ddb4fd2fac49d284257558ba8ffdfd027e5`。无正式冻结|[原复核说明](../history/local-assets.md#l04)，source/verify_saved.py，保留 warm-07 失败及 warm-08|
+|G2 v0.2|[按需应用及对照](../history/local-assets.md#l12)，[公开协议](../history/local-assets.md#l13) SHA-256 `a13a7664edce34581354ac25fd21c9419c1466536495bc03dcc37b82d229e656`。未冻结正式迁移|[原复核说明](../history/local-assets.md#l06)，src/verify.py，run-01 与 supplement-02 分批|
 |初知 E1|Windows Codex 本地新增[应用](../../examples/e1/lineage.cclng)与[研究程序](../../experiments/e1/v1/)，不属于上述三个包|[启动稿](../cognition/e1-v0.1.md)、[冻结清单](../evidence/e1-v0.1/freeze/manifest.json)|
 
 ## 资产管理

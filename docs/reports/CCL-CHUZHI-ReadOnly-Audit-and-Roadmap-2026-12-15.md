@@ -1,6 +1,8 @@
 # CCL／初知：只读项目审计与研究路线重构
 
-> 项目阅读版 · 原文中的存放状态截至审计当时。三个复现包现已纳入本项目，文内项目资料链接已本地化。见[项目归档索引](chuzhi-archive-2026-12-15.md)及[原始成稿](../archives/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md)。
+> ARCHIVE_ONLY · [原件](../history/v1/raw/docs/reports/CCL-CHUZHI-ReadOnly-Audit-and-Roadmap-2026-12-15.md.txt) · [现行规范](../../SPEC.md) · 仅本地材料的链接转至位置与身份索引。原文指示仅属历史。
+
+> 项目阅读版 · 原文中的存放状态截至审计当时。三个复现包现已纳入本项目，文内项目资料链接已本地化。见[项目归档索引](chuzhi-archive-2026-12-15.md)及[原始成稿](../history/local-assets.md#l01)。
 
 **状态：供决策，未启动实施｜2026-12-15｜Windows 本地 D:\ccl 与 GitHub shang0616/CCL**
 
