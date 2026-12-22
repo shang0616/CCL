@@ -11,13 +11,15 @@ import reference
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path("docs/traceability")
-VERSION = "2.1"
-IDS = [f"N{i:02}" for i in range(1, 19)]
+VERSION = "2.2"
+IDS = [f"N{i:02}" for i in range(1, 20)]
 FIELDS = "id goal decision probe measure falsifier implementation evidence status".split()
 SPEC = "SPEC.md"
 DECISION = "docs/adr/0015-machine-native.md"
 PLAN = "docs/planning/m0.md"
 KNOWLEDGE = "docs/adr/0016-knowledge.md"
+FEEDBACK = "docs/adr/0017-interactive-feedback.md"
+FEEDBACK_STUDY = "docs/research/interactive-feedback.md"
 RECEIPT = "docs/reference/receipts/s0-sum-01.json"
 S0_CATALOG = "docs/reference/receipts/s0-catalog-01.json"
 M0 = "docs/evidence/m0/index.json"
@@ -41,11 +43,14 @@ def probe_files(manifest=M0):
 
 
 INPUTS = (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
+          FEEDBACK, FEEDBACK_STUDY,
           "docs/research/knowledge.md", "docs/research/machine-native.md",
           "docs/research/bootstrap.md", reference.CATALOG, "tools/reference.py", RECEIPT,
           S0_CATALOG, M0, *probe_files(), B1, *probe_files(B1), B2, *probe_files(B2),
           B2D, *probe_files(B2D))
-NEW_PROBES = {"N16": "L1", "N17": "L1", "N18": "D1"}
+ADDITIONS = {"N16": ("0016", "L1"), "N17": ("0016", "L1"), "N18": ("0016", "D1"),
+             "N19": ("0017", "I1")}
+RESERVED_PROBES = {probe for _, probe in ADDITIONS.values()}
 
 
 def digest(data):
@@ -57,7 +62,7 @@ def parse(spec, table):
     sections = [(i, m[1], m[2]) for i, line in enumerate(lines)
                 if (m := re.fullmatch(r"### (N\d+) (.+)", line))]
     if [s[1] for s in sections] != IDS:
-        raise ValueError("SPEC must define exactly N01–N18 in order")
+        raise ValueError(f"SPEC must define exactly {IDS[0]}–{IDS[-1]} in order")
     rows = list(csv.DictReader(io.StringIO(table)))
     if [r.get("id") for r in rows] != IDS:
         raise ValueError("missing, duplicate, out of order or foreign ID")
@@ -65,11 +70,11 @@ def parse(spec, table):
     for (i, key, title), row in zip(sections, rows):
         if list(row) != FIELDS or not all(v and v.strip() == v for v in row.values()):
             raise ValueError(f"{key}: unexpected schema, whitespace or missing field")
-        if row["goal"] != title or row["decision"] != ("0016" if key in NEW_PROBES else "0015"):
+        decision, probe = ADDITIONS.get(key, ("0015", None))
+        if row["goal"] != title or row["decision"] != decision:
             raise ValueError(f"{key}: wrong title or decision")
-        if (key in NEW_PROBES and row["probe"] != NEW_PROBES[key]) or (
-                key not in NEW_PROBES and row["probe"] in NEW_PROBES.values()):
-            raise ValueError(f"{key}: incorrect knowledge probe")
+        if (probe and row["probe"] != probe) or (not probe and row["probe"] in RESERVED_PROBES):
+            raise ValueError(f"{key}: incorrect probe")
         # Probe records are scoped observations, not completed language goals.
         probe_log = PROBE_LOGS.get(row["probe"], "-")
         if (key == "N13") != (row["probe"] == "B1"):
@@ -212,10 +217,14 @@ def check_interpreter(raw):
 
 def render(root):
     raw = {p: (root / p).read_bytes() for p in INPUTS}
-    spec, table, decision, plan, knowledge = (raw[p].decode("utf-8") for p in INPUTS[:5])
+    spec, table, decision, plan, knowledge, feedback = (raw[p].decode("utf-8") for p in INPUTS[:6])
     if (not spec.startswith(f"# CCL 第二代技术规范 v{VERSION}\n")
-            or not decision.startswith("# ADR 0015 ") or not knowledge.startswith("# ADR 0016 ")):
+            or not decision.startswith("# ADR 0015 ") or not knowledge.startswith("# ADR 0016 ")
+            or not feedback.startswith("# ADR 0017 ")):
         raise ValueError("unexpected specification or decision version")
+    related = re.findall(r"^\|(N\d+) ", feedback, re.M)
+    if sorted(related) != ["N05", "N08", "N11", "N14", "N17"]:
+        raise ValueError("N19 cross-goal mapping mismatch")
     check_reference(raw, root)
     rows, spans = parse(spec, table)
     check_bootstrap(raw)
@@ -227,12 +236,13 @@ def render(root):
             or set(probe["sha256"]) != set(probe_files())
             or any(digest(raw[path]) != expected for path, expected in probe["sha256"].items())):
         raise ValueError("M0 evidence, scope or identity mismatch")
-    probes = set(re.findall(r"^## ([A-Z]\d+) ", plan, re.M))
-    if probes != {r["probe"] for r in rows}:
+    probes = re.findall(r"^## ([A-Z]\d+) ", plan, re.M)
+    if len(set(probes)) != len(probes) or set(probes) != {r["probe"] for r in rows}:
         raise ValueError("probe/plan mismatch")
     md = [f"# CCL 第二代需求追踪 v{VERSION}", "",
-          "[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
+          "[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [ADR 0017](../adr/0017-interactive-feedback.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
           "", "全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d 后续](../evidence/b2d/index.json) 仅检验局部命题，尚无第二代验收。", "",
+          "N19 关联 " + "、".join(related) + "。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]
     for r in rows:
         md.append("|" + "|".join(r[k].replace("|", r"\|") for k in
@@ -244,7 +254,7 @@ def render(root):
     return {"requirements.md": "\n".join(md) + "\n",
             "matrix-summary.json": encode(dict(version=VERSION, requirements=len(rows),
                                                open=len(rows), validated=0)),
-            "source-map.json": encode(dict(source=SPEC, lines_inclusive=spans,
+            "source-map.json": encode(dict(source=SPEC, lines_inclusive=spans, related={"N19": related},
                                            followups={"N13": [B2, B2D], "N15": [B2D]},
                                            sha256={p: digest(data) for p, data in raw.items()}))}
 
@@ -266,4 +276,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate just the three v2 projections")
     check(write=parser.parse_args().write)
-    print(f"CCL v{VERSION}: N01–N18 open; 0 validated")
+    print(f"CCL v{VERSION} {IDS[0]}–{IDS[-1]} open, 0 validated")

@@ -7,6 +7,7 @@ CCL 研究为 AI 和 AGI 创造、运行、学习和自主编程服务的机器�
 - [唯一任务清单](docs/planning/current.md) · [第二代技术规范](SPEC.md) · [需求与验证](docs/traceability/requirements.md)
 - [架构研究与取舍](docs/research/machine-native.md) · [现有工程审计](docs/audit/generation-2.md) · [M0 结果与后续验证路线](docs/planning/m0.md)
 - [知识学习与自主研究](docs/research/knowledge.md) · [机器参考目录](docs/reference/catalog.json) · [参考体系维护与验证](docs/adr/0016-knowledge.md)
+- [交互式结构编辑与实时反馈研究](docs/research/interactive-feedback.md) · [N19 决定与边界](docs/adr/0017-interactive-feedback.md)
 - [自举、工具链独立与跨层控制](docs/research/bootstrap.md) · [历史归档、第一代运行说明与复现边界](docs/history/README.md)
 
 在仓库根目录使用 Python 3.12 和 Git 运行只读检查。

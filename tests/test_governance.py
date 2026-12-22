@@ -25,7 +25,7 @@ class Governance(unittest.TestCase):
 
     def test_exact_goal_set(self):
         rows, spans = tr.parse(self.spec, self.csv)
-        self.assertEqual(list(spans), [f"N{i:02}" for i in range(1, 19)])
+        self.assertEqual(list(spans), [f"N{i:02}" for i in range(1, 20)])
         self.assertEqual([row["id"] for row in rows], list(spans))
 
     def test_foreign_missing_and_duplicate(self):
@@ -193,7 +193,40 @@ class Governance(unittest.TestCase):
 
     def test_probe_coverage(self):
         self.assertEqual({row["probe"] for row in tr.parse(self.spec, self.csv)[0]},
-                         {"M0", "P1", "C1", "X1", "B1", "K1", "L1", "D1"})
+                         {"M0", "P1", "C1", "X1", "B1", "K1", "L1", "D1", "I1"})
+
+    def test_feedback_is_a_distinct_open_goal(self):
+        head, tail = self.csv.rsplit("N19,", 1)
+        self.assertIn("0017,I1,", tail)
+        self.assertTrue(tail.rstrip().endswith(",-,-,OPEN"))
+        for wrong in ("0016,I1", "0017,L1", "0017,M0", "0015,I1"):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                tr.parse(self.spec, head + "N19," + tail.replace("0017,I1", wrong))
+        for record in (f"-,{tr.M0},OPEN", f"-,{tr.B2D},OPEN", "-,-,ACCEPTED"):
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                tr.parse(self.spec, head + "N19," + tail.replace("-,-,OPEN", record))
+        with self.assertRaises(ValueError):
+            tr.parse(self.spec, self.csv.replace("0015,C1", "0015,I1", 1))
+
+    def test_feedback_links_and_plan_are_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            for src in (*tr.INPUTS, *tr.reference.SOURCES):
+                (base / src).parent.mkdir(exist_ok=True, parents=True)
+                shutil.copyfile(ROOT / src, base / src)
+            projections = tr.render(base)
+            mapping = json.loads(projections["source-map.json"])
+            self.assertEqual(set(mapping["related"]["N19"]), {"N05", "N08", "N11", "N14", "N17"})
+            self.assertIn(tr.FEEDBACK_STUDY, mapping["sha256"])
+            for file, old, new in [(tr.FEEDBACK, "|N11 ", "|N14 "),
+                                   (tr.PLAN, "## I1 ", "### I1 "),
+                                   (tr.PLAN, "## I1 ", "## I1 duplicate\n## I1 ")]:
+                path = base / file
+                original = path.read_bytes()
+                path.write_bytes(original.replace(old.encode(), new.encode(), 1))
+                with self.subTest(file=file, change=new), self.assertRaises(ValueError):
+                    tr.render(base)
+                path.write_bytes(original)
 
     def test_snapshot_location(self):
         origin = docs.original("docs/evidence/e1-v0.1/freeze/inputs/docs/cognition/e1-v0.1.md")

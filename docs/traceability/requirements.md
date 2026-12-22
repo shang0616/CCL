@@ -1,8 +1,10 @@
-# CCL 第二代需求追踪 v2.1
+# CCL 第二代需求追踪 v2.2
 
-[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)
+[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [ADR 0017](../adr/0017-interactive-feedback.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)
 
 全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d 后续](../evidence/b2d/index.json) 仅检验局部命题，尚无第二代验收。
+
+N19 关联 N05、N08、N11、N14、N17。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。
 
 |编号|目标|首个探针|量度|反证或停止信号|状态|
 |---|---|---|---|---|---|
@@ -24,3 +26,4 @@
 |N16|可成长的初始能力与概念形成|L1|先验与经历干预后的新组合迁移及延迟保持|换名或撤去配对提示后退回查表水平|OPEN|
 |N17|计算知识、理解与自主研究|L1|干预预测与自主识别缺口及独立实验净收益|预设选项或等预算搜索解释全部改进|OPEN|
 |N18|机器可用的 CCL 参考体系|D1|版本覆盖与规范实现资料回执的逐项一致性|引用过期或错误反例与实际行为失配未被检出|OPEN|
+|N19|交互式结构编辑与实时计算反馈|I1|同版本首次有效与完整反馈延迟及含观察成本的纠错收益|混用版本或预览越权或与全量参照不一致或收益被维护成本抵消|OPEN|

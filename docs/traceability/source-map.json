@@ -72,6 +72,19 @@
     "N18": [
       89,
       91
+    ],
+    "N19": [
+      93,
+      99
+    ]
+  },
+  "related": {
+    "N19": [
+      "N05",
+      "N08",
+      "N11",
+      "N14",
+      "N17"
     ]
   },
   "followups": {
@@ -84,13 +97,15 @@
     ]
   },
   "sha256": {
-    "SPEC.md": "266e8ac7e127c7eeee33c51166825da466b71c918ca607656bfa6b9d4a55dd98",
-    "docs/traceability/requirements.csv": "18307f65c15fb1a2d650a80f566157fb25dbe1dc86de33422627d6333750ca6e",
+    "SPEC.md": "12d9a771a861aecd284543c9dd06e439afe081ba7658b149776ae7552fcfba32",
+    "docs/traceability/requirements.csv": "94a7f74afe31fcd00df6feb269df937616a7fd7f695da8c2141348158227d0e7",
     "docs/adr/0015-machine-native.md": "6e8b1ec013d9e7c64db4f20b7906e692797131f8faf8e3512796b340ae4cd60d",
-    "docs/planning/m0.md": "e6865b709c5fd1468b2870cc95d9c065540e522b984ab94ef1abbd331595832f",
-    "docs/adr/0016-knowledge.md": "149420198be1f4d2b147f09245da582cb25e2110a36b3b20408c4161e4929b40",
-    "docs/research/knowledge.md": "b858c84c78baacd5f6983c7f42410322381e70cac817d5d1d3fad281ac2f95c1",
-    "docs/research/machine-native.md": "42b7c7319763057c3a702e13a4db33169b55a5fdfe38ea9828b006c6b039a105",
+    "docs/planning/m0.md": "979851841e93ffbb99a3606b575df66194e128be145879d549112a84360628ad",
+    "docs/adr/0016-knowledge.md": "0130cfc7b0b6b3659b65847c78dc6ffcec6c43e71e74f1b2b80cb2990712b062",
+    "docs/adr/0017-interactive-feedback.md": "1d311d5ecee2f1a58f3da395f5cfe22b3713ba0a5bfad9c05768d8ebee151f52",
+    "docs/research/interactive-feedback.md": "f585cdbf38da426828e835caa5ed806863f9baf7336262b137a3489f0ba275a7",
+    "docs/research/knowledge.md": "72c6bd2d49f23b1f3b80199e0de3f17e37e748c89ff9d3b596a64e31eb601939",
+    "docs/research/machine-native.md": "83f8c23a461b80587f1a4eef650459a3780f3e7c5113851b32f82ed093fa908c",
     "docs/research/bootstrap.md": "8ce2d7d7fabbedc92685006bfefc9904430f18663283426390fa30fc47537b4b",
     "docs/reference/catalog.json": "902a215a4df8b151883ca1534ce7aa6eec7627db52170c4083ffcad2f8589817",
     "tools/reference.py": "02164b513ad2986e6b85fc89dfa097c1aea3d94463bac196534c4ad3a96da793",
