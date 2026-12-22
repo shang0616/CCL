@@ -1,0 +1,104 @@
+{
+  "id": "b3.binding@1",
+  "goals": [
+    "N13",
+    "N15"
+  ],
+  "previous": "docs/evidence/b2d/index.json",
+  "batch": "public-01",
+  "decision": "bounded-read-only-alias",
+  "formal_freeze": false,
+  "full_self_hosting": false,
+  "independent_toolchain": false,
+  "interactive_runtime": false,
+  "scope": "Windows x86_64 GNU. Pinned MA8 interpreter only. S0 nested runs, Python expanded audit, C99 direct and single. Common author. External binding and delivery checks.",
+  "observed": {
+    "ccl_calls": 86,
+    "cpu_s": 13.5,
+    "wall_s": 15.916038699999262,
+    "peak_commit_bytes": 314617856,
+    "evidence_bytes_excluding_index": 104546
+  },
+  "limits": {
+    "cpu_s": 120,
+    "wall_s": 300,
+    "commit_mib": 512,
+    "output_mib": 12,
+    "ccl_calls": 120,
+    "scope": "Windows Job Object 串行，累计预检、开发调用、公开执行、失败及首次离线复核。编辑及治理检查另计。留余量停止。"
+  },
+  "review": {
+    "tasks": 19,
+    "calls": 86,
+    "native": 38,
+    "counts": {
+      "fixed": 14,
+      "failed": 33,
+      "failed_after_stage": 27,
+      "pooled": 16,
+      "shared": 18,
+      "refused_before_run": 9
+    },
+    "cases_by_cause": {
+      "application.overflow": 3,
+      "application.fuel": 3,
+      "application.capacity": 3,
+      "application.input": 9,
+      "application.ok": 15,
+      "middle.fuel": 3,
+      "outer.fuel": 3,
+      "application.refusal": 6,
+      "application.scratch": 3
+    },
+    "boundary": {
+      "224": [
+        "fixed",
+        "pooled",
+        "shared"
+      ],
+      "225": [
+        "pooled",
+        "shared"
+      ],
+      "384": [
+        "pooled",
+        "shared"
+      ],
+      "385": [
+        "shared"
+      ],
+      "576": [
+        "shared"
+      ],
+      "577": []
+    },
+    "duplicate_input_recovered": true,
+    "terminal_rebuild_tested": false
+  },
+  "table": {
+    "required_words": 1216,
+    "physical_limit": 1112,
+    "min_dispatch_steps": 98516,
+    "steps_limit": 65536,
+    "executed_nested": false
+  },
+  "sha256": {
+    "docs/evidence/b3/audit-meter.jsonl": "d826ecfba6d54ed120c6f9fb7b8146125713d5a2df04adae0bd3fa8b0525f213",
+    "docs/evidence/b3/precheck.json": "80cc11d8833ea74ca7728f32e3e480a989544e7610fc0592c2294dd85e04d43c",
+    "docs/evidence/b3/public-01/controls.json": "045884bbdcb490659bcde36122caf91b319a41f56b1ad5857364f458b21469e3",
+    "docs/evidence/b3/public-01/final.json": "bdef50b1798a9f28d0eb741f23091907de05da5809ce396de6abb13377be6b6c",
+    "docs/evidence/b3/public-01/identity.json": "78f875f3358fb270b0985c49a0102864589385a6601da12368c1864c2cfd86f8",
+    "docs/evidence/b3/public-01/raw.jsonl.gz": "caf64731e2e4290c235204a76a7b6802f73fd3863e7c635cbe16b7a2b28f0624",
+    "docs/evidence/b3/public-01/rows.json": "87e922c3a1265174dda4a2ff25dd67edc1008c538a18127378f2246301a3f395",
+    "docs/evidence/b3/public-01/snapshot.zip": "59563e5eac24d8677c9a5e0f9e09457a11b09eca41de37f522d67438910a3155",
+    "docs/evidence/b3/public-01/sources.json": "ceadd8e1644daf046a55b09e4fb0dc6c587d6b3c0a79c4d44fd144cd18a400ba",
+    "docs/evidence/b3/review.json": "015b0c19da9afd2309c833dcbd265b4383b56fdf93d23997048cdc71bfc1ebb5",
+    "examples/b3/bound.cclng": "143997bfcd3a63def2ffb0ca95860e7a6a0fdf9128f6a2bac97855add7222eac",
+    "experiments/b3/cases.py": "7d9c6c7bae77c01b3dad3d746aedea3ad5c9cb2b7ca9896d9cae169da15dae2f",
+    "experiments/b3/contract.json": "19b22409273604a8244e98a23a31c02f3ea143fc7f7c467ed6c580b92a1b7582",
+    "experiments/b3/precheck.py": "db58a0817e979325fff2d00442866845c8e82ac0d218231ef513b9e2401311d3",
+    "experiments/b3/probe_binding.py": "774a2c139029ccaf3a79441039e7a03b058850ec182fd1dd2351ab8a6c0319d3",
+    "experiments/b3/review.py": "878477201767af2cde1883da186a6372bd9f7be5bb3bfb13948fc6dc07f95792",
+    "experiments/b3/prepare.py": "63be5e6ea9844b1976e8b41918b0fdb3a5af70eef7affeeb1cc8c1132bb47d07"
+  }
+}

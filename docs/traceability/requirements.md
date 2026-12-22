@@ -2,7 +2,7 @@
 
 [规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [ADR 0017](../adr/0017-interactive-feedback.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)
 
-全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d 后续](../evidence/b2d/index.json) 仅检验局部命题，尚无第二代验收。
+全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d](../evidence/b2d/index.json)、[B3](../evidence/b3/index.json) 仅检验局部命题，尚无第二代验收。
 
 N19 关联 N05、N08、N11、N14、N17。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。
 

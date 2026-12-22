@@ -1,0 +1,202 @@
+#!ccl locale=en
+# B3 only. Host pins both interpreter identities and the immutable request.
+# Receipt fields after the B2d prefix: site, middle pc, application pc,
+# middle dispatches, application dispatches, application refusal payload.
+fn refused(status: I64):
+    print(status)
+    print(0)
+    print(0)
+    print(0)
+    print(-1)
+    print(-1)
+    print(-1)
+    print(-1)
+    print(-1)
+    print(0)
+
+fn outcome(status: I64, spent: I64, size: I64, returned: I64, site: I64, r: Array<I64>, mem: Array<I64>, mf: I64, af: I64):
+    print(status)
+    print(spent)
+    print(size)
+    print(returned)
+    print(site)
+    var mid = -1
+    var app = -1
+    var used_mid = -1
+    var used_app = -1
+    var payload = 0
+    # A stop in the outer fetch loop says nothing about in-flight work.
+    if status != 5:
+        used_mid = mf - r[13]
+        if site == 81:
+            mid = (r[3] - 4) / 4
+        if site == 43 or site == 60 or site == 85:
+            mid = (r[3] - 8) / 4
+            used_app = af - mem[13]
+            if mid == 81:
+                app = (mem[3] - 4) / 4
+            else:
+                app = (mem[3] - 8) / 4
+            if mid == 85:
+                payload = mem[12]
+    print(mid)
+    print(app)
+    print(used_mid)
+    print(used_app)
+    print(payload)
+
+fn scalar(x: I64) -> Bool:
+    return x >= -2147483648 and x <= 2147483647
+
+fn reg(x: I64) -> Bool:
+    return x >= 0 and x < 16
+
+fn valid(d: Array<I64>, start: I64, n: I64) -> Bool:
+    if n < 4 or n > 512 or n % 4 != 0 or d[start + n - 4] != 4:
+        return false
+    var i = start
+    while i < start + n:
+        let op = d[i]
+        let a = d[i + 1]
+        let b = d[i + 2]
+        let c = d[i + 3]
+        if not reg(a) or op < 0 or op >= 8:
+            return false
+        if op == 0 and c != 0:
+            return false
+        if (op == 1 or op >= 6) and (not reg(b) or c != 0):
+            return false
+        if op == 2 and (not reg(b) or not reg(c)):
+            return false
+        if op == 3 and (not reg(b) or c < 0 or c >= n / 4):
+            return false
+        if (op == 4 or op == 5) and (b != 0 or c != 0):
+            return false
+        i = i + 4
+    return true
+
+fn main():
+    let d = read_ints()
+    if len(d) < 365 or len(d) > 1117:
+        refused(1)
+        return
+    let layout = d[0]
+    let fuel = d[1]
+    let cap = d[2]
+    let n = d[3]
+    let slots = d[4]
+    if layout < 0 or layout > 2 or n != 352 or slots < 32 or slots > 300 or fuel < 0 or fuel > 65536 or cap < 0 or cap > 512:
+        refused(1)
+        return
+    let base = 5 + n
+    let physical = len(d) - base
+    if layout != 1 and physical > 600:
+        refused(1)
+        return
+    var inner = base + 4
+    var size = physical
+    if layout == 2:
+        size = size + n
+    else:
+        inner = inner + n
+    if inner + 4 > len(d) or d[base] != n or d[base + 2] != cap or d[base + 3] != slots - 16:
+        refused(1)
+        return
+    let mf = d[base + 1]
+    let af = d[inner + 1]
+    let words = d[inner]
+    if mf < 0 or mf > 65536 or af < 0 or af > 65536 or d[inner + 2] != cap or d[inner + 3] != slots - 32 or words < 4 or words > len(d) - inner - 4:
+        refused(1)
+        return
+    var j = 5
+    while j < len(d):
+        if not scalar(d[j]):
+            refused(1)
+            return
+        j = j + 1
+    if layout != 2:
+        j = 0
+        while j < n:
+            if d[5 + j] != d[base + 4 + j]:
+                refused(2)
+                return
+            j = j + 1
+    if not valid(d, 5, n) or not valid(d, inner + 4, words):
+        refused(2)
+        return
+
+    var r = 0..16
+    var buffer = 0..512
+    var mem = 0..slots
+    j = 0
+    while j < slots:
+        set(mut mem, j, 0)
+        j = j + 1
+    set(mut r, 0, size)
+    j = 1
+    while j < 16:
+        set(mut r, j, 0)
+        j = j + 1
+    var spent = 0
+    var staged = 0
+    var pc = 0
+    while spent < fuel:
+        spent = spent + 1
+        let site = pc
+        let at = 5 + 4 * pc
+        let op = d[at]
+        let a = d[at + 1]
+        let b = d[at + 2]
+        let c = d[at + 3]
+        pc = pc + 1
+        if op == 0:
+            set(mut r, a, b)
+        if op == 1:
+            let idx = r[b]
+            if idx < 0 or idx >= size:
+                outcome(3, spent, staged, 0, site, r, mem, mf, af)
+                return
+            var location = base + idx
+            if layout == 2 and idx >= 4:
+                if idx < 4 + n:
+                    location = 5 + idx - 4
+                else:
+                    location = location - n
+            let read_value = d[location]
+            set(mut r, a, read_value)
+        if op == 2:
+            let total = r[b] + r[c]
+            if not scalar(total):
+                outcome(4, spent, staged, 0, site, r, mem, mf, af)
+                return
+            set(mut r, a, total)
+        if op == 3 and r[a] < r[b]:
+            pc = c
+        if op == 4:
+            if r[a] != 0:
+                outcome(7, spent, staged, r[a], site, r, mem, mf, af)
+                return
+            outcome(0, spent, staged, 0, site, r, mem, mf, af)
+            j = 0
+            while j < staged:
+                print(buffer[j])
+                j = j + 1
+            return
+        if op == 5:
+            if staged >= cap:
+                outcome(6, spent, staged, 0, site, r, mem, mf, af)
+                return
+            set(mut buffer, staged, r[a])
+            staged = staged + 1
+        if op >= 6:
+            let address = r[b]
+            if address < 0 or address >= slots:
+                outcome(8, spent, staged, 0, site, r, mem, mf, af)
+                return
+            if op == 6:
+                let old = mem[address]
+                set(mut r, a, old)
+            else:
+                let src = r[a]
+                set(mut mem, address, src)
+    outcome(5, spent, staged, 0, pc, r, mem, mf, af)

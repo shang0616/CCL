@@ -1,0 +1,117 @@
+{
+  "inputs": {
+    "experiments/b3/contract.json": "19b22409273604a8244e98a23a31c02f3ea143fc7f7c467ed6c580b92a1b7582",
+    "experiments/b3/precheck.py": "db58a0817e979325fff2d00442866845c8e82ac0d218231ef513b9e2401311d3",
+    "docs/evidence/b2d/public-01/vm.words": "a058564b3b9a97eb6f60839f1650f7a60772fc7099c4ad84fb0042122d5f0e32",
+    "docs/evidence/b2d/public-01/table.words": "275f200d7e81d811203992cb26c3558c21965a6213518d89d60f18ab18840b4b",
+    "examples/b2d/table.ma": "d5d0486b284a70bf35a9799151549ce506318abec3e521bb1e11aa362ad422b7",
+    "experiments/b2d/oracle.py": "583cddcd0c4fd5bd310cc6e70ae92fd6e9fd396d9622d21705d8d6885f49269f",
+    "experiments/e1/v1/meter.py": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",
+    "experiments/b2/run.py": "e2fef5d9e3ac1331020e04cae7b8f22f4b9cec3828064f990ef680dd9566973e"
+  },
+  "rows": [
+    {
+      "n": 224,
+      "logical": 600,
+      "fits": [
+        true,
+        true,
+        true
+      ],
+      "expanded": [
+        0,
+        22224,
+        1,
+        0,
+        223
+      ]
+    },
+    {
+      "n": 225,
+      "logical": 601,
+      "fits": [
+        false,
+        true,
+        true
+      ],
+      "expanded": [
+        0,
+        22314,
+        1,
+        0,
+        224
+      ]
+    },
+    {
+      "n": 384,
+      "logical": 760,
+      "fits": [
+        false,
+        true,
+        true
+      ],
+      "expanded": [
+        0,
+        36624,
+        1,
+        0,
+        383
+      ]
+    },
+    {
+      "n": 385,
+      "logical": 761,
+      "fits": [
+        false,
+        false,
+        true
+      ],
+      "expanded": [
+        0,
+        36714,
+        1,
+        0,
+        384
+      ]
+    },
+    {
+      "n": 576,
+      "logical": 952,
+      "fits": [
+        false,
+        false,
+        true
+      ],
+      "expanded": [
+        0,
+        53904,
+        1,
+        0,
+        575
+      ]
+    },
+    {
+      "n": 577,
+      "logical": 953,
+      "fits": [
+        false,
+        false,
+        false
+      ],
+      "expanded": [
+        0,
+        53994,
+        1,
+        0,
+        576
+      ]
+    }
+  ],
+  "table_frame": 1216,
+  "dispatch_lower_bound": 98516,
+  "proceed": true,
+  "calls": 0,
+  "cpu": 0.078125,
+  "wall": 0.0502001000004384,
+  "peak_commit": 13094912
+}

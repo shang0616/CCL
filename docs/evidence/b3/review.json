@@ -1,0 +1,48 @@
+{
+  "tasks": 19,
+  "calls": 86,
+  "native": 38,
+  "counts": {
+    "fixed": 14,
+    "failed": 33,
+    "failed_after_stage": 27,
+    "pooled": 16,
+    "shared": 18,
+    "refused_before_run": 9
+  },
+  "cases_by_cause": {
+    "application.overflow": 3,
+    "application.fuel": 3,
+    "application.capacity": 3,
+    "application.input": 9,
+    "application.ok": 15,
+    "middle.fuel": 3,
+    "outer.fuel": 3,
+    "application.refusal": 6,
+    "application.scratch": 3
+  },
+  "boundary": {
+    "224": [
+      "fixed",
+      "pooled",
+      "shared"
+    ],
+    "225": [
+      "pooled",
+      "shared"
+    ],
+    "384": [
+      "pooled",
+      "shared"
+    ],
+    "385": [
+      "shared"
+    ],
+    "576": [
+      "shared"
+    ],
+    "577": []
+  },
+  "duplicate_input_recovered": true,
+  "terminal_rebuild_tested": false
+}

@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT))
 from experiments.b1 import review as b1_review
 from experiments.b2 import audit as b2_audit
 from experiments.b2d import review as b2d_review
+from experiments.b3 import review as b3_review
+from experiments.b3 import prepare as b3_prepare
 import document_check as docs
 import traceability as tr
 
@@ -194,6 +196,45 @@ class Governance(unittest.TestCase):
     def test_probe_coverage(self):
         self.assertEqual({row["probe"] for row in tr.parse(self.spec, self.csv)[0]},
                          {"M0", "P1", "C1", "X1", "B1", "K1", "L1", "D1", "I1"})
+
+    def test_b3_preparation_carries_source_and_no_spent_public_batch(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            folder = Path(scratch) / "b3"
+            b3_prepare.prepare(folder)
+            manifest = json.loads((b3_prepare.BASE / "public-01/sources.json").read_bytes())
+            for path in manifest:
+                self.assertEqual((folder/path).read_bytes(), (ROOT/path).read_bytes())
+            base = folder / "docs/evidence/b3"
+            self.assertFalse(list(base.glob("public-*/final.json")))
+            self.assertEqual(json.loads((base/"precheck.json").read_bytes())["calls"], 0)
+            with self.assertRaises(FileExistsError):
+                b3_prepare.prepare(folder)
+
+    def test_binding_receipts_and_limits_are_scoped(self):
+        raw = {p: (ROOT / p).read_bytes() for p in tr.INPUTS}
+        for path in ("examples/b3/bound.cclng", "docs/evidence/b3/public-01/raw.jsonl.gz"):
+            with self.assertRaisesRegex(ValueError, "B3 evidence"):
+                tr.check_binding({**raw, path: b""})
+        obj = json.loads(raw[tr.B3])
+        for flag in ("interactive_runtime", "full_self_hosting", "independent_toolchain", "formal_freeze"):
+            with self.assertRaisesRegex(ValueError, "B3 evidence"):
+                tr.check_binding({**raw, tr.B3: json.dumps({**obj, flag: True})})
+        obj["table"]["executed_nested"] = True
+        with self.assertRaisesRegex(ValueError, "B3 result"):
+            tr.check_binding({**raw, tr.B3: json.dumps(obj)})
+
+    def test_b3_audit_rejects_wrong_origin_and_staged_output(self):
+        rows = json.loads((ROOT / "docs/evidence/b3/public-01/rows.json").read_bytes())
+        slot, refusal = rows["slot/shared"], rows["refuse-8/shared"]
+        self.assertEqual(slot["state"][3], refusal["state"][3])
+        actual = slot["state"] + slot["diagnostic"]
+        b3_review.compare(slot, actual, slot["state"], slot["diagnostic"])
+        # A forged receipt and its projection agree. Independent execution still disagrees.
+        forged = {**slot, "diagnostic": refusal["diagnostic"]}
+        with self.assertRaisesRegex(ValueError, "site"):
+            b3_review.compare(forged, slot["state"]+forged["diagnostic"], slot["state"], slot["diagnostic"])
+        with self.assertRaisesRegex(ValueError, "output"):
+            b3_review.compare({**slot, "payload": [0]}, actual+[0], slot["state"], slot["diagnostic"])
 
     def test_feedback_is_a_distinct_open_goal(self):
         head, tail = self.csv.rsplit("N19,", 1)

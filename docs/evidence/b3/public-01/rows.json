@@ -1,0 +1,2645 @@
+{
+  "last-224/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 224,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 10021,
+    "peak_bytes": 6184,
+    "qpc": [
+      10000000,
+      1631,
+      2,
+      2,
+      118
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-224/single": {
+    "state": [
+      0,
+      994,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 244,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 134079,
+    "peak_bytes": 9160,
+    "qpc": [
+      10000000,
+      2096,
+      10,
+      21,
+      111
+    ],
+    "opcodes": [
+      14,
+      21,
+      473,
+      476,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-224/fixed": {
+    "physical": 952,
+    "logical": 952,
+    "admitted": true,
+    "pack_ns": 10500,
+    "check_ns": 69900,
+    "encode_ns": 92100,
+    "wire_bytes": 2707,
+    "state": [
+      0,
+      22224,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      994,
+      4,
+      0
+    ],
+    "payload": [
+      6040
+    ],
+    "s0_steps": 2435603,
+    "peak_bytes": 12136,
+    "cause": "application.ok"
+  },
+  "last-224/pooled": {
+    "physical": 952,
+    "logical": 952,
+    "admitted": true,
+    "pack_ns": 5200,
+    "check_ns": 69700,
+    "encode_ns": 73700,
+    "wire_bytes": 2707,
+    "state": [
+      0,
+      22224,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      994,
+      4,
+      0
+    ],
+    "payload": [
+      6040
+    ],
+    "s0_steps": 2435601,
+    "peak_bytes": 12136,
+    "cause": "application.ok"
+  },
+  "last-224/shared": {
+    "physical": 600,
+    "logical": 952,
+    "admitted": true,
+    "pack_ns": 3400,
+    "check_ns": 52800,
+    "encode_ns": 49200,
+    "wire_bytes": 1931,
+    "state": [
+      0,
+      22224,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      994,
+      4,
+      0
+    ],
+    "payload": [
+      6040
+    ],
+    "s0_steps": 2476085,
+    "peak_bytes": 9320,
+    "cause": "application.ok"
+  },
+  "last-225/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 225,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 10055,
+    "peak_bytes": 6192,
+    "qpc": [
+      10000000,
+      2596,
+      2,
+      2,
+      118
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-225/single": {
+    "state": [
+      0,
+      998,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 245,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 134517,
+    "peak_bytes": 9168,
+    "qpc": [
+      10000000,
+      2110,
+      10,
+      22,
+      119
+    ],
+    "opcodes": [
+      14,
+      21,
+      475,
+      478,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-225/fixed": {
+    "physical": 953,
+    "logical": 953,
+    "admitted": false,
+    "pack_ns": 10200,
+    "check_ns": 1500
+  },
+  "last-225/pooled": {
+    "physical": 953,
+    "logical": 953,
+    "admitted": true,
+    "pack_ns": 3100,
+    "check_ns": 72500,
+    "encode_ns": 87900,
+    "wire_bytes": 2712,
+    "state": [
+      0,
+      22314,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      998,
+      4,
+      0
+    ],
+    "payload": [
+      6071
+    ],
+    "s0_steps": 2445279,
+    "peak_bytes": 12144,
+    "cause": "application.ok"
+  },
+  "last-225/shared": {
+    "physical": 601,
+    "logical": 953,
+    "admitted": true,
+    "pack_ns": 3200,
+    "check_ns": 52500,
+    "encode_ns": 49200,
+    "wire_bytes": 1936,
+    "state": [
+      0,
+      22314,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      998,
+      4,
+      0
+    ],
+    "payload": [
+      6071
+    ],
+    "s0_steps": 2486003,
+    "peak_bytes": 9328,
+    "cause": "application.ok"
+  },
+  "last-384/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 384,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 15494,
+    "peak_bytes": 7464,
+    "qpc": [
+      10000000,
+      1904,
+      2,
+      1,
+      126
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-384/single": {
+    "state": [
+      0,
+      1634,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 404,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 204192,
+    "peak_bytes": 10440,
+    "qpc": [
+      10000000,
+      2122,
+      10,
+      30,
+      117
+    ],
+    "opcodes": [
+      14,
+      21,
+      793,
+      796,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-384/fixed": {
+    "physical": 1112,
+    "logical": 1112,
+    "admitted": false,
+    "pack_ns": 8000,
+    "check_ns": 900
+  },
+  "last-384/pooled": {
+    "physical": 1112,
+    "logical": 1112,
+    "admitted": true,
+    "pack_ns": 3300,
+    "check_ns": 74700,
+    "encode_ns": 109000,
+    "wire_bytes": 3540,
+    "state": [
+      0,
+      36624,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      1634,
+      4,
+      0
+    ],
+    "payload": [
+      11000
+    ],
+    "s0_steps": 3984114,
+    "peak_bytes": 13416,
+    "cause": "application.ok"
+  },
+  "last-384/shared": {
+    "physical": 760,
+    "logical": 1112,
+    "admitted": true,
+    "pack_ns": 4300,
+    "check_ns": 58700,
+    "encode_ns": 58800,
+    "wire_bytes": 2764,
+    "state": [
+      0,
+      36624,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      1634,
+      4,
+      0
+    ],
+    "payload": [
+      11000
+    ],
+    "s0_steps": 4062998,
+    "peak_bytes": 10600,
+    "cause": "application.ok"
+  },
+  "last-385/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 385,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 15529,
+    "peak_bytes": 7472,
+    "qpc": [
+      10000000,
+      2024,
+      3,
+      3,
+      126
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-385/single": {
+    "state": [
+      0,
+      1638,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 405,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 204631,
+    "peak_bytes": 10448,
+    "qpc": [
+      10000000,
+      2238,
+      10,
+      31,
+      124
+    ],
+    "opcodes": [
+      14,
+      21,
+      795,
+      798,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-385/fixed": {
+    "physical": 1113,
+    "logical": 1113,
+    "admitted": false,
+    "pack_ns": 6200,
+    "check_ns": 900
+  },
+  "last-385/pooled": {
+    "physical": 1113,
+    "logical": 1113,
+    "admitted": false,
+    "pack_ns": 3600,
+    "check_ns": 400
+  },
+  "last-385/shared": {
+    "physical": 761,
+    "logical": 1113,
+    "admitted": true,
+    "pack_ns": 2500,
+    "check_ns": 55700,
+    "encode_ns": 69700,
+    "wire_bytes": 2770,
+    "state": [
+      0,
+      36714,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      1638,
+      4,
+      0
+    ],
+    "payload": [
+      11031
+    ],
+    "s0_steps": 4072917,
+    "peak_bytes": 10608,
+    "cause": "application.ok"
+  },
+  "last-576/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 576,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 22214,
+    "peak_bytes": 9000,
+    "qpc": [
+      10000000,
+      1990,
+      2,
+      1,
+      117
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-576/single": {
+    "state": [
+      0,
+      2402,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 596,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 288480,
+    "peak_bytes": 11976,
+    "qpc": [
+      10000000,
+      2315,
+      10,
+      41,
+      113
+    ],
+    "opcodes": [
+      14,
+      21,
+      1177,
+      1180,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-576/fixed": {
+    "physical": 1304,
+    "logical": 1304,
+    "admitted": false,
+    "pack_ns": 9400,
+    "check_ns": 900
+  },
+  "last-576/pooled": {
+    "physical": 1304,
+    "logical": 1304,
+    "admitted": false,
+    "pack_ns": 4400,
+    "check_ns": 400
+  },
+  "last-576/shared": {
+    "physical": 952,
+    "logical": 1304,
+    "admitted": true,
+    "pack_ns": 3200,
+    "check_ns": 67200,
+    "encode_ns": 80400,
+    "wire_bytes": 3916,
+    "state": [
+      0,
+      53904,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      3,
+      2402,
+      4,
+      0
+    ],
+    "payload": [
+      16952
+    ],
+    "s0_steps": 5967446,
+    "peak_bytes": 12136,
+    "cause": "application.ok"
+  },
+  "last-577/direct": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 577,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 22249,
+    "peak_bytes": 9008,
+    "qpc": [
+      10000000,
+      2040,
+      3,
+      2,
+      135
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "last-577/single": {
+    "state": [
+      0,
+      2406,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 597,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 288919,
+    "peak_bytes": 11984,
+    "qpc": [
+      10000000,
+      2301,
+      9,
+      43,
+      125
+    ],
+    "opcodes": [
+      14,
+      21,
+      1179,
+      1182,
+      1,
+      1,
+      5,
+      3
+    ],
+    "high": 4,
+    "distinct_writes": 3
+  },
+  "last-577/fixed": {
+    "physical": 1305,
+    "logical": 1305,
+    "admitted": false,
+    "pack_ns": 8600,
+    "check_ns": 900
+  },
+  "last-577/pooled": {
+    "physical": 1305,
+    "logical": 1305,
+    "admitted": false,
+    "pack_ns": 4000,
+    "check_ns": 300
+  },
+  "last-577/shared": {
+    "physical": 953,
+    "logical": 1305,
+    "admitted": false,
+    "pack_ns": 3300,
+    "check_ns": 400
+  },
+  "first/direct": {
+    "state": [
+      0,
+      3,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 2166,
+    "peak_bytes": 4376,
+    "qpc": [
+      10000000,
+      1591,
+      1,
+      2,
+      226
+    ],
+    "opcodes": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "first/single": {
+    "state": [
+      0,
+      93,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 18,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 35365,
+    "peak_bytes": 7352,
+    "qpc": [
+      10000000,
+      1807,
+      10,
+      7,
+      120
+    ],
+    "opcodes": [
+      14,
+      17,
+      24,
+      29,
+      1,
+      1,
+      5,
+      2
+    ],
+    "high": 4,
+    "distinct_writes": 2
+  },
+  "first/fixed": {
+    "physical": 726,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 4200,
+    "check_ns": 51100,
+    "encode_ns": 63700,
+    "wire_bytes": 1625,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 256276,
+    "peak_bytes": 10328,
+    "cause": "application.ok"
+  },
+  "first/pooled": {
+    "physical": 726,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 3100,
+    "check_ns": 56400,
+    "encode_ns": 57400,
+    "wire_bytes": 1625,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 256274,
+    "peak_bytes": 10328,
+    "cause": "application.ok"
+  },
+  "first/shared": {
+    "physical": 374,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 2600,
+    "check_ns": 35300,
+    "encode_ns": 30600,
+    "wire_bytes": 849,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 242646,
+    "peak_bytes": 7512,
+    "cause": "application.ok"
+  },
+  "empty/direct": {
+    "state": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1956,
+    "peak_bytes": 4360,
+    "qpc": [
+      10000000,
+      1533,
+      1,
+      0,
+      1
+    ],
+    "opcodes": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "empty/single": {
+    "state": [
+      7,
+      61,
+      1,
+      3
+    ],
+    "image_words": 352,
+    "source_words": 16,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 32012,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      1795,
+      9,
+      7,
+      1
+    ],
+    "opcodes": [
+      12,
+      12,
+      14,
+      17,
+      1,
+      1,
+      3,
+      1
+    ],
+    "high": 2,
+    "distinct_writes": 1
+  },
+  "empty/fixed": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 7600,
+    "check_ns": 101300,
+    "encode_ns": 126000,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1275,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      1,
+      61,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 183014,
+    "peak_bytes": 10312,
+    "cause": "application.input"
+  },
+  "empty/pooled": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2800,
+    "check_ns": 53600,
+    "encode_ns": 55000,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1275,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      1,
+      61,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 183012,
+    "peak_bytes": 10312,
+    "cause": "application.input"
+  },
+  "empty/shared": {
+    "physical": 372,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2700,
+    "check_ns": 35400,
+    "encode_ns": 31300,
+    "wire_bytes": 842,
+    "state": [
+      7,
+      1275,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      1,
+      61,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 167399,
+    "peak_bytes": 7496,
+    "cause": "application.input"
+  },
+  "negative/direct": {
+    "state": [
+      3,
+      3,
+      1,
+      0
+    ],
+    "image_words": 20,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2624,
+    "peak_bytes": 4440,
+    "qpc": [
+      10000000,
+      1415,
+      2,
+      1,
+      0
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "negative/single": {
+    "state": [
+      7,
+      80,
+      1,
+      3
+    ],
+    "image_words": 352,
+    "source_words": 26,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 34346,
+    "peak_bytes": 7416,
+    "qpc": [
+      10000000,
+      1745,
+      10,
+      8,
+      0
+    ],
+    "opcodes": [
+      12,
+      16,
+      23,
+      22,
+      1,
+      1,
+      3,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "negative/fixed": {
+    "physical": 734,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 7000,
+    "check_ns": 56400,
+    "encode_ns": 67800,
+    "wire_bytes": 1640,
+    "state": [
+      7,
+      1716,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      80,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 230898,
+    "peak_bytes": 10392,
+    "cause": "application.input"
+  },
+  "negative/pooled": {
+    "physical": 734,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 2700,
+    "check_ns": 56400,
+    "encode_ns": 56000,
+    "wire_bytes": 1640,
+    "state": [
+      7,
+      1716,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      80,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 230896,
+    "peak_bytes": 10392,
+    "cause": "application.input"
+  },
+  "negative/shared": {
+    "physical": 382,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 2400,
+    "check_ns": 57700,
+    "encode_ns": 37600,
+    "wire_bytes": 864,
+    "state": [
+      7,
+      1716,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      80,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 216475,
+    "peak_bytes": 7576,
+    "cause": "application.input"
+  },
+  "right/direct": {
+    "state": [
+      3,
+      3,
+      1,
+      0
+    ],
+    "image_words": 20,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2625,
+    "peak_bytes": 4440,
+    "qpc": [
+      10000000,
+      1500,
+      3,
+      2,
+      0
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "right/single": {
+    "state": [
+      7,
+      82,
+      1,
+      3
+    ],
+    "image_words": 352,
+    "source_words": 26,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 34521,
+    "peak_bytes": 7416,
+    "qpc": [
+      10000000,
+      1722,
+      11,
+      7,
+      0
+    ],
+    "opcodes": [
+      12,
+      16,
+      23,
+      24,
+      1,
+      1,
+      3,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "right/fixed": {
+    "physical": 734,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 4700,
+    "check_ns": 50100,
+    "encode_ns": 63800,
+    "wire_bytes": 1639,
+    "state": [
+      7,
+      1756,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      82,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 235121,
+    "peak_bytes": 10392,
+    "cause": "application.input"
+  },
+  "right/pooled": {
+    "physical": 734,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 3200,
+    "check_ns": 58200,
+    "encode_ns": 57500,
+    "wire_bytes": 1639,
+    "state": [
+      7,
+      1756,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      82,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 235119,
+    "peak_bytes": 10392,
+    "cause": "application.input"
+  },
+  "right/shared": {
+    "physical": 382,
+    "logical": 734,
+    "admitted": true,
+    "pack_ns": 2400,
+    "check_ns": 37500,
+    "encode_ns": 30500,
+    "wire_bytes": 863,
+    "state": [
+      7,
+      1756,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      79,
+      2,
+      82,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 220818,
+    "peak_bytes": 7576,
+    "cause": "application.input"
+  },
+  "slot/direct": {
+    "state": [
+      8,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1988,
+    "peak_bytes": 4360,
+    "qpc": [
+      10000000,
+      1383,
+      1,
+      1,
+      1
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "slot/single": {
+    "state": [
+      7,
+      70,
+      1,
+      8
+    ],
+    "image_words": 352,
+    "source_words": 16,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 32836,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      1769,
+      10,
+      6,
+      0
+    ],
+    "opcodes": [
+      16,
+      12,
+      14,
+      21,
+      1,
+      1,
+      4,
+      1
+    ],
+    "high": 3,
+    "distinct_writes": 1
+  },
+  "slot/fixed": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 5000,
+    "check_ns": 48400,
+    "encode_ns": 63100,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1459,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      87,
+      1,
+      70,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 202727,
+    "peak_bytes": 10312,
+    "cause": "application.scratch"
+  },
+  "slot/pooled": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2700,
+    "check_ns": 54400,
+    "encode_ns": 55000,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1459,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      87,
+      1,
+      70,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 202725,
+    "peak_bytes": 10312,
+    "cause": "application.scratch"
+  },
+  "slot/shared": {
+    "physical": 372,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 4900,
+    "check_ns": 62200,
+    "encode_ns": 61600,
+    "wire_bytes": 842,
+    "state": [
+      7,
+      1459,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      87,
+      1,
+      70,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 187652,
+    "peak_bytes": 7496,
+    "cause": "application.scratch"
+  },
+  "refuse-8/direct": {
+    "state": [
+      7,
+      3,
+      1,
+      8
+    ],
+    "image_words": 12,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2040,
+    "peak_bytes": 4360,
+    "qpc": [
+      10000000,
+      2289,
+      3,
+      2,
+      0
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "refuse-8/single": {
+    "state": [
+      7,
+      80,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 16,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 33959,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      1711,
+      10,
+      7,
+      1
+    ],
+    "opcodes": [
+      15,
+      16,
+      19,
+      22,
+      1,
+      1,
+      4,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "refuse-8/fixed": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 4100,
+    "check_ns": 49200,
+    "encode_ns": 63300,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1667,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      80,
+      3,
+      8
+    ],
+    "payload": [],
+    "s0_steps": 225112,
+    "peak_bytes": 10312,
+    "cause": "application.refusal"
+  },
+  "refuse-8/pooled": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2600,
+    "check_ns": 54200,
+    "encode_ns": 55000,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1667,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      80,
+      3,
+      8
+    ],
+    "payload": [],
+    "s0_steps": 225110,
+    "peak_bytes": 10312,
+    "cause": "application.refusal"
+  },
+  "refuse-8/shared": {
+    "physical": 372,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2400,
+    "check_ns": 35200,
+    "encode_ns": 29900,
+    "wire_bytes": 842,
+    "state": [
+      7,
+      1667,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      80,
+      3,
+      8
+    ],
+    "payload": [],
+    "s0_steps": 210689,
+    "peak_bytes": 7496,
+    "cause": "application.refusal"
+  },
+  "refuse-min/direct": {
+    "state": [
+      7,
+      3,
+      1,
+      -2147483648
+    ],
+    "image_words": 12,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2050,
+    "peak_bytes": 4360,
+    "qpc": [
+      10000000,
+      1410,
+      1,
+      1,
+      1
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "refuse-min/single": {
+    "state": [
+      7,
+      79,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 16,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 33881,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      1705,
+      604,
+      8,
+      0
+    ],
+    "opcodes": [
+      15,
+      16,
+      19,
+      21,
+      1,
+      1,
+      4,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "refuse-min/fixed": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 4200,
+    "check_ns": 49400,
+    "encode_ns": 65400,
+    "wire_bytes": 1628,
+    "state": [
+      7,
+      1647,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      79,
+      3,
+      -2147483648
+    ],
+    "payload": [],
+    "s0_steps": 223010,
+    "peak_bytes": 10312,
+    "cause": "application.refusal"
+  },
+  "refuse-min/pooled": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 4800,
+    "check_ns": 58500,
+    "encode_ns": 59500,
+    "wire_bytes": 1628,
+    "state": [
+      7,
+      1647,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      79,
+      3,
+      -2147483648
+    ],
+    "payload": [],
+    "s0_steps": 223008,
+    "peak_bytes": 10312,
+    "cause": "application.refusal"
+  },
+  "refuse-min/shared": {
+    "physical": 372,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2400,
+    "check_ns": 34900,
+    "encode_ns": 31300,
+    "wire_bytes": 852,
+    "state": [
+      7,
+      1647,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      85,
+      2,
+      79,
+      3,
+      -2147483648
+    ],
+    "payload": [],
+    "s0_steps": 208527,
+    "peak_bytes": 7496,
+    "cause": "application.refusal"
+  },
+  "add/direct": {
+    "state": [
+      4,
+      3,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2334,
+    "peak_bytes": 4392,
+    "qpc": [
+      10000000,
+      1409,
+      2,
+      1,
+      0
+    ],
+    "opcodes": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "add/single": {
+    "state": [
+      4,
+      73,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 20,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 33473,
+    "peak_bytes": 7368,
+    "qpc": [
+      10000000,
+      1697,
+      9,
+      6,
+      0
+    ],
+    "opcodes": [
+      12,
+      16,
+      20,
+      18,
+      0,
+      1,
+      4,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "add/fixed": {
+    "physical": 728,
+    "logical": 728,
+    "admitted": true,
+    "pack_ns": 4300,
+    "check_ns": 50400,
+    "encode_ns": 61900,
+    "wire_bytes": 1635,
+    "state": [
+      4,
+      1545,
+      1,
+      0
+    ],
+    "diagnostic": [
+      43,
+      43,
+      2,
+      73,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 212296,
+    "peak_bytes": 10344,
+    "cause": "application.overflow"
+  },
+  "add/pooled": {
+    "physical": 728,
+    "logical": 728,
+    "admitted": true,
+    "pack_ns": 3000,
+    "check_ns": 55300,
+    "encode_ns": 55400,
+    "wire_bytes": 1635,
+    "state": [
+      4,
+      1545,
+      1,
+      0
+    ],
+    "diagnostic": [
+      43,
+      43,
+      2,
+      73,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 212294,
+    "peak_bytes": 10344,
+    "cause": "application.overflow"
+  },
+  "add/shared": {
+    "physical": 376,
+    "logical": 728,
+    "admitted": true,
+    "pack_ns": 2700,
+    "check_ns": 37200,
+    "encode_ns": 30300,
+    "wire_bytes": 859,
+    "state": [
+      4,
+      1545,
+      1,
+      0
+    ],
+    "diagnostic": [
+      43,
+      43,
+      2,
+      73,
+      3,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 197453,
+    "peak_bytes": 7528,
+    "cause": "application.overflow"
+  },
+  "capacity/direct": {
+    "state": [
+      6,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1961,
+    "peak_bytes": 4360,
+    "qpc": [
+      10000000,
+      1431,
+      2,
+      3,
+      0
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "capacity/single": {
+    "state": [
+      7,
+      68,
+      1,
+      6
+    ],
+    "image_words": 352,
+    "source_words": 16,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 32658,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      1716,
+      10,
+      5,
+      1
+    ],
+    "opcodes": [
+      16,
+      12,
+      14,
+      19,
+      1,
+      1,
+      4,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "capacity/fixed": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 4200,
+    "check_ns": 49600,
+    "encode_ns": 62400,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1415,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      83,
+      1,
+      68,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 198059,
+    "peak_bytes": 10312,
+    "cause": "application.capacity"
+  },
+  "capacity/pooled": {
+    "physical": 724,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2800,
+    "check_ns": 54300,
+    "encode_ns": 56800,
+    "wire_bytes": 1618,
+    "state": [
+      7,
+      1415,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      83,
+      1,
+      68,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 198057,
+    "peak_bytes": 10312,
+    "cause": "application.capacity"
+  },
+  "capacity/shared": {
+    "physical": 372,
+    "logical": 724,
+    "admitted": true,
+    "pack_ns": 2800,
+    "check_ns": 34300,
+    "encode_ns": 30800,
+    "wire_bytes": 842,
+    "state": [
+      7,
+      1415,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      83,
+      1,
+      68,
+      2,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 182864,
+    "peak_bytes": 7496,
+    "cause": "application.capacity"
+  },
+  "app-budget/direct": {
+    "state": [
+      5,
+      1,
+      1,
+      0
+    ],
+    "image_words": 8,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1623,
+    "peak_bytes": 4328,
+    "qpc": [
+      10000000,
+      1357,
+      1,
+      0,
+      1
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "app-budget/single": {
+    "state": [
+      7,
+      46,
+      1,
+      5
+    ],
+    "image_words": 352,
+    "source_words": 12,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 30324,
+    "peak_bytes": 7304,
+    "qpc": [
+      10000000,
+      2060,
+      9,
+      5,
+      0
+    ],
+    "opcodes": [
+      12,
+      8,
+      9,
+      12,
+      1,
+      1,
+      2,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "app-budget/fixed": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 4400,
+    "check_ns": 51300,
+    "encode_ns": 67800,
+    "wire_bytes": 1608,
+    "state": [
+      7,
+      956,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      81,
+      1,
+      46,
+      1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 148585,
+    "peak_bytes": 10280,
+    "cause": "application.fuel"
+  },
+  "app-budget/pooled": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 2400,
+    "check_ns": 53600,
+    "encode_ns": 55300,
+    "wire_bytes": 1608,
+    "state": [
+      7,
+      956,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      81,
+      1,
+      46,
+      1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 148583,
+    "peak_bytes": 10280,
+    "cause": "application.fuel"
+  },
+  "app-budget/shared": {
+    "physical": 368,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 24600,
+    "check_ns": 37300,
+    "encode_ns": 31900,
+    "wire_bytes": 832,
+    "state": [
+      7,
+      956,
+      1,
+      7
+    ],
+    "diagnostic": [
+      85,
+      81,
+      1,
+      46,
+      1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 132018,
+    "peak_bytes": 7464,
+    "cause": "application.fuel"
+  },
+  "mid-budget/direct": {
+    "state": [
+      0,
+      2,
+      1,
+      0
+    ],
+    "image_words": 8,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 1716,
+    "peak_bytes": 4328,
+    "qpc": [
+      10000000,
+      1478,
+      1,
+      1,
+      118
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "mid-budget/single": {
+    "state": [
+      5,
+      1,
+      0,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 12,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 25878,
+    "peak_bytes": 7304,
+    "qpc": [
+      10000000,
+      1716,
+      13,
+      1,
+      0
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "mid-budget/fixed": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 3900,
+    "check_ns": 48400,
+    "encode_ns": 63600,
+    "wire_bytes": 1605,
+    "state": [
+      7,
+      81,
+      0,
+      5
+    ],
+    "diagnostic": [
+      81,
+      1,
+      -1,
+      1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 54383,
+    "peak_bytes": 10280,
+    "cause": "middle.fuel"
+  },
+  "mid-budget/pooled": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 2800,
+    "check_ns": 54200,
+    "encode_ns": 55700,
+    "wire_bytes": 1605,
+    "state": [
+      7,
+      81,
+      0,
+      5
+    ],
+    "diagnostic": [
+      81,
+      1,
+      -1,
+      1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 54381,
+    "peak_bytes": 10280,
+    "cause": "middle.fuel"
+  },
+  "mid-budget/shared": {
+    "physical": 368,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 2200,
+    "check_ns": 36200,
+    "encode_ns": 31200,
+    "wire_bytes": 829,
+    "state": [
+      7,
+      81,
+      0,
+      5
+    ],
+    "diagnostic": [
+      81,
+      1,
+      -1,
+      1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 35012,
+    "peak_bytes": 7464,
+    "cause": "middle.fuel"
+  },
+  "outer-budget/direct": {
+    "state": [
+      0,
+      2,
+      1,
+      0
+    ],
+    "image_words": 8,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 1716,
+    "peak_bytes": 4328,
+    "qpc": [
+      10000000,
+      1384,
+      1,
+      1,
+      125
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "outer-budget/single": {
+    "state": [
+      0,
+      66,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 12,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 32375,
+    "peak_bytes": 7304,
+    "qpc": [
+      10000000,
+      1772,
+      10,
+      5,
+      133
+    ],
+    "opcodes": [
+      14,
+      12,
+      14,
+      19,
+      1,
+      1,
+      4,
+      1
+    ],
+    "high": 2,
+    "distinct_writes": 1
+  },
+  "outer-budget/fixed": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 4400,
+    "check_ns": 48800,
+    "encode_ns": 65200,
+    "wire_bytes": 1605,
+    "state": [
+      5,
+      1,
+      0,
+      0
+    ],
+    "diagnostic": [
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 46020,
+    "peak_bytes": 10280,
+    "cause": "outer.fuel"
+  },
+  "outer-budget/pooled": {
+    "physical": 720,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 2700,
+    "check_ns": 54500,
+    "encode_ns": 55800,
+    "wire_bytes": 1605,
+    "state": [
+      5,
+      1,
+      0,
+      0
+    ],
+    "diagnostic": [
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 46018,
+    "peak_bytes": 10280,
+    "cause": "outer.fuel"
+  },
+  "outer-budget/shared": {
+    "physical": 368,
+    "logical": 720,
+    "admitted": true,
+    "pack_ns": 2500,
+    "check_ns": 33800,
+    "encode_ns": 30000,
+    "wire_bytes": 829,
+    "state": [
+      5,
+      1,
+      0,
+      0
+    ],
+    "diagnostic": [
+      1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0
+    ],
+    "payload": [],
+    "s0_steps": 26581,
+    "peak_bytes": 7464,
+    "cause": "outer.fuel"
+  },
+  "restore/direct": {
+    "state": [
+      0,
+      3,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 2166,
+    "peak_bytes": 4376,
+    "qpc": [
+      10000000,
+      2195,
+      2,
+      1,
+      180
+    ],
+    "opcodes": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "restore/single": {
+    "state": [
+      0,
+      93,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 18,
+    "slots": 16,
+    "committed": 1,
+    "s0_steps": 35365,
+    "peak_bytes": 7352,
+    "qpc": [
+      10000000,
+      2167,
+      8,
+      8,
+      132
+    ],
+    "opcodes": [
+      14,
+      17,
+      24,
+      29,
+      1,
+      1,
+      5,
+      2
+    ],
+    "high": 4,
+    "distinct_writes": 2
+  },
+  "restore/fixed": {
+    "physical": 726,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 4200,
+    "check_ns": 51200,
+    "encode_ns": 66600,
+    "wire_bytes": 1625,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 256276,
+    "peak_bytes": 10328,
+    "cause": "application.ok"
+  },
+  "restore/pooled": {
+    "physical": 726,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 2900,
+    "check_ns": 54900,
+    "encode_ns": 55300,
+    "wire_bytes": 1625,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 256274,
+    "peak_bytes": 10328,
+    "cause": "application.ok"
+  },
+  "restore/shared": {
+    "physical": 374,
+    "logical": 726,
+    "admitted": true,
+    "pack_ns": 2600,
+    "check_ns": 35400,
+    "encode_ns": 31100,
+    "wire_bytes": 849,
+    "state": [
+      0,
+      1959,
+      1,
+      0
+    ],
+    "diagnostic": [
+      60,
+      60,
+      2,
+      93,
+      3,
+      0
+    ],
+    "payload": [
+      -17
+    ],
+    "s0_steps": 242646,
+    "peak_bytes": 7512,
+    "cause": "application.ok"
+  }
+}
