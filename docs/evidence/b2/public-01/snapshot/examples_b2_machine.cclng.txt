@@ -1,0 +1,140 @@
+#!ccl locale=en
+# Loaded once per transaction. No knowledge of MA, labels or sum programs.
+# Outcome = status, total fetched, staged, starts, committed words.
+fn stop(status: I64, spent: I64, size: I64, runs: I64):
+    print(status)
+    print(spent)
+    print(size)
+    print(runs)
+
+fn scalar(x: I64) -> Bool:
+    return x >= -2147483648 and x <= 2147483647
+
+fn reg(x: I64) -> Bool:
+    return x >= 0 and x < 16
+
+fn valid(d: Array<I64>, n: I64) -> Bool:
+    if n < 4 or n > 512 or n % 4 != 0 or d[n] != 4:
+        return false
+    var i = 4
+    while i < 4 + n:
+        let op = d[i]
+        let a = d[i + 1]
+        let b = d[i + 2]
+        let c = d[i + 3]
+        if not reg(a) or op < 0 or op >= d[0]:
+            return false
+        if op == 0 and c != 0:
+            return false
+        if op == 1 and (not reg(b) or c != 0):
+            return false
+        if op == 2 and (not reg(b) or not reg(c)):
+            return false
+        if op == 3 and (not reg(b) or c < 0 or c >= n / 4):
+            return false
+        if op >= 4 and (b != 0 or c != 0):
+            return false
+        i = i + 4
+    return true
+
+fn main():
+    let d = read_ints()
+    if len(d) < 4:
+        stop(1, 0, 0, 0)
+        return
+    let mode = d[0]
+    let fuel = d[1]
+    let cap = d[2]
+    let n = d[3]
+    if mode < 5 or mode > 6 or fuel < 0 or fuel > 65536 or cap < 0 or cap > 512:
+        stop(1, 0, 0, 0)
+        return
+    if n < 0 or n > len(d) - 4 or len(d) - 4 - n > 600:
+        stop(1, 0, 0, 0)
+        return
+    var j = 4
+    while j < len(d):
+        if not scalar(d[j]):
+            stop(1, 0, 0, 0)
+            return
+        j = j + 1
+    if not valid(d, n):
+        stop(2, 0, 0, 0)
+        return
+    let prefix = 6 - mode
+    let size = len(d) - 4 - n + prefix
+    var r = 0..16
+    var buffer = 0..512
+    var spent = 0
+    var staged = 0
+    var runs = 0
+    var last = 0
+    while runs <= last:
+        set(mut r, 0, size)
+        j = 1
+        while j < 16:
+            set(mut r, j, 0)
+            j = j + 1
+        let ordinal = runs
+        runs = runs + 1
+        var pc = 0
+        var active = true
+        while active:
+            if spent >= fuel:
+                stop(5, spent, staged, runs)
+                return
+            spent = spent + 1
+            let at = 4 + 4 * pc
+            let op = d[at]
+            let a = d[at + 1]
+            let b = d[at + 2]
+            let c = d[at + 3]
+            pc = pc + 1
+            if op == 0:
+                set(mut r, a, b)
+            if op == 1:
+                let idx = r[b]
+                if idx < 0 or idx >= size:
+                    stop(3, spent, staged, runs)
+                    return
+                var x = ordinal
+                if idx >= prefix:
+                    x = d[4 + n + idx - prefix]
+                set(mut r, a, x)
+            if op == 2:
+                let total = r[b] + r[c]
+                if not scalar(total):
+                    stop(4, spent, staged, runs)
+                    return
+                set(mut r, a, total)
+            if op == 3 and r[a] < r[b]:
+                pc = c
+            if op == 5:
+                if staged >= cap:
+                    stop(6, spent, staged, runs)
+                    return
+                set(mut buffer, staged, r[a])
+                staged = staged + 1
+            if op == 4:
+                active = false
+                if mode == 6:
+                    if r[a] != 0:
+                        stop(7, spent, staged, runs)
+                        return
+                else:
+                    if ordinal == 0:
+                        last = r[a]
+                        if last < 1:
+                            stop(7, spent, staged, runs)
+                            return
+                        if last > cap:
+                            stop(6, spent, staged, runs)
+                            return
+                    else:
+                        set(mut buffer, staged, r[a])
+                        staged = staged + 1
+    stop(0, spent, staged, runs)
+    j = 0
+    while j < staged:
+        print(buffer[j])
+        j = j + 1

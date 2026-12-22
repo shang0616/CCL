@@ -1,0 +1,662 @@
+{
+  "build-layer": {
+    "state": [
+      0,
+      5846,
+      356,
+      0
+    ],
+    "image_words": 388,
+    "source_words": 428,
+    "slots": 300,
+    "committed": 356,
+    "s0_steps": 626081,
+    "peak_bytes": 13192,
+    "qpc": [
+      10000000,
+      3984,
+      14,
+      126,
+      459
+    ],
+    "opcodes": [
+      448,
+      553,
+      1199,
+      2829,
+      1,
+      356,
+      424,
+      36
+    ],
+    "high": 36,
+    "distinct_writes": 36
+  },
+  "ordinary/input": {
+    "state": [
+      7,
+      1275,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 168874,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2601,
+      9,
+      38,
+      1
+    ],
+    "opcodes": [
+      94,
+      260,
+      392,
+      395,
+      1,
+      1,
+      89,
+      43
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "typed/input": {
+    "state": [
+      7,
+      1276,
+      1,
+      19
+    ],
+    "image_words": 356,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 169273,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      2502,
+      14,
+      39,
+      1
+    ],
+    "opcodes": [
+      94,
+      260,
+      393,
+      395,
+      1,
+      1,
+      89,
+      43
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "ordinary/bound": {
+    "state": [
+      7,
+      1459,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 187857,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      3234,
+      17,
+      43,
+      1
+    ],
+    "opcodes": [
+      113,
+      296,
+      453,
+      447,
+      1,
+      1,
+      100,
+      48
+    ],
+    "high": 19,
+    "distinct_writes": 16
+  },
+  "typed/bound": {
+    "state": [
+      7,
+      1460,
+      1,
+      24
+    ],
+    "image_words": 356,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 188256,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      2640,
+      11,
+      41,
+      0
+    ],
+    "opcodes": [
+      113,
+      296,
+      454,
+      447,
+      1,
+      1,
+      100,
+      48
+    ],
+    "high": 19,
+    "distinct_writes": 16
+  },
+  "ordinary/claim": {
+    "state": [
+      7,
+      1667,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 209400,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2691,
+      10,
+      44,
+      0
+    ],
+    "opcodes": [
+      126,
+      340,
+      513,
+      511,
+      1,
+      1,
+      118,
+      57
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "typed/claim": {
+    "state": [
+      7,
+      1668,
+      1,
+      23
+    ],
+    "image_words": 356,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 209799,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      2413,
+      10,
+      44,
+      0
+    ],
+    "opcodes": [
+      126,
+      340,
+      514,
+      511,
+      1,
+      1,
+      118,
+      57
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "ordinary/minimum": {
+    "state": [
+      7,
+      1647,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 207378,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2542,
+      11,
+      47,
+      0
+    ],
+    "opcodes": [
+      124,
+      336,
+      508,
+      504,
+      1,
+      1,
+      116,
+      57
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "typed/minimum": {
+    "state": [
+      7,
+      1648,
+      1,
+      23
+    ],
+    "image_words": 356,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 207777,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      3038,
+      11,
+      42,
+      1
+    ],
+    "opcodes": [
+      124,
+      336,
+      509,
+      504,
+      1,
+      1,
+      116,
+      57
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "ordinary/quota": {
+    "state": [
+      7,
+      956,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 368,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 135870,
+    "peak_bytes": 10280,
+    "qpc": [
+      10000000,
+      3527,
+      16,
+      33,
+      0
+    ],
+    "opcodes": [
+      73,
+      196,
+      299,
+      291,
+      1,
+      1,
+      62,
+      33
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "typed/quota": {
+    "state": [
+      7,
+      957,
+      1,
+      21
+    ],
+    "image_words": 356,
+    "source_words": 368,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 136269,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2340,
+      13,
+      30,
+      0
+    ],
+    "opcodes": [
+      73,
+      196,
+      300,
+      291,
+      1,
+      1,
+      62,
+      33
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "ordinary/output": {
+    "state": [
+      7,
+      1415,
+      1,
+      7
+    ],
+    "image_words": 352,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 183368,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2366,
+      11,
+      41,
+      1
+    ],
+    "opcodes": [
+      108,
+      288,
+      440,
+      433,
+      1,
+      1,
+      96,
+      48
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "typed/output": {
+    "state": [
+      7,
+      1416,
+      1,
+      22
+    ],
+    "image_words": 356,
+    "source_words": 372,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 183767,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      3600,
+      14,
+      39,
+      0
+    ],
+    "opcodes": [
+      108,
+      288,
+      441,
+      433,
+      1,
+      1,
+      96,
+      48
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "ordinary/overflow": {
+    "state": [
+      4,
+      1545,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 376,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 196957,
+    "peak_bytes": 10344,
+    "qpc": [
+      10000000,
+      5465,
+      17,
+      57,
+      1
+    ],
+    "opcodes": [
+      112,
+      312,
+      478,
+      478,
+      0,
+      1,
+      110,
+      54
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "typed/overflow": {
+    "state": [
+      4,
+      1545,
+      1,
+      0
+    ],
+    "image_words": 356,
+    "source_words": 376,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 197244,
+    "peak_bytes": 10376,
+    "qpc": [
+      10000000,
+      2316,
+      11,
+      42,
+      0
+    ],
+    "opcodes": [
+      112,
+      312,
+      478,
+      478,
+      0,
+      1,
+      110,
+      54
+    ],
+    "high": 19,
+    "distinct_writes": 17
+  },
+  "ordinary/success": {
+    "state": [
+      0,
+      1364,
+      1,
+      0
+    ],
+    "image_words": 352,
+    "source_words": 368,
+    "slots": 32,
+    "committed": 1,
+    "s0_steps": 177928,
+    "peak_bytes": 10280,
+    "qpc": [
+      10000000,
+      2265,
+      10,
+      39,
+      144
+    ],
+    "opcodes": [
+      105,
+      280,
+      416,
+      419,
+      1,
+      1,
+      96,
+      46
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "typed/success": {
+    "state": [
+      0,
+      1364,
+      1,
+      0
+    ],
+    "image_words": 356,
+    "source_words": 368,
+    "slots": 32,
+    "committed": 1,
+    "s0_steps": 178215,
+    "peak_bytes": 10312,
+    "qpc": [
+      10000000,
+      2890,
+      11,
+      40,
+      142
+    ],
+    "opcodes": [
+      105,
+      280,
+      416,
+      419,
+      1,
+      1,
+      96,
+      46
+    ],
+    "high": 18,
+    "distinct_writes": 16
+  },
+  "ordinary/middle": {
+    "state": [
+      7,
+      65,
+      0,
+      5
+    ],
+    "image_words": 352,
+    "source_words": 364,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 43582,
+    "peak_bytes": 10248,
+    "qpc": [
+      10000000,
+      2319,
+      9,
+      6,
+      0
+    ],
+    "opcodes": [
+      8,
+      8,
+      24,
+      22,
+      1,
+      0,
+      0,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "typed/middle": {
+    "state": [
+      7,
+      65,
+      0,
+      5
+    ],
+    "image_words": 356,
+    "source_words": 364,
+    "slots": 32,
+    "committed": 0,
+    "s0_steps": 43869,
+    "peak_bytes": 10280,
+    "qpc": [
+      10000000,
+      2481,
+      12,
+      6,
+      0
+    ],
+    "opcodes": [
+      8,
+      8,
+      24,
+      22,
+      1,
+      0,
+      0,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  },
+  "untrusted-control": {
+    "state": [
+      7,
+      55,
+      0,
+      24
+    ],
+    "image_words": 356,
+    "source_words": 12,
+    "slots": 16,
+    "committed": 0,
+    "s0_steps": 31639,
+    "peak_bytes": 7336,
+    "qpc": [
+      10000000,
+      2110,
+      9,
+      6,
+      0
+    ],
+    "opcodes": [
+      11,
+      12,
+      14,
+      13,
+      1,
+      0,
+      2,
+      2
+    ],
+    "high": 3,
+    "distinct_writes": 2
+  }
+}

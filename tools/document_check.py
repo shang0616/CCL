@@ -1,4 +1,5 @@
 """Read-only v2 governance, tracked local links and archive integrity. Run inside a full clone."""
+import argparse
 from pathlib import Path
 import hashlib
 import json
@@ -31,6 +32,10 @@ def resolve(origin, target):
 
 
 def original(name):
+    if name == "docs/evidence/m0/as-run/m0.md.txt":
+        return "docs/planning/m0.md"
+    if name == "docs/evidence/m0/as-run/SPEC.md.txt":
+        return "SPEC.md"
     for prefix in SNAPSHOTS:
         if name.startswith(prefix):
             return name[len(prefix):]
@@ -120,13 +125,27 @@ def check_archive(info, names):
     return evidence_count
 
 
+def include_inputs(names, require_tracked):
+    # Only inputs already verified against the versioned source map may be drafts.
+    pending = sorted(set(traceability.INPUTS) - names)
+    if pending and require_tracked:
+        raise ValueError("untracked v2 inputs: " + ", ".join(pending))
+    return pending
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-tracked", action="store_true",
+                        help="release check: require all current v2 inputs in the Git index")
+    options = parser.parse_args()
     if not (ROOT / ".git").exists():
         raise ValueError("full Git checkout required")
     traceability.check()
     names = set(git("ls-files", "-z").split("\0")) - {""}
     info = json.loads((ROOT / HISTORY).read_text("utf-8"))
     count = check_archive(info, names)
+    pending = include_inputs(names, options.require_tracked)
+    names.update(pending)
     for name in ENTRY:
         text = (ROOT / name).read_text("utf-8")
         if ("第二代" not in text or (name != "SPEC.md" and "SPEC.md" not in text)
@@ -161,8 +180,8 @@ def main():
         links += check_links(name, (ROOT / path).read_text("utf-8-sig"),
                              with_local if path in originals and name in info["reading_copies"] else available,
                              headings)
-    print(json.dumps(dict(version="2.0", goals=len(traceability.IDS), verified_goals=0,
-                          archive_files=len(files), baseline_evidence_files=count,
+    print(json.dumps(dict(version=traceability.VERSION, goals=len(traceability.IDS), verified_goals=0,
+                          archive_files=len(files), baseline_evidence_files=count, pending_inputs=pending,
                           local_links=links, local_assets_found=sum((ROOT / p).exists() for p in info["local_only"]),
                           passed=True)))
 

@@ -1,0 +1,144 @@
+{
+  "ccl_calls": 98,
+  "processes": 194,
+  "elapsed_ns": {
+    "version": 25830900,
+    "compile": 1348281300,
+    "s0-seed": 110138100,
+    "s0-machine": 6016484300,
+    "native-generator": 578342300,
+    "s0-b1": 1384492300,
+    "native-consumer": 207170500
+  },
+  "write_ns": {
+    "version": 1200,
+    "compile": 1800,
+    "s0-seed": 2450500,
+    "s0-machine": 40970000,
+    "native-generator": 77794400,
+    "s0-b1": 15497200,
+    "native-consumer": 16100
+  },
+  "generator_status": {
+    "0": 40,
+    "7": 15,
+    "6": 4,
+    "5": 3,
+    "3": 2,
+    "4": 1,
+    "2": 2,
+    "1": 1
+  },
+  "paired": {
+    "pull": {
+      "ticks": 74674,
+      "starts": 979,
+      "words": 968,
+      "s0_steps": 7634572,
+      "native_ns": {
+        "read": 6065700,
+        "load": 10600,
+        "execute": 178800,
+        "write": 270900
+      }
+    },
+    "stream": {
+      "ticks": 1375,
+      "starts": 11,
+      "words": 968,
+      "s0_steps": 242363,
+      "native_ns": {
+        "read": 5920700,
+        "load": 5100,
+        "execute": 4800,
+        "write": 239200
+      }
+    }
+  },
+  "image_words": 344,
+  "native_sha256": "fecc528b4f8237f0fc824ed0187ef5e4eec90c34c899ebba689424cfa0c9cc94",
+  "bad_image_sha256": "fb306d08ed2924b9db477493bd94d2333e955657625294e6eb66531b2bcb3ca1",
+  "negative_fixed_point": true,
+  "standalone": {
+    "normal": {
+      "g3": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "g4": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "task": [
+        0,
+        629,
+        32,
+        1
+      ],
+      "result": [
+        0,
+        38,
+        7,
+        1
+      ]
+    },
+    "damage": {
+      "g3": [
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "padding": {
+      "g3": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "g4": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "task": [
+        5,
+        65536,
+        28,
+        1
+      ]
+    },
+    "recovery": {
+      "g3": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "g4": [
+        0,
+        44017,
+        344,
+        1
+      ],
+      "task": [
+        0,
+        629,
+        32,
+        1
+      ],
+      "result": [
+        0,
+        38,
+        7,
+        1
+      ]
+    }
+  }
+}

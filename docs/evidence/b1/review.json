@@ -1,0 +1,255 @@
+{
+  "batch": "public-01",
+  "processes": {
+    "version": 1,
+    "compile": 1,
+    "builder": 122,
+    "interpreter": 182,
+    "independent": 91
+  },
+  "elapsed_ns_by_role": {
+    "version": 31038400,
+    "compile": 591644000,
+    "builder": 16036718200,
+    "interpreter": 23831299900,
+    "independent": 640731100
+  },
+  "generated": 52,
+  "rejected_requests": 9,
+  "frames": 91,
+  "groups": {
+    "self": 1,
+    "check": 33,
+    "negative-control": 2,
+    "unroll": 11,
+    "loop": 7,
+    "direct": 37
+  },
+  "checked_verdicts": {
+    "1": 10,
+    "0": 23
+  },
+  "exit_status": {
+    "0": 52,
+    "4": 5,
+    "3": 3,
+    "1": 6,
+    "2": 22,
+    "5": 3
+  },
+  "instructions": {
+    "0": 317,
+    "3": 3289,
+    "2": 1848,
+    "1": 1153,
+    "4": 52
+  },
+  "total_steps": 6659,
+  "self_check": {
+    "name": "self",
+    "group": "self",
+    "frame_sha256": "05de45d8cc340067482ff1fc660533a7cbd8677cb704a799e4ec3fd95937194d",
+    "code_words": 188,
+    "status": 0,
+    "value": 1,
+    "pc": 46,
+    "steps": 1112
+  },
+  "paired": {
+    "empty": {
+      "data": [],
+      "result": [
+        0,
+        0
+      ],
+      "unroll": {
+        "words": 4,
+        "steps": 1,
+        "bytes": 17,
+        "s0_steps": 742
+      },
+      "loop": {
+        "words": 32,
+        "steps": 3,
+        "bytes": 74,
+        "s0_steps": 2749
+      }
+    },
+    "signed": {
+      "data": [
+        5,
+        -2,
+        8
+      ],
+      "result": [
+        0,
+        11
+      ],
+      "unroll": {
+        "words": 40,
+        "steps": 10,
+        "bytes": 97,
+        "s0_steps": 4062
+      },
+      "loop": {
+        "words": 32,
+        "steps": 18,
+        "bytes": 81,
+        "s0_steps": 4316
+      }
+    },
+    "overflow": {
+      "data": [
+        2147483647,
+        1,
+        -1
+      ],
+      "result": [
+        4,
+        0
+      ],
+      "unroll": {
+        "words": 40,
+        "steps": 6,
+        "bytes": 106,
+        "s0_steps": 3674
+      },
+      "loop": {
+        "words": 32,
+        "steps": 9,
+        "bytes": 90,
+        "s0_steps": 3458
+      }
+    },
+    "reordered": {
+      "data": [
+        2147483647,
+        -1,
+        1
+      ],
+      "result": [
+        0,
+        2147483647
+      ],
+      "unroll": {
+        "words": 40,
+        "steps": 10,
+        "bytes": 106,
+        "s0_steps": 4071
+      },
+      "loop": {
+        "words": 32,
+        "steps": 18,
+        "bytes": 90,
+        "s0_steps": 4325
+      }
+    },
+    "underflow": {
+      "data": [
+        -2147483648,
+        -1,
+        1
+      ],
+      "result": [
+        4,
+        0
+      ],
+      "unroll": {
+        "words": 40,
+        "steps": 6,
+        "bytes": 107,
+        "s0_steps": 3673
+      },
+      "loop": {
+        "words": 32,
+        "steps": 9,
+        "bytes": 91,
+        "s0_steps": 3457
+      }
+    },
+    "boundary": {
+      "data": [
+        -2147483648,
+        2147483647
+      ],
+      "result": [
+        0,
+        -1
+      ],
+      "unroll": {
+        "words": 28,
+        "steps": 7,
+        "bytes": 89,
+        "s0_steps": 2974
+      },
+      "loop": {
+        "words": 32,
+        "steps": 13,
+        "bytes": 97,
+        "s0_steps": 3812
+      }
+    },
+    "long": {
+      "data": [
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "result": [
+        0,
+        -21
+      ],
+      "unroll": {
+        "words": 508,
+        "steps": 127,
+        "bytes": 1187,
+        "s0_steps": 47272
+      },
+      "loop": {
+        "words": 32,
+        "steps": 213,
+        "bytes": 202,
+        "s0_steps": 24717
+      }
+    }
+  }
+}

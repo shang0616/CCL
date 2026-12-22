@@ -1,0 +1,106 @@
+{
+  "exe_sha256": "458f4fd2f024aaa2cb0bec11457162c626a2fd3ed95a9bc17ecdeae21087ebb8",
+  "program": "#!ccl locale=en\nfn main():\n    let data = read_ints()\n    print(sum(data))\n",
+  "entry": "s0.core.array.sum",
+  "version": "1",
+  "results": [
+    {
+      "role": "ordinary",
+      "input": [
+        "2",
+        "-4",
+        "5"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "actual": {
+        "output": [
+          "3"
+        ],
+        "stats": {
+          "steps": 21,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 24,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:24",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    },
+    {
+      "role": "counterexample",
+      "input": [
+        "9223372036854775807",
+        "1",
+        "-1"
+      ],
+      "exit": 1,
+      "stderr": "",
+      "actual": {
+        "output": [],
+        "stats": {
+          "steps": 34,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 24,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:24",
+            "release:1"
+          ]
+        },
+        "fault": {
+          "code": "E_OVERFLOW",
+          "message": "checked sum overflow / 顺序求和溢出",
+          "span": {
+            "start": 64,
+            "end": 67
+          },
+          "trace": []
+        }
+      }
+    },
+    {
+      "role": "reordered",
+      "input": [
+        "9223372036854775807",
+        "-1",
+        "1"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "actual": {
+        "output": [
+          "9223372036854775807"
+        ],
+        "stats": {
+          "steps": 39,
+          "allocation_attempts": 1,
+          "allocations": 1,
+          "live_buffers": 0,
+          "live_bytes": 0,
+          "peak_bytes": 24,
+          "freed_buffers": 1,
+          "explicit_copy_elements": 0,
+          "resource_events": [
+            "allocate:1:24",
+            "release:1"
+          ]
+        },
+        "fault": null
+      }
+    }
+  ],
+  "catalog_sha256": "16e63f84dde5438227bd0ccf4117d784ad731939db72f6e0fb7cb4bcf00a0281",
+  "checker_sha256": "02164b513ad2986e6b85fc89dfa097c1aea3d94463bac196534c4ad3a96da793"
+}

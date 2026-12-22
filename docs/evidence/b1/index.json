@@ -1,0 +1,82 @@
+{
+  "version": "B1-r5-public-v1",
+  "goals": [
+    "N13"
+  ],
+  "batch": "public-01",
+  "decision": "limited-expression-only",
+  "self_hosted": false,
+  "compiler_built": false,
+  "independent_toolchain": false,
+  "formal_freeze": false,
+  "environment": "Windows x86_64 GNU, prebuilt S0 release/debug, Python 3.12, GCC 14.2 C99 cross-check",
+  "assessment": "same author, distinct implementations, common specification and fixtures, no independent personnel",
+  "limits": {
+    "cpu_s": 120,
+    "wall_s": 360,
+    "group_commit_mib": 512,
+    "output_mib": 16,
+    "ccl_calls": 400,
+    "scope": "本机实验含开发与失败。Job Object 进程组。超限、对照矛盾或非预期执行故障停止该批，保留现场，禁止挑题调分。"
+  },
+  "observed": {
+    "ccl_calls": 304,
+    "cpu_s": 40.125,
+    "wall_s": 41.725729499998124,
+    "peak_commit_bytes": 37273600,
+    "evidence_bytes_excluding_index": 91835
+  },
+  "scope": "Job Object, public run plus offline review. No second batch. Excludes editing, governance and documentation checks.",
+  "counts": {
+    "frames": 91,
+    "generated": 52,
+    "rejected_requests": 9,
+    "groups": {
+      "self": 1,
+      "check": 33,
+      "negative-control": 2,
+      "unroll": 11,
+      "loop": 7,
+      "direct": 37
+    },
+    "checked_verdicts": {
+      "1": 10,
+      "0": 23
+    },
+    "exit_status": {
+      "0": 52,
+      "4": 5,
+      "3": 3,
+      "1": 6,
+      "2": 22,
+      "5": 3
+    },
+    "total_steps": 6659
+  },
+  "self_frame": "05de45d8cc340067482ff1fc660533a7cbd8677cb704a799e4ec3fd95937194d",
+  "failed_batches": [],
+  "errors": "Expected runtime refusals preserved. Both deliberate checker mutants give wrong answers despite legal structure.",
+  "sha256": {
+    "docs/evidence/b1/audit-meter.jsonl": "e3362fbd3c333c36192a55eb2ce47b418d7f360841155942ac59230c691cf901",
+    "docs/evidence/b1/public-01/final.json": "f51888309388735d330d32ed47f2d73e124168e5b88bc58ebe8e139ccbde254f",
+    "docs/evidence/b1/public-01/identity.json": "7d376d66df0296ac92490c86750131a0b0d682d94029f205e79340e7cbf3d726",
+    "docs/evidence/b1/public-01/inputs.json": "9a2160f5abcaa6a22a38e4cba0b606f35e75e0809cc32f294e4f50b1573d15d3",
+    "docs/evidence/b1/public-01/processes.jsonl.gz": "3678892a685d1af4930a47049af47d33d6fbbfcd8d6f7c4f200abfa4e6500a79",
+    "docs/evidence/b1/public-01/rows.json": "47d6d39c4e18933801cfa2d84e0125c9053a41cb4ab6138691ed94fcaf174c43",
+    "docs/evidence/b1/public-01/self-frame.txt": "05de45d8cc340067482ff1fc660533a7cbd8677cb704a799e4ec3fd95937194d",
+    "docs/evidence/b1/public-01/snapshot/cases.py.txt": "f7154a3bb747e6cfb1bd492a52cef332f904c83b11fde110b999765b7f5901c0",
+    "docs/evidence/b1/public-01/snapshot/contract.json.txt": "128e21a7ff2ab55171120c4cd5f4ec496d5fa82054691aeea746c13c855593f4",
+    "docs/evidence/b1/public-01/snapshot/meter.py.txt": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",
+    "docs/evidence/b1/public-01/snapshot/other.c.txt": "94329e29f1ae36731feeddc02351797390473bb3e67ad6631b897183240390cc",
+    "docs/evidence/b1/public-01/snapshot/run.py.txt": "e1cfd22da1d7c7b64047b3788480ac38042c0f58aaae16e0d0b341c92f2a9498",
+    "docs/evidence/b1/public-01/snapshot/seed.cclng.txt": "e6ba6ebdfdd0aef3e84e95cf6d0b5d81b3189180b35f17a42d92296956d96edb",
+    "docs/evidence/b1/review.json": "7c2a5d7038edc5356db8ca51e2250b3470a5bd29528a549dfdcfe1992d8ef02f",
+    "examples/b1/seed.cclng": "e6ba6ebdfdd0aef3e84e95cf6d0b5d81b3189180b35f17a42d92296956d96edb",
+    "examples/b1/self.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "experiments/b1/cases.py": "f7154a3bb747e6cfb1bd492a52cef332f904c83b11fde110b999765b7f5901c0",
+    "experiments/b1/contract.json": "128e21a7ff2ab55171120c4cd5f4ec496d5fa82054691aeea746c13c855593f4",
+    "experiments/b1/other.c": "94329e29f1ae36731feeddc02351797390473bb3e67ad6631b897183240390cc",
+    "experiments/b1/review.py": "25ec2aa8e39ae88d4e70de558fe8cb8fefefefd0feccca44fa82b3b07db51b55",
+    "experiments/b1/run.py": "e1cfd22da1d7c7b64047b3788480ac38042c0f58aaae16e0d0b341c92f2a9498"
+  }
+}

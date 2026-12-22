@@ -1,0 +1,29 @@
+#!ccl locale=en
+# Initial MA translation. The bootstrap accepts vetted, valid source only.
+# Every later generation runs in machine.cclng without this file.
+fn main():
+    let d = read_ints()
+    var i = 0
+    while i < len(d):
+        let kind = d[i]
+        let a = d[i + 1]
+        let b = d[i + 2]
+        var c = d[i + 3]
+        if kind != 0:
+            if kind == 4:
+                var j = 0
+                var pc = 0
+                while j < len(d) and (d[j] != 0 or d[j + 1] != c):
+                    if d[j] != 0:
+                        pc = pc + 1
+                    j = j + 4
+                c = pc
+            print(kind - 1)
+            print(a)
+            if kind == 3:
+                print(a)
+                print(b)
+            else:
+                print(b)
+                print(c)
+        i = i + 4

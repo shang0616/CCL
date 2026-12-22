@@ -7,13 +7,45 @@ import json
 import re
 from pathlib import Path
 
+import reference
+
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path("docs/traceability")
-IDS = [f"N{i:02}" for i in range(1, 16)]
+VERSION = "2.1"
+IDS = [f"N{i:02}" for i in range(1, 19)]
 FIELDS = "id goal decision probe measure falsifier implementation evidence status".split()
 SPEC = "SPEC.md"
 DECISION = "docs/adr/0015-machine-native.md"
 PLAN = "docs/planning/m0.md"
+KNOWLEDGE = "docs/adr/0016-knowledge.md"
+RECEIPT = "docs/reference/receipts/s0-sum-01.json"
+S0_CATALOG = "docs/reference/receipts/s0-catalog-01.json"
+M0 = "docs/evidence/m0/index.json"
+B1 = "docs/evidence/b1/index.json"
+B2 = "docs/evidence/b2/index.json"
+B2D = "docs/evidence/b2d/index.json"
+PROBE_LOGS = {"M0": M0, "B1": B1}
+
+
+def probe_files(manifest=M0):
+    # Only explicit batches and their implementations. Never sweep other local experiments.
+    prefixes = {M0: ("docs/evidence/m0/", "experiments/m0/"),
+                B1: ("docs/evidence/b1/", "experiments/b1/", "examples/b1/"),
+                B2: ("docs/evidence/b2/", "experiments/b2/", "examples/b2/"),
+                B2D: ("docs/evidence/b2d/", "experiments/b2d/", "examples/b2d/")}[manifest]
+    members = json.loads((ROOT / manifest).read_bytes())["sha256"]
+    if not all(p.startswith(prefixes) and p != manifest
+               and ".." not in Path(p).parts and Path(p).as_posix() == p for p in members):
+        raise ValueError(f"unexpected manifest path for {manifest}")
+    return tuple(members)
+
+
+INPUTS = (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
+          "docs/research/knowledge.md", "docs/research/machine-native.md",
+          "docs/research/bootstrap.md", reference.CATALOG, "tools/reference.py", RECEIPT,
+          S0_CATALOG, M0, *probe_files(), B1, *probe_files(B1), B2, *probe_files(B2),
+          B2D, *probe_files(B2D))
+NEW_PROBES = {"N16": "L1", "N17": "L1", "N18": "D1"}
 
 
 def digest(data):
@@ -25,7 +57,7 @@ def parse(spec, table):
     sections = [(i, m[1], m[2]) for i, line in enumerate(lines)
                 if (m := re.fullmatch(r"### (N\d+) (.+)", line))]
     if [s[1] for s in sections] != IDS:
-        raise ValueError("SPEC must define exactly N01–N15 in order")
+        raise ValueError("SPEC must define exactly N01–N18 in order")
     rows = list(csv.DictReader(io.StringIO(table)))
     if [r.get("id") for r in rows] != IDS:
         raise ValueError("missing, duplicate, out of order or foreign ID")
@@ -33,11 +65,17 @@ def parse(spec, table):
     for (i, key, title), row in zip(sections, rows):
         if list(row) != FIELDS or not all(v and v.strip() == v for v in row.values()):
             raise ValueError(f"{key}: unexpected schema, whitespace or missing field")
-        if row["goal"] != title or row["decision"] != "0015":
+        if row["goal"] != title or row["decision"] != ("0016" if key in NEW_PROBES else "0015"):
             raise ValueError(f"{key}: wrong title or decision")
-        # A future evidence transition needs its own validation contract.
-        if (row["implementation"], row["evidence"], row["status"]) != ("-", "-", "OPEN"):
-            raise ValueError(f"{key}: v2.0 has no implementation or validation decisions")
+        if (key in NEW_PROBES and row["probe"] != NEW_PROBES[key]) or (
+                key not in NEW_PROBES and row["probe"] in NEW_PROBES.values()):
+            raise ValueError(f"{key}: incorrect knowledge probe")
+        # Probe records are scoped observations, not completed language goals.
+        probe_log = PROBE_LOGS.get(row["probe"], "-")
+        if (key == "N13") != (row["probe"] == "B1"):
+            raise ValueError(f"{key}: incorrect bootstrap probe")
+        if (row["implementation"], row["evidence"], row["status"]) != ("-", probe_log, "OPEN"):
+            raise ValueError(f"{key}: v{VERSION} has no implementation or validation decisions")
         end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith("#")), len(lines))
         while end > i and not lines[end - 1].strip():
             end -= 1
@@ -47,19 +85,154 @@ def parse(spec, table):
     return rows, spans
 
 
+def check_reference(raw, root):
+    data = json.loads(raw[reference.CATALOG])
+    # The original S0 receipt binds its historical catalog, before experiment links.
+    proposals = data.pop("experimental", None)
+    if data != json.loads(raw[S0_CATALOG]):
+        raise ValueError("S0 catalog projection drift")
+    expected = []
+    for folder, manifest in (("b1", B1), ("b2", B2), ("b2d", B2D)):
+        path = f"experiments/{folder}/contract.json"
+        spec = json.loads(raw[path])
+        key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
+        expected.append(dict(id=key, scope="PROBE_ONLY", goal="N13", contract=path, evidence=manifest))
+    if proposals != expected:
+        raise ValueError("experimental reference drift")
+    item = reference.check(data, root)
+    receipt = json.loads(raw[RECEIPT])
+    if (receipt["catalog_sha256"] != digest(raw[S0_CATALOG])
+            or receipt["checker_sha256"] != digest(raw["tools/reference.py"])
+            or receipt["entry"] != item["id"] or receipt["version"] != item["version"]
+            or receipt["program"] != reference.PROGRAM):
+        raise ValueError("reference receipt identity mismatch")
+    for case, run in zip(item["cases"], receipt["results"], strict=True):
+        result = run["actual"]
+        code = None if result["fault"] is None else result["fault"]["code"]
+        if (case["role"] != run["role"] or case["input"] != run["input"]
+                or case["expect"] != {"output": result["output"], "fault": code}
+                or run["exit"] != int(code is not None) or result["stats"]["live_buffers"] != 0):
+            raise ValueError("reference receipt does not match the declared example")
+
+
+def check_bootstrap(raw):
+    path = "docs/evidence/b1/"
+    batch = path + "public-01/"
+    index = json.loads(raw[B1])
+    required = {"examples/b1/seed.cclng", "examples/b1/self.txt", "experiments/b1/review.py",
+                path + "review.json", path + "audit-meter.jsonl",
+                *(batch + name for name in ("identity.json", "inputs.json", "rows.json",
+                                            "processes.jsonl.gz", "self-frame.txt", "final.json"))}
+    if (index["goals"] != ["N13"] or index["batch"] != "public-01"
+            or index["decision"] != "limited-expression-only"
+            or any(index[k] is not False for k in ("compiler_built", "independent_toolchain",
+                                                   "self_hosted", "formal_freeze"))
+            or not required <= set(index["sha256"]) == set(probe_files(B1))
+            or any(digest(raw[p]) != h for p, h in index["sha256"].items())):
+        raise ValueError("B1 evidence, scope or identity mismatch")
+    for source, h in json.loads(raw[batch + "inputs.json"]).items():
+        snapshot = batch + "snapshot/" + Path(source).name + ".txt"
+        if index["sha256"].get(snapshot) != h or (source != "experiments/e1/v1/meter.py"
+                                                  and index["sha256"].get(source) != h):
+            raise ValueError("B1 source snapshot mismatch")
+    review = json.loads(raw[path + "review.json"])
+    final = json.loads(raw[batch + "final.json"])
+    contract = json.loads(raw["experiments/b1/contract.json"])
+    if (contract["id"] != index["version"] or contract["budget"] != index["limits"]
+            or final["verdict"] != "public-complete"
+            or index["observed"]["ccl_calls"] != final["ccl_calls"]
+            or digest(raw[batch + "self-frame.txt"]) != index["self_frame"]
+            or review["self_check"]["frame_sha256"] != index["self_frame"]
+            or review["frames"] != 91 or review["groups"]["negative-control"] != 2
+            or any(review[k] != v for k, v in index["counts"].items())):
+        raise ValueError("B1 receipt mismatch")
+
+
+def check_rebuild(raw):
+    base = "docs/evidence/b2/"
+    index = json.loads(raw[B2])
+    members = index["sha256"]
+    required = {base + p for p in ("public-01/raw.jsonl.gz", "public-01/g2.txt", "public-01/all.json",
+                                  "public-01/sources.json", "review.json", "clean-01/inputs.json",
+                                  "clean-01/damage/g3.status", "clean-01/padding/task.status",
+                                  "clean-01/recovery/result.words", "clean-01/normal/result.words")}
+    if (index["goal"] != "N13" or index["previous"] != B1 or index["id"] != "b2.ma-r6@1"
+            or index["decision"] != "restricted-ma-rebuild" or index["self_assembling"] is not True
+            or any(index[k] is not False for k in ("self_interpreter", "full_self_hosting",
+                                                   "independent_toolchain", "formal_freeze"))
+            or not required <= set(members) == set(probe_files(B2))
+            or any(digest(raw[k]) != v for k, v in members.items())):
+        raise ValueError("B2 evidence, scope or identity mismatch")
+    for path, h in json.loads(raw[base + "public-01/sources.json"]).items():
+        snapshot = base + "public-01/snapshot/" + path.replace("/", "_") + ".txt"
+        if members.get(snapshot) != h or (path in raw and digest(raw[path]) != h):
+            raise ValueError("B2 source snapshot mismatch")
+    contract = json.loads(raw["experiments/b2/contract.json"])
+    review = json.loads(raw[base + "review.json"])
+    if (contract["id"] != index["id"] or contract["budget"] != index["limits"]
+            or any(index["summary"].get(k) != review[k] for k in
+                   ("image_words", "native_sha256", "ccl_calls", "negative_fixed_point", "generator_status"))
+            or review["negative_fixed_point"] is not True or review["image_words"] != 344
+            or review["native_sha256"] != members[base + "public-01/g2.txt"]
+            or review["standalone"]["padding"]["task"] != [5, 65536, 28, 1]
+            or members[base + "clean-01/normal/result.words"] != members[base + "clean-01/recovery/result.words"]):
+        raise ValueError("B2 result mismatch")
+
+
+def check_interpreter(raw):
+    base = "docs/evidence/b2d/"
+    index = json.loads(raw[B2D])
+    members = index["sha256"]
+    batches = ["public-01", "public-02", "public-03"]
+    required = {base + name + "/" + file for name in batches for file in
+                ("final.json", "identity.json", "raw.jsonl.gz", "rows.json", "snapshot.zip", "sources.json")}
+    required.update(base + p for p in ("review.json", "public-01/vm.words", "public-01/table.words",
+                                       "public-03/admission.json", "public-03/outer.words"))
+    if (index["id"] != "b2d.ma8@1" or index["previous"] != B2 or index["goals"] != ["N13", "N15"]
+            or index["decision"] != "bounded-interpreter-and-assembly" or index["batches"] != batches
+            or any(index[k] is not False for k in ("full_self_hosting", "formal_freeze", "independent_toolchain"))
+            or not required <= set(members) == set(probe_files(B2D))
+            or any(digest(raw[k]) != h for k, h in members.items())):
+        raise ValueError("B2d evidence, identity or scope mismatch")
+    review = json.loads(raw[base + "review.json"])
+    totals = [json.loads(raw[base + name + "/final.json"]) for name in batches]
+    if (any(result["verdict"] != "complete" for result in totals)
+            or [r["calls"] for r in totals] != review["calls"]
+            or sum(review["calls"]) != index["observed"]["ccl_calls"]
+            or index["limits"] != json.loads(raw["experiments/b2d/contract.json"])["limits"]
+            or review["extra"] != ["max-labels", "jump-last"]
+            or review["hosted"]["P-hosted"] != [5, 65536, 68]
+            or review["hosted"]["T-hosted"] != [0, 24469, 100]
+            or len(review["interpreted"]) != 15 or len(review["nested"]) != 4
+            or review["untrusted"] != review["diagnostics"]["bound"][1]
+            or review["diagnostics"]["overflow"] != [0, 0]
+            or any(review[k] != v for k, v in index["evidence"].items())):
+        raise ValueError("B2d outcome mismatch")
+
+
 def render(root):
-    inputs = [SPEC, str((MATRIX / "requirements.csv").as_posix()), DECISION, PLAN]
-    raw = {p: (root / p).read_bytes() for p in inputs}
-    spec, table, decision, plan = (v.decode("utf-8") for v in raw.values())
-    if not spec.startswith("# CCL 第二代技术规范 v2.0\n") or not decision.startswith("# ADR 0015 "):
+    raw = {p: (root / p).read_bytes() for p in INPUTS}
+    spec, table, decision, plan, knowledge = (raw[p].decode("utf-8") for p in INPUTS[:5])
+    if (not spec.startswith(f"# CCL 第二代技术规范 v{VERSION}\n")
+            or not decision.startswith("# ADR 0015 ") or not knowledge.startswith("# ADR 0016 ")):
         raise ValueError("unexpected specification or decision version")
+    check_reference(raw, root)
     rows, spans = parse(spec, table)
+    check_bootstrap(raw)
+    check_rebuild(raw)
+    check_interpreter(raw)
+    probe = json.loads(raw[M0])
+    if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
+            or probe["expand"] is not False or probe["study_units"] != 24
+            or set(probe["sha256"]) != set(probe_files())
+            or any(digest(raw[path]) != expected for path, expected in probe["sha256"].items())):
+        raise ValueError("M0 evidence, scope or identity mismatch")
     probes = set(re.findall(r"^## ([A-Z]\d+) ", plan, re.M))
     if probes != {r["probe"] for r in rows}:
         raise ValueError("probe/plan mismatch")
-    md = ["# CCL 第二代需求追踪 v2.0", "",
-          "[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
-          "", "全部为开放目标，尚无第二代实现或验收证据。探针只检验所列局部命题。", "",
+    md = [f"# CCL 第二代需求追踪 v{VERSION}", "",
+          "[规范](../../SPEC.md) · [原表](requirements.csv) · [ADR 0015](../adr/0015-machine-native.md) · [ADR 0016](../adr/0016-knowledge.md) · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
+          "", "全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d 后续](../evidence/b2d/index.json) 仅检验局部命题，尚无第二代验收。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]
     for r in rows:
         md.append("|" + "|".join(r[k].replace("|", r"\|") for k in
@@ -69,9 +242,10 @@ def render(root):
         return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
 
     return {"requirements.md": "\n".join(md) + "\n",
-            "matrix-summary.json": encode(dict(version="2.0", requirements=len(rows),
+            "matrix-summary.json": encode(dict(version=VERSION, requirements=len(rows),
                                                open=len(rows), validated=0)),
             "source-map.json": encode(dict(source=SPEC, lines_inclusive=spans,
+                                           followups={"N13": [B2, B2D], "N15": [B2D]},
                                            sha256={p: digest(data) for p, data in raw.items()}))}
 
 
@@ -92,4 +266,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate just the three v2 projections")
     check(write=parser.parse_args().write)
-    print("CCL v2.0: N01–N15 open; 0 validated")
+    print(f"CCL v{VERSION}: N01–N18 open; 0 validated")

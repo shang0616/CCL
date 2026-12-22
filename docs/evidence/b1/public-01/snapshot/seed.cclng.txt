@@ -1,0 +1,264 @@
+#!ccl locale=en
+# B1 experimental seed. The guest code and data share a word format, not write access.
+fn word(x: I64) -> Bool:
+    return x >= -2147483648 and x <= 2147483647
+
+fn reg(x: I64) -> Bool:
+    return x >= 0 and x < 16
+
+fn result(status: I64, value: I64, pc: I64, steps: I64):
+    print(status)
+    print(value)
+    print(pc)
+    print(steps)
+
+# Independent S0 loader. It validates code, never the program stored as guest data.
+fn legal(d: Array<I64>, count: I64) -> Bool:
+    if count < 1 or count > 128:
+        return false
+    var i = 0
+    while i < count:
+        let off = 3 + i * 4
+        let op = d[off]
+        let a = d[off + 1]
+        let b = d[off + 2]
+        let c = d[off + 3]
+        if not reg(a) or op < 0 or op > 4:
+            return false
+        if op == 0 and c != 0:
+            return false
+        if op == 1 and (not reg(b) or c != 0):
+            return false
+        if op == 2 and (not reg(b) or not reg(c)):
+            return false
+        if op == 3 and (not reg(b) or c < 0 or c >= count):
+            return false
+        if op == 4 and (b != 0 or c != 0):
+            return false
+        i = i + 1
+    return d[3 + (count - 1) * 4] == 4
+
+fn execute(d: Array<I64>):
+    if len(d) < 3:
+        result(1, 0, -1, 0)
+        return
+    let budget = d[1]
+    let n = d[2]
+    if budget < 0 or budget > 8192 or n < 0 or n > len(d) - 3 or len(d) - 3 - n > 600:
+        result(1, 0, -1, 0)
+        return
+    var j = 3
+    while j < len(d):
+        if not word(d[j]):
+            result(1, 0, -1, 0)
+            return
+        j = j + 1
+    if n % 4 != 0 or not legal(d, n / 4):
+        result(2, 0, -1, 0)
+        return
+    var r = 0..16
+    let size = len(d) - 3 - n
+    set(mut r, 0, size)
+    j = 1
+    while j < 16:
+        set(mut r, j, 0)
+        j = j + 1
+    var pc = 0
+    var steps = 0
+    while steps < budget:
+        print(pc)
+        steps = steps + 1
+        let at = 3 + 4 * pc
+        let op = d[at]
+        let a = d[at + 1]
+        let b = d[at + 2]
+        let c = d[at + 3]
+        var next = pc + 1
+        if op == 0:
+            set(mut r, a, b)
+        if op == 1:
+            let index = r[b]
+            if index < 0 or index >= size:
+                result(3, 0, pc, steps)
+                return
+            let loaded = d[3 + n + index]
+            set(mut r, a, loaded)
+        if op == 2:
+            let sum_value = r[b] + r[c]
+            if not word(sum_value):
+                result(4, 0, pc, steps)
+                return
+            set(mut r, a, sum_value)
+        if op == 3 and r[a] < r[b]:
+            next = c
+        if op == 4:
+            result(0, r[a], pc, steps)
+            return
+        pc = next
+    result(5, 0, pc, steps)
+
+# The first word of the private assembler buffer is its instruction count.
+fn emit(mut p: Array<I64>, op: I64, a: I64, b: I64, c: I64):
+    let count = p[0]
+    let slot = 1 + count * 4
+    set(mut p, slot, op)
+    set(mut p, slot + 1, a)
+    set(mut p, slot + 2, b)
+    set(mut p, slot + 3, c)
+    set(mut p, 0, count + 1)
+
+fn mark(mut labels: Array<I64>, p: Array<I64>, label: I64):
+    set(mut labels, label, p[0])
+
+fn link(mut p: Array<I64>, labels: Array<I64>):
+    var j = 4
+    let end = p[0] * 4
+    while j <= end:
+        let operand = p[j]
+        if p[j - 3] == 3 and operand < 0:
+            let dest = labels[0 - operand]
+            set(mut p, j, dest)
+        j = j + 4
+
+# Assemble a structural verifier IN the five-instruction guest language.
+# R0 length, R1 zero, R2 one, R3 four, R4 sixteen, R5 count, R6 offset.
+# R7..10 op and operands, R11 scratch, R12 two, R13 three.
+# Labels 1 reject, 2 count, 3 load, 4 decode, 5 tail, 6 require c=0,
+# 7 check register, 8 check c, 9 add, 10 a ok.
+fn build_checker(mut p: Array<I64>):
+    var labels = 0..11
+    emit(mut p, 0, 2, 1, 0)
+    emit(mut p, 0, 3, 4, 0)
+    emit(mut p, 0, 4, 16, 0)
+    emit(mut p, 0, 12, 2, 0)
+    emit(mut p, 0, 13, 3, 0)
+    emit(mut p, 0, 11, 512, 0)
+    emit(mut p, 3, 11, 0, -1)
+    emit(mut p, 3, 0, 2, -1)
+    mark(mut labels, p, 2)
+    emit(mut p, 2, 5, 5, 2)
+    emit(mut p, 2, 6, 6, 3)
+    emit(mut p, 3, 6, 0, -2)
+    emit(mut p, 3, 0, 6, -1)
+    emit(mut p, 0, 6, 0, 0)
+    mark(mut labels, p, 4)
+    emit(mut p, 3, 6, 0, -3)
+    emit(mut p, 3, 1, 2, -5)
+    mark(mut labels, p, 3)
+    var k = 7
+    while k <= 10:
+        emit(mut p, 1, k, 6, 0)
+        emit(mut p, 2, 6, 6, 2)
+        k = k + 1
+    # op in [0,4], a always a register. Constant b may be any signed word.
+    emit(mut p, 3, 7, 1, -1)
+    emit(mut p, 3, 3, 7, -1)
+    emit(mut p, 3, 8, 1, -1)
+    emit(mut p, 3, 8, 4, -10)
+    emit(mut p, 3, 1, 2, -1)
+    mark(mut labels, p, 10)
+    emit(mut p, 3, 7, 2, -6)
+    emit(mut p, 3, 7, 3, -7)
+    # Return: b and c must both be zero.
+    emit(mut p, 3, 9, 1, -1)
+    emit(mut p, 3, 1, 9, -1)
+    mark(mut labels, p, 6)
+    emit(mut p, 3, 10, 1, -1)
+    emit(mut p, 3, 1, 10, -1)
+    emit(mut p, 3, 1, 2, -4)
+    mark(mut labels, p, 7)
+    emit(mut p, 3, 9, 1, -1)
+    emit(mut p, 3, 9, 4, -8)
+    emit(mut p, 3, 1, 2, -1)
+    mark(mut labels, p, 8)
+    emit(mut p, 3, 7, 12, -6)
+    emit(mut p, 3, 10, 1, -1)
+    # c is a register for add and an instruction index for a branch.
+    emit(mut p, 3, 7, 13, -9)
+    emit(mut p, 3, 10, 5, -4)
+    emit(mut p, 3, 1, 2, -1)
+    mark(mut labels, p, 9)
+    emit(mut p, 3, 10, 4, -4)
+    mark(mut labels, p, 1)
+    emit(mut p, 4, 1, 0, 0)
+    mark(mut labels, p, 5)
+    emit(mut p, 3, 7, 3, -1)
+    emit(mut p, 4, 2, 0, 0)
+    link(mut p, labels)
+
+fn build_loop(mut p: Array<I64>):
+    emit(mut p, 0, 1, 1, 0)
+    emit(mut p, 3, 2, 0, 3)
+    emit(mut p, 4, 3, 0, 0)
+    emit(mut p, 1, 4, 2, 0)
+    emit(mut p, 2, 3, 3, 4)
+    emit(mut p, 2, 2, 2, 1)
+    emit(mut p, 3, 5, 1, 1)
+    emit(mut p, 4, 3, 0, 0)
+
+fn build(d: Array<I64>):
+    var p = 0..513
+    var start = 1
+    if d[0] == 2:
+        if len(d) < 2 or d[1] < 0 or d[1] > 42 or d[1] > len(d) - 2:
+            result(1, 0, -1, 0)
+            return
+        start = 2 + d[1]
+        var pos = 2
+        while pos < start:
+            if not word(d[pos]):
+                result(1, 0, -1, 0)
+                return
+            emit(mut p, 0, 1, d[pos], 0)
+            emit(mut p, 1, 2, 1, 0)
+            emit(mut p, 2, 3, 3, 2)
+            pos = pos + 1
+        emit(mut p, 4, 3, 0, 0)
+    else:
+        if d[0] == 5:
+            build_loop(mut p)
+        else:
+            if d[0] != 1 and d[0] != 4:
+                result(1, 0, -1, 0)
+                return
+            if d[0] == 1 and len(d) != 1:
+                result(1, 0, -1, 0)
+                return
+            build_checker(mut p)
+    if len(d) - start > 600:
+        result(1, 0, -1, 0)
+        return
+    var i = start
+    while i < len(d):
+        if not word(d[i]):
+            result(1, 0, -1, 0)
+            return
+        i = i + 1
+    let n = 4 * p[0]
+    print(3)
+    print(8192)
+    print(n)
+    i = 1
+    while i <= n:
+        print(p[i])
+        i = i + 1
+    if d[0] == 1:
+        i = 1
+        while i <= n:
+            print(p[i])
+            i = i + 1
+    else:
+        i = start
+        while i < len(d):
+            print(d[i])
+            i = i + 1
+
+fn main():
+    let d = read_ints()
+    if len(d) == 0:
+        result(1, 0, -1, 0)
+        return
+    if d[0] == 3:
+        execute(d)
+    else:
+        build(d)

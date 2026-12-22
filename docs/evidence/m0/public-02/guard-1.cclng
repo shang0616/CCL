@@ -1,0 +1,9 @@
+#!ccl locale=en
+fn main():
+    let w = -3 + 10
+    print(w)
+    print(w + 4)
+    if true:
+        print(9223372036854775807 + 1)
+        return
+    print(42)

@@ -1,0 +1,134 @@
+#!ccl locale=en
+# Loaded once per transaction. No knowledge of MA, labels or sum programs.
+# Outcome = status, total fetched, staged, return register, committed words.
+fn stop(status: I64, spent: I64, size: I64, returned: I64):
+    print(status)
+    print(spent)
+    print(size)
+    print(returned)
+
+fn scalar(x: I64) -> Bool:
+    return x >= -2147483648 and x <= 2147483647
+
+fn reg(x: I64) -> Bool:
+    return x >= 0 and x < 16
+
+fn valid(d: Array<I64>, n: I64) -> Bool:
+    if n < 4 or n > 512 or n % 4 != 0 or d[n + 1] != 4:
+        return false
+    var i = 5
+    while i < 5 + n:
+        let op = d[i]
+        let a = d[i + 1]
+        let b = d[i + 2]
+        let c = d[i + 3]
+        if not reg(a) or op < 0 or op >= d[0]:
+            return false
+        if op == 0 and c != 0:
+            return false
+        if (op == 1 or op >= 6) and (not reg(b) or c != 0):
+            return false
+        if op == 2 and (not reg(b) or not reg(c)):
+            return false
+        if op == 3 and (not reg(b) or c < 0 or c >= n / 4):
+            return false
+        if (op == 4 or op == 5) and (b != 0 or c != 0):
+            return false
+        i = i + 4
+    return true
+
+fn main():
+    let d = read_ints()
+    if len(d) < 5:
+        stop(1, 0, 0, 0)
+        return
+    let mode = d[0]
+    let fuel = d[1]
+    let cap = d[2]
+    let n = d[3]
+    let slots = d[4]
+    if (mode != 6 and mode != 8) or slots < 0 or slots > 300 or (mode == 6 and slots != 0) or fuel < 0 or fuel > 65536 or cap < 0 or cap > 512:
+        stop(1, 0, 0, 0)
+        return
+    if n < 0 or n > len(d) - 5 or len(d) - 5 - n > 600:
+        stop(1, 0, 0, 0)
+        return
+    var j = 5
+    while j < len(d):
+        if not scalar(d[j]):
+            stop(1, 0, 0, 0)
+            return
+        j = j + 1
+    if not valid(d, n):
+        stop(2, 0, 0, 0)
+        return
+
+    let size = len(d) - 5 - n
+    var r = 0..16
+    var buffer = 0..512
+    var mem = 0..slots
+    j = 0
+    while j < slots:
+        set(mut mem, j, 0)
+        j = j + 1
+    set(mut r, 0, size)
+    j = 1
+    while j < 16:
+        set(mut r, j, 0)
+        j = j + 1
+    var spent = 0
+    var staged = 0
+    var pc = 0
+    while spent < fuel:
+        spent = spent + 1
+        let at = 5 + 4 * pc
+        let op = d[at]
+        let a = d[at + 1]
+        let b = d[at + 2]
+        let c = d[at + 3]
+        pc = pc + 1
+        if op == 0:
+            set(mut r, a, b)
+        if op == 1:
+            let idx = r[b]
+            if idx < 0 or idx >= size:
+                stop(3, spent, staged, 0)
+                return
+            let read_value = d[5 + n + idx]
+            set(mut r, a, read_value)
+        if op == 2:
+            let total = r[b] + r[c]
+            if not scalar(total):
+                stop(4, spent, staged, 0)
+                return
+            set(mut r, a, total)
+        if op == 3 and r[a] < r[b]:
+            pc = c
+        if op == 4:
+            if r[a] != 0:
+                stop(7, spent, staged, r[a])
+                return
+            stop(0, spent, staged, 0)
+            j = 0
+            while j < staged:
+                print(buffer[j])
+                j = j + 1
+            return
+        if op == 5:
+            if staged >= cap:
+                stop(6, spent, staged, 0)
+                return
+            set(mut buffer, staged, r[a])
+            staged = staged + 1
+        if op >= 6:
+            let address = r[b]
+            if address < 0 or address >= slots:
+                stop(8, spent, staged, 0)
+                return
+            if op == 6:
+                let old = mem[address]
+                set(mut r, a, old)
+            else:
+                let src = r[a]
+                set(mut mem, address, src)
+    stop(5, spent, staged, 0)

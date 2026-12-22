@@ -1,0 +1,471 @@
+{
+  "stage": "M0",
+  "kind": "公开工程探针，非正式冻结",
+  "scope": "Python 3.12 Windows x64 单线程，控制器、可见目标、类型与操作由人给定。S0 仅两次交集校验。",
+  "goals": [
+    "N01",
+    "N02",
+    "N05",
+    "N11",
+    "N12"
+  ],
+  "outcome": "保留局部更新和简单索引基线。图方案未过扩展门槛，未选择第二代表示。",
+  "expand": false,
+  "study_units": 24,
+  "pair_count": 144,
+  "timed_batches": 864,
+  "timed_episodes": 22896,
+  "controls_detected": 54,
+  "state_audit": {
+    "steps": 1728,
+    "rejections": 720,
+    "reversions": 432,
+    "proof_cases": 12
+  },
+  "clock": {
+    "min_ns": 15625000,
+    "max_ns": 15625000,
+    "observations": 7
+  },
+  "zero_hot_batches": 49,
+  "censored_medians": [
+    [
+      9,
+      "BI"
+    ],
+    [
+      14,
+      "TI"
+    ],
+    [
+      17,
+      "TI"
+    ],
+    [
+      17,
+      "BI"
+    ]
+  ],
+  "methods": {
+    "A": "顺序打包指令",
+    "B": "有类型端口图",
+    "T": "文本行索引和解析缓存",
+    "F": "全量重建",
+    "I": "局部更新"
+  },
+  "metrics": "热批中位，每次成功状态修订分摊整个回合。6 次含回退，5 次拒绝另计在成本中。每种表示有 24 个配对起点。wire 为行与根编码字节，不含进程通信协议。投影另计。进程峰值含 Python。",
+  "summary": {
+    "AF": {
+      "median": {
+        "hot_cpu_us": 885.5784161490683,
+        "hot_wall_us": 1086.4102743271221,
+        "cold_cpu_us": 784.4849896480332,
+        "startup_wall_ms": 75.7962,
+        "startup_cpu_ms": 46.875,
+        "wire": 44966.0,
+        "reads": 4168.0,
+        "recomputed": 1060.0,
+        "queries": 38.0,
+        "project_bytes": 1102.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 322.64057971014495,
+          "hot_cpu_us": 283.06159420289856,
+          "recomputed": 276.0,
+          "wire": 12486.0
+        },
+        "256": {
+          "hot_wall_us": 2020.834523809524,
+          "hot_cpu_us": 1488.095238095238,
+          "recomputed": 1844.0,
+          "wire": 77446.0
+        }
+      },
+      "parts_us": {
+        "build": 80.62955486542444,
+        "lookup": 21.20698757763975,
+        "update": 722.5577639751552,
+        "evaluate": 190.6976449275362,
+        "project": 10.866071428571427,
+        "release": 0.07388716356107661
+      },
+      "commit": 9539584,
+      "rss": 17870848,
+      "total_cpu_s": 11.828125,
+      "replay_ms": 48.1636
+    },
+    "AI": {
+      "median": {
+        "hot_cpu_us": 242.62422360248448,
+        "hot_wall_us": 218.77067805383024,
+        "cold_cpu_us": 113.22463768115942,
+        "startup_wall_ms": 79.52445,
+        "startup_cpu_ms": 46.875,
+        "wire": 4772.0,
+        "reads": 819.0,
+        "recomputed": 239.0,
+        "queries": 38.0,
+        "project_bytes": 1102.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 94.61557971014491,
+          "hot_cpu_us": 113.22463768115942,
+          "recomputed": 119.0,
+          "wire": 1553.0
+        },
+        "256": {
+          "hot_wall_us": 457.0511904761905,
+          "hot_cpu_us": 372.0238095238095,
+          "recomputed": 798.0,
+          "wire": 8049.0
+        }
+      },
+      "parts_us": {
+        "build": 88.5041149068323,
+        "lookup": 17.86164596273292,
+        "update": 33.760688405797104,
+        "evaluate": 52.13216873706004,
+        "project": 8.92906314699793,
+        "release": 0.02644927536231884
+      },
+      "commit": 9695232,
+      "rss": 17506304,
+      "total_cpu_s": 4.046875,
+      "replay_ms": 48.2288
+    },
+    "BF": {
+      "median": {
+        "hot_cpu_us": 699.5665113871636,
+        "hot_wall_us": 1078.5210921325051,
+        "cold_cpu_us": 727.8726708074535,
+        "startup_wall_ms": 75.88575,
+        "startup_cpu_ms": 46.875,
+        "wire": 49616.0,
+        "reads": 4168.0,
+        "recomputed": 1060.0,
+        "queries": 38.0,
+        "project_bytes": 1216.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 304.6414855072464,
+          "hot_cpu_us": 254.7554347826087,
+          "recomputed": 276.0,
+          "wire": 13776.0
+        },
+        "256": {
+          "hot_wall_us": 1997.7690476190476,
+          "hot_cpu_us": 1488.095238095238,
+          "recomputed": 1844.0,
+          "wire": 85456.0
+        }
+      },
+      "parts_us": {
+        "build": 86.36640786749481,
+        "lookup": 18.479761904761904,
+        "update": 799.5792960662526,
+        "evaluate": 127.22329192546584,
+        "project": 10.079347826086956,
+        "release": 0.0708592132505176
+      },
+      "commit": 9424896,
+      "rss": 17309696,
+      "total_cpu_s": 11.21875,
+      "replay_ms": 47.0943
+    },
+    "BI": {
+      "median": {
+        "hot_cpu_us": 113.22463768115942,
+        "hot_wall_us": 204.22142857142856,
+        "cold_cpu_us": 113.22463768115942,
+        "startup_wall_ms": 79.96415,
+        "startup_cpu_ms": 46.875,
+        "wire": 5264.0,
+        "reads": 819.0,
+        "recomputed": 239.0,
+        "queries": 38.0,
+        "project_bytes": 1216.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 89.19239130434782,
+          "hot_cpu_us": 56.61231884057971,
+          "recomputed": 119.0,
+          "wire": 1712.0
+        },
+        "256": {
+          "hot_wall_us": 440.07380952380953,
+          "hot_cpu_us": 372.0238095238095,
+          "recomputed": 798.0,
+          "wire": 8880.0
+        }
+      },
+      "parts_us": {
+        "build": 104.11506211180125,
+        "lookup": 18.155926501035196,
+        "update": 32.739363354037266,
+        "evaluate": 37.70615942028985,
+        "project": 7.619565217391305,
+        "release": 0.023007246376811594
+      },
+      "commit": 9424896,
+      "rss": 17297408,
+      "total_cpu_s": 3.921875,
+      "replay_ms": 44.1996
+    },
+    "TF": {
+      "median": {
+        "hot_cpu_us": 699.5665113871636,
+        "hot_wall_us": 936.6398550724638,
+        "cold_cpu_us": 541.8607660455486,
+        "startup_wall_ms": 77.74465000000001,
+        "startup_cpu_ms": 46.875,
+        "wire": 33377.0,
+        "reads": 4168.0,
+        "recomputed": 1060.0,
+        "queries": 38.0,
+        "project_bytes": 687.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 297.57916666666665,
+          "hot_cpu_us": 226.44927536231884,
+          "recomputed": 276.0,
+          "wire": 8732.0
+        },
+        "256": {
+          "hot_wall_us": 1777.029761904762,
+          "hot_cpu_us": 1488.095238095238,
+          "recomputed": 1844.0,
+          "wire": 58006.5
+        }
+      },
+      "parts_us": {
+        "build": 84.95450310559006,
+        "lookup": 7.248524844720498,
+        "update": 690.4277950310559,
+        "evaluate": 123.45090579710146,
+        "project": 10.43040890269151,
+        "release": 0.07523291925465839
+      },
+      "commit": 9560064,
+      "rss": 17874944,
+      "total_cpu_s": 10.578125,
+      "replay_ms": 46.3258
+    },
+    "TI": {
+      "median": {
+        "hot_cpu_us": 113.22463768115942,
+        "hot_wall_us": 177.51472567287783,
+        "cold_cpu_us": 56.61231884057971,
+        "startup_wall_ms": 76.72059999999999,
+        "startup_cpu_ms": 62.5,
+        "wire": 3520.0,
+        "reads": 819.0,
+        "recomputed": 239.0,
+        "queries": 38.0,
+        "project_bytes": 687.0
+      },
+      "by_size": {
+        "32": {
+          "hot_wall_us": 82.03514492753624,
+          "hot_cpu_us": 56.61231884057971,
+          "recomputed": 119.0,
+          "wire": 1052.0
+        },
+        "256": {
+          "hot_wall_us": 405.5095238095238,
+          "hot_cpu_us": 372.0238095238095,
+          "recomputed": 798.0,
+          "wire": 5980.0
+        }
+      },
+      "parts_us": {
+        "build": 93.9328933747412,
+        "lookup": 6.420910973084887,
+        "update": 23.140243271221532,
+        "evaluate": 35.481780538302274,
+        "project": 7.8916666666666675,
+        "release": 0.03460144927536232
+      },
+      "commit": 9523200,
+      "rss": 17428480,
+      "total_cpu_s": 3.75,
+      "replay_ms": 50.8445
+    }
+  },
+  "local_vs_full": {
+    "A": {
+      "hot_wall_us": {
+        "lower": 24,
+        "paired_median_ratio": 0.27450916127915986
+      },
+      "recomputed": {
+        "lower": 24,
+        "paired_median_ratio": 0.43221675111542057
+      },
+      "wire": {
+        "lower": 24,
+        "paired_median_ratio": 0.11293857912080667
+      }
+    },
+    "B": {
+      "hot_wall_us": {
+        "lower": 24,
+        "paired_median_ratio": 0.26734090722604564
+      },
+      "recomputed": {
+        "lower": 24,
+        "paired_median_ratio": 0.43221675111542057
+      },
+      "wire": {
+        "lower": 24,
+        "paired_median_ratio": 0.11287829837486701
+      }
+    },
+    "T": {
+      "hot_wall_us": {
+        "lower": 24,
+        "paired_median_ratio": 0.26663504555657874
+      },
+      "recomputed": {
+        "lower": 24,
+        "paired_median_ratio": 0.43221675111542057
+      },
+      "wire": {
+        "lower": 24,
+        "paired_median_ratio": 0.11162314612487759
+      }
+    }
+  },
+  "memory_ratio": 0.9896774193548387,
+  "corrected_gate": {
+    "AF": {
+      "speed": true,
+      "identifiable_wins": 0,
+      "amortized": true
+    },
+    "AI": {
+      "speed": true,
+      "identifiable_wins": 0,
+      "amortized": true
+    },
+    "BF": {
+      "speed": true,
+      "identifiable_wins": 0,
+      "amortized": true
+    },
+    "TF": {
+      "speed": true,
+      "identifiable_wins": 0,
+      "amortized": true
+    },
+    "TI": {
+      "speed": false,
+      "identifiable_wins": 0,
+      "amortized": false
+    }
+  },
+  "vs_indexed_text": {
+    "chain": {
+      "median": 1.0,
+      "low": 0.0,
+      "high": null,
+      "censored": 0,
+      "separated": false,
+      "worst": 1.0,
+      "best": 0.5,
+      "wall": 1.0496282720403554,
+      "wins": 1
+    },
+    "balanced": {
+      "median": 1.0,
+      "low": 0.0,
+      "high": null,
+      "censored": 1,
+      "separated": false,
+      "worst": null,
+      "best": 1.0,
+      "wall": 1.1463724337689365,
+      "wins": 0
+    },
+    "fanout": {
+      "median": 1.0,
+      "low": 0.0,
+      "high": null,
+      "censored": 2,
+      "separated": false,
+      "worst": null,
+      "best": 0.0,
+      "wall": 1.013867212855454,
+      "wins": 2
+    }
+  },
+  "limitations": [
+    "全量对局部同时改变传输、校验、反向索引、复用。单项贡献未隔离。实际测量为包含无效编辑的有限工作负载。",
+    "49 个热批次 CPU 读数为零，保守噪声区间无法支持图优势。墙钟仅描述样本。",
+    "控制器在约定的有限接口定位已知语义。单处试改用私有工作副本、不可变父快照与回滚日志，未实现并发分支或断电恢复。",
+    "通信量为逻辑编码计数，未测硬件计数、真实模型、GPU、跨平台。三种表示共享算子语义及更新程序。",
+    "无独立人员复核。异构程序也共享任务定义，不能外推为初知学习、自举或完整第二代语言。"
+  ],
+  "failures": [
+    "public-01 在开发检查错误调用空的旧版本查询函数，未进入计分。原件恢复见 development。",
+    "首轮离线复核的备份路径分隔符错误已修复，原始变动文件按运行前 SHA-256 核对。",
+    "原浮点 BI/AF 平衡族噪声上界 0.9999999999999999，整数时间复核恰为 1。可识别胜出由 1 更正为 0，原总判不变。"
+  ],
+  "resources": {
+    "cpu_s": 54.609375,
+    "wall_s": 70.97189500000059,
+    "peak_commit_bytes": 30498816,
+    "raw_evidence_bytes_before_index": 1071202,
+    "scope": "两次实验进程组及三次离线核算的记录值。墙钟为运行时段之和，包含开发校准和两次 S0，排除写代码、人工停顿、文档治理和计量器起停尾差。"
+  },
+  "paths": {
+    "contract": "experiments/m0/contract.json",
+    "audit": "public-02/audit.jsonl.gz",
+    "expected": "public-02/oracle.json",
+    "inputs": "public-02/starts.json",
+    "raw": "public-02/batches.jsonl",
+    "original": "public-02/results.json",
+    "correction": "review.json"
+  },
+  "next": "建议先做 L1 计算后果的可辨识性预检。保留文本加索引作低成本参照，不追加 M0 调参。未启动。",
+  "sha256": {
+    "docs/evidence/m0/as-run/analyze.py.txt": "395a9f73c2dc779717704a3dbb00f426928e642177f10879af9ae52d80d4328b",
+    "docs/evidence/m0/as-run/m0.md.txt": "f012be39314b30a4237c757a9747f956fee6c6a510b6a25c9d91910a58090050",
+    "docs/evidence/m0/as-run/SPEC.md.txt": "266e8ac7e127c7eeee33c51166825da466b71c918ca607656bfa6b9d4a55dd98",
+    "docs/evidence/m0/development/candidate.py.txt": "b4dae439fedfc43cd134154fe4e15f8ecd79920a6066b2e3c3f0015256ece03b",
+    "docs/evidence/m0/development/review-failure.json": "21b9ba12817ffd99cc9ca551646d028089fa8ebb524348630fb53f21089b83fd",
+    "docs/evidence/m0/public-01/failure.json": "11cfc4d2800a12babe088be9bda9f61f044de4ae29c9f2d663dcd76f1895064d",
+    "docs/evidence/m0/public-01/final.json": "54630c38530a437885eee082b0ba449a47b8d9003758c431891aec2755d4cfaf",
+    "docs/evidence/m0/public-01/identity.json": "254f533c1bf24c8ff545aef87a7470b6c55cce0efa941e48ad0d926df47528a6",
+    "docs/evidence/m0/public-02/audit.jsonl.gz": "39f41328f6c16c85ac4a5a3de715fc446a164112d8a2f2e349b4a617f7e3f2e5",
+    "docs/evidence/m0/public-02/batches.jsonl": "bfbce982fc7947d9486d0fcd10d2a4c4fb6d28fb2e56e3d69b951e598d06d826",
+    "docs/evidence/m0/public-02/calibration.json": "083c86441fe13a519fc5989ea411010f3737a0cd1ef7cf43111d3e2879255431",
+    "docs/evidence/m0/public-02/controls.json": "1b9bfef1d6d6ced850bcfb36a03366ffb62f855ce8089e002a20ae583a6b1c74",
+    "docs/evidence/m0/public-02/final.json": "38e100dddc3ac08a2a35e4052ad30d35e688a4eb6f8f0d6651403bb409d1248b",
+    "docs/evidence/m0/public-02/guard-0.cclng": "b20c64fe04d3d51faaa1108b843b81bece5e9e85491849f205c65a8466c168be",
+    "docs/evidence/m0/public-02/guard-1.cclng": "bca23a6a1cd0e6178df89761e7848425521e02f0fe03a3a9e27f6560a65924ef",
+    "docs/evidence/m0/public-02/identity.json": "1fcee5933e36f6e46aaaeb5426d591e0a1b561aee3938e405652e887b395400e",
+    "docs/evidence/m0/public-02/oracle.json": "3486677f1c2505faeb5e27d591f6b618e9e4562291a97daa075004c694ce5c07",
+    "docs/evidence/m0/public-02/preflight.json": "2e22fcaae5b506f5327568324cab8a065c7bdd1e72f2a334a3391c892318b12c",
+    "docs/evidence/m0/public-02/resources.jsonl": "93125735abe9e4eff9917998057163c49656e705e4e15a4174fb4e77e8ed44be",
+    "docs/evidence/m0/public-02/results.json": "c22821aee05ea60fd415b7a80a9043ec29eb84803258fcf12d0241bfb60910dd",
+    "docs/evidence/m0/public-02/s0.json": "0e8c10e90792545dcaf08caa0afba8337ad8e35edf35fe960f6446102b3d881c",
+    "docs/evidence/m0/public-02/starts.json": "52d277149b67b5d1275b797bf48b7ea26afe7bbecc244af2cb5df8aebca02aee",
+    "docs/evidence/m0/review-meter-02.json": "1860bc2a1a70ea116e3c8bcc9c45354e322aacfb1fc30020716900764910b812",
+    "docs/evidence/m0/review-meter-03.json": "bd0f9dc7adef02638e4efb03d9eaa97b36a4ca71f0828f854f50a33c60685b97",
+    "docs/evidence/m0/review-meter.json": "e403a461bd0af17a6a2202068df664d0219e7c1393e27864536669e26ffbf333",
+    "docs/evidence/m0/review.json": "25fbe5078fd3cc5d324760a9b84d1dc5a42d2eed1d4f9dabda3001bc58a66974",
+    "experiments/m0/analyze.py": "8d61f068dcb55ee4cec2cee20ebb22769c6720cc6a55ce3032338586180437e7",
+    "experiments/m0/candidate.py": "91851ddce9399a9e217d47cd401937496dc75799b046b6ffbe9ef9491df59d88",
+    "experiments/m0/check.py": "0dba3a7ad1bf4da08242e3481e83d704a9d45cf0ce626b6e2bbc47af08f52bd0",
+    "experiments/m0/contract.json": "265edd8f087543d1f6c52021ac252fa9b93dfe0a5a0b7bd2a5b3fac4ab7944cd",
+    "experiments/m0/review.py": "09f94b6a6e0cb6acf7f9a6b152b2e7c7ed23027b55412dc7cc0459cd1400805a",
+    "experiments/m0/run.py": "e904827e49e60a2430aece7b31dbe2b17030e0e56bbcb3b94e81e2b2d043b644",
+    "experiments/m0/worker.py": "8366220874f5a18ce7d17488aa251a6b14cd5e600cd87a2ea482c5021a9bf129",
+    "experiments/m0/world.py": "017663e42cfe249b7244b313d9fc00083d3cb8e78892c06815878844c57eeeae"
+  }
+}

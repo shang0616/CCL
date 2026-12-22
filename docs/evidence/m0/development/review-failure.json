@@ -1,0 +1,7 @@
+{
+  "error": "FileNotFoundError: development/analyze.py.txt",
+  "reason": "First offline audit expected copies that were absent because the original backup filter compared forward slashes to Windows paths.",
+  "repair": "Original changed candidate restored from one-line inverse patch only after SHA-256 equality with public-01. Unchanged files use common checked sources. No experimental retries.",
+  "meter": "review-meter.json",
+  "original_candidate_sha256": "b4dae439fedfc43cd134154fe4e15f8ecd79920a6066b2e3c3f0015256ece03b"
+}

@@ -1,0 +1,63 @@
+{
+  "phase": "M0-public-01",
+  "status": "open engineering probe, no holdout or new formal freeze",
+  "goals": [
+    "N01",
+    "N02",
+    "N05",
+    "N11",
+    "N12"
+  ],
+  "limits": {
+    "cpu_s": 300,
+    "wall_s": 900,
+    "group_commit_mib": 512,
+    "bytes": 33554432
+  },
+  "common_errors": [
+    "same final truth but not same minimal support",
+    "aliased write spills into witness",
+    "unselected error is observable",
+    "candidate and evaluator both assume node order is meaning"
+  ],
+  "semantics": {
+    "instructions": "Finite typed DAG. All nodes type checked including unused arms. Roots main/focus/witness/guard. Evaluate on demand left to right. Leaf handles not edit hints. Position is output plus zero-based operand path.",
+    "bool": "Positive facts labelled by a root bit. Withdrawing a root disables all its reports. AND joins proofs, OR retains alternatives. Return ALL inclusion-minimal root masks. Empty support family is unsupported. Constant flags have no evidence.",
+    "integer": "Signed I64, checked add. Only selected arm of IF executes. Overflow reports site and path. No side effects.",
+    "transaction": "Replace rows of same type in private fork via overlay and rollback journal. Invalid authorization, stale version, cycle, unknown handle, incorrect type reject without changes. Return to prior content increments revision. All root outputs and canonical changes observable."
+  },
+  "methods": {
+    "A": "fixed-width packed instruction sequence with handle-to-slot index",
+    "B": "typed ports linked directly to shared nodes, binary edge types",
+    "T": "ASCII lines with handle index and parsed line cache",
+    "update": "F rebuilds from full wire each transaction; I transmits changed rows, maintains reverse uses and memoization, validates inserted edges. All modes perform checked construction, retrieval, trial fork, commit or rejection, restore, replay. Python same allocator. No JIT or hardware claim."
+  },
+  "cases": {
+    "seed": 613501,
+    "shapes": [
+      "chain",
+      "balanced",
+      "fanout"
+    ],
+    "sizes": [
+      32,
+      256
+    ],
+    "per_cell": [
+      "proof-alias",
+      "proof-independent",
+      "arithmetic-0",
+      "arithmetic-1"
+    ],
+    "units": "24 distinct generated starts, 8 per shape. Shared generator, no population inference. Count operators, exclude terminals. Each embeds a shared definition and a lazy overflow guard.",
+    "dev": "other seeds and sizes 12, 28, 224. Public outputs remapped twice; incorrect wiring must differ.",
+    "ordering": "seeded permutation of starts. Rotate six methods by start, reverse each 6 starts. One isolated single-thread process per pair, one cold batch then five hot. Same repeats per size set from dev CPU estimate before any scored timing."
+  },
+  "timing": {
+    "includes": "wire encoding + construction, decode, validation, lookup, updates, indexed maintenance, projection of causes, execution, restoration, release; identical replay and oracle off-clock. Cold startup separate from first batch. Host process peak via Windows counters. Use batch CPU; component splits by wall clock; wire counts not cache traffic.",
+    "calibration": "dev full lifecycle wall time, target 125 ms batch at slower end, project <=190 CPU s for scored work with margin. No extending after results.",
+    "gate": "Pair per-instance hot median CPU per committed revision. Compare B.I to A.F,A.I,T.F,T.I and B.F. For each control require ratio <=0.80 in at least two families and <=1.10 elsewhere. Peak private commit <=1.5x lowest non-B peak. Total cold+startup+5 hot CPU lower than each simple control. Also compare all alternatives. Conservative noise envelope per instance [min hot - one CPU tick,max hot + one tick]; no superiority if it covers parity on a claimed winning family. Repetitions are not independent."
+  },
+  "stop": "No further experimental runs on invalid commit, state contamination, semantic or oracle mismatch, failed negative control, leakage, indistinguishable tasks or resource limit. Keep partial logs. No retuning. Resource clock includes experimental processes, dev, reference and audit; excludes authoring, documentation and idle time between stages.",
+  "boundaries": "Controller uses human-defined semantic goals and structural equality. Host supplies memory, indexes, port types, grammar, interpreter and timers. S0 external only on arithmetic intersection. No L1, B1, K1, training, self-modification or publication."
+}

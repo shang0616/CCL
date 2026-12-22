@@ -1,0 +1,118 @@
+{
+  "format": "ccl.reference/0.1",
+  "governance": "2.1",
+  "v2_defined_entries": 0,
+  "domains": {
+    "spec": "语言规范",
+    "primitives": "基本计算原语",
+    "types": "类型与数据表示",
+    "construction": "程序构造及结构变换",
+    "resources": "内存管理与资源控制",
+    "scheduling": "并行、异步与调度",
+    "library": "标准库及扩展",
+    "compiler": "编译器与优化",
+    "hardware": "机器指令与硬件接口",
+    "bootstrap": "自举与工具链",
+    "invention": "自定义运算及新机制",
+    "verification": "错误、调试与验证",
+    "cases": "完整案例、失败与反例",
+    "cost": "方法的适用条件和性能"
+  },
+  "entries": [
+    {
+      "id": "s0.core.array.sum",
+      "version": "1",
+      "scope": "S0_REFERENCE_ONLY",
+      "domain": "primitives",
+      "requires": [
+        "s0-bound-input-v1",
+        "Array<I64>"
+      ],
+      "inputs": [
+        "Array<I64>"
+      ],
+      "outputs": [
+        "I64"
+      ],
+      "semantics": "从零开始按原顺序对每个前缀作受检 I64 加法。首个越界前缀处停止。",
+      "conditions": "有效数组，绑定输入读取成功，执行步数与资源充足。",
+      "limits": "示例限非空十进制 I64 逐行输入。绑定输入上限 1048576 字节、10000 个元素。",
+      "effects": "只读数组。示例在成功返回后才打印，失败前已有输出不回滚。",
+      "resources": "求和每个访问元素一次 tick，最坏线性时间。读取、分配、调用和打印另计。未测硬件耗时。",
+      "errors": {
+        "E_OVERFLOW": "任一前缀和超出 I64。与绑定输入格式错误、步数耗尽分开处理。"
+      },
+      "sources": {
+        "docs/rfc/0004-host-bound-integer-input-v1.md": "4471d13f322586027e19e91f0637e59ca802a14c6e614c428fe8ab89fc02578f",
+        "runtime/interpreter.rs": "ae863dfcc99240de2ef94015860715d7095b618af32046ccc2771047b66ea9a9",
+        "tests/bound_input.rs": "48d6de4d70ae7b4f1ac2d63684d05b83cd0c462ff18480618a7863dfea3f8b79"
+      },
+      "verification": "s0-sum-cli-v1",
+      "cases": [
+        {
+          "role": "ordinary",
+          "input": [
+            "2",
+            "-4",
+            "5"
+          ],
+          "expect": {
+            "output": [
+              "3"
+            ],
+            "fault": null
+          }
+        },
+        {
+          "role": "counterexample",
+          "input": [
+            "9223372036854775807",
+            "1",
+            "-1"
+          ],
+          "expect": {
+            "output": [],
+            "fault": "E_OVERFLOW"
+          }
+        },
+        {
+          "role": "reordered",
+          "input": [
+            "9223372036854775807",
+            "-1",
+            "1"
+          ],
+          "expect": {
+            "output": [
+              "9223372036854775807"
+            ],
+            "fault": null
+          }
+        }
+      ]
+    }
+  ],
+  "experimental": [
+    {
+      "id": "b1.r5.verifier@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/b1/contract.json",
+      "evidence": "docs/evidence/b1/index.json"
+    },
+    {
+      "id": "b2.ma-r6@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/b2/contract.json",
+      "evidence": "docs/evidence/b2/index.json"
+    },
+    {
+      "id": "b2d.ma8@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/b2d/contract.json",
+      "evidence": "docs/evidence/b2d/index.json"
+    }
+  ]
+}
