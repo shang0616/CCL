@@ -1,0 +1,20 @@
+{
+  "stage": "later read-only governance, no CCL calls",
+  "exit": 1,
+  "stderr": "Traceback (most recent call last):\r\n  File \"D:\\ccl\\experiments\\b4\\check_link.py\", line 74, in <module>\r\n    require(read(path)==result,'drift')\r\n  File \"D:\\ccl\\experiments\\b4\\review.py\", line 19, in require\r\n    raise ValueError(detail)\r\nValueError: ('drift',)\r\n",
+  "differing_keys": [
+    "edges"
+  ],
+  "json_roundtrip_same": true,
+  "reason": "Edge tuples became arrays in JSON. Normalize each pair to a list. Original report, snapshot and executed programs unchanged.",
+  "readers": {
+    "experiments/b4/review.py": {
+      "snapshot": "907687947471bc0e5f859d4a70728475ef4c5bde6276be0ec36beb12a62bb520",
+      "current": "a12760c9dcc6b7cdbb0eea0d795745b7c50c0e7d837a1f46a5e317a5ca386f6b"
+    },
+    "experiments/b4/check_link.py": {
+      "snapshot": "46c4b7fb0ff9ef14c3f02d5be3a4d2423a87043a5c7327040cd0645fcaedb4ec",
+      "current": "0a82b2df7266cd49746542b11a367bfed969aebdd0eb661f3e7e4826e315ef13"
+    }
+  }
+}

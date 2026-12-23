@@ -133,6 +133,18 @@ def include_inputs(names, require_tracked):
     return pending
 
 
+def check_entry(name, text, redirects):
+    if ("第二代" not in text or (name != "SPEC.md" and "SPEC.md" not in text)
+            or any(old in text for old in redirects)):
+        raise ValueError(f"entry must refer to v2 only: {name}")
+    if name in ("AGENTS.md", "docs/planning/current.md"):
+        versions = re.findall(r"技术规范 v([0-9.]+)\]\((?:\.\./)*SPEC\.md\)", text)
+        if versions != [traceability.VERSION]:
+            raise ValueError(f"stale or ambiguous active specification: {name}")
+    if name == "AGENTS.md" and f"{traceability.IDS[0]}–{traceability.IDS[-1]}" not in text:
+        raise ValueError("active goal range mismatch")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-tracked", action="store_true",
@@ -148,9 +160,7 @@ def main():
     names.update(pending)
     for name in ENTRY:
         text = (ROOT / name).read_text("utf-8")
-        if ("第二代" not in text or (name != "SPEC.md" and "SPEC.md" not in text)
-                or any(old in text for old in info["redirects"])):
-            raise ValueError(f"entry must refer to v2 only: {name}")
+        check_entry(name, text, info["redirects"])
     dirs = {"."}
     for name in names:
         folder = posixpath.dirname(name)

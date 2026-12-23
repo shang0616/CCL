@@ -1,0 +1,176 @@
+{
+  "check/start-a": {
+    "state": [
+      0,
+      8956,
+      388,
+      0
+    ],
+    "committed": 388,
+    "s0_steps": 1114163,
+    "peak_bytes": 17344,
+    "wire_bytes": 3061
+  },
+  "check/start-z": {
+    "state": [
+      0,
+      8956,
+      388,
+      0
+    ],
+    "committed": 388,
+    "s0_steps": 1114163,
+    "peak_bytes": 17344,
+    "wire_bytes": 3061
+  },
+  "check/swap": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 184430,
+    "peak_bytes": 7136,
+    "wire_bytes": 2060
+  },
+  "check/emit-a": {
+    "state": [
+      0,
+      253,
+      20,
+      0
+    ],
+    "committed": 20,
+    "s0_steps": 233493,
+    "peak_bytes": 13760,
+    "wire_bytes": 2060
+  },
+  "check/emit-z": {
+    "state": [
+      0,
+      253,
+      20,
+      0
+    ],
+    "committed": 20,
+    "s0_steps": 233493,
+    "peak_bytes": 13760,
+    "wire_bytes": 2060
+  },
+  "check/read-a": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 4379,
+    "peak_bytes": 4656,
+    "wire_bytes": 113
+  },
+  "direct/read-a": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "image_words": 20,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 2799,
+    "peak_bytes": 4440,
+    "qpc": [
+      10000000,
+      1406,
+      2,
+      1,
+      259
+    ],
+    "opcodes": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/read-z": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2723,
+    "peak_bytes": 432,
+    "wire_bytes": 113
+  },
+  "direct/read-z": {
+    "state": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "image_words": 20,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2575,
+    "peak_bytes": 4440,
+    "qpc": [
+      10000000,
+      1604,
+      2,
+      2,
+      11
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/mask": {
+    "state": [
+      0,
+      253,
+      20,
+      0
+    ],
+    "committed": 20,
+    "s0_steps": 233493,
+    "peak_bytes": 13760,
+    "wire_bytes": 2060
+  },
+  "check/masked": {
+    "state": [
+      0,
+      4,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 4379,
+    "peak_bytes": 4656,
+    "wire_bytes": 113
+  }
+}

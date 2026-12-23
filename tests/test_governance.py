@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +17,9 @@ from experiments.b2 import audit as b2_audit
 from experiments.b2d import review as b2d_review
 from experiments.b3 import review as b3_review
 from experiments.b3 import prepare as b3_prepare
+from experiments.b4 import prepare as b4_prepare
+from experiments.b4 import review as b4_review
+from experiments.b5 import prepare as b5_prepare
 import document_check as docs
 import traceability as tr
 
@@ -27,8 +31,18 @@ class Governance(unittest.TestCase):
 
     def test_exact_goal_set(self):
         rows, spans = tr.parse(self.spec, self.csv)
-        self.assertEqual(list(spans), [f"N{i:02}" for i in range(1, 20)])
+        self.assertEqual(list(spans), [f"N{i:02}" for i in range(1, 21)])
         self.assertEqual([row["id"] for row in rows], list(spans))
+
+    def test_active_guidance_cannot_point_to_stale_version(self):
+        for name in ("AGENTS.md", "docs/planning/current.md"):
+            source = (ROOT / name).read_text(encoding="utf-8")
+            docs.check_entry(name, source, [])
+            with self.assertRaisesRegex(ValueError, "active specification"):
+                docs.check_entry(name, source.replace(f"v{tr.VERSION}]", "v2.2]"), [])
+        with self.assertRaisesRegex(ValueError, "goal range"):
+            docs.check_entry("AGENTS.md", (ROOT/"AGENTS.md").read_text(encoding="utf-8")
+                             .replace("N01–N20", "N01–N19"), [])
 
     def test_foreign_missing_and_duplicate(self):
         for bad in (self.csv.replace("N01,", "G-01,"), self.csv.replace("N02,", "N01,"),
@@ -195,7 +209,7 @@ class Governance(unittest.TestCase):
 
     def test_probe_coverage(self):
         self.assertEqual({row["probe"] for row in tr.parse(self.spec, self.csv)[0]},
-                         {"M0", "P1", "C1", "X1", "B1", "K1", "L1", "D1", "I1"})
+                         {"M0", "P1", "C1", "X1", "B1", "K1", "L1", "D1", "I1", "Q1"})
 
     def test_b3_preparation_carries_source_and_no_spent_public_batch(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -236,18 +250,110 @@ class Governance(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "output"):
             b3_review.compare({**slot, "payload": [0]}, actual+[0], slot["state"], slot["diagnostic"])
 
-    def test_feedback_is_a_distinct_open_goal(self):
-        head, tail = self.csv.rsplit("N19,", 1)
-        self.assertIn("0017,I1,", tail)
-        self.assertTrue(tail.rstrip().endswith(",-,-,OPEN"))
-        for wrong in ("0016,I1", "0017,L1", "0017,M0", "0015,I1"):
-            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
-                tr.parse(self.spec, head + "N19," + tail.replace("0017,I1", wrong))
-        for record in (f"-,{tr.M0},OPEN", f"-,{tr.B2D},OPEN", "-,-,ACCEPTED"):
-            with self.subTest(record=record), self.assertRaises(ValueError):
-                tr.parse(self.spec, head + "N19," + tail.replace("-,-,OPEN", record))
-        with self.assertRaises(ValueError):
-            tr.parse(self.spec, self.csv.replace("0015,C1", "0015,I1", 1))
+    def test_b4_translation_claim_and_failed_calls(self):
+        raw = {p: (ROOT / p).read_bytes() for p in (tr.B4, *tr.probe_files(tr.B4))}
+        tr.check_translation(raw)
+        for p in ("examples/b4/verify_run.cclng", "docs/evidence/b4/public-01/failure.json",
+                  "docs/evidence/b4/public-02/raw.jsonl.gz", "docs/evidence/b4/link-01/snapshot.zip",
+                  "docs/evidence/b4/association.json"):
+            with self.assertRaisesRegex(ValueError, "B4 evidence"):
+                tr.check_translation({**raw, p: raw[p] + b"1"})
+        idx = json.loads(raw[tr.B4])
+        for flag in ("concurrent_runtime", "full_self_hosting", "formal_freeze", "independent_toolchain"):
+            with self.assertRaisesRegex(ValueError, "B4 evidence"):
+                tr.check_translation({**raw, tr.B4: json.dumps({**idx, flag: True}).encode()})
+        idx["observed"]["ccl_calls"] -= 2
+        with self.assertRaisesRegex(ValueError, "B4 result"):
+            tr.check_translation({**raw, tr.B4: json.dumps(idx).encode()})
+
+    def test_b4_independent_source_control(self):
+        # Jump name 4 denotes PC 2. A second constructor with the same name-as-PC
+        # mistake would agree with the faulty emitter and miss this error.
+        src = [4,1,0,4, 5,1,0,0, 0,4,0,0, 2,2,1,0, 6,2,0,0, 5,1,0,0]
+        code = [3,1,0,2, 4,1,0,0, 1,2,1,0, 5,2,0,0, 4,1,0,0]
+        header = [1,8,len(src),len(code),2,64,4,0]
+        packet = header + src + code + [37,-1]
+        self.assertEqual(b4_review.classify(packet), [0,4,1,0,37])
+        self.assertEqual(b4_review.classify(packet + [0]), [1,0,0,0])
+        code[3] = src[3]
+        self.assertEqual(b4_review.classify(header + src + code + [37,-1]), [9,0,0,0])
+        self.assertEqual(b4_review.history(), json.loads((ROOT / "docs/evidence/b4/review.json").read_bytes()))
+
+    def test_b4_saved_link_roundtrip(self):
+        result = subprocess.run([sys.executable, "-B", str(ROOT/"experiments/b4/check_link.py")],
+                                capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_b4_clean_reproduction_inputs(self):
+        with tempfile.TemporaryDirectory() as parent:
+            folder = Path(parent) / "clean"
+            b4_prepare.prepare(folder)
+            base = folder / "docs/evidence/b4"
+            self.assertEqual({p.name for p in base.iterdir()}, {"review.json", "link-review.json"})
+            self.assertTrue((folder / "experiments/b4/link.py").exists())
+            self.assertTrue((folder / "examples/b4/verify_run.cclng").exists())
+            with self.assertRaises(FileExistsError):
+                b4_prepare.prepare(folder)
+
+    def test_b5_bootstrap_is_scoped(self):
+        raw = {p: (ROOT / p).read_bytes() for p in (tr.B5, *tr.probe_files(tr.B5))}
+        tr.check_handoff(raw)
+        for p in ("examples/b5/chain.cclng", "examples/b5/events.txt", "docs/evidence/b5/usage.jsonl",
+                  "docs/evidence/b5/minimal/during-output.json", "docs/evidence/b5/public-01/raw.jsonl.gz"):
+            with self.assertRaisesRegex(ValueError, "B5 evidence"):
+                tr.check_handoff({**raw, p: raw[p] + b"0"})
+        obj = json.loads(raw[tr.B5])
+        for k in ("full_self_hosting", "no_bootstrap_required", "independent_toolchain", "formal_freeze"):
+            with self.assertRaisesRegex(ValueError, "B5 evidence"):
+                tr.check_handoff({**raw, tr.B5: json.dumps({**obj, k: True}).encode()})
+        obj["observed"]["ccl_calls"] -= 7
+        with self.assertRaisesRegex(ValueError, "B5 result"):
+            tr.check_handoff({**raw, tr.B5: json.dumps(obj).encode()})
+
+    def test_b5_clean_sources_without_trial_data(self):
+        with tempfile.TemporaryDirectory() as parent:
+            dest = Path(parent) / "clean"
+            b5_prepare.prepare(dest)
+            self.assertFalse((dest / "docs/evidence/b5").exists())
+            self.assertTrue((dest / "examples/b2d/prefix.ma").exists())
+            self.assertTrue((dest / "experiments/b5/review.py").exists())
+            with self.assertRaises(FileExistsError):
+                b5_prepare.prepare(dest)
+            # Only load the tools. No compiler or earlier experiment is run.
+            result = subprocess.run([sys.executable, "-B", "-c",
+                                     "import precheck, runner, isolation, review"],
+                                    cwd=dest/"experiments/b5",capture_output=True,timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_b5_complete_payload_does_not_overrule_a_fault(self):
+        folder = ROOT / "docs/evidence/b5/minimal"
+        ok, fault = [json.loads((folder / p).read_bytes()) for p in ("demo.json", "during-output.json")]
+        good, bad = [json.loads(base64.b64decode(r["raw"]["stdout"], validate=True)) for r in (ok, fault)]
+        self.assertEqual(good["output"], bad["output"])
+        self.assertIsNone(good["fault"])
+        self.assertNotEqual(fault["code"], 0)
+        self.assertEqual(bad["fault"]["code"], "E_STEPS")
+        packet = list(map(int, (ROOT/"examples/b5/events.txt").read_bytes().split()))
+        self.assertEqual(packet[:4], [4, 8, 472, 0])
+        self.assertEqual(len(packet), 12 + packet[2] + packet[4] + packet[5])
+        result = subprocess.run([sys.executable, "-B", str(ROOT/"experiments/b5/review.py")],
+                                capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_feedback_and_fidelity_are_distinct_open_goals(self):
+        for goal, decision, probe in (("N19", "0017", "I1"), ("N20", "0018", "Q1")):
+            line = next(row for row in self.csv.splitlines() if row.startswith(goal+","))
+            link = f"{decision},{probe}"
+            self.assertIn(link, line)
+            self.assertTrue(line.endswith(",-,-,OPEN"))
+            for wrong in (f"0016,{probe}", f"{decision},L1", f"{decision},M0", f"0015,{probe}"):
+                with self.subTest(goal=goal, wrong=wrong), self.assertRaises(ValueError):
+                    tr.parse(self.spec, self.csv.replace(line, line.replace(link, wrong)))
+            for record in (f"-,{tr.M0},OPEN", f"-,{tr.B3},OPEN", f"-,{tr.B2D},OPEN", "-,-,ACCEPTED"):
+                with self.subTest(goal=goal, record=record), self.assertRaises(ValueError):
+                    tr.parse(self.spec, self.csv.replace(line, line.replace("-,-,OPEN", record)))
+            with self.assertRaises(ValueError):
+                tr.parse(self.spec, self.csv.replace("0015,C1", f"0015,{probe}", 1))
 
     def test_feedback_links_and_plan_are_checked(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -259,7 +365,12 @@ class Governance(unittest.TestCase):
             mapping = json.loads(projections["source-map.json"])
             self.assertEqual(set(mapping["related"]["N19"]), {"N05", "N08", "N11", "N14", "N17"})
             self.assertIn(tr.FEEDBACK_STUDY, mapping["sha256"])
+            self.assertEqual(set(mapping["related"]["N20"]), {"N02","N06","N08","N09","N11","N17","N19"})
+            self.assertIn(tr.FIDELITY_STUDY, mapping["sha256"])
             for file, old, new in [(tr.FEEDBACK, "|N11 ", "|N14 "),
+                                   (tr.FIDELITY, "|N17 ", "|N11 "),
+                                   (tr.FIDELITY, "# ADR 0018 ", "# ADR 0017 "),
+                                   (tr.PLAN, "## Q1 ", "## I1 "),
                                    (tr.PLAN, "## I1 ", "### I1 "),
                                    (tr.PLAN, "## I1 ", "## I1 duplicate\n## I1 ")]:
                 path = base / file
@@ -327,6 +438,124 @@ class Governance(unittest.TestCase):
         info["files"]["SPEC.md"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             docs.check_archive(info, names)
+
+
+class ArchivedObservations(unittest.TestCase):
+    """Check claims in the v2.3 notes from bytes only. Never invoke an archived tool."""
+
+    @staticmethod
+    def saved(folder, role):
+        with gzip.open(ROOT / "docs/evidence" / folder / "public-01/raw.jsonl.gz") as records:
+            for line in records:
+                entry = json.loads(line)
+                if entry["role"] != role:
+                    continue
+                data = entry["raw"]
+                req = base64.b64decode(data["request.txt"], validate=True)
+                res = json.loads(base64.b64decode(data["stdout"], validate=True))
+                yield entry["name"], list(map(int, req.split())), list(map(int, res["output"]))
+
+    def test_b3_arithmetic_progression_and_cost_shortcut(self):
+        lengths = []
+        for name, request, output in self.saved("b3", "s0-machine"):
+            if name.startswith("last-") and name.endswith("/direct"):
+                data = request[5+request[3]:]
+                lengths.append(len(data))
+                self.assertEqual(data, list(range(-873, -873+31*len(data), 31)))
+                self.assertEqual(output[4:], [31*len(data)-904])
+        self.assertEqual(sorted(lengths), [224,225,384,385,576,577])
+        ledger = json.loads((ROOT/"docs/evidence/b3/public-01/rows.json").read_bytes())
+        groups = {}
+        for name, _, out in self.saved("b3", "s0-bound"):
+            if out[0]:
+                self.assertEqual(out[:4], ledger[name]["state"])
+                key, layout = name.split("/")
+                groups.setdefault(key, []).append((layout,out[1],ledger[name]["cause"]))
+        expected = dict(empty=1275, negative=1716, right=1756, slot=1459, add=1545, capacity=1415)
+        expected.update({"refuse-8":1667, "refuse-min":1647, "app-budget":956,
+                         "mid-budget":81, "outer-budget":1})
+        self.assertEqual(set(groups), set(expected))
+        self.assertEqual(len(set(expected.values())), 11)
+        self.assertEqual(len({cause for g in groups.values() for _,_,cause in g}), 8)
+        for key, group in groups.items():
+            self.assertCountEqual([layout for layout,_,_ in group], ["fixed","pooled","shared"])
+            self.assertEqual({ticks for _,ticks,_ in group}, {expected[key]})
+            self.assertEqual(len({cause for _,_,cause in group}), 1)
+
+    def test_b4_costs_can_hide_different_artifacts(self):
+        receipts = {}
+        with gzip.open(ROOT / "docs/evidence/b4/link-01/raw.jsonl.gz") as records:
+            for line in records:
+                row = json.loads(line)
+                if row["role"] != "s0-checked":
+                    continue
+                data = b4_review.unpack(row)
+                report = json.loads(data["stdout"])
+                req = data["request.txt"]
+                out = list(map(int, report["output"]))
+                metrics = (len(req), report["stats"]["steps"], report["stats"]["peak_bytes"], out[:4])
+                receipts[row["name"]] = (b4_review.numbers(req), out, metrics)
+        good, wrong = [receipts["check/emit-" + k] for k in "az"]
+        self.assertEqual(good[2], (2060, 233493, 13760, [0, 253, 20, 0]))
+        self.assertEqual(wrong[2], good[2])
+        self.assertEqual([(i, a, b) for i, (a, b) in enumerate(zip(good[1][4:], wrong[1][4:], strict=True))
+                          if a != b], [(3, 2, 4)])
+        for k, (req, out, _), status in (("a", good, 0), ("z", wrong, 9)):
+            next_req, result, _ = receipts["check/read-" + k]
+            src, img, data = b4_review.parts(next_req)
+            self.assertEqual((src, img), (b4_review.parts(req)[2], out[4:]))
+            self.assertEqual(result[0], status)
+            self.assertEqual(len(req) + len(next_req), 946)
+            self.assertEqual(10 + len(req[8:]) + len(data), 896)
+
+    def test_b4_archived_correspondence(self):
+        # Static reading of these known valid artifacts only. Index by output pc,
+        # then check the source name against the labels attached to the claimed pc.
+        def corresponds(source, image):
+            labels = {}
+            ops = []
+            for op,a,b,c in zip(*[iter(source)]*4):
+                if op == 0:
+                    labels.setdefault(len(ops), set()).add(a)
+                else:
+                    ops.append((op,a,b,c))
+            if len(source)%4 or len(image)!=4*len(ops):
+                return False
+            for pc, (op,a,b,c) in enumerate(ops):
+                t,x,y,z = image[4*pc:4*pc+4]
+                if (t,x)!=(op-1,a):
+                    return False
+                if op == 4:
+                    if b!=y or c not in labels.get(z, ()):
+                        return False
+                elif (y,z)!=((a,b) if op==3 else (b,0)):
+                    return False
+            return True
+
+        paths = {"T/short":"examples/b2/reverse.ma", "T/table":"examples/b2d/table.ma",
+                 "T/interpreter":"examples/b2d/interpreter.ma"}
+        counts = {}
+        for name, req, out in self.saved("b2d", "s0-machine"):
+            if name not in paths:
+                continue
+            src, image = req[5+req[3]:], out[4:]
+            self.assertEqual(src, list(map(int, (ROOT/paths[name]).read_bytes().split())))
+            self.assertEqual((out[0],out[2]), (0,len(image)))
+            self.assertNotIn(name, counts)
+            counts[name] = (len(src),len(image),src[::4].count(4))
+            self.assertTrue(corresponds(src,image))
+            if name=="T/short":
+                self.assertEqual(image[24:28], [3,2,1,1])
+                self.assertEqual(image[28:32], [4,1,0,0])
+                wrong = image.copy()
+                wrong[27] = 7
+                self.assertFalse(corresponds(src,wrong))
+                renamed = src.copy()
+                self.assertEqual((src[5], src[35]), (52,52))
+                renamed[5] = renamed[35] = 99
+                self.assertTrue(corresponds(renamed,image))
+        self.assertEqual(counts, {"T/short":(40,32,2), "T/table":(472,388,51),
+                                  "T/interpreter":(424,352,28)})
 
 
 if __name__ == "__main__":

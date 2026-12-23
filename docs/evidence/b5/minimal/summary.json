@@ -1,0 +1,250 @@
+{
+  "demo": {
+    "limit": 24000000,
+    "observed": [
+      0,
+      8956,
+      388,
+      0,
+      0,
+      1670,
+      112,
+      0,
+      0,
+      110,
+      7,
+      0,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "accepted": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "steps": 1743963,
+    "status": null,
+    "fault": null
+  },
+  "P-P": {
+    "limit": 24000000,
+    "observed": [
+      0,
+      32010,
+      348,
+      0,
+      0,
+      3852,
+      112,
+      0,
+      0,
+      126,
+      8,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "accepted": [
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "steps": 4142740,
+    "status": null,
+    "fault": null
+  },
+  "P-T": {
+    "limit": 24000000,
+    "observed": [
+      0,
+      40789,
+      388,
+      0,
+      0,
+      1670,
+      112,
+      0,
+      0,
+      126,
+      8,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "accepted": [
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "steps": 4841014,
+    "status": null,
+    "fault": null
+  },
+  "T-P": {
+    "limit": 24000000,
+    "observed": [
+      0,
+      6887,
+      348,
+      0,
+      0,
+      3852,
+      112,
+      0,
+      0,
+      126,
+      8,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "accepted": [
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0
+    ],
+    "steps": 1728800,
+    "status": null,
+    "fault": null
+  },
+  "during-build": {
+    "limit": 1643963,
+    "observed": [
+      0,
+      8956,
+      388,
+      0
+    ],
+    "accepted": null,
+    "steps": 1643963,
+    "status": null,
+    "fault": {
+      "code": "E_STEPS",
+      "message": "execution budget exhausted / 执行步数预算耗尽",
+      "span": {
+        "start": 6024,
+        "end": 6026
+      },
+      "trace": [
+        {
+          "start": 9505,
+          "end": 9512
+        }
+      ]
+    }
+  },
+  "during-output": {
+    "limit": 1743958,
+    "observed": [
+      0,
+      8956,
+      388,
+      0,
+      0,
+      1670,
+      112,
+      0,
+      0,
+      110,
+      7,
+      0,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "accepted": null,
+    "steps": 1743958,
+    "status": null,
+    "fault": {
+      "code": "E_STEPS",
+      "message": "execution budget exhausted / 执行步数预算耗尽",
+      "span": {
+        "start": 9777,
+        "end": 9782
+      },
+      "trace": []
+    }
+  },
+  "restart": {
+    "limit": 24000000,
+    "observed": [
+      0,
+      8956,
+      388,
+      0,
+      0,
+      1670,
+      112,
+      0,
+      0,
+      110,
+      7,
+      0,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "accepted": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1
+    ],
+    "steps": 1743963,
+    "status": null,
+    "fault": null
+  }
+}

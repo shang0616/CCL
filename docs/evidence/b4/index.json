@@ -1,0 +1,263 @@
+{
+  "id": "b4.translation@1",
+  "goals": [
+    "N13",
+    "N15"
+  ],
+  "previous": "docs/evidence/b3/index.json",
+  "batch": "public-02",
+  "failed": [
+    "public-01"
+  ],
+  "decision": "bounded-checked-handoff",
+  "formal_freeze": false,
+  "full_self_hosting": false,
+  "independent_toolchain": false,
+  "concurrent_runtime": false,
+  "scope": "Windows x86_64 GNU, S0 CCL, bounded unoptimized MA8. Python approval and delivery, independent source replay, C99 direct controls. Detached receipt counterexample and host model are offline only. Common author.",
+  "observed": {
+    "ccl_calls": 107,
+    "cpu_s": 14.75,
+    "wall_s": 18.437319200034835,
+    "peak_commit_bytes": 314683392,
+    "evidence_bytes_excluding_index": 166287
+  },
+  "limits": {
+    "cpu_s": 120,
+    "wall_s": 300,
+    "commit_mib": 512,
+    "output_mib": 12,
+    "ccl_calls": 108,
+    "s0_steps_per_call": 24000000,
+    "scope": "独立新上限，Windows Job Object 串行汇总开发调用、失败、捕获与首轮复核。预留余量停。编辑、治理和后续只读复查另计。"
+  },
+  "review": {
+    "calls": 94,
+    "counts": {
+      "s0-producer": 13,
+      "s0-checked": 57,
+      "s0-machine": 24,
+      "native": 24
+    },
+    "status": {
+      "0": 12,
+      "1": 14,
+      "2": 3,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 21
+    },
+    "source_runs": 19,
+    "before_fetch_rejections": 38,
+    "failed_after_stage": 7,
+    "policy_records": 10,
+    "wrong_word": [
+      27,
+      1,
+      7
+    ],
+    "chain": [
+      388,
+      36,
+      24
+    ]
+  },
+  "association": {
+    "kind": "saved-receipts-only",
+    "calls": 0,
+    "header": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "expected": [
+      11,
+      7
+    ],
+    "detached": [
+      -8,
+      7
+    ],
+    "host_model": {
+      "other_call": null,
+      "same_bytes": null,
+      "original": [
+        11,
+        7
+      ],
+      "duplicate": null,
+      "revoked": null,
+      "after_regrant": null,
+      "retry": [
+        11,
+        7
+      ]
+    },
+    "trusted_capture_required": true
+  },
+  "link": {
+    "edges": [
+      [
+        "start-a",
+        "emit-a"
+      ],
+      [
+        "start-z",
+        "emit-z"
+      ],
+      [
+        "emit-a",
+        "read-a"
+      ],
+      [
+        "emit-z",
+        "read-z"
+      ],
+      [
+        "start-z",
+        "mask"
+      ],
+      [
+        "mask",
+        "masked"
+      ]
+    ],
+    "deltas": [
+      [
+        [
+          406,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          335,
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          4
+        ]
+      ]
+    ],
+    "checked": {
+      "start-a": [
+        0,
+        8956,
+        388,
+        0
+      ],
+      "start-z": [
+        0,
+        8956,
+        388,
+        0
+      ],
+      "swap": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "emit-a": [
+        0,
+        253,
+        20,
+        0
+      ],
+      "emit-z": [
+        0,
+        253,
+        20,
+        0
+      ],
+      "read-a": [
+        0,
+        4,
+        1,
+        0
+      ],
+      "read-z": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "mask": [
+        0,
+        253,
+        20,
+        0
+      ],
+      "masked": [
+        0,
+        4,
+        1,
+        0
+      ]
+    },
+    "direct": {
+      "read-a": [
+        0,
+        4,
+        1,
+        0,
+        37
+      ],
+      "read-z": [
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    "trusted_source_required": true
+  },
+  "sha256": {
+    "docs/evidence/b4/association.json": "8b1be2c171bde76589acbe201eab6185ca3a153918258a81b803fe82e83b6fe0",
+    "docs/evidence/b4/audit-correction.json": "987e2b80f48d2b666c6636ec308bbeb1b882ec1c261c0d70b76d44ddf57a21fd",
+    "docs/evidence/b4/audit-meter.jsonl": "97230a841db152bba8feefed8a46f3b1e2002e24028b3d247daa7ee42ff520f4",
+    "docs/evidence/b4/link-01/final.json": "a37ea38bc325d5ad575506a165086f7747dd4174b2b996adaafd9608a1406c1a",
+    "docs/evidence/b4/link-01/identity.json": "2840921586bd6cd901cfbd136984fde3a0ea72a66004a2543ef4a21d02048e5d",
+    "docs/evidence/b4/link-01/raw.jsonl.gz": "66af5f0b241ad45787147d72027198b7cb817c4e26fd708ae2287b0feca493b1",
+    "docs/evidence/b4/link-01/rows.json": "ccd9d729f3bae0ecb4aa53b1c04a9d47041f0e75d3fd2450a9a77cba24593488",
+    "docs/evidence/b4/link-01/snapshot.zip": "77e4b3bd8ca22a82152f3b1c2c44e89e7e72194f58508bf77f2077a36a074715",
+    "docs/evidence/b4/link-01/sources.json": "310b83d60d9f2fdecfa50cbed904d1c89077cc9a160caf4d0697648413ebd698",
+    "docs/evidence/b4/link-review.json": "94b05b907ab790137220b74a85f89bc01f6e3652f8b86b31f526cf21b5a17d73",
+    "docs/evidence/b4/public-01/failure.json": "f2ae82cc9226d6b5e619a741dd5a62f8db169ca0f1978861b69467cb8621fc68",
+    "docs/evidence/b4/public-01/final.json": "094d555d0cac318a700b112839bdbcb1d3c91e326182d06fca54e698831f52c4",
+    "docs/evidence/b4/public-01/identity.json": "ffeda8d2e6c3053e4902f8ed270e2569a041bf96fa769b572f683547ea6729ce",
+    "docs/evidence/b4/public-01/raw.jsonl.gz": "ae80ccee7af5e489e9b508bac9df59195bd3e7353cfa6fdad87c747bce6d3bc5",
+    "docs/evidence/b4/public-01/rows.json": "68ec15c93d2b2dd308e342b1de808b7c5489909811fd1246380d1f8369892a8d",
+    "docs/evidence/b4/public-01/snapshot.zip": "fb3ae3a6306a82f72f69a53103eed023664fa2778a366357fa2a2c3fea024983",
+    "docs/evidence/b4/public-01/sources.json": "dbf65dab961bbef126dfda2c6768e4209731f7213db450d8a794ca236ec4271b",
+    "docs/evidence/b4/public-02/final.json": "1191a06fb404b2c77ec295bec2f44a220ba7e7680fd469569887d00deadcd253",
+    "docs/evidence/b4/public-02/identity.json": "def34c48fb9c5dade0e221f1a25188a156a9f4dfa2de8fd97088857a822b2c2c",
+    "docs/evidence/b4/public-02/policy.json": "d381c253e852e127f4afadcd95f0a8e848b1cc98413cfe8a4b032f268cc6265e",
+    "docs/evidence/b4/public-02/raw.jsonl.gz": "b5f09ca7c1256ffcf36bf669a280b6c1601c727ebebd5dd9bba23826f7f42896",
+    "docs/evidence/b4/public-02/rows.json": "d080bf283e8b967b7af9cc20d3b979b570b1b20234044b8f650cb981392a7aa5",
+    "docs/evidence/b4/public-02/snapshot.zip": "50ed9e287685c7eba1d97216a3773927c22fd7dc9e74a4f12b5ef8f52326e2af",
+    "docs/evidence/b4/public-02/sources.json": "5fbe9fc318f03447a04db723fc1bd8b9ba3d2ae966b01dbd47420a294bdd194a",
+    "docs/evidence/b4/review.json": "ae5089eeac3001cd576904ffbcce5b0391e3d0bd3544483529a4fa694b89fa74",
+    "examples/b4/verify_run.cclng": "fc9caa067f044429fb427449796dbdfbff5a4de41a1f9cbfff4f0e4793c800e8",
+    "experiments/b4/association.py": "b4d185bc29a8f58f0af5d4ffbc71e4d761011d4126d425c4b205e7a32a21044a",
+    "experiments/b4/cases.py": "9d7d5b81895fad0c94be4241b4abe3268cb8bc32634c456640f2ee56cedc9a9e",
+    "experiments/b4/check_link.py": "0a82b2df7266cd49746542b11a367bfed969aebdd0eb661f3e7e4826e315ef13",
+    "experiments/b4/contract.json": "dcd940b4086b6ebc3115964c18d47426fc8265fde691c818fece28796ea06515",
+    "experiments/b4/link.json": "0a983e038ea4760acb3430ac178f23ede8333bf40375c9299f95a59f218adb6c",
+    "experiments/b4/link.py": "ff08a6482086335cab1c8ecf7985f96e962a8414c33fbf6c042a94cdec30ad22",
+    "experiments/b4/prepare.py": "4f1750c38ccad357ea7634b44ab294ad442bf8fe630a5e0f9eda89ba734582db",
+    "experiments/b4/probe_b4.py": "b7543e33b6eda3d61e6e02f3596d395b14c625558b4006b3d99677ae81e7a66a",
+    "experiments/b4/review.py": "a12760c9dcc6b7cdbb0eea0d795745b7c50c0e7d837a1f46a5e317a5ca386f6b"
+  }
+}

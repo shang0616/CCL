@@ -1,0 +1,447 @@
+{
+  "calls": 87,
+  "fused": 57,
+  "statuses": {
+    "0": 22,
+    "7": 5,
+    "6": 4,
+    "5": 4,
+    "8": 1,
+    "3": 1,
+    "9": 5,
+    "2": 2,
+    "4": 1,
+    "1": 12
+  },
+  "paired": 6,
+  "totals": {
+    "2": {
+      "calls": 6,
+      "input_bytes": 13154,
+      "stdout_bytes": 2769,
+      "intermediate_words": 0,
+      "steps": 2096007,
+      "wall_ns": 836512400,
+      "max_peak": 16456
+    },
+    "3": {
+      "calls": 6,
+      "input_bytes": 13202,
+      "stdout_bytes": 3465,
+      "intermediate_words": 0,
+      "steps": 8537511,
+      "wall_ns": 934364900,
+      "max_peak": 18872
+    },
+    "4": {
+      "calls": 6,
+      "input_bytes": 8012,
+      "stdout_bytes": 3657,
+      "intermediate_words": 0,
+      "steps": 10124559,
+      "wall_ns": 937187100,
+      "max_peak": 19864
+    },
+    "5": {
+      "calls": 6,
+      "input_bytes": 1640,
+      "stdout_bytes": 2277,
+      "intermediate_words": 0,
+      "steps": 249866,
+      "wall_ns": 786987400,
+      "max_peak": 9576
+    },
+    "split2": {
+      "calls": 12,
+      "input_bytes": 15756,
+      "stdout_bytes": 6243,
+      "intermediate_words": 500,
+      "steps": 2139006,
+      "wall_ns": 1566627700,
+      "max_peak": 14688
+    },
+    "split3": {
+      "calls": 18,
+      "input_bytes": 33690,
+      "stdout_bytes": 18171,
+      "intermediate_words": 2828,
+      "steps": 8823552,
+      "wall_ns": 2453627500,
+      "max_peak": 17344
+    }
+  },
+  "matrix": {
+    "events": {
+      "4": {
+        "calls": 1,
+        "steps": 1743963,
+        "peak": 19864,
+        "wall_ns": 155588600,
+        "input_bytes": 1429,
+        "stdout_bytes": 627,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 405871,
+        "peak": 16456,
+        "wall_ns": 130210200,
+        "input_bytes": 2286,
+        "stdout_bytes": 479,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 415586,
+        "peak": 14688,
+        "wall_ns": 241994900,
+        "input_bytes": 2871,
+        "stdout_bytes": 1179,
+        "intermediate_words": 112
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1479455,
+        "peak": 18872,
+        "wall_ns": 135927900,
+        "input_bytes": 2294,
+        "stdout_bytes": 595,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1529677,
+        "peak": 17344,
+        "wall_ns": 366170800,
+        "input_bytes": 5860,
+        "stdout_bytes": 3167,
+        "intermediate_words": 500
+      },
+      "5": {
+        "calls": 1,
+        "steps": 61752,
+        "peak": 9576,
+        "wall_ns": 121939200,
+        "input_bytes": 367,
+        "stdout_bytes": 397,
+        "intermediate_words": 0
+      }
+    },
+    "one-root": {
+      "4": {
+        "calls": 1,
+        "steps": 1743790,
+        "peak": 19864,
+        "wall_ns": 143351100,
+        "input_bytes": 1430,
+        "stdout_bytes": 627,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 405698,
+        "peak": 16456,
+        "wall_ns": 126327300,
+        "input_bytes": 2287,
+        "stdout_bytes": 479,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 415413,
+        "peak": 14688,
+        "wall_ns": 237564600,
+        "input_bytes": 2872,
+        "stdout_bytes": 1179,
+        "intermediate_words": 112
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1479282,
+        "peak": 18872,
+        "wall_ns": 140913500,
+        "input_bytes": 2295,
+        "stdout_bytes": 595,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1529504,
+        "peak": 17344,
+        "wall_ns": 373433400,
+        "input_bytes": 5861,
+        "stdout_bytes": 3167,
+        "intermediate_words": 500
+      },
+      "5": {
+        "calls": 1,
+        "steps": 61579,
+        "peak": 9576,
+        "wall_ns": 119501200,
+        "input_bytes": 368,
+        "stdout_bytes": 397,
+        "intermediate_words": 0
+      }
+    },
+    "invalid-event": {
+      "4": {
+        "calls": 1,
+        "steps": 1737411,
+        "peak": 19832,
+        "wall_ns": 163204800,
+        "input_bytes": 1418,
+        "stdout_bytes": 599,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 399319,
+        "peak": 16424,
+        "wall_ns": 172349400,
+        "input_bytes": 2275,
+        "stdout_bytes": 451,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 409019,
+        "peak": 14688,
+        "wall_ns": 305761600,
+        "input_bytes": 2860,
+        "stdout_bytes": 1151,
+        "intermediate_words": 112
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1472903,
+        "peak": 18840,
+        "wall_ns": 188585800,
+        "input_bytes": 2283,
+        "stdout_bytes": 567,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1523110,
+        "peak": 17344,
+        "wall_ns": 447339200,
+        "input_bytes": 5849,
+        "stdout_bytes": 3139,
+        "intermediate_words": 500
+      },
+      "5": {
+        "calls": 1,
+        "steps": 55200,
+        "peak": 9544,
+        "wall_ns": 148079600,
+        "input_bytes": 356,
+        "stdout_bytes": 369,
+        "intermediate_words": 0
+      }
+    },
+    "output-limit": {
+      "4": {
+        "calls": 1,
+        "steps": 1738024,
+        "peak": 19864,
+        "wall_ns": 172030800,
+        "input_bytes": 1428,
+        "stdout_bytes": 598,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 399932,
+        "peak": 16456,
+        "wall_ns": 148890900,
+        "input_bytes": 2285,
+        "stdout_bytes": 450,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 409632,
+        "peak": 14688,
+        "wall_ns": 281529700,
+        "input_bytes": 2870,
+        "stdout_bytes": 1150,
+        "intermediate_words": 112
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1473516,
+        "peak": 18872,
+        "wall_ns": 162671600,
+        "input_bytes": 2293,
+        "stdout_bytes": 566,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1523723,
+        "peak": 17344,
+        "wall_ns": 444511400,
+        "input_bytes": 5859,
+        "stdout_bytes": 3138,
+        "intermediate_words": 500
+      },
+      "5": {
+        "calls": 1,
+        "steps": 55813,
+        "peak": 9576,
+        "wall_ns": 134511800,
+        "input_bytes": 366,
+        "stdout_bytes": 368,
+        "intermediate_words": 0
+      }
+    },
+    "fresh": {
+      "4": {
+        "calls": 1,
+        "steps": 1582724,
+        "peak": 18952,
+        "wall_ns": 148005200,
+        "input_bytes": 1157,
+        "stdout_bytes": 605,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 244632,
+        "peak": 15552,
+        "wall_ns": 129110600,
+        "input_bytes": 2014,
+        "stdout_bytes": 457,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 246875,
+        "peak": 13824,
+        "wall_ns": 254800200,
+        "input_bytes": 2154,
+        "stdout_bytes": 802,
+        "intermediate_words": 28
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1318216,
+        "peak": 17960,
+        "wall_ns": 155803500,
+        "input_bytes": 2022,
+        "stdout_bytes": 573,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1360966,
+        "peak": 17344,
+        "wall_ns": 430436700,
+        "input_bytes": 5143,
+        "stdout_bytes": 2790,
+        "intermediate_words": 416
+      },
+      "5": {
+        "calls": 1,
+        "steps": 8078,
+        "peak": 8672,
+        "wall_ns": 133409800,
+        "input_bytes": 95,
+        "stdout_bytes": 375,
+        "intermediate_words": 0
+      }
+    },
+    "read": {
+      "4": {
+        "calls": 1,
+        "steps": 1578647,
+        "peak": 18928,
+        "wall_ns": 155006600,
+        "input_bytes": 1150,
+        "stdout_bytes": 601,
+        "intermediate_words": 0
+      },
+      "2": {
+        "calls": 1,
+        "steps": 240555,
+        "peak": 15520,
+        "wall_ns": 129624000,
+        "input_bytes": 2007,
+        "stdout_bytes": 453,
+        "intermediate_words": 0
+      },
+      "split2": {
+        "calls": 2,
+        "steps": 242481,
+        "peak": 13792,
+        "wall_ns": 244976700,
+        "input_bytes": 2129,
+        "stdout_bytes": 782,
+        "intermediate_words": 24
+      },
+      "3": {
+        "calls": 1,
+        "steps": 1314139,
+        "peak": 17936,
+        "wall_ns": 150462600,
+        "input_bytes": 2015,
+        "stdout_bytes": 569,
+        "intermediate_words": 0
+      },
+      "split3": {
+        "calls": 3,
+        "steps": 1356572,
+        "peak": 17344,
+        "wall_ns": 391736000,
+        "input_bytes": 5118,
+        "stdout_bytes": 2770,
+        "intermediate_words": 412
+      },
+      "5": {
+        "calls": 1,
+        "steps": 7444,
+        "peak": 8640,
+        "wall_ns": 129545800,
+        "input_bytes": 88,
+        "stdout_bytes": 371,
+        "intermediate_words": 0
+      }
+    }
+  },
+  "minimal": {
+    "calls": 7,
+    "late_fault_same_output": true,
+    "transitions": {
+      "P-P": [
+        0,
+        32010,
+        348,
+        0,
+        0,
+        3852,
+        112,
+        0
+      ],
+      "P-T": [
+        0,
+        40789,
+        388,
+        0,
+        0,
+        1670,
+        112,
+        0
+      ],
+      "T-P": [
+        0,
+        6887,
+        348,
+        0,
+        0,
+        3852,
+        112,
+        0
+      ]
+    }
+  }
+}

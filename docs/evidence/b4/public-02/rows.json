@@ -1,0 +1,1634 @@
+{
+  "make/reverse": {
+    "state": [
+      0,
+      424,
+      32,
+      0
+    ],
+    "committed": 32,
+    "s0_steps": 75326,
+    "peak_bytes": 10088,
+    "wire_bytes": 964
+  },
+  "check/pair": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "committed": 2,
+    "s0_steps": 7178,
+    "peak_bytes": 4880,
+    "wire_bytes": 170
+  },
+  "direct/pair": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 2,
+    "s0_steps": 4516,
+    "peak_bytes": 4536,
+    "qpc": [
+      10000000,
+      2338,
+      3,
+      3,
+      147
+    ],
+    "opcodes": [
+      1,
+      2,
+      2,
+      5,
+      1,
+      2,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/bug": {
+    "state": [
+      0,
+      424,
+      32,
+      0
+    ],
+    "committed": 32,
+    "s0_steps": 75326,
+    "peak_bytes": 10088,
+    "wire_bytes": 964
+  },
+  "check/bug-pair": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5208,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "make/again": {
+    "state": [
+      0,
+      424,
+      32,
+      0
+    ],
+    "committed": 32,
+    "s0_steps": 75326,
+    "peak_bytes": 10088,
+    "wire_bytes": 964
+  },
+  "make/bug-again": {
+    "state": [
+      0,
+      424,
+      32,
+      0
+    ],
+    "committed": 32,
+    "s0_steps": 75326,
+    "peak_bytes": 10088,
+    "wire_bytes": 964
+  },
+  "direct/bug-pair": {
+    "state": [
+      0,
+      7,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 3912,
+    "peak_bytes": 4536,
+    "qpc": [
+      10000000,
+      1887,
+      3,
+      2,
+      134
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/empty": {
+    "state": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 6083,
+    "peak_bytes": 4864,
+    "wire_bytes": 165
+  },
+  "direct/empty": {
+    "state": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 3421,
+    "peak_bytes": 4520,
+    "qpc": [
+      10000000,
+      1856,
+      3,
+      2,
+      12
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/bug-empty": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5145,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "direct/bug-empty": {
+    "state": [
+      0,
+      3,
+      0,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 0,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 3421,
+    "peak_bytes": 4520,
+    "qpc": [
+      10000000,
+      1672,
+      3,
+      2,
+      12
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/one": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 6630,
+    "peak_bytes": 4872,
+    "wire_bytes": 167
+  },
+  "direct/one": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 3968,
+    "peak_bytes": 4528,
+    "qpc": [
+      10000000,
+      1735,
+      5,
+      1,
+      123
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/bug-one": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5176,
+    "peak_bytes": 648,
+    "wire_bytes": 167
+  },
+  "direct/bug-one": {
+    "state": [
+      0,
+      7,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 3880,
+    "peak_bytes": 4528,
+    "qpc": [
+      10000000,
+      1722,
+      3,
+      3,
+      133
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/changed": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "committed": 2,
+    "s0_steps": 7178,
+    "peak_bytes": 4880,
+    "wire_bytes": 170
+  },
+  "direct/changed": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 2,
+    "s0_steps": 4516,
+    "peak_bytes": 4536,
+    "qpc": [
+      10000000,
+      3490,
+      4,
+      12,
+      296
+    ],
+    "opcodes": [
+      1,
+      2,
+      2,
+      5,
+      1,
+      2,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/bug-changed": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5208,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "direct/bug-changed": {
+    "state": [
+      0,
+      7,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 3912,
+    "peak_bytes": 4536,
+    "qpc": [
+      10000000,
+      1947,
+      3,
+      3,
+      148
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/tight": {
+    "state": [
+      5,
+      7,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 6537,
+    "peak_bytes": 4872,
+    "wire_bytes": 166
+  },
+  "direct/tight": {
+    "state": [
+      5,
+      7,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 3875,
+    "peak_bytes": 4528,
+    "qpc": [
+      10000000,
+      2075,
+      5,
+      3,
+      0
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      3,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/bug-tight": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5175,
+    "peak_bytes": 648,
+    "wire_bytes": 166
+  },
+  "direct/bug-tight": {
+    "state": [
+      0,
+      7,
+      1,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 3879,
+    "peak_bytes": 4528,
+    "qpc": [
+      10000000,
+      2023,
+      3,
+      2,
+      139
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/table2": {
+    "state": [
+      0,
+      9402,
+      388,
+      0
+    ],
+    "committed": 388,
+    "s0_steps": 978080,
+    "peak_bytes": 13544,
+    "wire_bytes": 2147
+  },
+  "check/table2": {
+    "state": [
+      0,
+      459,
+      36,
+      0
+    ],
+    "committed": 36,
+    "s0_steps": 254577,
+    "peak_bytes": 13920,
+    "wire_bytes": 2272
+  },
+  "check/child": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 7164,
+    "peak_bytes": 4952,
+    "wire_bytes": 213
+  },
+  "direct/child": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "image_words": 36,
+    "source_words": 2,
+    "slots": 1,
+    "committed": 1,
+    "s0_steps": 4330,
+    "peak_bytes": 4576,
+    "qpc": [
+      10000000,
+      1959,
+      4,
+      3,
+      161
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "check/first": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 7163,
+    "peak_bytes": 4952,
+    "wire_bytes": 212
+  },
+  "direct/first": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "image_words": 36,
+    "source_words": 2,
+    "slots": 1,
+    "committed": 1,
+    "s0_steps": 4329,
+    "peak_bytes": 4576,
+    "qpc": [
+      10000000,
+      1735,
+      3,
+      3,
+      142
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "check/unused": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 7163,
+    "peak_bytes": 4952,
+    "wire_bytes": 212
+  },
+  "direct/unused": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "image_words": 36,
+    "source_words": 2,
+    "slots": 1,
+    "committed": 1,
+    "s0_steps": 4329,
+    "peak_bytes": 4576,
+    "qpc": [
+      10000000,
+      1672,
+      2,
+      2,
+      142
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "check/alias": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 7126,
+    "peak_bytes": 4952,
+    "wire_bytes": 214
+  },
+  "direct/alias": {
+    "state": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "image_words": 36,
+    "source_words": 2,
+    "slots": 1,
+    "committed": 1,
+    "s0_steps": 4330,
+    "peak_bytes": 4576,
+    "qpc": [
+      10000000,
+      2599,
+      3,
+      4,
+      165
+    ],
+    "opcodes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "high": 1,
+    "distinct_writes": 1
+  },
+  "direct/table2": {
+    "state": [
+      0,
+      459,
+      36,
+      0
+    ],
+    "image_words": 388,
+    "source_words": 44,
+    "slots": 300,
+    "committed": 36,
+    "s0_steps": 78887,
+    "peak_bytes": 10120,
+    "qpc": [
+      10000000,
+      2052,
+      10,
+      20,
+      139
+    ],
+    "opcodes": [
+      53,
+      57,
+      84,
+      220,
+      1,
+      36,
+      4,
+      4
+    ],
+    "high": 4,
+    "distinct_writes": 4
+  },
+  "make/maximum": {
+    "state": [
+      0,
+      6430,
+      512,
+      0
+    ],
+    "committed": 512,
+    "s0_steps": 689561,
+    "peak_bytes": 14568,
+    "wire_bytes": 2377
+  },
+  "check/maximum": {
+    "state": [
+      0,
+      128,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 109310,
+    "peak_bytes": 20384,
+    "wire_bytes": 4292
+  },
+  "direct/maximum": {
+    "state": [
+      0,
+      128,
+      1,
+      0
+    ],
+    "image_words": 512,
+    "source_words": 600,
+    "slots": 300,
+    "committed": 1,
+    "s0_steps": 68628,
+    "peak_bytes": 15560,
+    "qpc": [
+      10000000,
+      2776,
+      4,
+      2,
+      263
+    ],
+    "opcodes": [
+      125,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/count": {
+    "state": [
+      0,
+      93,
+      8,
+      0
+    ],
+    "committed": 8,
+    "s0_steps": 41687,
+    "peak_bytes": 9832,
+    "wire_bytes": 899
+  },
+  "check/count": {
+    "state": [
+      0,
+      2,
+      1,
+      0
+    ],
+    "committed": 1,
+    "s0_steps": 2334,
+    "peak_bytes": 4432,
+    "wire_bytes": 54
+  },
+  "direct/count": {
+    "state": [
+      0,
+      2,
+      1,
+      0
+    ],
+    "image_words": 8,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 1,
+    "s0_steps": 1779,
+    "peak_bytes": 4344,
+    "qpc": [
+      10000000,
+      1723,
+      0,
+      2,
+      311
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/invalid/extra-op": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5307,
+    "peak_bytes": 672,
+    "wire_bytes": 173
+  },
+  "check/invalid/bad-pc": {
+    "state": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3501,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "check/invalid/dirty-image": {
+    "state": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2573,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "check/invalid/bad-end": {
+    "state": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2500,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "check/invalid/missing-label": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 4959,
+    "peak_bytes": 640,
+    "wire_bytes": 166
+  },
+  "check/invalid/unused-duplicate": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 4060,
+    "peak_bytes": 704,
+    "wire_bytes": 181
+  },
+  "check/invalid/dirty-label": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3841,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "check/invalid/dirty-operand": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3769,
+    "peak_bytes": 640,
+    "wire_bytes": 165
+  },
+  "check/invalid/trailing-label": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3808,
+    "peak_bytes": 672,
+    "wire_bytes": 174
+  },
+  "check/invalid/dead-mismatch": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 1645,
+    "peak_bytes": 256,
+    "wire_bytes": 67
+  },
+  "check/invalid/dead-invalid": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 1662,
+    "peak_bytes": 256,
+    "wire_bytes": 68
+  },
+  "check/invalid/dead-missing": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 1783,
+    "peak_bytes": 256,
+    "wire_bytes": 68
+  },
+  "check/invalid/missing-op": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 953,
+    "peak_bytes": 160,
+    "wire_bytes": 41
+  },
+  "check/invalid/wrong-register": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 4857,
+    "peak_bytes": 704,
+    "wire_bytes": 207
+  },
+  "check/invalid/wrong-op": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 4964,
+    "peak_bytes": 704,
+    "wire_bytes": 207
+  },
+  "check/invalid/wrong-add-left": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5234,
+    "peak_bytes": 704,
+    "wire_bytes": 207
+  },
+  "check/invalid/wrong-add-right": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 5236,
+    "peak_bytes": 704,
+    "wire_bytes": 207
+  },
+  "check/invalid/different-image": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2745,
+    "peak_bytes": 384,
+    "wire_bytes": 99
+  },
+  "frame/short": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 56,
+    "peak_bytes": 56,
+    "wire_bytes": 17
+  },
+  "frame/tail": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 444,
+    "peak_bytes": 664,
+    "wire_bytes": 172
+  },
+  "frame/cut": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 437,
+    "peak_bytes": 648,
+    "wire_bytes": 167
+  },
+  "frame/version": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 353,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "frame/mode": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 357,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "frame/source-len": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 358,
+    "peak_bytes": 656,
+    "wire_bytes": 169
+  },
+  "frame/image-len": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 366,
+    "peak_bytes": 656,
+    "wire_bytes": 171
+  },
+  "frame/data-len": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 371,
+    "peak_bytes": 656,
+    "wire_bytes": 172
+  },
+  "frame/fuel": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 417,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "frame/output": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 425,
+    "peak_bytes": 656,
+    "wire_bytes": 172
+  },
+  "frame/scratch": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 429,
+    "peak_bytes": 656,
+    "wire_bytes": 172
+  },
+  "frame/wide": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2519,
+    "peak_bytes": 656,
+    "wire_bytes": 178
+  },
+  "frame/huge-length": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 378,
+    "peak_bytes": 656,
+    "wire_bytes": 187
+  },
+  "frame/unaligned": {
+    "state": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 411,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "frame/shifted": {
+    "state": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3883,
+    "peak_bytes": 656,
+    "wire_bytes": 170
+  },
+  "make/negative": {
+    "state": [
+      0,
+      170,
+      16,
+      0
+    ],
+    "committed": 16,
+    "s0_steps": 49516,
+    "peak_bytes": 9896,
+    "wire_bytes": 916
+  },
+  "check/negative": {
+    "state": [
+      3,
+      3,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3357,
+    "peak_bytes": 4552,
+    "wire_bytes": 88
+  },
+  "direct/negative": {
+    "state": [
+      3,
+      3,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2330,
+    "peak_bytes": 4400,
+    "qpc": [
+      10000000,
+      2191,
+      1,
+      2,
+      0
+    ],
+    "opcodes": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/past": {
+    "state": [
+      0,
+      133,
+      12,
+      0
+    ],
+    "committed": 12,
+    "s0_steps": 45735,
+    "peak_bytes": 9864,
+    "wire_bytes": 907
+  },
+  "check/past": {
+    "state": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2779,
+    "peak_bytes": 4488,
+    "wire_bytes": 70
+  },
+  "direct/past": {
+    "state": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1988,
+    "peak_bytes": 4368,
+    "qpc": [
+      10000000,
+      1698,
+      1,
+      2,
+      0
+    ],
+    "opcodes": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/scratch": {
+    "state": [
+      0,
+      134,
+      12,
+      0
+    ],
+    "committed": 12,
+    "s0_steps": 45824,
+    "peak_bytes": 9864,
+    "wire_bytes": 907
+  },
+  "check/scratch": {
+    "state": [
+      8,
+      2,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2811,
+    "peak_bytes": 4488,
+    "wire_bytes": 70
+  },
+  "direct/scratch": {
+    "state": [
+      8,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2020,
+    "peak_bytes": 4368,
+    "qpc": [
+      10000000,
+      1799,
+      2,
+      1,
+      0
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/overflow": {
+    "state": [
+      0,
+      175,
+      16,
+      0
+    ],
+    "committed": 16,
+    "s0_steps": 50011,
+    "peak_bytes": 9896,
+    "wire_bytes": 924
+  },
+  "check/overflow": {
+    "state": [
+      4,
+      3,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 3398,
+    "peak_bytes": 4552,
+    "wire_bytes": 104
+  },
+  "direct/overflow": {
+    "state": [
+      4,
+      3,
+      1,
+      0
+    ],
+    "image_words": 16,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2366,
+    "peak_bytes": 4400,
+    "qpc": [
+      10000000,
+      1786,
+      2,
+      1,
+      1
+    ],
+    "opcodes": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/return": {
+    "state": [
+      0,
+      171,
+      16,
+      0
+    ],
+    "committed": 16,
+    "s0_steps": 49600,
+    "peak_bytes": 9896,
+    "wire_bytes": 915
+  },
+  "check/return": {
+    "state": [
+      7,
+      3,
+      1,
+      9
+    ],
+    "committed": 0,
+    "s0_steps": 3359,
+    "peak_bytes": 4552,
+    "wire_bytes": 86
+  },
+  "direct/return": {
+    "state": [
+      7,
+      3,
+      1,
+      9
+    ],
+    "image_words": 16,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 2333,
+    "peak_bytes": 4400,
+    "qpc": [
+      10000000,
+      1951,
+      1,
+      2,
+      0
+    ],
+    "opcodes": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "make/output": {
+    "state": [
+      0,
+      134,
+      12,
+      0
+    ],
+    "committed": 12,
+    "s0_steps": 45820,
+    "peak_bytes": 9864,
+    "wire_bytes": 907
+  },
+  "check/output": {
+    "state": [
+      6,
+      2,
+      1,
+      0
+    ],
+    "committed": 0,
+    "s0_steps": 2784,
+    "peak_bytes": 4488,
+    "wire_bytes": 70
+  },
+  "direct/output": {
+    "state": [
+      6,
+      2,
+      1,
+      0
+    ],
+    "image_words": 12,
+    "source_words": 1,
+    "slots": 0,
+    "committed": 0,
+    "s0_steps": 1993,
+    "peak_bytes": 4368,
+    "qpc": [
+      10000000,
+      1767,
+      1,
+      2,
+      0
+    ],
+    "opcodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  },
+  "check/restore": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "committed": 2,
+    "s0_steps": 7178,
+    "peak_bytes": 4880,
+    "wire_bytes": 170
+  },
+  "direct/restore": {
+    "state": [
+      0,
+      13,
+      2,
+      0
+    ],
+    "image_words": 32,
+    "source_words": 2,
+    "slots": 0,
+    "committed": 2,
+    "s0_steps": 4516,
+    "peak_bytes": 4536,
+    "qpc": [
+      10000000,
+      1880,
+      3,
+      4,
+      215
+    ],
+    "opcodes": [
+      1,
+      2,
+      2,
+      5,
+      1,
+      2,
+      0,
+      0
+    ],
+    "high": 0,
+    "distinct_writes": 0
+  }
+}

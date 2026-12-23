@@ -2,80 +2,84 @@
   "source": "SPEC.md",
   "lines_inclusive": {
     "N01": [
-      21,
-      23
+      23,
+      25
     ],
     "N02": [
-      25,
-      27
+      27,
+      29
     ],
     "N03": [
-      29,
-      31
+      31,
+      33
     ],
     "N04": [
-      33,
-      35
+      35,
+      37
     ],
     "N05": [
-      37,
-      39
+      39,
+      41
     ],
     "N06": [
-      41,
-      43
+      43,
+      45
     ],
     "N07": [
-      45,
-      47
+      47,
+      49
     ],
     "N08": [
-      49,
-      51
+      51,
+      53
     ],
     "N09": [
-      53,
-      55
+      55,
+      57
     ],
     "N10": [
-      57,
-      59
+      59,
+      61
     ],
     "N11": [
-      61,
-      63
+      63,
+      65
     ],
     "N12": [
-      65,
-      67
+      67,
+      69
     ],
     "N13": [
-      69,
-      71
+      71,
+      73
     ],
     "N14": [
-      73,
-      75
+      75,
+      77
     ],
     "N15": [
-      77,
-      79
+      79,
+      81
     ],
     "N16": [
-      81,
-      83
+      83,
+      85
     ],
     "N17": [
-      85,
-      87
-    ],
-    "N18": [
-      89,
+      87,
       91
     ],
-    "N19": [
+    "N18": [
       93,
-      99
+      95
+    ],
+    "N19": [
+      97,
+      103
+    ],
+    "N20": [
+      105,
+      109
     ]
   },
   "related": {
@@ -85,31 +89,46 @@
       "N11",
       "N14",
       "N17"
+    ],
+    "N20": [
+      "N02",
+      "N06",
+      "N08",
+      "N09",
+      "N11",
+      "N17",
+      "N19"
     ]
   },
   "followups": {
     "N13": [
       "docs/evidence/b2/index.json",
       "docs/evidence/b2d/index.json",
-      "docs/evidence/b3/index.json"
+      "docs/evidence/b3/index.json",
+      "docs/evidence/b4/index.json",
+      "docs/evidence/b5/index.json"
     ],
     "N15": [
       "docs/evidence/b2d/index.json",
-      "docs/evidence/b3/index.json"
+      "docs/evidence/b3/index.json",
+      "docs/evidence/b4/index.json",
+      "docs/evidence/b5/index.json"
     ]
   },
   "sha256": {
-    "SPEC.md": "12d9a771a861aecd284543c9dd06e439afe081ba7658b149776ae7552fcfba32",
-    "docs/traceability/requirements.csv": "94a7f74afe31fcd00df6feb269df937616a7fd7f695da8c2141348158227d0e7",
+    "SPEC.md": "1d54f02ec7a784e3733a4e2a300a12a96b0fa3e77f8576f8fa6a5688a3e4beda",
+    "docs/traceability/requirements.csv": "92b09aa118d88eb58205722c8ae2717a298eeb510939d899bb97611b6501be1c",
     "docs/adr/0015-machine-native.md": "6e8b1ec013d9e7c64db4f20b7906e692797131f8faf8e3512796b340ae4cd60d",
-    "docs/planning/m0.md": "859ebf670fa2019f0f2f7a7894c7b3370ec9ad0c442fdebc024b9d1af54ca252",
+    "docs/planning/m0.md": "4f1e52fa0a6e1479defe15109548589f5a1e4040fda99ce43731b09ef72967a7",
     "docs/adr/0016-knowledge.md": "0130cfc7b0b6b3659b65847c78dc6ffcec6c43e71e74f1b2b80cb2990712b062",
-    "docs/adr/0017-interactive-feedback.md": "1d311d5ecee2f1a58f3da395f5cfe22b3713ba0a5bfad9c05768d8ebee151f52",
+    "docs/adr/0017-interactive-feedback.md": "81852fab8a380c9d5e2424c0c9736567bb23dacf98dd0fe8110e90c39159ee4f",
     "docs/research/interactive-feedback.md": "f585cdbf38da426828e835caa5ed806863f9baf7336262b137a3489f0ba275a7",
-    "docs/research/knowledge.md": "72c6bd2d49f23b1f3b80199e0de3f17e37e748c89ff9d3b596a64e31eb601939",
-    "docs/research/machine-native.md": "83f8c23a461b80587f1a4eef650459a3780f3e7c5113851b32f82ed093fa908c",
-    "docs/research/bootstrap.md": "b6ce3a7d26d217b12d227c0c47abc447dd67853158bebb105422120eaef926ed",
-    "docs/reference/catalog.json": "864008ce460fd2d934e7e29f3f1c831d703d33431b3791f5c9c8a55ab7c01467",
+    "docs/adr/0018-information-fidelity.md": "cb45b0c63644aed82bcdcb13b558f9e395304b725ce5349ae1a8774d5e14d7a9",
+    "docs/research/fidelity.md": "182ca9daf1d406b3700b1109bc2ac14e8b4f6b79064cd98fc5bce6c74476560a",
+    "docs/research/knowledge.md": "62c1e9aaee4d1aafb8f23e7199ebb55df042466fd89ea344e0f4836f1ef37af0",
+    "docs/research/machine-native.md": "19b2b6a61f3885bc80719d08f3be8f5119d14edd91a11ac840a59c186d0ed168",
+    "docs/research/bootstrap.md": "ea3b0a4b6cd34b6fed9e95e8d577580d85409037ada5bb51a962a2da08b035bd",
+    "docs/reference/catalog.json": "a4a3b58b0213d5301dbcb79bdc9b75efd64d884cfb9788f485b850944e973b6c",
     "tools/reference.py": "02164b513ad2986e6b85fc89dfa097c1aea3d94463bac196534c4ad3a96da793",
     "docs/reference/receipts/s0-sum-01.json": "babdc0ff44f20651306aa8ab77ec7104fd46e2037ace18b78f4d96a1e35538be",
     "docs/reference/receipts/s0-catalog-01.json": "16e63f84dde5438227bd0ccf4117d784ad731939db72f6e0fb7cb4bcf00a0281",
@@ -306,6 +325,73 @@
     "experiments/b3/precheck.py": "db58a0817e979325fff2d00442866845c8e82ac0d218231ef513b9e2401311d3",
     "experiments/b3/probe_binding.py": "774a2c139029ccaf3a79441039e7a03b058850ec182fd1dd2351ab8a6c0319d3",
     "experiments/b3/review.py": "878477201767af2cde1883da186a6372bd9f7be5bb3bfb13948fc6dc07f95792",
-    "experiments/b3/prepare.py": "63be5e6ea9844b1976e8b41918b0fdb3a5af70eef7affeeb1cc8c1132bb47d07"
+    "experiments/b3/prepare.py": "63be5e6ea9844b1976e8b41918b0fdb3a5af70eef7affeeb1cc8c1132bb47d07",
+    "docs/evidence/b4/index.json": "9b8397ce23fd883596ffd33247b1992595f5e92033f3561c4da1d5a6b5f2643e",
+    "docs/evidence/b4/association.json": "8b1be2c171bde76589acbe201eab6185ca3a153918258a81b803fe82e83b6fe0",
+    "docs/evidence/b4/audit-correction.json": "987e2b80f48d2b666c6636ec308bbeb1b882ec1c261c0d70b76d44ddf57a21fd",
+    "docs/evidence/b4/audit-meter.jsonl": "97230a841db152bba8feefed8a46f3b1e2002e24028b3d247daa7ee42ff520f4",
+    "docs/evidence/b4/link-01/final.json": "a37ea38bc325d5ad575506a165086f7747dd4174b2b996adaafd9608a1406c1a",
+    "docs/evidence/b4/link-01/identity.json": "2840921586bd6cd901cfbd136984fde3a0ea72a66004a2543ef4a21d02048e5d",
+    "docs/evidence/b4/link-01/raw.jsonl.gz": "66af5f0b241ad45787147d72027198b7cb817c4e26fd708ae2287b0feca493b1",
+    "docs/evidence/b4/link-01/rows.json": "ccd9d729f3bae0ecb4aa53b1c04a9d47041f0e75d3fd2450a9a77cba24593488",
+    "docs/evidence/b4/link-01/snapshot.zip": "77e4b3bd8ca22a82152f3b1c2c44e89e7e72194f58508bf77f2077a36a074715",
+    "docs/evidence/b4/link-01/sources.json": "310b83d60d9f2fdecfa50cbed904d1c89077cc9a160caf4d0697648413ebd698",
+    "docs/evidence/b4/link-review.json": "94b05b907ab790137220b74a85f89bc01f6e3652f8b86b31f526cf21b5a17d73",
+    "docs/evidence/b4/public-01/failure.json": "f2ae82cc9226d6b5e619a741dd5a62f8db169ca0f1978861b69467cb8621fc68",
+    "docs/evidence/b4/public-01/final.json": "094d555d0cac318a700b112839bdbcb1d3c91e326182d06fca54e698831f52c4",
+    "docs/evidence/b4/public-01/identity.json": "ffeda8d2e6c3053e4902f8ed270e2569a041bf96fa769b572f683547ea6729ce",
+    "docs/evidence/b4/public-01/raw.jsonl.gz": "ae80ccee7af5e489e9b508bac9df59195bd3e7353cfa6fdad87c747bce6d3bc5",
+    "docs/evidence/b4/public-01/rows.json": "68ec15c93d2b2dd308e342b1de808b7c5489909811fd1246380d1f8369892a8d",
+    "docs/evidence/b4/public-01/snapshot.zip": "fb3ae3a6306a82f72f69a53103eed023664fa2778a366357fa2a2c3fea024983",
+    "docs/evidence/b4/public-01/sources.json": "dbf65dab961bbef126dfda2c6768e4209731f7213db450d8a794ca236ec4271b",
+    "docs/evidence/b4/public-02/final.json": "1191a06fb404b2c77ec295bec2f44a220ba7e7680fd469569887d00deadcd253",
+    "docs/evidence/b4/public-02/identity.json": "def34c48fb9c5dade0e221f1a25188a156a9f4dfa2de8fd97088857a822b2c2c",
+    "docs/evidence/b4/public-02/policy.json": "d381c253e852e127f4afadcd95f0a8e848b1cc98413cfe8a4b032f268cc6265e",
+    "docs/evidence/b4/public-02/raw.jsonl.gz": "b5f09ca7c1256ffcf36bf669a280b6c1601c727ebebd5dd9bba23826f7f42896",
+    "docs/evidence/b4/public-02/rows.json": "d080bf283e8b967b7af9cc20d3b979b570b1b20234044b8f650cb981392a7aa5",
+    "docs/evidence/b4/public-02/snapshot.zip": "50ed9e287685c7eba1d97216a3773927c22fd7dc9e74a4f12b5ef8f52326e2af",
+    "docs/evidence/b4/public-02/sources.json": "5fbe9fc318f03447a04db723fc1bd8b9ba3d2ae966b01dbd47420a294bdd194a",
+    "docs/evidence/b4/review.json": "ae5089eeac3001cd576904ffbcce5b0391e3d0bd3544483529a4fa694b89fa74",
+    "examples/b4/verify_run.cclng": "fc9caa067f044429fb427449796dbdfbff5a4de41a1f9cbfff4f0e4793c800e8",
+    "experiments/b4/association.py": "b4d185bc29a8f58f0af5d4ffbc71e4d761011d4126d425c4b205e7a32a21044a",
+    "experiments/b4/cases.py": "9d7d5b81895fad0c94be4241b4abe3268cb8bc32634c456640f2ee56cedc9a9e",
+    "experiments/b4/check_link.py": "0a82b2df7266cd49746542b11a367bfed969aebdd0eb661f3e7e4826e315ef13",
+    "experiments/b4/contract.json": "dcd940b4086b6ebc3115964c18d47426fc8265fde691c818fece28796ea06515",
+    "experiments/b4/link.json": "0a983e038ea4760acb3430ac178f23ede8333bf40375c9299f95a59f218adb6c",
+    "experiments/b4/link.py": "ff08a6482086335cab1c8ecf7985f96e962a8414c33fbf6c042a94cdec30ad22",
+    "experiments/b4/prepare.py": "4f1750c38ccad357ea7634b44ab294ad442bf8fe630a5e0f9eda89ba734582db",
+    "experiments/b4/probe_b4.py": "b7543e33b6eda3d61e6e02f3596d395b14c625558b4006b3d99677ae81e7a66a",
+    "experiments/b4/review.py": "a12760c9dcc6b7cdbb0eea0d795745b7c50c0e7d837a1f46a5e317a5ca386f6b",
+    "docs/evidence/b5/index.json": "4f02354084ce0f888c8f94a940e489321b000ec18974d1ba340da951c81dc193",
+    "docs/evidence/b5/minimal/demo.json": "b161b6fcaafae7c1da52aad7ca28614fe9b6e77c6082e2bd30a787e3124cb7a6",
+    "docs/evidence/b5/minimal/during-build.json": "87b3f2527c4281f1712fcfa8a093a2a665d7df211453b3ad65c1e0345f4db91a",
+    "docs/evidence/b5/minimal/during-output.json": "009b0144af1d80c14b82a333eb3791feb7bee13567cd7bdd33ea43374535cf2a",
+    "docs/evidence/b5/minimal/P-P.json": "d90b1ab15106e4e97369fe8cf44fb3bb647c5f73c13df368fb305ea873be7202",
+    "docs/evidence/b5/minimal/P-T.json": "62d3f3557a1ac5a303446ffe6a000c609c26ade53c53feafdceaffc44ae61a97",
+    "docs/evidence/b5/minimal/restart.json": "55daaa4afb5bbed4325817fa9169327711a147ab4ef154115221fae6e94e71e3",
+    "docs/evidence/b5/minimal/sources.json": "15a5c47d14b9e762c9c3d0a635572e92e5e36923793aaacc0a018cc42391a1af",
+    "docs/evidence/b5/minimal/summary.json": "45ab52600c35a249abf8f98b58dd0acb41904cbba94d1ca53ae39fb0ec9bf858",
+    "docs/evidence/b5/minimal/T-P.json": "f214111fb4a0b1df6f6c12ec691bd671bcfc035f4cbb4defc9da9c7a721e7c4a",
+    "docs/evidence/b5/precheck/inputs.json": "f2393bb5d00f3a870545220c206af038c513e0c4a6b83fb568126140e80eb012",
+    "docs/evidence/b5/precheck/predictions.json": "a06c6c646d5728a894eb32fabf4dcd0324de6cc606e155f55290bbad981bf484",
+    "docs/evidence/b5/public-01/environment.json": "f16ddd8bd0d5d206c379a4433a2c7fe15afcf5f55719fe8821ed680e648aab94",
+    "docs/evidence/b5/public-01/policy.json": "57694d16848b553aa3ef52ed16067b5bf2ac20276d6e0d3c2b55dba0d3a9930e",
+    "docs/evidence/b5/public-01/raw.jsonl.gz": "98ea293640490196a08a2a1a440dd4252f4646bc59512d8266f29db467beda6c",
+    "docs/evidence/b5/public-01/rows.json": "6b1e6ccb944e576c5ec565db4cf9cd6cdacf4e63fb20040e904d063328d8c45e",
+    "docs/evidence/b5/public-01/snapshot.zip": "215bb270f06e98db881687590269aa0c75c481a220d21dd08f5757c7075295bf",
+    "docs/evidence/b5/public-01/sources.json": "becccb3f58b2aec859cb45f8d4b683723a3c63188f53727bbbed90dd4906a3a0",
+    "docs/evidence/b5/review/results.json": "a9476b81c1b9c864b8bfa28b8c73e75a5d5fc93558da02955caece7237382823",
+    "docs/evidence/b5/usage.jsonl": "6ab5e88f0b3a7467e84fc147e0feee8f15ffccd6c9a7a602e98174989fcc75e5",
+    "examples/b5/chain.cclng": "dcafb6dec4ff7207aa65fc38a28d91c614447f02e5c88e542411b6150bf37425",
+    "examples/b5/events.txt": "e56b78d848e3e088c2170ddcf438f22040f65697ff30836e5c0e30a2d646b6fb",
+    "experiments/b5/budget.py": "6bdd6d22f83fd05635af8d7cf15e4e5b4961e570b5d28ef8b9e473849a79f165",
+    "experiments/b5/cases.py": "5a347c3ca79d28307d57bb621f67364ab80151b2fc10a37425d200ff139fe5a2",
+    "experiments/b5/contract.json": "ca0d401199aaebfeb0f04d3ae130f0a9ec1e584f1817fa377f456d73a6b72612",
+    "experiments/b5/isolation.py": "cfff06e0af55946456a19d1b104b8a6c53207d6dec9bff3ec85a6d4d002289e6",
+    "experiments/b5/precheck.py": "ce2e0dbaa2b72a70edefe0de63f0f31199bc3cb3beb1dbf1b15ee4f0a1a5ab7c",
+    "experiments/b5/prepare.py": "37da675e7e44a390f038540b14ce494d3c3137a92ad92a76f1ae809ee656b223",
+    "experiments/b5/review.py": "75775a06d0bc8b36c09be58931fc99459df111fc76f718995beae0d1c77061bb",
+    "experiments/b5/runner.py": "327900acce9b79af4de728331bb69b49f4693b1dee1e037968c5b2e984eed12c",
+    "experiments/b5/semantics.py": "fb0dba4d3c026cce1e8e675d76d655a0f15ad00c1c8cb062417fbab81bec0e2d"
   }
 }

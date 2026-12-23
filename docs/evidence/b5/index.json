@@ -1,0 +1,172 @@
+{
+  "id": "b5.in-process@1",
+  "goals": [
+    "N13",
+    "N15"
+  ],
+  "previous": "docs/evidence/b4/index.json",
+  "decision": "local-verified-chain",
+  "formal_freeze": false,
+  "full_self_hosting": false,
+  "independent_toolchain": false,
+  "concurrent_runtime": false,
+  "no_bootstrap_required": false,
+  "scope": "Windows x86_64 GNU S0, bounded MA8. No host image handoff within one call. Source-only route relies on S0 lowering and a trusted launcher. Common author. Timings descriptive only.",
+  "observed": {
+    "ccl_calls": 94,
+    "cpu_s": 14.0625,
+    "wall_s": 14.075849400018342,
+    "peak_commit_bytes": 20279296,
+    "evidence_bytes_excluding_index": 150639
+  },
+  "limits": {
+    "cpu_s": 120,
+    "wall_s": 300,
+    "commit_mib": 512,
+    "output_mib": 12,
+    "ccl_calls": 108,
+    "s0_steps_per_call": 24000000,
+    "scope": "B5 累计。Job Object 预检、开发、失败、运行与首次复核。治理、后续只读复查和人机编辑另计。"
+  },
+  "review": {
+    "calls": 87,
+    "fused": 57,
+    "statuses": {
+      "0": 22,
+      "7": 5,
+      "6": 4,
+      "5": 4,
+      "8": 1,
+      "3": 1,
+      "9": 5,
+      "2": 2,
+      "4": 1,
+      "1": 12
+    },
+    "paired": 6,
+    "totals": {
+      "2": {
+        "calls": 6,
+        "input_bytes": 13154,
+        "stdout_bytes": 2769,
+        "intermediate_words": 0,
+        "steps": 2096007,
+        "wall_ns": 836512400,
+        "max_peak": 16456
+      },
+      "3": {
+        "calls": 6,
+        "input_bytes": 13202,
+        "stdout_bytes": 3465,
+        "intermediate_words": 0,
+        "steps": 8537511,
+        "wall_ns": 934364900,
+        "max_peak": 18872
+      },
+      "4": {
+        "calls": 6,
+        "input_bytes": 8012,
+        "stdout_bytes": 3657,
+        "intermediate_words": 0,
+        "steps": 10124559,
+        "wall_ns": 937187100,
+        "max_peak": 19864
+      },
+      "5": {
+        "calls": 6,
+        "input_bytes": 1640,
+        "stdout_bytes": 2277,
+        "intermediate_words": 0,
+        "steps": 249866,
+        "wall_ns": 786987400,
+        "max_peak": 9576
+      },
+      "split2": {
+        "calls": 12,
+        "input_bytes": 15756,
+        "stdout_bytes": 6243,
+        "intermediate_words": 500,
+        "steps": 2139006,
+        "wall_ns": 1566627700,
+        "max_peak": 14688
+      },
+      "split3": {
+        "calls": 18,
+        "input_bytes": 33690,
+        "stdout_bytes": 18171,
+        "intermediate_words": 2828,
+        "steps": 8823552,
+        "wall_ns": 2453627500,
+        "max_peak": 17344
+      }
+    },
+    "minimal": {
+      "calls": 7,
+      "late_fault_same_output": true,
+      "transitions": {
+        "P-P": [
+          0,
+          32010,
+          348,
+          0,
+          0,
+          3852,
+          112,
+          0
+        ],
+        "P-T": [
+          0,
+          40789,
+          388,
+          0,
+          0,
+          1670,
+          112,
+          0
+        ],
+        "T-P": [
+          0,
+          6887,
+          348,
+          0,
+          0,
+          3852,
+          112,
+          0
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "docs/evidence/b5/minimal/demo.json": "b161b6fcaafae7c1da52aad7ca28614fe9b6e77c6082e2bd30a787e3124cb7a6",
+    "docs/evidence/b5/minimal/during-build.json": "87b3f2527c4281f1712fcfa8a093a2a665d7df211453b3ad65c1e0345f4db91a",
+    "docs/evidence/b5/minimal/during-output.json": "009b0144af1d80c14b82a333eb3791feb7bee13567cd7bdd33ea43374535cf2a",
+    "docs/evidence/b5/minimal/P-P.json": "d90b1ab15106e4e97369fe8cf44fb3bb647c5f73c13df368fb305ea873be7202",
+    "docs/evidence/b5/minimal/P-T.json": "62d3f3557a1ac5a303446ffe6a000c609c26ade53c53feafdceaffc44ae61a97",
+    "docs/evidence/b5/minimal/restart.json": "55daaa4afb5bbed4325817fa9169327711a147ab4ef154115221fae6e94e71e3",
+    "docs/evidence/b5/minimal/sources.json": "15a5c47d14b9e762c9c3d0a635572e92e5e36923793aaacc0a018cc42391a1af",
+    "docs/evidence/b5/minimal/summary.json": "45ab52600c35a249abf8f98b58dd0acb41904cbba94d1ca53ae39fb0ec9bf858",
+    "docs/evidence/b5/minimal/T-P.json": "f214111fb4a0b1df6f6c12ec691bd671bcfc035f4cbb4defc9da9c7a721e7c4a",
+    "docs/evidence/b5/precheck/inputs.json": "f2393bb5d00f3a870545220c206af038c513e0c4a6b83fb568126140e80eb012",
+    "docs/evidence/b5/precheck/predictions.json": "a06c6c646d5728a894eb32fabf4dcd0324de6cc606e155f55290bbad981bf484",
+    "docs/evidence/b5/public-01/environment.json": "f16ddd8bd0d5d206c379a4433a2c7fe15afcf5f55719fe8821ed680e648aab94",
+    "docs/evidence/b5/public-01/policy.json": "57694d16848b553aa3ef52ed16067b5bf2ac20276d6e0d3c2b55dba0d3a9930e",
+    "docs/evidence/b5/public-01/raw.jsonl.gz": "98ea293640490196a08a2a1a440dd4252f4646bc59512d8266f29db467beda6c",
+    "docs/evidence/b5/public-01/rows.json": "6b1e6ccb944e576c5ec565db4cf9cd6cdacf4e63fb20040e904d063328d8c45e",
+    "docs/evidence/b5/public-01/snapshot.zip": "215bb270f06e98db881687590269aa0c75c481a220d21dd08f5757c7075295bf",
+    "docs/evidence/b5/public-01/sources.json": "becccb3f58b2aec859cb45f8d4b683723a3c63188f53727bbbed90dd4906a3a0",
+    "docs/evidence/b5/review/results.json": "a9476b81c1b9c864b8bfa28b8c73e75a5d5fc93558da02955caece7237382823",
+    "docs/evidence/b5/usage.jsonl": "6ab5e88f0b3a7467e84fc147e0feee8f15ffccd6c9a7a602e98174989fcc75e5",
+    "examples/b5/chain.cclng": "dcafb6dec4ff7207aa65fc38a28d91c614447f02e5c88e542411b6150bf37425",
+    "examples/b5/events.txt": "e56b78d848e3e088c2170ddcf438f22040f65697ff30836e5c0e30a2d646b6fb",
+    "experiments/b5/budget.py": "6bdd6d22f83fd05635af8d7cf15e4e5b4961e570b5d28ef8b9e473849a79f165",
+    "experiments/b5/cases.py": "5a347c3ca79d28307d57bb621f67364ab80151b2fc10a37425d200ff139fe5a2",
+    "experiments/b5/contract.json": "ca0d401199aaebfeb0f04d3ae130f0a9ec1e584f1817fa377f456d73a6b72612",
+    "experiments/b5/isolation.py": "cfff06e0af55946456a19d1b104b8a6c53207d6dec9bff3ec85a6d4d002289e6",
+    "experiments/b5/precheck.py": "ce2e0dbaa2b72a70edefe0de63f0f31199bc3cb3beb1dbf1b15ee4f0a1a5ab7c",
+    "experiments/b5/prepare.py": "37da675e7e44a390f038540b14ce494d3c3137a92ad92a76f1ae809ee656b223",
+    "experiments/b5/review.py": "75775a06d0bc8b36c09be58931fc99459df111fc76f718995beae0d1c77061bb",
+    "experiments/b5/runner.py": "327900acce9b79af4de728331bb69b49f4693b1dee1e037968c5b2e984eed12c",
+    "experiments/b5/semantics.py": "fb0dba4d3c026cce1e8e675d76d655a0f15ad00c1c8cb062417fbab81bec0e2d"
+  }
+}
