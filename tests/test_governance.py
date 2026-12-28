@@ -188,6 +188,88 @@ class Governance(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     tr.parse(self.spec, bad)
 
+    def test_q1_is_a_precheck_only(self):
+        self.assertEqual(tr.lookup("Q1")["precheck"], tr.Q1)
+        self.assertEqual(tr.lookup("N20")["precheck"], tr.Q1)
+        self.assertEqual(tr.lookup("N20")["status"], "OPEN")
+        paths = (tr.Q1, *tr.probe_files(tr.Q1), "experiments/e1/v1/meter.py")
+        raw = {p: (ROOT / p).read_bytes() for p in paths}
+        tr.check_q1(raw)
+        for p in paths[1:]:
+            with self.subTest(path=p), self.assertRaisesRegex(ValueError, "Q1"):
+                tr.check_q1({**raw, p: raw[p] + b" "})
+        for field in ("formal_freeze", "real_time", "learning", "ccl_calls"):
+            changed = dict(json.loads(raw[tr.Q1]), **{field: True})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Q1"):
+                tr.check_q1({**raw, tr.Q1: json.dumps(changed).encode()})
+
+    def test_q1_decisions_from_raw_receipts(self):
+        # No import of the probe, its verifier or aggregate counts.
+        src = ROOT / "docs/evidence/q1/public-01"
+        rows = [json.loads(line) for line in (src / "events.jsonl").read_bytes().splitlines()]
+        trials = {(key, delay, arrival, method): (acts, work["full"])
+                  for tag, key, delay, arrival, method, acts, work in (r for r in rows if r[0] == "trial")}
+        self.assertEqual(len(trials), 16 * 6 * 9)
+        cases = {r[1]: r for r in rows if r[0] == "case"}
+        self.assertEqual(len(cases), 16)
+        both = {"1GX", "1UY", "1UU", "1YU", "1Tr", "1bU"}
+        only_value = {"1UG", "1Uc", "1Zc"}
+        for key, row in cases.items():
+            history = key.split("/")[1]
+            denied = history.endswith("D")
+            reuse = history in both
+            self.assertEqual(row[4], [denied or reuse or history in only_value, denied or reuse])
+            for delay in (0, 1):
+                for arrival in (0, 1, None):
+                    acts, work = trials[key, delay, arrival, "watch"]
+                    self.assertEqual((acts, work), trials[key, delay, arrival, "one"])
+                    self.assertEqual(work, int(not denied and not reuse))
+                    for purpose, valid, (tick, answer, ticket) in zip("VS", row[4], acts, strict=True):
+                        if arrival is None:
+                            self.assertEqual((tick, answer, ticket), (1, "wait", None))
+                        else:
+                            self.assertEqual(ticket, ["item", purpose, 2, 2, not denied])
+                            self.assertEqual(tick, arrival if denied or reuse else max(arrival, delay))
+                            self.assertEqual(answer, "deny" if denied else "use" if valid else "renew")
+            if denied:
+                twin = key[:-1] + "U"
+                self.assertEqual(row[5], cases[twin][5])
+                for delay in (0, 1):
+                    self.assertEqual(trials[key, delay, None, "watch"], trials[twin, delay, None, "watch"])
+
+    def test_reuse_scope_and_sources(self):
+        self.assertEqual(tr.lookup("I1")["shared_probe"], tr.REUSE)
+        self.assertEqual(tr.lookup("C1")["shared_probe"], tr.REUSE)
+        raw = {p:(ROOT / p).read_bytes() for p in tr.input_files()}
+        tr.check_reuse(raw)
+        for p in ("examples/reuse/watch.cclng", "examples/e1/lineage.cclng",
+                  "examples/bound-input/statistics-en.cclng", "docs/evidence/reuse/contrast/raw.jsonl"):
+            with self.subTest(path=p), self.assertRaisesRegex(ValueError, "reuse"):
+                tr.check_reuse({**raw,p:raw[p]+b" "})
+        for field in ("formal_freeze","language_change","real_time","learning"):
+            changed = dict(json.loads(raw[tr.REUSE]), **{field: True})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "reuse"):
+                tr.check_reuse({**raw,tr.REUSE:json.dumps(changed).encode()})
+
+    def test_reuse_saved_effects_and_faults(self):
+        verify = ROOT / "experiments/reuse/verify.py"
+        run = subprocess.run([sys.executable,"-B",str(verify)],capture_output=True,check=True)
+        self.assertEqual(json.loads(run.stdout),dict(calls=480,prefixes=42,
+                                                     steps_wins=list("abcd"),verified=True))
+        # Raw intervention checks must reject a no-op substituted for a real bounds fault.
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp)/"reuse"
+            shutil.copytree(ROOT/"docs/evidence/reuse",copy)
+            path = copy/"contrast/raw.jsonl"
+            rows = [json.loads(r) for r in path.read_bytes().splitlines()]
+            fault = next(r for r in rows if r["key"]=="branch/2/use/0")
+            self.assertEqual(json.loads(base64.b64decode(fault["out"]))["fault"]["code"],"E_BOUNDS")
+            fault.update(code=0,out=base64.b64encode(b'{"output":["0"],"fault":null}').decode())
+            path.write_text("".join(json.dumps(r)+"\n" for r in rows),encoding="utf8")
+            bad = subprocess.run([sys.executable,"-B",str(verify),str(copy)],capture_output=True)
+            self.assertNotEqual(bad.returncode,0)
+            self.assertIn(b"branch/2/use/0",bad.stderr)
+
     def test_b1_review_challenges_shared_wrong_trace(self):
         # All three receipts agree on the same impossible PC, with untouched final results.
         source = ROOT / "docs/evidence/b1/public-01"
@@ -1802,7 +1884,7 @@ case.assertEqual(len(observed), 11)
             for wrong in (f"0016,{probe}", f"{decision},L1", f"{decision},M0", f"0015,{probe}"):
                 with self.subTest(goal=goal, wrong=wrong), self.assertRaises(ValueError):
                     tr.parse(self.spec, self.csv.replace(line, line.replace(link, wrong)))
-            for record in (f"-,{tr.M0},OPEN", f"-,{tr.B3},OPEN", f"-,{tr.B2D},OPEN", "-,-,ACCEPTED"):
+            for record in (f"-,{tr.M0},OPEN", f"-,{tr.B3},OPEN", f"-,{tr.B2D},OPEN", f"-,{tr.Q1},OPEN", "-,-,ACCEPTED"):
                 with self.subTest(goal=goal, record=record), self.assertRaises(ValueError):
                     tr.parse(self.spec, self.csv.replace(line, line.replace("-,-,OPEN", record)))
             with self.assertRaises(ValueError):

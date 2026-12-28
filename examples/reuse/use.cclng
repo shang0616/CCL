@@ -1,0 +1,17 @@
+#!ccl locale=en
+# Pure consumer. Test the supplied capacity against *actual* demand.
+fn main():
+    let d = read_ints()
+    if len(d) < 3 or d[0] < 0 or d[0] > 3 or d[1] < 1 or d[1] > 64:
+        print(900)
+        return
+    if d[0] != 1:
+        print(0)
+        return
+    var buffer = 0..d[1]
+    var total = 0
+    for i in 2..len(d):
+        let at = d[i] - 1
+        set(mut buffer, at, i)
+        total = total + buffer[at]
+    print(total)

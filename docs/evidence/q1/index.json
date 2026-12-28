@@ -1,0 +1,40 @@
+{
+  "id": "q1.same-value@preflight-1",
+  "scope": "PREFLIGHT_ONLY",
+  "goals": [
+    "N20"
+  ],
+  "base": "67b0fb9d69b6aeb08288248b902e9eaea1fc439fa68c14cdea8e7bc88a21a995",
+  "formal_freeze": false,
+  "ccl_calls": 0,
+  "learning": false,
+  "real_time": false,
+  "replay": "python -B -X utf8 experiments/q1/run.py",
+  "platform": "Windows x64, Python 3.12.10",
+  "event_schema": {
+    "case": [
+      "key",
+      "pair_in_domain",
+      "states_v0_v1_v2",
+      "eligible_V_S",
+      "changed_active_domain_bit"
+    ],
+    "trial": [
+      "key",
+      "full_delay",
+      "permission_arrival_or_null",
+      "method",
+      "V_S_decisions_tick_action_receipt",
+      "counts"
+    ]
+  },
+  "sha256": {
+    "docs/evidence/q1/public-01/events.jsonl": "5a69976e40818258996c487ae8cf366c259ea99143b5abb6ef50bd54a8e5fb88",
+    "docs/evidence/q1/public-01/report.json": "5da0ff464b910edbab5d1d9491df710acf1418f4e8ecfdf270295415ba33a830",
+    "docs/evidence/q1/public-01/usage.json": "d76d41ecb724b797e0e8114e7ec47607198ff9b05e39bd455f55b5bcd045d3a5",
+    "experiments/q1/contract.json": "a934c6517ac5757de11912f9de1f7f70903df828697b5bea31e7f2383dbec1b4",
+    "experiments/q1/probe.py": "6bc63df794ccde67f65efc5eaf4568a95b5a99edfadd27cb115445575146a787",
+    "experiments/q1/reference.py": "4010284c5f00e045e9d9eee4a6665368e9e7fdd63261168a2a7ed6cc2eab8730",
+    "experiments/q1/run.py": "c82927377201ef668557051144a18058b586c01be228b3234e804dc62b5b4b92"
+  }
+}

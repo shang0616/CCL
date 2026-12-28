@@ -4,9 +4,9 @@
 
 全部为开放目标。首个探针用于定位，局部观测不关闭目标。[M0](../history/m0.md) 与 [B1–B27](../research/bootstrap.md) 的原判和失败按批保留。按编号查询 [来源与证据](../research/reading-guide.md)，共用批次只算一次。
 
-N19 关联 N05、N08、N11、N14、N17。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。
+N19 关联 N05、N08、N11、N14、N17。[跨计算与记忆的局部试验](../research/interactive-feedback.md#新增项与旧依据)已运行，I1 的实时反馈仍待验证。
 
-N20 关联 N02、N06、N08、N09、N11、N17、N19。[保真研究](../research/fidelity.md)提出的 Q1 尚未实施。N17 的自主诊断按 L1 另验。
+N20 关联 N02、N06、N08、N09、N11、N17、N19。[Q1 有限预检](../evidence/q1/index.json)只检验[两类问题的信息边界](../research/fidelity.md#同值换源的有限预检)。N17 的自主诊断按 L1 另验。
 
 |编号|目标|首个探针|量度|反证或停止信号|状态|
 |---|---|---|---|---|---|

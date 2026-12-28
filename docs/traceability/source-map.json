@@ -276,7 +276,8 @@
       "title": "动态结构与局部修改",
       "decision": "docs/adr/0015-machine-native.md",
       "probe": "M0",
-      "status": "OPEN"
+      "status": "OPEN",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "N06": {
       "file": "SPEC.md",
@@ -298,7 +299,8 @@
       "title": "认知计算",
       "decision": "docs/adr/0015-machine-native.md",
       "probe": "C1",
-      "status": "OPEN"
+      "status": "OPEN",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "N08": {
       "file": "SPEC.md",
@@ -430,7 +432,8 @@
       "title": "交互式结构编辑与实时计算反馈",
       "decision": "docs/adr/0017-interactive-feedback.md",
       "probe": "I1",
-      "status": "OPEN"
+      "status": "OPEN",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "N20": {
       "file": "SPEC.md",
@@ -441,7 +444,9 @@
       "title": "信息保真与可恢复边界",
       "decision": "docs/adr/0018-information-fidelity.md",
       "probe": "Q1",
-      "status": "OPEN"
+      "status": "OPEN",
+      "precheck": "docs/evidence/q1/index.json",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "M0": {
       "file": "docs/history/m0.md",
@@ -458,26 +463,30 @@
     "I1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        33,
-        36
+        29,
+        32
       ],
       "title": "连续编辑与反馈资格",
-      "kind": "plan"
+      "kind": "plan",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "Q1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        37,
-        42
+        33,
+        38
       ],
       "title": "转换后还能回答什么",
-      "kind": "plan"
+      "kind": "plan",
+      "precheck": "docs/evidence/q1/index.json",
+      "contract": "experiments/q1/contract.json",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "P1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        43,
-        46
+        39,
+        42
       ],
       "title": "执行与硬件",
       "kind": "plan"
@@ -485,17 +494,18 @@
     "C1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        47,
-        50
+        43,
+        46
       ],
       "title": "状态与认知",
-      "kind": "plan"
+      "kind": "plan",
+      "shared_probe": "docs/evidence/reuse/index.json"
     },
     "X1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        51,
-        56
+        47,
+        52
       ],
       "title": "创造与改进",
       "kind": "plan"
@@ -515,8 +525,8 @@
     "B28": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        61,
-        68
+        57,
+        64
       ],
       "title": "短路分支与跨函数调用",
       "kind": "plan"
@@ -524,8 +534,8 @@
     "K1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        69,
-        72
+        65,
+        68
       ],
       "title": "跨层机制替换",
       "kind": "plan"
@@ -533,8 +543,8 @@
     "L1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        73,
-        78
+        69,
+        74
       ],
       "title": "从计算后果形成可检验的认识",
       "kind": "plan"
@@ -542,8 +552,8 @@
     "D1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        79,
-        81
+        75,
+        77
       ],
       "title": "参考资料与执行一致性",
       "kind": "plan"
@@ -1021,12 +1031,12 @@
     "SPEC.md": "e670eb18213de9e0c7bceacd077c7d61c0ba227d7fa988acffc77d7e5afe186c",
     "docs/traceability/requirements.csv": "aa66cf35c86f6c3373d50611581a0131dfe5cdeb2417941c5d21c0b8c442f3e4",
     "docs/adr/0015-machine-native.md": "6e8b1ec013d9e7c64db4f20b7906e692797131f8faf8e3512796b340ae4cd60d",
-    "docs/planning/m0.md": "cad312ac0c7b512b86e8da011067843aad7228a252de8404e83071a6fa2ae6b8",
+    "docs/planning/m0.md": "0430ce9c781c4b087c83dded6eb45ab3c0f6b4056fb46720872bdde899eb7549",
     "docs/adr/0016-knowledge.md": "0130cfc7b0b6b3659b65847c78dc6ffcec6c43e71e74f1b2b80cb2990712b062",
     "docs/adr/0017-interactive-feedback.md": "81852fab8a380c9d5e2424c0c9736567bb23dacf98dd0fe8110e90c39159ee4f",
-    "docs/research/interactive-feedback.md": "ed3d5a76041febd493e5a3e98a8caf8a47e20aee95a08ad9e9277e5d7f70d947",
+    "docs/research/interactive-feedback.md": "7915f988e661c54b8e2db844836b7907a60acbdc491d89673a7ce18f1cee58e7",
     "docs/adr/0018-information-fidelity.md": "cb45b0c63644aed82bcdcb13b558f9e395304b725ce5349ae1a8774d5e14d7a9",
-    "docs/research/fidelity.md": "5811ecc79f5d8f15a571a43cd384032fa463a64a4083e512add77061e1344a19",
+    "docs/research/fidelity.md": "a0fc13219716ca7b00b7c4cd4913e91a5910902e3d66a6511f393955773d4f87",
     "docs/history/fidelity.md": "bc743c2b5ab6c094a0c79486015e7882b0f781a8f1203720fe6252abfdfe1e8b",
     "docs/history/m0.md": "b5f994594c125d4ac1527821fa422bb71f51f0d8e84ddd184b09b131340bff66",
     "docs/history/b01-03.md": "a89d3ae00322714e04cff4f5bf1de074653845dbb4b71cb06b077a149c8a581a",
@@ -1037,11 +1047,11 @@
     "docs/history/b16-19.md": "060702c7e6c193897370a43ed04a0213d9c4facacba7099a1f8bc59c84d185db",
     "docs/history/b20-24.md": "a709481e18f668cfc6fd055850d8cee32f80f07ec115826da4ba48ac24ab78f0",
     "docs/history/b25-27.md": "64de80dd2c4ba7c16028812ebdcbec82bda8123cb6d844b1f69a928dcbdac76e",
-    "docs/research/knowledge.md": "62d955081b45ecfc157586abbe151368985bd916a8c15de4b7fb733bd80615a0",
+    "docs/research/knowledge.md": "eee6eca593c3f7d1e28a69c181a4a0350011da730ecf209866dbc12406f9baed",
     "docs/research/machine-native.md": "b1914831eb820fc5fb36ed23fdeae38b5829ff4d49e279405cf39d5c3098091f",
     "docs/research/bootstrap.md": "53fd7d122bb3a4f6acead3961b5361011a4a4d419b9bdb4ae88c794656bb4c73",
     "docs/research/reading-guide.md": "8a6e994c9885c03aec37016d9f37d49fedce842f2268d11d6b56c4597be896d7",
-    "docs/planning/current.md": "927a1510f3835b20048457d67d01aa5adb59a0a46af611d72da5e410aeb699df",
+    "docs/planning/current.md": "5866049dc1ff38f2d28fc286b9e0312ca354fefa70e73954b5ff84a6c7449c70",
     "docs/reference/catalog.json": "fabd9e0a2cb1abbbdb68db0d5703782fea8a83396df890436c8a5bbf7de1a3d4",
     "tools/reference.py": "02164b513ad2986e6b85fc89dfa097c1aea3d94463bac196534c4ad3a96da793",
     "docs/reference/receipts/s0-sum-01.json": "babdc0ff44f20651306aa8ab77ec7104fd46e2037ace18b78f4d96a1e35538be",
@@ -1081,6 +1091,45 @@
     "experiments/m0/run.py": "e904827e49e60a2430aece7b31dbe2b17030e0e56bbcb3b94e81e2b2d043b644",
     "experiments/m0/worker.py": "8366220874f5a18ce7d17488aa251a6b14cd5e600cd87a2ea482c5021a9bf129",
     "experiments/m0/world.py": "017663e42cfe249b7244b313d9fc00083d3cb8e78892c06815878844c57eeeae",
+    "docs/evidence/q1/index.json": "4eba0f8ce9d6290a2dd0de18e387199b42736df20bd2a8ec01bc94292af7a8a5",
+    "docs/evidence/q1/public-01/events.jsonl": "5a69976e40818258996c487ae8cf366c259ea99143b5abb6ef50bd54a8e5fb88",
+    "docs/evidence/q1/public-01/report.json": "5da0ff464b910edbab5d1d9491df710acf1418f4e8ecfdf270295415ba33a830",
+    "docs/evidence/q1/public-01/usage.json": "d76d41ecb724b797e0e8114e7ec47607198ff9b05e39bd455f55b5bcd045d3a5",
+    "experiments/q1/contract.json": "a934c6517ac5757de11912f9de1f7f70903df828697b5bea31e7f2383dbec1b4",
+    "experiments/q1/probe.py": "6bc63df794ccde67f65efc5eaf4568a95b5a99edfadd27cb115445575146a787",
+    "experiments/q1/reference.py": "4010284c5f00e045e9d9eee4a6665368e9e7fdd63261168a2a7ed6cc2eab8730",
+    "experiments/q1/run.py": "c82927377201ef668557051144a18058b586c01be228b3234e804dc62b5b4b92",
+    "docs/evidence/reuse/index.json": "3ac0e1654a0c22edbb3f69d13d527d379dd4b22e7a5ac23761f8f61e79bfb9d0",
+    "docs/evidence/reuse/audit/raw.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/reuse/audit/result.json": "fd3840d3e737a3ddafb6aef33b234fac0a60cc49d6a20e52a46e7679f5257ef8",
+    "docs/evidence/reuse/check-1/raw.jsonl": "985eab883e5bf6d77d8d65b6c09a19a46a51054f18d6a1739f1a76e45bf2c12d",
+    "docs/evidence/reuse/contrast/raw.jsonl": "10932ce7df08a0c73d8ae423398d6fd4449e3ea94c7364f96243590e3979244e",
+    "docs/evidence/reuse/contrast/result.json": "f44ed5d1474fc10a915df35fd9e22ad3df944bf3d8c10901ae514b37eecfd2d5",
+    "docs/evidence/reuse/contrast-audit/raw.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/evidence/reuse/contrast-audit/result.json": "7c81f841c2fd123acd5c2f9e35791ed4a45edbec08860794d3b68c617213c965",
+    "docs/evidence/reuse/isolate/raw.jsonl": "4b57e38fd8434e1a5671785db84281b9dfe8d416e5c11b6a0eb3a5a96c82b4f4",
+    "docs/evidence/reuse/isolate/result.json": "d11aa0af4420cdb84ba892bfa95fe603427e970b4dbc339e71da30da788a0771",
+    "docs/evidence/reuse/open/identity.json": "aff6072c2d4bb9c1ca502bd80c19fcb1674078710f0abd0646497f4fc47bbc55",
+    "docs/evidence/reuse/open/raw.jsonl": "98d8be5471c8bcdb18e5931de7e178407c9d5ec0385daeaa035945743ff536e0",
+    "docs/evidence/reuse/open/result.json": "96909aa3d057a17c3b43d5d4d10479a2f925d9021df65a6bf2ca1db70505962c",
+    "docs/evidence/reuse/pre/raw.jsonl": "df6c211c9de3b6b51ce1ee7001cd62963a29c7bcced22ff646635c4fe6b23100",
+    "docs/evidence/reuse/pre/result.json": "5dc875ae3ba7649435e27a2147c37fee47491b9a9cea8766413d96a61a5c04b3",
+    "docs/evidence/reuse/resume/identity.json": "34c7e1a29770eb2a6d296a5e0851aaedd5c2f2a60f131b4e7cf48ae1d75c682b",
+    "docs/evidence/reuse/resume/raw.jsonl": "39afa01bbbf20f2a3d87c15b5e634e9744905ffeefb0521ccb95d23f18d66299",
+    "docs/evidence/reuse/resume/result.json": "a2983dfbfb40d18d81c77c77d5f0c2ffdc7dbba65c9d883e29d98938deedf447",
+    "docs/evidence/reuse/usage.jsonl": "9f992bbe9d2eefec081a75d9188b6d623b52cb9d2361c5def9e2f9a7c07fca13",
+    "examples/reuse/ask.cclng": "c47d8a3aafde2ef58cf52c509f994019f804487b0055412c03c9bcf403d43a34",
+    "examples/reuse/use.cclng": "f9462b7729d40591b63a00ffaa15050cdc794be963e2d7d4440a377f2d09b45b",
+    "examples/reuse/watch.cclng": "af829ec9dd0d1988f92099d9be1cda27ac9aa823a72469c021885fba53b38bc6",
+    "experiments/reuse/bench.py": "64438dc857bb5e216325dc3b7285ebac78622be7655b9ddedecd4a148a83255e",
+    "experiments/reuse/check.py": "b4be96be6f02d91f2566b289564794c70b06ff8474ab71f21e00c86735c9bd73",
+    "experiments/reuse/contract.json": "174e426f3ab44d3c9314e298ce09ee4549fa169e0d9437b9a26054f9146c5525",
+    "experiments/reuse/contrast.py": "6e764890668c753e63c2d1178e4d4f495d52561d49b2cabe5d01de27aa8c9415",
+    "experiments/reuse/inputs.py": "9da6cfffa905d7e7c7ca9c426c03a3451e652d0451969f55d139e86b954f8d13",
+    "experiments/reuse/review.py": "efb3b2d084e516758bae6836fd54a85f70b8c1e6103ebf3d89d9d2179ccdd4cb",
+    "experiments/reuse/run.py": "ed0754857104d1b13c666d4997a51bc4d5cdc97fa07b0e3157dfda2341f40582",
+    "experiments/reuse/series.py": "1023d6053f9c94704fb506b289a8b651a98e6fb403fe7d324a7b4776b7e05c84",
+    "experiments/reuse/verify.py": "9e020439a8e1c9d0d7f0c441e2e90abde468367e3e0a4af47af3e3cfb6e137d0",
     "docs/evidence/b1/index.json": "cfddad11ad654b6ffb2059085f1cf912ccd1e5544f9ad053409504f4f4a24b9b",
     "docs/evidence/b1/audit-meter.jsonl": "e3362fbd3c333c36192a55eb2ce47b418d7f360841155942ac59230c691cf901",
     "docs/evidence/b1/public-01/final.json": "f51888309388735d330d32ed47f2d73e124168e5b88bc58ebe8e139ccbde254f",
@@ -1854,6 +1903,7 @@
     "experiments/b25/resume.py": "c023eda2d0d822412774f2e24e26cd93edb9a59fb2ed737a3fc014d875bc88df",
     "experiments/b25/review.py": "ba27bb6ffc787692406c231bad49a656b80b0113c1200ce3db43e80ab837e131",
     "examples/e1/lineage.cclng": "6d9fcd05b463ea2f99a74336ff32bf17a03eaa227563e0bc2f02da0fee1e1452",
+    "examples/bound-input/statistics-en.cclng": "d07092160837795f0226aea34b380f5ebe0b1a29822681d6ed133573c0720d7c",
     "runtime/bound_input.rs": "fe38b15dbea0011cc24c6f88c6e7d3bb14fc917573f086f733746ee6645a383a",
     "runtime/interpreter.rs": "ae863dfcc99240de2ef94015860715d7095b618af32046ccc2771047b66ea9a9",
     "experiments/e1/v1/meter.py": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",

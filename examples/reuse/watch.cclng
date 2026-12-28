@@ -1,0 +1,115 @@
+#!ccl locale=en
+# One active item per slot. A selected row justifies a contribution, not exclusion.
+# Compare rank by value, then earliest surviving event. Zero is the empty row.
+fn better(i: I64, j: I64, rank: Array<I64>) -> Bool:
+    return rank[i] > rank[j] or (rank[i] == rank[j] and i < j)
+
+fn run(d: Array<I64>) -> Bool:
+    if len(d)<9 or len(d)>257 or (len(d)-1)%8!=0 or d[0]<0 or d[0]>3:
+        return false
+    let mode = d[0]
+    var active = 0..33
+    var versions = 0..33
+    var lane = 0..33
+    var rank = 0..33
+    var win = 0..4
+    for s in 0..33:
+        set(mut active,s,0)
+        set(mut versions,s,0)
+    set(mut rank,0,0)
+    set(mut lane,0,0)
+    for l in 0..4:
+        set(mut win,l,0)
+    var records = 0
+    let end = (len(d)-1)/8+1
+    for i in 1..end:
+        let p = 1+8*(i-1)
+        let kind = d[p]
+        var id = d[p+1]
+        let ver = d[p+2]
+        let value = d[p+3]
+        if id<1 or id>16 or ver<1 or ver>16:
+            return false
+        let drop = kind == -1 or kind == 10
+        var group = 0
+        var priority = i
+        var first = 1
+        var stop = 17
+        if kind>0:
+            id = id+16
+            records = records+1
+            if records>16 or (kind!=1 and kind!=4 and kind!=10):
+                return false
+            first = 17
+            stop = 33
+        else:
+            if kind< -1:
+                return false
+        let old = active[id]
+        if drop:
+            if old==0 or versions[id]!=ver or value!=0:
+                return false
+            group = lane[old]
+            set(mut active,id,0)
+        else:
+            if old!=0 or ver!=versions[id]+1:
+                return false
+            if kind==0:
+                if value<1 or value>64:
+                    return false
+                group = 1
+                priority = value
+            else:
+                if (value!=1 and value!= -1) or d[p+4]<1 or d[p+4]>2 or d[p+5]<1 or d[p+6]>9 or d[p+5]>d[p+6] or d[p+7]<0 or d[p+7]>7:
+                    return false
+                if kind==1 and d[p+4]==1 and d[p+5]<=5 and d[p+6]>=5 and d[p+7]==0:
+                    group = 2
+                    if value<0:
+                        group = 3
+            set(mut active,id,i)
+            set(mut versions,id,ver)
+        if drop or kind==0:
+            for k in 4..8:
+                if d[p+k]!=0:
+                    return false
+        set(mut lane,i,group)
+        set(mut rank,i,priority)
+
+        # Domain-independent maintenance. Full, range, update, or faulty witness-only.
+        var scan = false
+        if mode==0:
+            first = 1
+            stop = 33
+            for j in 1..4:
+                set(mut win,j,0)
+            scan = true
+        else:
+            if group!=0:
+                if mode==1 or (drop and win[group]==old):
+                    set(mut win,group,0)
+                    scan = true
+                else:
+                    if not drop and (mode==2 or i<=2) and better(i,win[group],rank):
+                        set(mut win,group,i)
+        if scan:
+            for j in first..stop:
+                let row = active[j]
+                let g = lane[row]
+                if g!=0 and (mode==0 or g==group) and better(row,win[g],rank):
+                    set(mut win,g,row)
+        print(win[1])
+        print(win[2])
+        print(win[3])
+        print(rank[win[1]])
+        var status = 0
+        if win[2]>0:
+            status = 1
+        if win[3]>0:
+            status = status+2
+        print(status)
+    return true
+
+fn main():
+    let d = read_ints()
+    if not run(d):
+        print(900)

@@ -1,0 +1,330 @@
+{
+  "counts": {
+    "prefixes": 42,
+    "decisions": 38,
+    "witness_wrong": 27,
+    "stale_capacity_or_state": 20,
+    "unchanged_output_wrong_binding": 7,
+    "held": 10,
+    "changed_use": 18,
+    "shadow_bounds": 15,
+    "shadow_failed_to_hold": 7,
+    "shadow_unneeded_hold": 1
+  },
+  "diagnosis": {
+    "e": {
+      "failing": 16,
+      "optimal": [
+        4
+      ],
+      "actual": [
+        4,
+        4
+      ]
+    },
+    "f": {
+      "failing": 8,
+      "optimal": [
+        18
+      ],
+      "actual": [
+        18,
+        31
+      ]
+    },
+    "g": {
+      "failing": 12,
+      "optimal": [
+        9,
+        24
+      ],
+      "actual": [
+        24,
+        31
+      ]
+    },
+    "h": {
+      "failing": 24,
+      "optimal": [
+        1,
+        8
+      ],
+      "actual": [
+        8,
+        1
+      ]
+    }
+  },
+  "steps": {
+    "open/a/path/0": 6944,
+    "open/a/path/1": 4093,
+    "open/a/path/2": 2531,
+    "open/a/path/3": 2514,
+    "open/b/path/0": 8639,
+    "open/b/path/1": 5127,
+    "open/b/path/2": 3012,
+    "open/b/path/3": 2966,
+    "open/c/path/0": 7020,
+    "open/c/path/1": 4717,
+    "open/c/path/2": 2630,
+    "open/c/path/3": 2584,
+    "open/d/path/0": 8542,
+    "open/d/path/1": 5122,
+    "open/d/path/2": 3024,
+    "open/d/path/3": 2980,
+    "resume/a/path/0": 16208,
+    "resume/a/path/1": 9190,
+    "resume/a/path/2": 6043,
+    "resume/a/path/3": 4886,
+    "resume/b/path/0": 17674,
+    "resume/b/path/1": 10654,
+    "resume/b/path/2": 7001,
+    "resume/b/path/3": 6924,
+    "resume/c/path/0": 16335,
+    "resume/c/path/1": 9836,
+    "resume/c/path/2": 6068,
+    "resume/c/path/3": 4896,
+    "resume/d/path/0": 17955,
+    "resume/d/path/1": 10833,
+    "resume/d/path/2": 7106,
+    "resume/d/path/3": 5883
+  },
+  "cheaper": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "costs": {
+    "pre/stats": {
+      "calls": 2,
+      "steps": 207,
+      "process_ns": 634568700,
+      "write_ns": 1982600,
+      "input_bytes": 6,
+      "out_bytes": 496,
+      "bounds": 0,
+      "peak_buffer_bytes": 16
+    },
+    "pre/use": {
+      "calls": 7,
+      "steps": 776,
+      "process_ns": 115736500,
+      "write_ns": 4891000,
+      "input_bytes": 46,
+      "out_bytes": 1913,
+      "bounds": 1,
+      "peak_buffer_bytes": 104
+    },
+    "pre/memory": {
+      "calls": 5,
+      "steps": 15198,
+      "process_ns": 922695000,
+      "write_ns": 3391200,
+      "input_bytes": 420,
+      "out_bytes": 2299,
+      "bounds": 0,
+      "peak_buffer_bytes": 912
+    },
+    "check-1/watch": {
+      "calls": 9,
+      "steps": 24743,
+      "process_ns": 1614090300,
+      "write_ns": 5784700,
+      "input_bytes": 505,
+      "out_bytes": 3757,
+      "bounds": 0,
+      "peak_buffer_bytes": 1352
+    },
+    "open/watch0": {
+      "calls": 4,
+      "steps": 31145,
+      "process_ns": 1096421300,
+      "write_ns": 13251700,
+      "input_bytes": 307,
+      "out_bytes": 1876,
+      "bounds": 0,
+      "peak_buffer_bytes": 1416
+    },
+    "open/watch1": {
+      "calls": 4,
+      "steps": 19059,
+      "process_ns": 1011616900,
+      "write_ns": 9531600,
+      "input_bytes": 307,
+      "out_bytes": 1876,
+      "bounds": 0,
+      "peak_buffer_bytes": 1416
+    },
+    "open/watch2": {
+      "calls": 4,
+      "steps": 11197,
+      "process_ns": 966070800,
+      "write_ns": 10150500,
+      "input_bytes": 307,
+      "out_bytes": 1876,
+      "bounds": 0,
+      "peak_buffer_bytes": 1416
+    },
+    "open/watch3": {
+      "calls": 4,
+      "steps": 11044,
+      "process_ns": 1006266800,
+      "write_ns": 7889000,
+      "input_bytes": 307,
+      "out_bytes": 1873,
+      "bounds": 0,
+      "peak_buffer_bytes": 1416
+    },
+    "open/stats": {
+      "calls": 18,
+      "steps": 1819,
+      "process_ns": 759744900,
+      "write_ns": 37006100,
+      "input_bytes": 58,
+      "out_bytes": 4472,
+      "bounds": 0,
+      "peak_buffer_bytes": 16
+    },
+    "open/memory": {
+      "calls": 18,
+      "steps": 37132,
+      "process_ns": 4723919400,
+      "write_ns": 40004600,
+      "input_bytes": 855,
+      "out_bytes": 8180,
+      "bounds": 0,
+      "peak_buffer_bytes": 736
+    },
+    "open/use": {
+      "calls": 28,
+      "steps": 3637,
+      "process_ns": 1145002500,
+      "write_ns": 61173400,
+      "input_bytes": 221,
+      "out_bytes": 7610,
+      "bounds": 3,
+      "peak_buffer_bytes": 288
+    },
+    "resume/watch0": {
+      "calls": 4,
+      "steps": 68172,
+      "process_ns": 1021649200,
+      "write_ns": 11651300,
+      "input_bytes": 718,
+      "out_bytes": 2376,
+      "bounds": 0,
+      "peak_buffer_bytes": 1800
+    },
+    "resume/watch1": {
+      "calls": 4,
+      "steps": 40513,
+      "process_ns": 1114275700,
+      "write_ns": 8445200,
+      "input_bytes": 718,
+      "out_bytes": 2374,
+      "bounds": 0,
+      "peak_buffer_bytes": 1800
+    },
+    "resume/watch2": {
+      "calls": 4,
+      "steps": 26218,
+      "process_ns": 986272800,
+      "write_ns": 11293400,
+      "input_bytes": 718,
+      "out_bytes": 2372,
+      "bounds": 0,
+      "peak_buffer_bytes": 1800
+    },
+    "resume/watch3": {
+      "calls": 4,
+      "steps": 22589,
+      "process_ns": 997520000,
+      "write_ns": 10209700,
+      "input_bytes": 718,
+      "out_bytes": 2353,
+      "bounds": 0,
+      "peak_buffer_bytes": 1800
+    },
+    "resume/stats": {
+      "calls": 24,
+      "steps": 2677,
+      "process_ns": 921131900,
+      "write_ns": 50613000,
+      "input_bytes": 93,
+      "out_bytes": 5973,
+      "bounds": 0,
+      "peak_buffer_bytes": 24
+    },
+    "resume/memory": {
+      "calls": 24,
+      "steps": 97480,
+      "process_ns": 5937635100,
+      "write_ns": 53043700,
+      "input_bytes": 3099,
+      "out_bytes": 11636,
+      "bounds": 0,
+      "peak_buffer_bytes": 1176
+    },
+    "resume/use": {
+      "calls": 48,
+      "steps": 5470,
+      "process_ns": 1973563700,
+      "write_ns": 99805600,
+      "input_bytes": 390,
+      "out_bytes": 13561,
+      "bounds": 12,
+      "peak_buffer_bytes": 184
+    },
+    "isolate/stats": {
+      "calls": 8,
+      "steps": 848,
+      "process_ns": 203051100,
+      "write_ns": 9613600,
+      "input_bytes": 28,
+      "out_bytes": 1990,
+      "bounds": 0,
+      "peak_buffer_bytes": 16
+    },
+    "isolate/memory": {
+      "calls": 12,
+      "steps": 25633,
+      "process_ns": 2522884200,
+      "write_ns": 15239400,
+      "input_bytes": 594,
+      "out_bytes": 5473,
+      "bounds": 0,
+      "peak_buffer_bytes": 736
+    },
+    "isolate/use": {
+      "calls": 12,
+      "steps": 1517,
+      "process_ns": 302089700,
+      "write_ns": 16352100,
+      "input_bytes": 113,
+      "out_bytes": 3534,
+      "bounds": 4,
+      "peak_buffer_bytes": 160
+    },
+    "isolate/policy0": {
+      "calls": 64,
+      "steps": 53800,
+      "process_ns": 5711975700,
+      "write_ns": 80047900,
+      "input_bytes": 1438,
+      "out_bytes": 21625,
+      "bounds": 14,
+      "peak_buffer_bytes": 736
+    },
+    "isolate/policy1": {
+      "calls": 64,
+      "steps": 45009,
+      "process_ns": 5361536800,
+      "write_ns": 76650000,
+      "input_bytes": 1136,
+      "out_bytes": 19844,
+      "bounds": 3,
+      "peak_buffer_bytes": 648
+    }
+  }
+}

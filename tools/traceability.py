@@ -54,15 +54,17 @@ B22 = "docs/evidence/b22/index.json"
 B23 = "docs/evidence/b23/index.json"
 B24 = "docs/evidence/b24/index.json"
 B25 = "docs/evidence/b25/index.json"
+Q1 = "docs/evidence/q1/index.json"
+REUSE = "docs/evidence/reuse/index.json"
 PROBE_LOGS = {"M0": M0, "B1": B1}
 
 
 def probe_files(manifest=M0):
-    if manifest not in (M0, *BOOTSTRAP):
+    if manifest not in (M0, Q1, REUSE, *BOOTSTRAP):
         raise ValueError(f"unknown manifest: {manifest}")
     batch = Path(manifest).parent.name
     prefixes = (f"docs/evidence/{batch}/", f"experiments/{batch}/")
-    if manifest != M0:
+    if manifest not in (M0, Q1):
         prefixes += (f"examples/{batch}/",)
     members = json.loads((ROOT / manifest).read_bytes())["sha256"]
     if not all(p.startswith(prefixes) and p != manifest
@@ -72,13 +74,14 @@ def probe_files(manifest=M0):
 
 
 def input_files():
-    probes = tuple(p for manifest in (M0, *BOOTSTRAP) for p in (manifest, *probe_files(manifest)))
+    probes = tuple(p for manifest in (M0, Q1, REUSE, *BOOTSTRAP) for p in (manifest, *probe_files(manifest)))
     return (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
             FEEDBACK, FEEDBACK_STUDY, FIDELITY, FIDELITY_STUDY, COUNTEREXAMPLES, *RECORDS,
             "docs/research/knowledge.md", "docs/research/machine-native.md",
             "docs/research/bootstrap.md", "docs/research/reading-guide.md", "docs/planning/current.md",
             reference.CATALOG, "tools/reference.py", RECEIPT, S0_CATALOG, *probes,
-            "examples/e1/lineage.cclng", "runtime/bound_input.rs", "runtime/interpreter.rs",
+            "examples/e1/lineage.cclng", "examples/bound-input/statistics-en.cclng",
+            "runtime/bound_input.rs", "runtime/interpreter.rs",
             "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
             "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
 
@@ -166,6 +169,67 @@ def check_reference(raw, root):
                 or case["expect"] != {"output": result["output"], "fault": code}
                 or run["exit"] != int(code is not None) or result["stats"]["live_buffers"] != 0):
             raise ValueError("reference receipt does not match the declared example")
+
+
+def check_q1(raw):
+    base = "docs/evidence/q1/public-01/"
+    index = json.loads(raw[Q1])
+    sources = {"experiments/q1/" + f for f in ("contract.json", "run.py", "probe.py", "reference.py")}
+    outputs = {base + f for f in ("events.jsonl", "report.json", "usage.json")}
+    if (index["scope"] != "PREFLIGHT_ONLY" or index["goals"] != ["N20"] or index["ccl_calls"] != 0
+            or any(index[k] is not False for k in ("learning", "real_time", "formal_freeze"))
+            or set(index["sha256"]) != sources | outputs
+            or any(digest(raw[p]) != h for p, h in index["sha256"].items())):
+        raise ValueError("Q1 evidence or scope mismatch")
+    contract = json.loads(raw["experiments/q1/contract.json"])
+    usage = json.loads(raw[base + "usage.json"])
+    report = json.loads(raw[base + "report.json"])
+    limits = contract["limits"]
+    if (contract["id"] != "q1.same-value@preflight-1" or index["id"] != contract["id"]
+            or index["base"] != contract["base"] or report["answers"] != contract["expected"]
+            or not usage["ok"] or usage["rows"] != 880 or len(raw[base + "events.jsonl"].splitlines()) != 880
+            or usage["sha256"] != {p: digest(raw[p]) for p in sources | {"experiments/e1/v1/meter.py"}}
+            or any(not 0 <= usage[k] < limits[k] for k in ("cpu_s", "wall_s"))
+            or not 0 < usage["peak_commit"] <= limits["peak_mib"] * 1024**2
+            or sum(len(raw[p]) for p in outputs | {Q1}) > limits["output_mib"] * 1024**2):
+        raise ValueError("Q1 preflight receipt mismatch")
+
+
+def check_reuse(raw):
+    base = "docs/evidence/reuse/"
+    index = json.loads(raw[REUSE])
+    limits = json.loads(raw["experiments/reuse/contract.json"])["limits"]
+    log = [json.loads(line) for line in raw[base+"usage.jsonl"].splitlines()]
+    stages = ["pre", "check-1", "open", "resume", "isolate", "audit", "contrast", "contrast-audit"]
+    files = index["sha256"]
+    if (index["id"] != "reuse.scope@1" or index["scope"] != "PUBLIC_PROBE_ONLY"
+            or index["goals"] != ["N05", "N07", "N19", "N20"]
+            or any(index[k] is not False for k in ("formal_freeze","learning","real_time","language_change"))
+            or index["preflight"] != Q1 or index["baseline"] != json.loads(raw[Q1])["base"]
+            or len(files) != 30 or "experiments/reuse/verify.py" not in files
+            or set(files) != set(probe_files(REUSE))
+            or any(digest(raw[p]) != h for p,h in files.items())):
+        raise ValueError("reuse evidence or scope mismatch")
+    costs = dict(calls=sum(e["calls"] for e in log), cpu=sum(e["cpu"] for e in log),
+                 wall=sum(e["wall"] for e in log), peak_commit=max(e["peak_commit"] for e in log),
+                 bytes_excluding_index=sum(len(raw[p]) for p in files if p.startswith(base)))
+    if (index["batch_keys"] != stages or [e["stage"] for e in log] != stages
+            or [e["calls"] for e in log] != [14,9,80,112,160,0,105,0] or log[2]["pid"] == log[3]["pid"]
+            or index["interpreter"] != json.loads(raw["docs/evidence/b25/integration/environment.json"])["sha256"]
+            or costs != index["observed"] or costs["calls"] > limits["calls"]
+            or any(costs[k] > limits[k+"_s"] for k in ("cpu","wall"))
+            or costs["peak_commit"] > limits["peak_mib"] * 1024**2
+            or costs["bytes_excluding_index"] + len(raw[REUSE]) > limits["output_mib"] * 1024**2):
+        raise ValueError("reuse run or budget mismatch")
+    for entry in log:
+        name = base + entry["stage"] + "/"
+        if (entry["s0"] != index["interpreter"] or not entry["passed"]
+                or len(raw[name+"raw.jsonl"].splitlines()) != entry["calls"]
+                or any(digest(raw[p]) != h for p,h in entry["sources"].items())):
+            raise ValueError("reuse receipt mismatch")
+        if entry["stage"] in ("open","resume") and (
+                digest(raw[name+"result.json"]) != json.loads(raw[name+"identity.json"])["sha256"]):
+            raise ValueError("reuse checkpoint mismatch")
 
 
 def check_bootstrap(raw):
@@ -1630,6 +1694,11 @@ def navigation(raw, rows, spans, decisions):
         if key in routes:
             raise ValueError("duplicate plan route: " + key)
         routes[key] = dict(**location, kind="plan")
+    # A finite precheck is discoverable without assigning it the full probe's evidence slot.
+    routes["N20"]["precheck"] = Q1
+    routes["Q1"].update(precheck=Q1, contract="experiments/q1/contract.json")
+    for key in ("N05", "N07", "N19", "N20", "C1", "I1", "Q1"):
+        routes[key]["shared_probe"] = REUSE
     manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
     followups = {}
     for key, manifest in manifests.items():
@@ -1680,6 +1749,8 @@ def render(root):
     for verify in BOOTSTRAP.values():
         verify(raw)
     check_records(raw)
+    check_q1(raw)
+    check_reuse(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24
@@ -1696,8 +1767,8 @@ def render(root):
           "", "全部为开放目标。首个探针用于定位，局部观测不关闭目标。"
           "[M0](../history/m0.md) 与 [B1–B27](../research/bootstrap.md) 的原判和失败按批保留。"
           "按编号查询 [来源与证据](../research/reading-guide.md)，共用批次只算一次。", "",
-          "N19 关联 " + "、".join(related["N19"]) + "。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。", "",
-          "N20 关联 " + "、".join(related["N20"]) + "。[保真研究](../research/fidelity.md)提出的 Q1 尚未实施。N17 的自主诊断按 L1 另验。", "",
+          "N19 关联 " + "、".join(related["N19"]) + "。[跨计算与记忆的局部试验](../research/interactive-feedback.md#新增项与旧依据)已运行，I1 的实时反馈仍待验证。", "",
+          "N20 关联 " + "、".join(related["N20"]) + "。[Q1 有限预检](../evidence/q1/index.json)只检验[两类问题的信息边界](../research/fidelity.md#同值换源的有限预检)。N17 的自主诊断按 L1 另验。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]
     for r in rows:
         md.append("|" + "|".join(r[k].replace("|", r"\|") for k in

@@ -1,0 +1,31 @@
+#!ccl locale=en
+# Feedback only. d = policy (0 prune / 1 singleton), count, followed by fault bits.
+# Print 1 and a mask to test, or 0 and the final reproducer.
+fn main():
+    let d = read_ints()
+    if len(d)<2 or d[0]<0 or d[0]>1 or d[1]<1 or d[1]>12 or len(d)>2+d[1]:
+        print(900)
+        return
+    var all = 1
+    for j in 0..d[1]:
+        all = all*2
+    var keep = all-1
+    var bit = 1
+    for j in 0..d[1]:
+        var trial = keep-bit
+        if d[0]==1:
+            trial = bit
+        if len(d)==j+2:
+            print(1)
+            print(trial)
+            return
+        if d[2+j]==1:
+            if d[0]==0 or keep==all-1:
+                keep = trial
+        else:
+            if d[2+j]!=0:
+                print(900)
+                return
+        bit = bit*2
+    print(0)
+    print(keep)
