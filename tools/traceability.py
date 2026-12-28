@@ -23,6 +23,7 @@ FEEDBACK = "docs/adr/0017-interactive-feedback.md"
 FEEDBACK_STUDY = "docs/research/interactive-feedback.md"
 FIDELITY = "docs/adr/0018-information-fidelity.md"
 FIDELITY_STUDY = "docs/research/fidelity.md"
+COUNTEREXAMPLES = "docs/history/fidelity.md"
 RECEIPT = "docs/reference/receipts/s0-sum-01.json"
 S0_CATALOG = "docs/reference/receipts/s0-catalog-01.json"
 M0 = "docs/evidence/m0/index.json"
@@ -57,35 +58,12 @@ PROBE_LOGS = {"M0": M0, "B1": B1}
 
 
 def probe_files(manifest=M0):
-    # Only explicit batches and their implementations. Never sweep other local experiments.
-    prefixes = {M0: ("docs/evidence/m0/", "experiments/m0/"),
-                B1: ("docs/evidence/b1/", "experiments/b1/", "examples/b1/"),
-                B2: ("docs/evidence/b2/", "experiments/b2/", "examples/b2/"),
-                B2D: ("docs/evidence/b2d/", "experiments/b2d/", "examples/b2d/"),
-                B3: ("docs/evidence/b3/", "experiments/b3/", "examples/b3/"),
-                B4: ("docs/evidence/b4/", "experiments/b4/", "examples/b4/"),
-                B5: ("docs/evidence/b5/", "experiments/b5/", "examples/b5/"),
-                B6: ("docs/evidence/b6/", "experiments/b6/", "examples/b6/"),
-                B6B: ("docs/evidence/b6b/", "experiments/b6b/", "examples/b6b/"),
-                B7: ("docs/evidence/b7/", "experiments/b7/", "examples/b7/"),
-                B8: ("docs/evidence/b8/", "experiments/b8/", "examples/b8/"),
-                B9: ("docs/evidence/b9/", "experiments/b9/", "examples/b9/"),
-                B10: ("docs/evidence/b10/", "experiments/b10/", "examples/b10/"),
-                B11: ("docs/evidence/b11/", "experiments/b11/", "examples/b11/"),
-                B12: ("docs/evidence/b12/", "experiments/b12/", "examples/b12/"),
-                B13: ("docs/evidence/b13/", "experiments/b13/", "examples/b13/"),
-                B14: ("docs/evidence/b14/", "experiments/b14/", "examples/b14/"),
-                B15: ("docs/evidence/b15/", "experiments/b15/", "examples/b15/"),
-                B16: ("docs/evidence/b16/", "experiments/b16/", "examples/b16/"),
-                B17: ("docs/evidence/b17/", "experiments/b17/", "examples/b17/"),
-                B18: ("docs/evidence/b18/", "experiments/b18/", "examples/b18/"),
-                B19: ("docs/evidence/b19/", "experiments/b19/", "examples/b19/"),
-                B20: ("docs/evidence/b20/", "experiments/b20/", "examples/b20/"),
-                B21: ("docs/evidence/b21/", "experiments/b21/", "examples/b21/"),
-                B22: ("docs/evidence/b22/", "experiments/b22/", "examples/b22/"),
-                B23: ("docs/evidence/b23/", "experiments/b23/", "examples/b23/"),
-                B24: ("docs/evidence/b24/", "experiments/b24/", "examples/b24/"),
-                B25: ("docs/evidence/b25/", "experiments/b25/", "examples/b25/")}[manifest]
+    if manifest not in (M0, *BOOTSTRAP):
+        raise ValueError(f"unknown manifest: {manifest}")
+    batch = Path(manifest).parent.name
+    prefixes = (f"docs/evidence/{batch}/", f"experiments/{batch}/")
+    if manifest != M0:
+        prefixes += (f"examples/{batch}/",)
     members = json.loads((ROOT / manifest).read_bytes())["sha256"]
     if not all(p.startswith(prefixes) and p != manifest
                and ".." not in Path(p).parts and Path(p).as_posix() == p for p in members):
@@ -93,21 +71,18 @@ def probe_files(manifest=M0):
     return tuple(members)
 
 
-INPUTS = (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
-          FEEDBACK, FEEDBACK_STUDY, FIDELITY, FIDELITY_STUDY,
-          "docs/research/knowledge.md", "docs/research/machine-native.md",
-          "docs/research/bootstrap.md", reference.CATALOG, "tools/reference.py", RECEIPT,
-          S0_CATALOG, M0, *probe_files(), B1, *probe_files(B1), B2, *probe_files(B2),
-          B2D, *probe_files(B2D), B3, *probe_files(B3), B4, *probe_files(B4), B5, *probe_files(B5),
-          B6, *probe_files(B6), B6B, *probe_files(B6B), B7, *probe_files(B7), B8, *probe_files(B8),
-          B9, *probe_files(B9), B10, *probe_files(B10), B11, *probe_files(B11), B12, *probe_files(B12),
-          B13, *probe_files(B13), B14, *probe_files(B14), B15, *probe_files(B15),
-          B16, *probe_files(B16), B17, *probe_files(B17),
-          B18, *probe_files(B18), B19, *probe_files(B19), B20, *probe_files(B20),
-          B21, *probe_files(B21), B22, *probe_files(B22), B23, *probe_files(B23), B24, *probe_files(B24),
-          B25, *probe_files(B25), "examples/e1/lineage.cclng", "runtime/bound_input.rs",
-          "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
-          "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
+def input_files():
+    probes = tuple(p for manifest in (M0, *BOOTSTRAP) for p in (manifest, *probe_files(manifest)))
+    return (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
+            FEEDBACK, FEEDBACK_STUDY, FIDELITY, FIDELITY_STUDY, COUNTEREXAMPLES, *RECORDS,
+            "docs/research/knowledge.md", "docs/research/machine-native.md",
+            "docs/research/bootstrap.md", "docs/research/reading-guide.md", "docs/planning/current.md",
+            reference.CATALOG, "tools/reference.py", RECEIPT, S0_CATALOG, *probes,
+            "examples/e1/lineage.cclng", "runtime/bound_input.rs", "runtime/interpreter.rs",
+            "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
+            "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
+
+
 # The set of probes alone cannot detect swaps between goals under the same ADR.
 GOAL_ROUTES = {
     goal: (decision, probe)
@@ -169,7 +144,8 @@ def check_reference(raw, root):
     if data != json.loads(raw[S0_CATALOG]):
         raise ValueError("S0 catalog projection drift")
     expected = []
-    for folder, manifest in (("b1", B1), ("b2", B2), ("b2d", B2D), ("b3", B3), ("b4", B4), ("b5", B5), ("b6", B6), ("b6b", B6B), ("b7", B7), ("b8", B8), ("b9", B9), ("b10", B10), ("b11", B11), ("b12", B12), ("b13", B13), ("b14", B14), ("b15", B15), ("b16", B16), ("b17", B17), ("b18", B18), ("b19", B19), ("b20", B20), ("b21", B21), ("b22", B22), ("b23", B23), ("b24", B24), ("b25", B25)):
+    for manifest in BOOTSTRAP:
+        folder = Path(manifest).parent.name
         path = f"experiments/{folder}/contract.json"
         spec = json.loads(raw[path])
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
@@ -1599,8 +1575,91 @@ def check_b25(raw):
         raise ValueError("B25–B27 transfer or adoption mismatch")
 
 
+# Keep the per-batch semantic checks independent. Use the same closed list for
+# membership, reference projection and verification. No local directory scans.
+BOOTSTRAP = {
+    B1: check_bootstrap, B2: check_rebuild, B2D: check_interpreter, B3: check_binding,
+    B4: check_translation, B5: check_handoff, B6: check_b6, B6B: check_b6b,
+    B7: check_b7, B8: check_b8, B9: check_b9, B10: check_b10, B11: check_b11,
+    B12: check_b12, B13: check_b13, B14: check_b14, B15: check_b15, B16: check_b16,
+    B17: check_b17, B18: check_b18, B19: check_b19, B20: check_b20, B21: check_b21,
+    B22: check_b22, B23: check_b23, B24: check_b24, B25: check_b25,
+}
+RECORDS = tuple("docs/history/" + name + ".md" for name in
+                "m0 b01-03 b04-05 b06-07 b08-12 b13-15 b16-19 b20-24 b25-27".split())
+# M0, B and fidelity sections from 267faebc1, including the separating blank lines.
+RECORD_DIGEST = "c8c66a12ec08796b65469497909d4b0cf430017f54bc6df0e1aa0d4813549b0c"
+
+
+def check_records(raw):
+    chunks = []
+    for path in (*RECORDS, COUNTEREXAMPLES):
+        header, marker, body = raw[path].partition(b"\n## ")
+        if b"**ARCHIVE_ONLY**" not in header or not marker:
+            raise ValueError(f"missing historical boundary: {path}")
+        original = body.replace(b"](../research/fidelity.md", b"](fidelity.md")
+        original = original.replace(b"](b06-07.md#b6-", b"](#b6-")
+        if path == COUNTEREXAMPLES:
+            original = re.sub(rb"\]\(\.\./history/b[0-9]+-[0-9]+\.md#b", b"](bootstrap.md#b", original)
+            original = original.replace(b"](bootstrap.md#b8-", b"](../research/bootstrap.md#b8-")
+        else:
+            original += b"\n"
+        chunks.append(b"## " + original)
+    if digest(b"".join(chunks)) != RECORD_DIGEST:
+        raise ValueError("historical M0/B1-B27 record drift")
+
+
+def sections(path, data):
+    lines = data.decode("utf-8").splitlines()
+    # Plans can nest a candidate under its first probe. Historical subheadings
+    # stay within the record whose scope and limitations they describe.
+    pattern = r"###? ([A-Z]\d+[a-z]?) (.+)" if path == PLAN else r"## ([A-Z]\d+[a-z]?) (.+)"
+    for i, line in enumerate(lines):
+        match = re.fullmatch(pattern, line)
+        if match:
+            end = next((j for j in range(i+1, len(lines)) if lines[j].startswith("## ")), len(lines))
+            yield match[1].upper(), dict(file=path, lines_inclusive=[i+1, end], title=match[2])
+
+
+def navigation(raw, rows, spans, decisions):
+    # Each route has one home. Archived stages may share an actual evidence batch.
+    routes = {r["id"]: dict(file=SPEC, lines_inclusive=spans[r["id"]], title=r["goal"],
+                            decision=decisions[r["decision"]], probe=r["probe"],
+                            status=r["status"]) for r in rows}
+    for key, location in sections(PLAN, raw[PLAN]):
+        if key in routes:
+            raise ValueError("duplicate plan route: " + key)
+        routes[key] = dict(**location, kind="plan")
+    manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
+    followups = {}
+    for key, manifest in manifests.items():
+        index = json.loads(raw[manifest])
+        if key not in PROBE_LOGS:
+            for goal in index.get("goals") or [index["goal"]]:
+                followups.setdefault(goal, []).append(manifest)
+    shared = {"B26": "B25", "B27": "B25"}
+    for path in RECORDS:
+        for key, location in sections(path, raw[path]):
+            batch = shared.get(key, key)
+            manifest = manifests[batch]
+            routes[key] = dict(**location, kind="archive", batch=batch, evidence=manifest,
+                               contract=f"experiments/{batch.lower()}/contract.json")
+    for key, location in sections(COUNTEREXAMPLES, raw[COUNTEREXAMPLES]):
+        routes[key]["counterexample"] = location
+    for batch, aliases in (("B2", ("B2A", "B2B", "B2C")), ("B2D", ("B2E", "B2F"))):
+        for key in aliases:
+            routes[key] = routes[batch]
+    return routes, followups
+
+
+def lookup(key, root=ROOT):
+    mapping = json.loads((root / MATRIX / "source-map.json").read_bytes())
+    location = mapping["locations"][key.upper()]
+    return dict(key=key.upper(), **location, sha256=mapping["sha256"][location["file"]])
+
+
 def render(root):
-    raw = {p: (root / p).read_bytes() for p in INPUTS}
+    raw = {p: (root / p).read_bytes() for p in input_files()}
     spec = raw[SPEC].decode("utf-8")
     table = raw["docs/traceability/requirements.csv"].decode("utf-8")
     plan = raw[PLAN].decode("utf-8")
@@ -1618,33 +1677,9 @@ def render(root):
             raise ValueError(f"{key} cross-goal mapping mismatch")
     check_reference(raw, root)
     rows, spans = parse(spec, table)
-    check_bootstrap(raw)
-    check_rebuild(raw)
-    check_interpreter(raw)
-    check_binding(raw)
-    check_translation(raw)
-    check_handoff(raw)
-    check_b6(raw)
-    check_b6b(raw)
-    check_b7(raw)
-    check_b8(raw)
-    check_b9(raw)
-    check_b10(raw)
-    check_b11(raw)
-    check_b12(raw)
-    check_b13(raw)
-    check_b14(raw)
-    check_b15(raw)
-    check_b16(raw)
-    check_b17(raw)
-    check_b18(raw)
-    check_b19(raw)
-    check_b20(raw)
-    check_b21(raw)
-    check_b22(raw)
-    check_b23(raw)
-    check_b24(raw)
-    check_b25(raw)
+    for verify in BOOTSTRAP.values():
+        verify(raw)
+    check_records(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24
@@ -1658,7 +1693,9 @@ def render(root):
           "[规范](../../SPEC.md) · [原表](requirements.csv) · "
           + " · ".join(f"[ADR {n}](../adr/{Path(p).name})" for n, p in decisions.items())
           + " · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
-          "", "全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d](../evidence/b2d/index.json)、[B3](../evidence/b3/index.json)、[B4](../evidence/b4/index.json)、[B5](../evidence/b5/index.json) 仅检验局部命题，尚无第二代验收。首个探针对应问题入口，后续批次独立登记。[B6 预检](../evidence/b6/index.json)在 83/84 次时中断，复核仅确认已保存前缀，不能登记整批通过。[B6b](../evidence/b6b/index.json)另计固定循环与生成复用的成本。[B7](../evidence/b7/index.json)保留受限验译与未决分类反例。[B8](../evidence/b8/index.json)只核对叶函数指令编码和静态行为。[B9](../evidence/b9/index.json)主批在空文件处中断，静态对象复核与非空异常帧另列。[B10](../evidence/b10/index.json)用来源表核对单个静态引用，未链接。[B11](../evidence/b11/index.json)生成单节引用对象，对照中断及独立补查分列。[B12](../evidence/b12/index.json)检验一份声明生成一对对象，交接资格仅离线核对。[B13](../evidence/b13/index.json)逐版核对单次调用内的局部复用，减少部分编辑的解释器步数，未证实墙钟优势。[B14](../evidence/b14/index.json)核对限定叶的运算顺序及故障出口，保留合同不符但返回值相同的反例。[B15](../evidence/b15/index.json)从两个完整静态对象核对目标、故障及邻接内容，保留首次预检失败。[B16](../evidence/b16/index.json)从实际函数提取受检计算，原批中断，长帧补查及合并覆盖另计。[B17](../evidence/b17/index.json)检验调用前段的动态下标与短路，单列后段拒绝和分组信息损失。[B18](../evidence/b18/index.json)让已核准的循环产物参与下一次提取，保留直调，接线仍依赖宿主。[B19](../evidence/b19/index.json)从调用点核对产物要求，主批中断后只补未执行后缀，有限来源清单亦可覆盖。[B20](../evidence/b20/index.json)由 CCL 按调用依赖确定传参位置，保留首次预检失败和宿主装配边界。[B21](../evidence/b21/index.json)从原件生成完整消费者，保留运行时传表对照、宿主转运与独立核准。[B22](../evidence/b22/index.json)撤去生成阶段间的转运，保留原件核对、较高峰值和迟拒成本。[B23](../evidence/b23/index.json)由工具内的定义生成指令表，保留直调和分段早拒。[B24](../evidence/b24/index.json)独立逆查局部表及读序，保留未核完状态和外层整件核准。[B25–B27](../evidence/b25/index.json)共用同一读表工具链，保留 B25 中断、续行、跨来源核对及直调优势。", "",
+          "", "全部为开放目标。首个探针用于定位，局部观测不关闭目标。"
+          "[M0](../history/m0.md) 与 [B1–B27](../research/bootstrap.md) 的原判和失败按批保留。"
+          "按编号查询 [来源与证据](../research/reading-guide.md)，共用批次只算一次。", "",
           "N19 关联 " + "、".join(related["N19"]) + "。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。", "",
           "N20 关联 " + "、".join(related["N20"]) + "。[保真研究](../research/fidelity.md)提出的 Q1 尚未实施。N17 的自主诊断按 L1 另验。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]
@@ -1669,16 +1706,12 @@ def render(root):
     def encode(obj):
         return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
 
+    locations, followups = navigation(raw, rows, spans, decisions)
     return {"requirements.md": "\n".join(md) + "\n",
             "matrix-summary.json": encode(dict(version=VERSION, requirements=len(rows),
                                                open=len(rows), validated=0)),
             "source-map.json": encode(dict(source=SPEC, lines_inclusive=spans, related=related,
-                                           followups={"N01": [B16, B17, B18, B19, B20, B21, B22, B23, B24, B25], "N02": [B13, B22, B23, B24, B25], "N05": [B13, B20, B21], "N08": [B17, B18],
-                                                      "N11": [B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25],
-                                                      "N13": [B2, B2D, B3, B4, B5, B6, B6B, B7, B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25],
-                                                      "N14": [B8, B9, B10, B11, B12, B14, B15],
-                                                      "N15": [B2D, B3, B4, B5, B6, B6B, B7, B16, B18, B19, B20, B21, B22, B23, B24, B25], "N19": [B13],
-                                                      "N20": [B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B19, B21, B22, B23, B24, B25]},
+                                           followups=followups, locations=locations,
                                            sha256={p: digest(data) for p, data in raw.items()}))}
 
 
@@ -1697,6 +1730,15 @@ def check(root=ROOT, write=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="regenerate just the three v2 projections")
-    check(write=parser.parse_args().write)
-    print(f"CCL v{VERSION} {IDS[0]}–{IDS[-1]} open, 0 validated")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true", help="regenerate just the three v2 projections")
+    mode.add_argument("--lookup", metavar="ID", help="read one location from the generated source map")
+    args = parser.parse_args()
+    if args.lookup is not None:
+        try:
+            print(json.dumps(lookup(args.lookup), ensure_ascii=False, indent=2))
+        except KeyError:
+            parser.error("unknown identifier or stale map: " + args.lookup)
+    else:
+        check(write=args.write)
+        print(f"CCL v{VERSION} N01–N20 open, 0 validated")

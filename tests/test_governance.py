@@ -29,6 +29,82 @@ class Governance(unittest.TestCase):
         self.spec = (ROOT / tr.SPEC).read_text("utf-8")
         self.csv = (ROOT / tr.MATRIX / "requirements.csv").read_text("utf-8")
 
+    def test_archive_scope_and_content_survive_split(self):
+        files = {p: (ROOT / p).read_bytes() for p in (*tr.RECORDS, tr.COUNTEREXAMPLES)}
+        tr.check_records(files)
+        for path, content in files.items():
+            with self.subTest(path=path, change="status"), self.assertRaisesRegex(ValueError, "boundary"):
+                tr.check_records({**files, path: content.replace(b"ARCHIVE_ONLY", b"ACTIVE")})
+            with self.subTest(path=path, change="truncated"), self.assertRaisesRegex(ValueError, "drift"):
+                tr.check_records({**files, path: content[:-8]})
+
+    def test_research_locations_and_shared_batches(self):
+        data = json.loads((ROOT / tr.MATRIX / "source-map.json").read_bytes())
+        self.assertEqual(len(tr.BOOTSTRAP), 27)  # B1..B25 plus the B2d and B6b batches.
+        evidence = [tr.lookup(f"B{i}")["evidence"] for i in range(1, 28)]
+        self.assertEqual(evidence[-3:], [tr.B25] * 3)
+        self.assertEqual(len(set(evidence)), 25)
+        self.assertEqual(tr.lookup("b2f")["evidence"], tr.B2D)
+        self.assertEqual(tr.lookup("B6b")["evidence"], tr.B6B)
+        self.assertEqual(tr.lookup("N13")["status"], "OPEN")
+        self.assertEqual(tr.lookup("B28")["kind"], "plan")
+        self.assertNotIn("evidence", tr.lookup("B28"))
+        self.assertEqual(tr.lookup("B17")["counterexample"]["file"], tr.COUNTEREXAMPLES)
+        for key, route in data["locations"].items():
+            with self.subTest(key=key):
+                for entry in [route] + ([route["counterexample"]] if "counterexample" in route else []):
+                    lines = (ROOT / entry["file"]).read_text("utf-8").splitlines()
+                    start, end = entry["lines_inclusive"]
+                    self.assertTrue(1 <= start <= end <= len(lines))
+                    self.assertTrue(lines[start-1].endswith(entry["title"]))
+                if route.get("kind") == "archive":
+                    for field in ("evidence", "contract"):
+                        self.assertIn(route[field], data["sha256"])
+        self.assertEqual(data["followups"]["N13"], list(tr.BOOTSTRAP)[1:])
+        self.assertEqual(data["followups"]["N19"], [tr.B13])
+        with self.assertRaises(KeyError):
+            tr.lookup("B999")
+
+    def test_offline_lookup_needs_only_the_map(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            (base / tr.MATRIX).mkdir(parents=True)
+            path = tr.MATRIX / "source-map.json"
+            shutil.copyfile(ROOT / path, base / path)
+            self.assertEqual(tr.lookup("b27", base)["batch"], "B25")
+            self.assertEqual(tr.lookup("I1", base)["file"], tr.PLAN)
+            self.assertEqual(tr.lookup("N20", base)["probe"], "Q1")
+
+    def test_b27_cost_from_raw_process_stats(self):
+        # Counts from observed execution. Neither the implementation nor the
+        # saved aggregate report supplies the expected extra allocation sizes.
+        rows = self._raw_batch("b25", "integration")
+        totals = {}
+        for mode in ("original", "silent"):
+            stats = [json.loads(v["stdout"])["stats"] for k,v in rows.items() if k.startswith(mode+"/")]
+            self.assertEqual(len(stats), 10)
+            sizes = [int(ev.split(":")[2]) for st in stats for ev in st["resource_events"]
+                     if ev.startswith("allocate:")]
+            self.assertEqual(len(sizes), sum(st["allocations"] for st in stats))
+            self.assertTrue(all(st["live_bytes"] == st["live_buffers"] == 0 for st in stats))
+            totals[mode] = (sum(st["steps"] for st in stats), len(sizes), sum(sizes),
+                            max(st["peak_bytes"] for st in stats))
+        self.assertEqual(totals, {"original": (24325, 41, 7024, 824), "silent": (297830, 995, 234440, 1536)})
+        for key in rows:
+            if not key.startswith("original/"):
+                continue
+            _, group, case = key.split("/")
+            datum = {mode: json.loads(rows[f"{mode}/{group}/{case}"]["stdout"])
+                     for mode in ("original", "silent", "trace")}
+            before, after = datum["original"]["stats"], datum["silent"]["stats"]
+            trace = datum["trace"]["output"]
+            calls = sum(tag=="-9091" and trace[i+1]=="1" for i,tag in enumerate(trace))
+            unit, triple = (1804, [392, 8, 512]) if group=="nested" else (845, [184, 16, 512])
+            self.assertEqual(after["steps"] - before["steps"], unit * calls)
+            def sizes_for(record):
+                return [int(ev.split(":")[2]) for ev in record["resource_events"] if ev.startswith("allocate:")]
+            self.assertEqual(sorted(sizes_for(after)), sorted(sizes_for(before) + triple*calls))
+
     def test_exact_goal_set(self):
         rows, spans = tr.parse(self.spec, self.csv)
         self.assertEqual(list(spans), [f"N{i:02}" for i in range(1, 21)])
@@ -61,7 +137,7 @@ class Governance(unittest.TestCase):
     def test_generation_scope_and_drift(self):
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
-            for src in (*tr.INPUTS, *tr.reference.SOURCES):
+            for src in (*tr.input_files(), *tr.reference.SOURCES):
                 (base / src).parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(ROOT / src, base / src)
             sentinel = base / docs.HISTORY
@@ -158,7 +234,7 @@ class Governance(unittest.TestCase):
                 b2_audit.review(clean=copy)
 
     def test_b2_rebuild_is_scoped_and_preserves_failure(self):
-        raw = {name: (ROOT / name).read_bytes() for name in tr.INPUTS}
+        raw = {name: (ROOT / name).read_bytes() for name in tr.input_files()}
         for key in ("full_self_hosting", "self_interpreter", "independent_toolchain", "formal_freeze"):
             amended = {**json.loads(raw[tr.B2]), key: True}
             with self.assertRaisesRegex(ValueError, "B2 evidence"):
@@ -172,7 +248,7 @@ class Governance(unittest.TestCase):
             tr.check_reference({**raw, tr.reference.CATALOG: json.dumps(catalog)}, ROOT)
 
     def test_nested_interpreter_preserves_negative_results(self):
-        raw = {p: (ROOT / p).read_bytes() for p in tr.INPUTS}
+        raw = {p: (ROOT / p).read_bytes() for p in tr.input_files()}
         for file in ("public-01/vm.words", "public-02/raw.jsonl.gz", "public-03/admission.json"):
             with self.assertRaisesRegex(ValueError, "B2d evidence"):
                 tr.check_interpreter({**raw, "docs/evidence/b2d/" + file: b""})
@@ -236,7 +312,7 @@ class Governance(unittest.TestCase):
                 b3_prepare.prepare(folder)
 
     def test_binding_receipts_and_limits_are_scoped(self):
-        raw = {p: (ROOT / p).read_bytes() for p in tr.INPUTS}
+        raw = {p: (ROOT / p).read_bytes() for p in tr.input_files()}
         for path in ("examples/b3/bound.cclng", "docs/evidence/b3/public-01/raw.jsonl.gz"):
             with self.assertRaisesRegex(ValueError, "B3 evidence"):
                 tr.check_binding({**raw, path: b""})
@@ -352,7 +428,7 @@ class Governance(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_b25_scope_and_offline_audit(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b25(raw)
         index = json.loads(raw[tr.B25])
         for field in ("self_hosted","whole_pipeline_speedup","host_authorization_removed",
@@ -446,7 +522,7 @@ class Governance(unittest.TestCase):
             self.assertEqual(observed,reads)
 
     def test_b24_scope_and_raw_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b24(raw)
         index = json.loads(raw[tr.B24])
         for field in ("subject_execution","general_equivalence","whole_program_verified",
@@ -526,7 +602,7 @@ class Governance(unittest.TestCase):
             self.assertEqual(pair(key)[1],pair("original")[1])
 
     def test_b23_scope_and_raw_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b23(raw)
         index = json.loads(raw[tr.B23])
         for field in ("host_supplied_candidate_tape","host_authorization_removed",
@@ -593,7 +669,7 @@ class Governance(unittest.TestCase):
             self.assertNotIn("use/"+key,log)
 
     def test_b22_scope_and_raw_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b22(raw)
         index = json.loads(raw[tr.B22])
         for field in ("original_recoverable_from_output","host_authorization_removed",
@@ -664,7 +740,7 @@ class Governance(unittest.TestCase):
             self.assertNotIn("use/permit/"+key,log)
 
     def test_b21_scope_and_raw_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b21(raw)
         index = json.loads(raw[tr.B21])
         for field in ("whole_pipeline_speedup","self_hosted","host_transport_removed","general_specializer"):
@@ -736,7 +812,7 @@ class Governance(unittest.TestCase):
             self.assertEqual(split_check(raw,[1,p,len(piece),*piece,*body]),gate)
 
     def test_b20_snapshot_and_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b20(raw)
         index = json.loads(raw[tr.B20])
         for field in ("universal_minimum","speedup","host_assembly_removed","self_hosted","independent_toolchain"):
@@ -822,7 +898,7 @@ class Governance(unittest.TestCase):
         self.assertEqual(check(p=full,image=worker(source,full)),"patch")
 
     def test_b19_interruption_and_scope(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b19(raw)
         index = json.loads(raw[tr.B19])
         for field in ("uninterrupted","independent_toolchain","host_wiring_removed","speedup","self_hosted"):
@@ -888,7 +964,7 @@ class Governance(unittest.TestCase):
             "cosmetic","restored","sameorigin","differentorder","rightonly","wronghead","badmiddle","badtype")})
 
     def test_b18_scope_and_read_only_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b18(raw)
         index = json.loads(raw[tr.B18])
         for field in ("speedup","host_wiring_removed","self_hosted","native_execution","independent_toolchain"):
@@ -972,7 +1048,7 @@ class Governance(unittest.TestCase):
             self.assertEqual(rows[alt+"/"+bad]["result"],rows["exact/clean"]["result"])
 
     def test_b17_prefix_only_and_offline_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b17(raw)
         index = json.loads(raw[tr.B17])
         for field in ("whole_function","source_grouping_preserved","self_hosted","independent_toolchain"):
@@ -1030,7 +1106,7 @@ class Governance(unittest.TestCase):
                          [[0,1,2,3],[4,5,6,7]])
 
     def test_b16_scope_snapshots_and_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b16(raw)
         index = json.loads(raw[tr.B16])
         for field in ("uninterrupted_run","self_hosted","native_execution","independent_toolchain"):
@@ -1093,7 +1169,7 @@ class Governance(unittest.TestCase):
         self.assertEqual(result["rejected"]["dupe"],[-3])
 
     def test_b15_scope_and_read_only_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b15(raw)
         index = json.loads(raw[tr.B15])
         for field in ("origin_from_bytes","actual_delivery","address_written","linked","native_execution"):
@@ -1144,7 +1220,7 @@ class Governance(unittest.TestCase):
                           "names/alternate","chain/reverse_exits"})
 
     def test_b14_scope_and_read_only_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b14(raw)
         index = json.loads(raw[tr.B14])
         for field in ("general_equivalence","origin_verified","linked","native_execution","independent_toolchain"):
@@ -1200,7 +1276,7 @@ class Governance(unittest.TestCase):
         self.assertEqual(records["history/3"]["raw"]["frame.txt"],records["history/4"]["raw"]["frame.txt"])
 
     def test_b13_scope_and_read_only_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b13(raw)
         index = json.loads(raw[tr.B13])
         for field in ("streaming","persistent_cache","wall_time_advantage","linked","native_execution"):
@@ -1278,7 +1354,7 @@ class Governance(unittest.TestCase):
                 self.assertLess(lanes[2]["stats"]["steps"], min(v["stats"]["steps"] for v in lanes[:2]))
 
     def test_b12_scope_and_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b12(raw)
         index = json.loads(raw[tr.B12])
         for field in ("native_execution","linked","actual_delivery","independent_toolchain","cache_measured"):
@@ -1348,7 +1424,7 @@ class Governance(unittest.TestCase):
             self.assertNotEqual(cases["wider"],cases["othermode"])
 
     def test_b11_scope_and_separate_receipts(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b11(raw)
         index = json.loads(raw[tr.B11])
         for change in (dict(comparison_complete=True),dict(independent_toolchain=True),
@@ -1401,7 +1477,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
                     check(mutated,label,cells)
 
     def test_b10_static_only_and_raw_replay(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b10(raw)
         index = json.loads(raw[tr.B10])
         for field in ("native_execution","linked","address_written","source_identity_from_bytes",
@@ -1432,7 +1508,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
                          [[0,0,0],[5],[0,0,0],[4]])
 
     def test_b9_interruption_cannot_be_upgraded(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b9(raw)
         index = json.loads(raw[tr.B9])
         for field in ("main_complete","native_execution","linked","formal_freeze","independent_toolchain"):
@@ -1489,7 +1565,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
         self.assertEqual(check(blob,[("alpha",blob[60:76]),pair[1]])["padding"],1)
 
     def test_b8_static_boundary_and_mode_review(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b8(raw)
         index = json.loads(raw[tr.B8])
         for change in (dict(native_execution=True), dict(candidate_object_file=True),
@@ -1539,7 +1615,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
             self.assertEqual(row["code"],0)
 
     def test_b7_comparison_and_separate_counterexample(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b7(raw)
         index = json.loads(raw[tr.B7])
         for change in (dict(self_validation=True), dict(original_calls=80),
@@ -1592,7 +1668,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
                 link(sample,True,sample,invalid)
 
     def test_b6b_budget_and_decision(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b6b(raw)
         index = json.loads(raw[tr.B6B])
         for change in (dict(independent_toolchain=True), dict(planned=97), dict(decision="default_expand")):
@@ -1659,7 +1735,7 @@ for order in (CASES['controls'],list(reversed(CASES['controls']))):
                 self.assertEqual(protocol.verify(group,route,moved,150),"wrong")
 
     def test_b6_schedule_and_incomplete_evidence(self):
-        raw = {p:(ROOT/p).read_bytes() for p in tr.INPUTS}
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_b6(raw)
         index = json.loads(raw[tr.B6])
         for change in (dict(complete=True), dict(missing=[]), dict(planned=83)):
@@ -1735,7 +1811,7 @@ case.assertEqual(len(observed), 11)
     def test_feedback_links_and_plan_are_checked(self):
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
-            for src in (*tr.INPUTS, *tr.reference.SOURCES):
+            for src in (*tr.input_files(), *tr.reference.SOURCES):
                 (base / src).parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(ROOT / src, base / src)
             projections = tr.render(base)
@@ -1794,7 +1870,7 @@ case.assertEqual(len(observed), 11)
             tr.reference.check(data)
 
     def test_receipt_rejects_forged_output_and_wrong_checker(self):
-        raw = {name: (ROOT / name).read_bytes() for name in tr.INPUTS}
+        raw = {name: (ROOT / name).read_bytes() for name in tr.input_files()}
         receipt = json.loads(raw[tr.RECEIPT])
         receipt["results"][0]["actual"]["output"] = ["999"]
         with self.assertRaisesRegex(ValueError, "does not match"):
@@ -1803,11 +1879,11 @@ case.assertEqual(len(observed), 11)
             tr.check_reference({**raw, "tools/reference.py": b"changed"}, ROOT)
 
     def test_release_cannot_depend_on_untracked_references(self):
-        tracked = set(tr.INPUTS) - {tr.RECEIPT}
+        tracked = set(tr.input_files()) - {tr.RECEIPT}
         self.assertEqual(docs.include_inputs(tracked, False), [tr.RECEIPT])
         with self.assertRaisesRegex(ValueError, "untracked"):
             docs.include_inputs(tracked, True)
-        self.assertEqual(docs.include_inputs(set(tr.INPUTS), True), [])
+        self.assertEqual(docs.include_inputs(set(tr.input_files()), True), [])
 
     def test_archive_substitution(self):
         info = json.loads((ROOT / docs.HISTORY).read_text("utf-8"))

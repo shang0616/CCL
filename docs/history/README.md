@@ -1,8 +1,14 @@
-# 第一代与旧研究归档
+# 历史资料与实验过程
 
-**ARCHIVE_ONLY**　此目录及[清单](v1/manifest.json)登记的 152 个基点文件均只用于追溯。原文中的“当前”“必须”“Accepted”“允许执行”仅描述当时范围。旧计划、RFC、ADR、命名规范、研究任务、验收和发布条款对第二代均无约束力。现行依据见 [SPEC](../../SPEC.md) 和 [ADR 0015](../adr/0015-machine-native.md)。
+**ARCHIVE_ONLY**　本目录的过程记录及[第一代清单](v1/manifest.json)登记的 152 个基点文件均只用于追溯。原文中的“当前”“必须”“Accepted”“允许执行”仅描述当时范围。旧计划、RFC、ADR、命名规范、研究任务、验收和发布条款对第二代均无约束力。现行依据见 [SPEC](../../SPEC.md) 和 [ADR 0015](../adr/0015-machine-native.md)。
 
-## 原件与入口
+## 第二代过程记录
+
+[M0 计划及勘误](m0.md) · [B1–B3 引导](b01-03.md) · [B4–B5 验译](b04-05.md) · [B6–B7 生成职责](b06-07.md) · [B8–B12 对象](b08-12.md) · [B13–B15 修订](b13-15.md) · [B16–B19 提取](b16-19.md) · [B20–B24 装配](b20-24.md) · [B25–B27 跨程序](b25-27.md)
+
+[信息保真反例](fidelity.md)保留基点复核。将 M0 和 B 系列按原顺序拼回正文并还原移动造成的相对链接后，核对基点 `267faebc1` 的内容摘要。批次哈希、来源与旧失败仍按原路径核对。各阶段下一步建议仅描述当时判断。[阶段复审](../research/bootstrap.md)负责取舍，[当前清单](../planning/current.md)负责执行顺序。
+
+## 第一代原件与入口
 
 - [原始语言规范](v1/raw/CCL_语言与编译器技术规范_v0.1.md.txt) · [文件命名规范](v1/raw/CCL_文件命名与扩展名规范_v0.1.md.txt) · [第 25 章](v1/raw/docs/spec/25-differentiation-v1.md.txt) · [用户修订](v1/raw/docs/planning/accepted-revisions.md.txt)
 - [原 README 与运行说明](v1/raw/README.md.txt) · [原 SPEC](v1/raw/SPEC.md.txt) · [原工作约定](v1/raw/AGENTS.md.txt) · [R23 时的清单](v1/raw/docs/planning/current.md.txt)

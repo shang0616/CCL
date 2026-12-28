@@ -101,50 +101,6 @@
     ]
   },
   "followups": {
-    "N01": [
-      "docs/evidence/b16/index.json",
-      "docs/evidence/b17/index.json",
-      "docs/evidence/b18/index.json",
-      "docs/evidence/b19/index.json",
-      "docs/evidence/b20/index.json",
-      "docs/evidence/b21/index.json",
-      "docs/evidence/b22/index.json",
-      "docs/evidence/b23/index.json",
-      "docs/evidence/b24/index.json",
-      "docs/evidence/b25/index.json"
-    ],
-    "N02": [
-      "docs/evidence/b13/index.json",
-      "docs/evidence/b22/index.json",
-      "docs/evidence/b23/index.json",
-      "docs/evidence/b24/index.json",
-      "docs/evidence/b25/index.json"
-    ],
-    "N05": [
-      "docs/evidence/b13/index.json",
-      "docs/evidence/b20/index.json",
-      "docs/evidence/b21/index.json"
-    ],
-    "N08": [
-      "docs/evidence/b17/index.json",
-      "docs/evidence/b18/index.json"
-    ],
-    "N11": [
-      "docs/evidence/b12/index.json",
-      "docs/evidence/b13/index.json",
-      "docs/evidence/b14/index.json",
-      "docs/evidence/b15/index.json",
-      "docs/evidence/b16/index.json",
-      "docs/evidence/b17/index.json",
-      "docs/evidence/b18/index.json",
-      "docs/evidence/b19/index.json",
-      "docs/evidence/b20/index.json",
-      "docs/evidence/b21/index.json",
-      "docs/evidence/b22/index.json",
-      "docs/evidence/b23/index.json",
-      "docs/evidence/b24/index.json",
-      "docs/evidence/b25/index.json"
-    ],
     "N13": [
       "docs/evidence/b2/index.json",
       "docs/evidence/b2d/index.json",
@@ -173,15 +129,6 @@
       "docs/evidence/b24/index.json",
       "docs/evidence/b25/index.json"
     ],
-    "N14": [
-      "docs/evidence/b8/index.json",
-      "docs/evidence/b9/index.json",
-      "docs/evidence/b10/index.json",
-      "docs/evidence/b11/index.json",
-      "docs/evidence/b12/index.json",
-      "docs/evidence/b14/index.json",
-      "docs/evidence/b15/index.json"
-    ],
     "N15": [
       "docs/evidence/b2d/index.json",
       "docs/evidence/b3/index.json",
@@ -200,8 +147,14 @@
       "docs/evidence/b24/index.json",
       "docs/evidence/b25/index.json"
     ],
-    "N19": [
-      "docs/evidence/b13/index.json"
+    "N14": [
+      "docs/evidence/b8/index.json",
+      "docs/evidence/b9/index.json",
+      "docs/evidence/b10/index.json",
+      "docs/evidence/b11/index.json",
+      "docs/evidence/b12/index.json",
+      "docs/evidence/b14/index.json",
+      "docs/evidence/b15/index.json"
     ],
     "N20": [
       "docs/evidence/b8/index.json",
@@ -220,21 +173,875 @@
       "docs/evidence/b23/index.json",
       "docs/evidence/b24/index.json",
       "docs/evidence/b25/index.json"
+    ],
+    "N11": [
+      "docs/evidence/b12/index.json",
+      "docs/evidence/b13/index.json",
+      "docs/evidence/b14/index.json",
+      "docs/evidence/b15/index.json",
+      "docs/evidence/b16/index.json",
+      "docs/evidence/b17/index.json",
+      "docs/evidence/b18/index.json",
+      "docs/evidence/b19/index.json",
+      "docs/evidence/b20/index.json",
+      "docs/evidence/b21/index.json",
+      "docs/evidence/b22/index.json",
+      "docs/evidence/b23/index.json",
+      "docs/evidence/b24/index.json",
+      "docs/evidence/b25/index.json"
+    ],
+    "N02": [
+      "docs/evidence/b13/index.json",
+      "docs/evidence/b22/index.json",
+      "docs/evidence/b23/index.json",
+      "docs/evidence/b24/index.json",
+      "docs/evidence/b25/index.json"
+    ],
+    "N05": [
+      "docs/evidence/b13/index.json",
+      "docs/evidence/b20/index.json",
+      "docs/evidence/b21/index.json"
+    ],
+    "N19": [
+      "docs/evidence/b13/index.json"
+    ],
+    "N01": [
+      "docs/evidence/b16/index.json",
+      "docs/evidence/b17/index.json",
+      "docs/evidence/b18/index.json",
+      "docs/evidence/b19/index.json",
+      "docs/evidence/b20/index.json",
+      "docs/evidence/b21/index.json",
+      "docs/evidence/b22/index.json",
+      "docs/evidence/b23/index.json",
+      "docs/evidence/b24/index.json",
+      "docs/evidence/b25/index.json"
+    ],
+    "N08": [
+      "docs/evidence/b17/index.json",
+      "docs/evidence/b18/index.json"
     ]
   },
+  "locations": {
+    "N01": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        25,
+        27
+      ],
+      "title": "机器原生表达",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "M0",
+      "status": "OPEN"
+    },
+    "N02": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        29,
+        31
+      ],
+      "title": "极致表达效率",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "M0",
+      "status": "OPEN"
+    },
+    "N03": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        33,
+        35
+      ],
+      "title": "高性能计算",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "P1",
+      "status": "OPEN"
+    },
+    "N04": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        37,
+        39
+      ],
+      "title": "原生并行与异构计算",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "P1",
+      "status": "OPEN"
+    },
+    "N05": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        41,
+        43
+      ],
+      "title": "动态结构与局部修改",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "M0",
+      "status": "OPEN"
+    },
+    "N06": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        45,
+        47
+      ],
+      "title": "持续认知状态",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "C1",
+      "status": "OPEN"
+    },
+    "N07": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        49,
+        51
+      ],
+      "title": "认知计算",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "C1",
+      "status": "OPEN"
+    },
+    "N08": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        53,
+        55
+      ],
+      "title": "自我观察",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "C1",
+      "status": "OPEN"
+    },
+    "N09": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        57,
+        59
+      ],
+      "title": "自主创造与扩展",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "X1",
+      "status": "OPEN"
+    },
+    "N10": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        61,
+        63
+      ],
+      "title": "递归自主改进",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "X1",
+      "status": "OPEN"
+    },
+    "N11": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        65,
+        67
+      ],
+      "title": "可验证与可恢复",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "M0",
+      "status": "OPEN"
+    },
+    "N12": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        69,
+        71
+      ],
+      "title": "架构开放性",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "M0",
+      "status": "OPEN"
+    },
+    "N13": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        73,
+        75
+      ],
+      "title": "完整自举与自主实现",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "B1",
+      "status": "OPEN"
+    },
+    "N14": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        77,
+        79
+      ],
+      "title": "授权下的跨层控制",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "K1",
+      "status": "OPEN"
+    },
+    "N15": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        81,
+        83
+      ],
+      "title": "最小核心与可替换机制",
+      "decision": "docs/adr/0015-machine-native.md",
+      "probe": "K1",
+      "status": "OPEN"
+    },
+    "N16": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        85,
+        87
+      ],
+      "title": "可成长的初始能力与概念形成",
+      "decision": "docs/adr/0016-knowledge.md",
+      "probe": "L1",
+      "status": "OPEN"
+    },
+    "N17": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        89,
+        93
+      ],
+      "title": "计算知识、理解与自主研究",
+      "decision": "docs/adr/0016-knowledge.md",
+      "probe": "L1",
+      "status": "OPEN"
+    },
+    "N18": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        95,
+        97
+      ],
+      "title": "机器可用的 CCL 参考体系",
+      "decision": "docs/adr/0016-knowledge.md",
+      "probe": "D1",
+      "status": "OPEN"
+    },
+    "N19": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        99,
+        105
+      ],
+      "title": "交互式结构编辑与实时计算反馈",
+      "decision": "docs/adr/0017-interactive-feedback.md",
+      "probe": "I1",
+      "status": "OPEN"
+    },
+    "N20": {
+      "file": "SPEC.md",
+      "lines_inclusive": [
+        107,
+        111
+      ],
+      "title": "信息保真与可恢复边界",
+      "decision": "docs/adr/0018-information-fidelity.md",
+      "probe": "Q1",
+      "status": "OPEN"
+    },
+    "M0": {
+      "file": "docs/history/m0.md",
+      "lines_inclusive": [
+        5,
+        40
+      ],
+      "title": "机器构造和局部修订的代价",
+      "kind": "archive",
+      "batch": "M0",
+      "evidence": "docs/evidence/m0/index.json",
+      "contract": "experiments/m0/contract.json"
+    },
+    "I1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        33,
+        36
+      ],
+      "title": "连续编辑与反馈资格",
+      "kind": "plan"
+    },
+    "Q1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        37,
+        42
+      ],
+      "title": "转换后还能回答什么",
+      "kind": "plan"
+    },
+    "P1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        43,
+        46
+      ],
+      "title": "执行与硬件",
+      "kind": "plan"
+    },
+    "C1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        47,
+        50
+      ],
+      "title": "状态与认知",
+      "kind": "plan"
+    },
+    "X1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        51,
+        56
+      ],
+      "title": "创造与改进",
+      "kind": "plan"
+    },
+    "B1": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        5,
+        57
+      ],
+      "title": "受限检查器与两条执行路径",
+      "kind": "archive",
+      "batch": "B1",
+      "evidence": "docs/evidence/b1/index.json",
+      "contract": "experiments/b1/contract.json"
+    },
+    "B28": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        61,
+        68
+      ],
+      "title": "短路分支与跨函数调用",
+      "kind": "plan"
+    },
+    "K1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        69,
+        72
+      ],
+      "title": "跨层机制替换",
+      "kind": "plan"
+    },
+    "L1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        73,
+        78
+      ],
+      "title": "从计算后果形成可检验的认识",
+      "kind": "plan"
+    },
+    "D1": {
+      "file": "docs/planning/m0.md",
+      "lines_inclusive": [
+        79,
+        81
+      ],
+      "title": "参考资料与执行一致性",
+      "kind": "plan"
+    },
+    "B2": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        58,
+        101
+      ],
+      "title": "受限生成与汇编器重建",
+      "kind": "archive",
+      "batch": "B2",
+      "evidence": "docs/evidence/b2/index.json",
+      "contract": "experiments/b2/contract.json"
+    },
+    "B2D": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        102,
+        166
+      ],
+      "title": "至 B2f 临时表与受限自解释",
+      "kind": "archive",
+      "batch": "B2D",
+      "evidence": "docs/evidence/b2d/index.json",
+      "contract": "experiments/b2d/contract.json"
+    },
+    "B3": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        167,
+        213
+      ],
+      "title": "只读共享与故障位置",
+      "kind": "archive",
+      "batch": "B3",
+      "evidence": "docs/evidence/b3/index.json",
+      "contract": "experiments/b3/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          5,
+          22
+        ],
+        "title": "只读复核"
+      }
+    },
+    "B4": {
+      "file": "docs/history/b04-05.md",
+      "lines_inclusive": [
+        5,
+        77
+      ],
+      "title": "直接执行前的验译",
+      "kind": "archive",
+      "batch": "B4",
+      "evidence": "docs/evidence/b4/index.json",
+      "contract": "experiments/b4/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          23,
+          26
+        ],
+        "title": "中可复核的同成本反例"
+      }
+    },
+    "B5": {
+      "file": "docs/history/b04-05.md",
+      "lines_inclusive": [
+        78,
+        151
+      ],
+      "title": "单次调用内交接",
+      "kind": "archive",
+      "batch": "B5",
+      "evidence": "docs/evidence/b5/index.json",
+      "contract": "experiments/b5/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          27,
+          30
+        ],
+        "title": "完整输出仍不足以交付"
+      }
+    },
+    "B6": {
+      "file": "docs/history/b06-07.md",
+      "lines_inclusive": [
+        5,
+        38
+      ],
+      "title": "局部绑定与职责撤去",
+      "kind": "archive",
+      "batch": "B6",
+      "evidence": "docs/evidence/b6/index.json",
+      "contract": "experiments/b6/contract.json"
+    },
+    "B6B": {
+      "file": "docs/history/b06-07.md",
+      "lines_inclusive": [
+        39,
+        61
+      ],
+      "title": "固定循环与生成复用",
+      "kind": "archive",
+      "batch": "B6B",
+      "evidence": "docs/evidence/b6b/index.json",
+      "contract": "experiments/b6b/contract.json"
+    },
+    "B7": {
+      "file": "docs/history/b06-07.md",
+      "lines_inclusive": [
+        62,
+        94
+      ],
+      "title": "逐份验译的职责边界",
+      "kind": "archive",
+      "batch": "B7",
+      "evidence": "docs/evidence/b7/index.json",
+      "contract": "experiments/b7/contract.json"
+    },
+    "B8": {
+      "file": "docs/history/b08-12.md",
+      "lines_inclusive": [
+        5,
+        31
+      ],
+      "title": "受检整数叶函数的静态编码",
+      "kind": "archive",
+      "batch": "B8",
+      "evidence": "docs/evidence/b8/index.json",
+      "contract": "experiments/b8/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          31,
+          36
+        ],
+        "title": "结果相同仍有两种缺口"
+      }
+    },
+    "B9": {
+      "file": "docs/history/b08-12.md",
+      "lines_inclusive": [
+        32,
+        55
+      ],
+      "title": "两个入口的静态对象封装",
+      "kind": "archive",
+      "batch": "B9",
+      "evidence": "docs/evidence/b9/index.json",
+      "contract": "experiments/b9/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          37,
+          42
+        ],
+        "title": "同一对象的来源与长度"
+      }
+    },
+    "B10": {
+      "file": "docs/history/b08-12.md",
+      "lines_inclusive": [
+        56,
+        81
+      ],
+      "title": "从实物核对跨对象引用",
+      "kind": "archive",
+      "batch": "B10",
+      "evidence": "docs/evidence/b10/index.json",
+      "contract": "experiments/b10/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          43,
+          48
+        ],
+        "title": "声明可以被比较"
+      }
+    },
+    "B11": {
+      "file": "docs/history/b08-12.md",
+      "lines_inclusive": [
+        82,
+        106
+      ],
+      "title": "单节只读引用的生成与核对",
+      "kind": "archive",
+      "batch": "B11",
+      "evidence": "docs/evidence/b11/index.json",
+      "contract": "experiments/b11/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          49,
+          54
+        ],
+        "title": "指向正确仍可损坏整件"
+      }
+    },
+    "B12": {
+      "file": "docs/history/b08-12.md",
+      "lines_inclusive": [
+        107,
+        131
+      ],
+      "title": "一份声明生成一对静态对象",
+      "kind": "archive",
+      "batch": "B12",
+      "evidence": "docs/evidence/b12/index.json",
+      "contract": "experiments/b12/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          55,
+          64
+        ],
+        "title": "哪一次调用生成了这对对象"
+      }
+    },
+    "B13": {
+      "file": "docs/history/b13-15.md",
+      "lines_inclusive": [
+        5,
+        31
+      ],
+      "title": "局部编辑时复用哪些结果",
+      "kind": "archive",
+      "batch": "B13",
+      "evidence": "docs/evidence/b13/index.json",
+      "contract": "experiments/b13/contract.json"
+    },
+    "B14": {
+      "file": "docs/history/b13-15.md",
+      "lines_inclusive": [
+        32,
+        58
+      ],
+      "title": "从目标字节独立核对计算",
+      "kind": "archive",
+      "batch": "B14",
+      "evidence": "docs/evidence/b14/index.json",
+      "contract": "experiments/b14/contract.json"
+    },
+    "B15": {
+      "file": "docs/history/b13-15.md",
+      "lines_inclusive": [
+        59,
+        84
+      ],
+      "title": "从整件定位并核对修订",
+      "kind": "archive",
+      "batch": "B15",
+      "evidence": "docs/evidence/b15/index.json",
+      "contract": "experiments/b15/contract.json"
+    },
+    "B16": {
+      "file": "docs/history/b16-19.md",
+      "lines_inclusive": [
+        5,
+        31
+      ],
+      "title": "从实际工具函数到可核对的计算",
+      "kind": "archive",
+      "batch": "B16",
+      "evidence": "docs/evidence/b16/index.json",
+      "contract": "experiments/b16/contract.json"
+    },
+    "B17": {
+      "file": "docs/history/b16-19.md",
+      "lines_inclusive": [
+        32,
+        57
+      ],
+      "title": "由调用处决定是否读取",
+      "kind": "archive",
+      "batch": "B17",
+      "evidence": "docs/evidence/b17/index.json",
+      "contract": "experiments/b17/contract.json",
+      "counterexample": {
+        "file": "docs/history/fidelity.md",
+        "lines_inclusive": [
+          65,
+          69
+        ],
+        "title": "同表不能还原条件分组"
+      }
+    },
+    "B18": {
+      "file": "docs/history/b16-19.md",
+      "lines_inclusive": [
+        58,
+        90
+      ],
+      "title": "生成物能否参与下一次提取",
+      "kind": "archive",
+      "batch": "B18",
+      "evidence": "docs/evidence/b18/index.json",
+      "contract": "experiments/b18/contract.json"
+    },
+    "B19": {
+      "file": "docs/history/b16-19.md",
+      "lines_inclusive": [
+        91,
+        117
+      ],
+      "title": "由调用方约束产物选择",
+      "kind": "archive",
+      "batch": "B19",
+      "evidence": "docs/evidence/b19/index.json",
+      "contract": "experiments/b19/contract.json"
+    },
+    "B20": {
+      "file": "docs/history/b20-24.md",
+      "lines_inclusive": [
+        5,
+        29
+      ],
+      "title": "调用链中的参数传递",
+      "kind": "archive",
+      "batch": "B20",
+      "evidence": "docs/evidence/b20/index.json",
+      "contract": "experiments/b20/contract.json"
+    },
+    "B21": {
+      "file": "docs/history/b20-24.md",
+      "lines_inclusive": [
+        30,
+        54
+      ],
+      "title": "从原件生成完整消费者",
+      "kind": "archive",
+      "batch": "B21",
+      "evidence": "docs/evidence/b21/index.json",
+      "contract": "experiments/b21/contract.json"
+    },
+    "B22": {
+      "file": "docs/history/b20-24.md",
+      "lines_inclusive": [
+        55,
+        82
+      ],
+      "title": "撤去生成阶段间的宿主转运",
+      "kind": "archive",
+      "batch": "B22",
+      "evidence": "docs/evidence/b22/index.json",
+      "contract": "experiments/b22/contract.json"
+    },
+    "B23": {
+      "file": "docs/history/b20-24.md",
+      "lines_inclusive": [
+        83,
+        116
+      ],
+      "title": "从待替换定义生成指令表",
+      "kind": "archive",
+      "batch": "B23",
+      "evidence": "docs/evidence/b23/index.json",
+      "contract": "experiments/b23/contract.json"
+    },
+    "B24": {
+      "file": "docs/history/b20-24.md",
+      "lines_inclusive": [
+        117,
+        146
+      ],
+      "title": "从成品逆查翻译与替换资格",
+      "kind": "archive",
+      "batch": "B24",
+      "evidence": "docs/evidence/b24/index.json",
+      "contract": "experiments/b24/contract.json"
+    },
+    "B25": {
+      "file": "docs/history/b25-27.md",
+      "lines_inclusive": [
+        5,
+        16
+      ],
+      "title": "从原件生成并独立核对有序读取",
+      "kind": "archive",
+      "batch": "B25",
+      "evidence": "docs/evidence/b25/index.json",
+      "contract": "experiments/b25/contract.json"
+    },
+    "B26": {
+      "file": "docs/history/b25-27.md",
+      "lines_inclusive": [
+        17,
+        29
+      ],
+      "title": "跨来源执行与首错",
+      "kind": "archive",
+      "batch": "B25",
+      "evidence": "docs/evidence/b25/index.json",
+      "contract": "experiments/b25/contract.json"
+    },
+    "B27": {
+      "file": "docs/history/b25-27.md",
+      "lines_inclusive": [
+        30,
+        45
+      ],
+      "title": "在验译器和证据程序中实际替换",
+      "kind": "archive",
+      "batch": "B25",
+      "evidence": "docs/evidence/b25/index.json",
+      "contract": "experiments/b25/contract.json"
+    },
+    "B2A": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        58,
+        101
+      ],
+      "title": "受限生成与汇编器重建",
+      "kind": "archive",
+      "batch": "B2",
+      "evidence": "docs/evidence/b2/index.json",
+      "contract": "experiments/b2/contract.json"
+    },
+    "B2B": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        58,
+        101
+      ],
+      "title": "受限生成与汇编器重建",
+      "kind": "archive",
+      "batch": "B2",
+      "evidence": "docs/evidence/b2/index.json",
+      "contract": "experiments/b2/contract.json"
+    },
+    "B2C": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        58,
+        101
+      ],
+      "title": "受限生成与汇编器重建",
+      "kind": "archive",
+      "batch": "B2",
+      "evidence": "docs/evidence/b2/index.json",
+      "contract": "experiments/b2/contract.json"
+    },
+    "B2E": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        102,
+        166
+      ],
+      "title": "至 B2f 临时表与受限自解释",
+      "kind": "archive",
+      "batch": "B2D",
+      "evidence": "docs/evidence/b2d/index.json",
+      "contract": "experiments/b2d/contract.json"
+    },
+    "B2F": {
+      "file": "docs/history/b01-03.md",
+      "lines_inclusive": [
+        102,
+        166
+      ],
+      "title": "至 B2f 临时表与受限自解释",
+      "kind": "archive",
+      "batch": "B2D",
+      "evidence": "docs/evidence/b2d/index.json",
+      "contract": "experiments/b2d/contract.json"
+    }
+  },
   "sha256": {
-    "SPEC.md": "126f4ea0d6ab89991f9672baa4febae1ad919f33007cd99ccdf0f26fdd59406c",
+    "SPEC.md": "e670eb18213de9e0c7bceacd077c7d61c0ba227d7fa988acffc77d7e5afe186c",
     "docs/traceability/requirements.csv": "aa66cf35c86f6c3373d50611581a0131dfe5cdeb2417941c5d21c0b8c442f3e4",
     "docs/adr/0015-machine-native.md": "6e8b1ec013d9e7c64db4f20b7906e692797131f8faf8e3512796b340ae4cd60d",
-    "docs/planning/m0.md": "10ca87b3f6767612f40ddb422988f61d51f4f421b8325c04f5c0f575cbcfcc2f",
+    "docs/planning/m0.md": "cad312ac0c7b512b86e8da011067843aad7228a252de8404e83071a6fa2ae6b8",
     "docs/adr/0016-knowledge.md": "0130cfc7b0b6b3659b65847c78dc6ffcec6c43e71e74f1b2b80cb2990712b062",
     "docs/adr/0017-interactive-feedback.md": "81852fab8a380c9d5e2424c0c9736567bb23dacf98dd0fe8110e90c39159ee4f",
-    "docs/research/interactive-feedback.md": "ae24cfffc6e6427e623742cf4ff05938ee77a8bfb8c8e0efdf027790ced8ab50",
+    "docs/research/interactive-feedback.md": "ed3d5a76041febd493e5a3e98a8caf8a47e20aee95a08ad9e9277e5d7f70d947",
     "docs/adr/0018-information-fidelity.md": "cb45b0c63644aed82bcdcb13b558f9e395304b725ce5349ae1a8774d5e14d7a9",
-    "docs/research/fidelity.md": "6a5f2ba5fdd8481e90b4d0479d3aa51daa17fb5710c1f0deb7254e3a28f56dd0",
-    "docs/research/knowledge.md": "0bd759b53ea74f23f0057468ef30daa2c0ffdffb6c2f4cacf89c6833edb5bd9b",
-    "docs/research/machine-native.md": "f00814599d72940807d25201c7b99d24a44432eeaeca77db13ac9c5ec9f76ed4",
-    "docs/research/bootstrap.md": "79436b77a1b665b9b0c2428be95074195675220418650ade30daf6df6185dcf2",
+    "docs/research/fidelity.md": "5811ecc79f5d8f15a571a43cd384032fa463a64a4083e512add77061e1344a19",
+    "docs/history/fidelity.md": "bc743c2b5ab6c094a0c79486015e7882b0f781a8f1203720fe6252abfdfe1e8b",
+    "docs/history/m0.md": "b5f994594c125d4ac1527821fa422bb71f51f0d8e84ddd184b09b131340bff66",
+    "docs/history/b01-03.md": "a89d3ae00322714e04cff4f5bf1de074653845dbb4b71cb06b077a149c8a581a",
+    "docs/history/b04-05.md": "3f0ea59c57e4be9b44de59333437b3715621c0a014081651c8ea7bf9383e7e0a",
+    "docs/history/b06-07.md": "c9a2f6da53db1cd6bed3b160ae9e9f94f23b8b9349e8dd8e49076a5d1767af4e",
+    "docs/history/b08-12.md": "238b6809e9f6f648d3d5d162b5a77c6c8dd346b70003477ebe7b0be2beacba64",
+    "docs/history/b13-15.md": "459e47918d930e0d40139c35e695d9fe39b78dd85cc0bca096d081aacb67d332",
+    "docs/history/b16-19.md": "060702c7e6c193897370a43ed04a0213d9c4facacba7099a1f8bc59c84d185db",
+    "docs/history/b20-24.md": "a709481e18f668cfc6fd055850d8cee32f80f07ec115826da4ba48ac24ab78f0",
+    "docs/history/b25-27.md": "64de80dd2c4ba7c16028812ebdcbec82bda8123cb6d844b1f69a928dcbdac76e",
+    "docs/research/knowledge.md": "62d955081b45ecfc157586abbe151368985bd916a8c15de4b7fb733bd80615a0",
+    "docs/research/machine-native.md": "b1914831eb820fc5fb36ed23fdeae38b5829ff4d49e279405cf39d5c3098091f",
+    "docs/research/bootstrap.md": "53fd7d122bb3a4f6acead3961b5361011a4a4d419b9bdb4ae88c794656bb4c73",
+    "docs/research/reading-guide.md": "8a6e994c9885c03aec37016d9f37d49fedce842f2268d11d6b56c4597be896d7",
+    "docs/planning/current.md": "927a1510f3835b20048457d67d01aa5adb59a0a46af611d72da5e410aeb699df",
     "docs/reference/catalog.json": "fabd9e0a2cb1abbbdb68db0d5703782fea8a83396df890436c8a5bbf7de1a3d4",
     "tools/reference.py": "02164b513ad2986e6b85fc89dfa097c1aea3d94463bac196534c4ad3a96da793",
     "docs/reference/receipts/s0-sum-01.json": "babdc0ff44f20651306aa8ab77ec7104fd46e2037ace18b78f4d96a1e35538be",
@@ -1048,6 +1855,7 @@
     "experiments/b25/review.py": "ba27bb6ffc787692406c231bad49a656b80b0113c1200ce3db43e80ab837e131",
     "examples/e1/lineage.cclng": "6d9fcd05b463ea2f99a74336ff32bf17a03eaa227563e0bc2f02da0fee1e1452",
     "runtime/bound_input.rs": "fe38b15dbea0011cc24c6f88c6e7d3bb14fc917573f086f733746ee6645a383a",
+    "runtime/interpreter.rs": "ae863dfcc99240de2ef94015860715d7095b618af32046ccc2771047b66ea9a9",
     "experiments/e1/v1/meter.py": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",
     "experiments/native-core/v2/emit_c.py": "8e3c342e467be7ae453d0c12b6a52eeb8f6292ab7156affd8965fdd8d7094466",
     "experiments/native-core/v2/runtime.h": "4ba235a704f702fadc4f6936f6bc7a1d0315f778f15ff89cc201c7abd58300e4",

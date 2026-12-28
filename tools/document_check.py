@@ -127,7 +127,7 @@ def check_archive(info, names):
 
 def include_inputs(names, require_tracked):
     # Only inputs already verified against the versioned source map may be drafts.
-    pending = sorted(set(traceability.INPUTS) - names)
+    pending = sorted(set(traceability.input_files()) - names)
     if pending and require_tracked:
         raise ValueError("untracked v2 inputs: " + ", ".join(pending))
     return pending
