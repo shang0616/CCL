@@ -1,0 +1,3 @@
+{
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\ccl\\experiments\\b5\\budget.py\", line 62, in action\n    yield folder,account,meter\n  File \"D:\\ccl\\experiments\\b6\\probe.py\", line 134, in phase\n    results = exercise(test)\n              ^^^^^^^^^^^^^^\n  File \"D:\\ccl\\experiments\\b6\\probe.py\", line 100, in exercise\n    receipt = test.run(name + '/gen', frame(program(fault), [2] + proto))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\ccl\\experiments\\b6\\probe.py\", line 46, in run\n    require(name not in self.records and self.calls < 83, name)\n  File \"D:\\ccl\\experiments\\b6\\binding.py\", line 16, in require\n    raise ValueError(*why)\nValueError: fault/last/gen\n"
+}

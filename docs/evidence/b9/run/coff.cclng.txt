@@ -1,0 +1,123 @@
+#!ccl locale=en
+# B9. Two name/payload records. Contents are opaque data at this layer.
+fn after(d: Array<I64>, at: I64) -> I64:
+    if at >= len(d):
+        return -1
+    let n = d[at]
+    if n < 1 or n > 24:
+        return -1
+    let width = at + 1 + n
+    if width >= len(d):
+        return -1
+    var j = at + 1
+    while j < width:
+        if d[j] < 97 or d[j] > 122:
+            return -1
+        j = j + 1
+    if d[width] < 1 or d[width] > 64:
+        return -1
+    let end = width + 1 + d[width]
+    if end > len(d):
+        return -1
+    j = width + 1
+    while j < end:
+        if d[j] < 0 or d[j] > 255:
+            return -1
+        j = j + 1
+    return end
+
+fn compare(d: Array<I64>, second: I64) -> I64:
+    var j = 0
+    while j < d[0] and j < d[second]:
+        let delta = d[1 + j] - d[second + 1 + j]
+        if delta != 0:
+            return delta
+        j = j + 1
+    return d[0] - d[second]
+
+fn u32(mut b: Array<I64>, at: I64, value: I64):
+    var v = value
+    var j = 0
+    while j < 4:
+        set(mut b, at + j, v % 256)
+        v = v / 256
+        j = j + 1
+
+fn append(mut b: Array<I64>, pos: I64, d: Array<I64>, start: I64, count: I64):
+    var j = 0
+    while j < count:
+        set(mut b, pos + j, d[start + j])
+        j = j + 1
+
+fn code(mut b: Array<I64>, d: Array<I64>, record: I64, offset: I64) -> I64:
+    let width = record + 1 + d[record]
+    append(mut b, 60 + offset, d, width + 1, d[width])
+    var cursor = offset + d[width]
+    while cursor % 16 != 0:
+        set(mut b, 60 + cursor, 144)
+        cursor = cursor + 1
+    return cursor
+
+fn symbol(mut b: Array<I64>, d: Array<I64>, record: I64, value: I64, pos: I64, table: I64, used: I64) -> I64:
+    var next = used
+    if d[record] <= 8:
+        append(mut b, pos, d, record + 1, d[record])
+    else:
+        u32(mut b, pos + 4, used)
+        append(mut b, table + used, d, record + 1, d[record])
+        next = used + d[record] + 1
+    u32(mut b, pos + 8, value)
+    set(mut b, pos + 12, 1)
+    # Type zero: an external entry label. No function definition or debug records.
+    set(mut b, pos + 16, 2)
+    return next
+
+fn main():
+    let d = read_ints()
+    let second = after(d, 0)
+    if second < 0:
+        print(-1)
+        return
+    if after(d, second) != len(d):
+        print(-1)
+        return
+    let order = compare(d, second)
+    if order == 0:
+        print(-1)
+        return
+    # 60 + 2*64 + 2*18 + 4 + 2*25 = 278. Zero all reserved and terminator bytes.
+    var b = 0..278
+    var j = 0
+    while j < 278:
+        set(mut b, j, 0)
+        j = j + 1
+    let entry = code(mut b, d, 0, 0)
+    let size = code(mut b, d, second, entry)
+    let syms = 60 + size
+    let strings = syms + 36
+    # IMAGE_FILE_MACHINE_AMD64, one section, two symbol records.
+    set(mut b, 0, 100)
+    set(mut b, 1, 134)
+    set(mut b, 2, 1)
+    u32(mut b, 8, syms)
+    u32(mut b, 12, 2)
+    set(mut b, 20, 46)
+    set(mut b, 21, 116)
+    set(mut b, 22, 101)
+    set(mut b, 23, 120)
+    set(mut b, 24, 116)
+    u32(mut b, 36, size)
+    u32(mut b, 40, 60)
+    u32(mut b, 56, 1615855648)
+    var used = 4
+    if order < 0:
+        used = symbol(mut b, d, 0, 0, syms, strings, used)
+        used = symbol(mut b, d, second, entry, syms + 18, strings, used)
+    else:
+        used = symbol(mut b, d, second, entry, syms, strings, used)
+        used = symbol(mut b, d, 0, 0, syms + 18, strings, used)
+    u32(mut b, strings, used)
+    j = 0
+    while j < strings + used:
+        print(b[j])
+        j = j + 1

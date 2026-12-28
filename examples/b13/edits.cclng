@@ -1,0 +1,103 @@
+# B13 driver. probe.py prepends the unmodified B12 functions before main.
+# One call = one immutable input tape, one generation policy, at most eight edits.
+fn framed(t: Array<I64>) -> Bool:
+    if len(t) < 2 or t[0] < 0 or t[0] > 2 or t[1] < 1 or t[1] > 8:
+        return false
+    var i = 0
+    var p = 2
+    while i < t[1]:
+        if p >= len(t) or t[p] < 1 or t[p] > 134:
+            return false
+        p = p + 1 + t[p]
+        i = i + 1
+    return p == len(t)
+
+fn equal_slice(t: Array<I64>, p: I64, n: I64, q: I64, m: I64) -> Bool:
+    if n != m:
+        return false
+    var i = 0
+    while i < n:
+        if t[p+i] != t[q+i]:
+            return false
+        i = i + 1
+    return true
+
+# Only reached for a byte-for-byte identical, previously valid reference input.
+# Its old generation is reusable, but the definition namespace may have changed.
+fn in_scope(d: Array<I64>, label: I64, second: I64) -> Bool:
+    if compare(d,label,0) == 0 or compare(d,label,second) == 0:
+        return false
+    var tag = label + 2 + d[label]
+    if d[tag] == 0:
+        tag = tag + 2
+    return compare(d,tag+1,0) == 0 or compare(d,tag+1,second) == 0
+
+fn main():
+    let t = read_ints()
+    if not framed(t):
+        print(-2)
+        return
+    let mode = t[0]
+    var x = 0..278
+    var y = 0..176
+    var a = 0
+    var b = 0
+    var ax = 0
+    var by = 0
+    var prev = 0
+    var cut = 0
+    var old = 0
+    var pos = 3
+    var rev = 1
+    while rev <= t[1]:
+        let n = t[pos-1]
+        var d = 0..n
+        append(mut d,0,t,pos,n)
+        let first = program(d,0)
+        var second = 0
+        var other = -1
+        if first >= 0:
+            second = first + 1 + d[first]
+            other = program(d,second)
+        var ok = other >= 0 and compare(d,0,second) != 0
+        if ok:
+            let label = other + 1 + d[other]
+            var keepx = false
+            var keepy = false
+            if prev > 0:
+                if mode == 1:
+                    keepx = equal_slice(t,pos,n,prev,old)
+                    keepy = keepx
+                if mode == 2:
+                    keepx = equal_slice(t,pos,label,prev,cut)
+                    keepy = equal_slice(t,pos+label,n-label,prev+cut,old-cut)
+            if keepy and not keepx:
+                ok = in_scope(d,label,second)
+            if ok and not keepx:
+                clear(mut x)
+                a = definitions(mut x,d,first,second,other)
+                ax = rev
+                ok = a > 0
+            if ok and not keepy:
+                clear(mut y)
+                b = reference(mut y,d,label,second)
+                by = rev
+                ok = b > 0
+            if ok:
+                prev = pos
+                cut = label
+                old = n
+        print(rev)
+        if ok:
+            print(ax)
+            print(by)
+            send(x,a)
+            send(y,b)
+        else:
+            # A rejected attempt may have overwritten a buffer. Drop both origins.
+            prev = 0
+            ax = 0
+            by = 0
+            print(-1)
+        pos = pos + n + 1
+        rev = rev + 1

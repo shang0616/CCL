@@ -1,0 +1,369 @@
+{
+  "count": 10,
+  "distinct": 8,
+  "bytes": 2846,
+  "costs": {
+    "joint": {
+      "calls": 10,
+      "steps": 191579,
+      "wall_ns": 385664200,
+      "input_bytes": 1512,
+      "output_words": 2866,
+      "stdout_bytes": 17662,
+      "peak_buffer": 5360,
+      "unique_calls": 9,
+      "unique_steps": 174256
+    },
+    "split": {
+      "calls": 40,
+      "steps": 199878,
+      "wall_ns": 1024195300,
+      "input_bytes": 2794,
+      "output_words": 3237,
+      "stdout_bytes": 25955,
+      "peak_buffer": 3536,
+      "unique_calls": 20,
+      "unique_steps": 118460
+    },
+    "invalid": {
+      "calls": 10,
+      "steps": 106900,
+      "wall_ns": 382074800,
+      "input_bytes": 1062,
+      "output_words": 10,
+      "stdout_bytes": 4316,
+      "peak_buffer": 4552,
+      "unique_calls": 10,
+      "unique_steps": 106900
+    }
+  },
+  "precheck": {
+    "joint": {
+      "calls": 1,
+      "steps": 17385,
+      "wall_ns": 64912200,
+      "input_bytes": 110,
+      "output_words": 260,
+      "stdout_bytes": 1624,
+      "peak_buffer": 4520,
+      "unique_calls": 1,
+      "unique_steps": 17385
+    },
+    "split": {
+      "calls": 4,
+      "steps": 17993,
+      "wall_ns": 200089300,
+      "input_bytes": 211,
+      "output_words": 288,
+      "stdout_bytes": 2407,
+      "peak_buffer": 2560,
+      "unique_calls": 4,
+      "unique_steps": 17993
+    },
+    "invalid": {
+      "calls": 2,
+      "steps": 23935,
+      "wall_ns": 78505000,
+      "input_bytes": 213,
+      "output_words": 2,
+      "stdout_bytes": 938,
+      "peak_buffer": 4512,
+      "unique_calls": 2,
+      "unique_steps": 23935
+    }
+  },
+  "tickets": {
+    "base": {
+      "seq": 1,
+      "request": "f8202711a511c51556e218b17f3935f3edc6649a4952d2ccc01c6a2dad01072b",
+      "outputs": [
+        "a7b2199900e2b64cc4fa42541f612abc8577263ec6deb680f5d4ba89eb3bae21",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    },
+    "neighbor": {
+      "seq": 10,
+      "request": "2bc4ff6e2d0abfeef27e0902a2214af2d06a3011cc1ce306df444098ea63954b",
+      "outputs": [
+        "80f556af686cab66849a8c6dc92bf600aa4971f50d7df50637091bb17b892130",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    },
+    "literal": {
+      "seq": 11,
+      "request": "6ce35eb1f9ec5b2c160a1e3267013459fdbb9e06c24b6bfa03ef9e56852c612a",
+      "outputs": [
+        "a7b2199900e2b64cc4fa42541f612abc8577263ec6deb680f5d4ba89eb3bae21",
+        "e8edbb83a627eb13f4c7ae2eeb315956d1709b8b268185fa54db4f4ef1e995f8"
+      ]
+    },
+    "wider": {
+      "seq": 20,
+      "request": "104e34825f5029516eee5062a92834d115bad8da8d161712eea08c563fffa2e8",
+      "outputs": [
+        "561470dd5ab17ae22b9eab82195fe6b8ec97745fdc0131736327b928366e64d4",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    },
+    "othermode": {
+      "seq": 21,
+      "request": "ead7ceb76a690582ad94fe28bd41133bc89c19a23165c86be61d9b0dc41562a6",
+      "outputs": [
+        "561470dd5ab17ae22b9eab82195fe6b8ec97745fdc0131736327b928366e64d4",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    },
+    "switch": {
+      "seq": 30,
+      "request": "bd95a76a6b4d9670cc9d70fc32cf212ecaffbca6fccfcf099c9755418572377c",
+      "outputs": [
+        "a7b2199900e2b64cc4fa42541f612abc8577263ec6deb680f5d4ba89eb3bae21",
+        "d9ca4317635df56f9b487fddbf37f2d4d3d46856fd6c769c75a568ac9928eb3f"
+      ]
+    },
+    "permuted": {
+      "seq": 31,
+      "request": "07e0069097533317d3b84be5dff43e0415993ba457f37ac3cbf674e852b3cfbe",
+      "outputs": [
+        "b2f4bfe111da7ce541f4a7ec515ce1aab4937c02c2459a6fea10513cdbcf8523",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    },
+    "prefix": {
+      "seq": 40,
+      "request": "4616c7a9a3e1eb9e3a932f4bff1edbdc50d629f0ac861e97c9da2417b7f2c55e",
+      "outputs": [
+        "43fb077877f08a14f45f24efe274747b91c58f9734c05bd0dc6706df1f986999",
+        "96981b699f8ec88403b0a58a3380f4ad85b2a7bc9d0019750d576c067637d8c2"
+      ]
+    },
+    "edge": {
+      "seq": 41,
+      "request": "b98cab349904be103fdd7dd46c03558205d2f53330f9347e48f5592c3b221434",
+      "outputs": [
+        "057b76c09cce7f432735489ea764cd6d9454d12348b92746909b9b5a509d745f",
+        "6091b68b0019907604008ebeb2a797fda2811d6bfce231110025868abff87487"
+      ]
+    },
+    "again": {
+      "seq": 50,
+      "request": "f8202711a511c51556e218b17f3935f3edc6649a4952d2ccc01c6a2dad01072b",
+      "outputs": [
+        "a7b2199900e2b64cc4fa42541f612abc8577263ec6deb680f5d4ba89eb3bae21",
+        "e96f731d4e0b0fd8f0c23fa0ff88171ac1c8013d20f2f82c7d5797620c8bb22c"
+      ]
+    }
+  },
+  "trials": {
+    "clean": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "eligible",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": true
+    },
+    "wrong-neighbor": {
+      "members": [
+        false,
+        true
+      ],
+      "local_match": true,
+      "whole": false,
+      "eligibility": "content",
+      "expected_call": 1,
+      "received_calls": [
+        10,
+        1
+      ],
+      "byte_match": false
+    },
+    "wrong-literal": {
+      "members": [
+        true,
+        false
+      ],
+      "local_match": true,
+      "whole": false,
+      "eligibility": "content",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        11
+      ],
+      "byte_match": false
+    },
+    "retarget": {
+      "members": [
+        true,
+        false
+      ],
+      "local_match": false,
+      "whole": false,
+      "eligibility": "content",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        30
+      ],
+      "byte_match": false
+    },
+    "other-mode": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "other-call",
+      "expected_call": 20,
+      "received_calls": [
+        21,
+        21
+      ],
+      "byte_match": true
+    },
+    "repeat": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "other-call",
+      "expected_call": 1,
+      "received_calls": [
+        50,
+        50
+      ],
+      "byte_match": true
+    },
+    "mixed": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "other-call",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        50
+      ],
+      "byte_match": true
+    },
+    "absent": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "unknown",
+      "expected_call": 1,
+      "received_calls": [
+        null,
+        null
+      ],
+      "byte_match": true
+    },
+    "withdraw-definition": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "withdrawn",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": true
+    },
+    "withdraw-reference": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "withdrawn",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": true
+    },
+    "unrelated": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "eligible",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": true
+    },
+    "restore": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "eligible",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": true
+    },
+    "split": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "other-call",
+      "expected_call": 1,
+      "received_calls": [
+        4,
+        5
+      ],
+      "byte_match": true
+    },
+    "reorder": {
+      "members": [
+        true,
+        true
+      ],
+      "local_match": true,
+      "whole": true,
+      "eligibility": "different-bytes",
+      "expected_call": 1,
+      "received_calls": [
+        1,
+        1
+      ],
+      "byte_match": false
+    }
+  }
+}

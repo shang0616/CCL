@@ -1,0 +1,98 @@
+{
+  "counts": {
+    "1": 32,
+    "2": 9,
+    "3": 5,
+    "0": 1
+  },
+  "paired": 32,
+  "positive": 24,
+  "baselines": {
+    "fixed_match": {
+      "matched": 9,
+      "false_matches": 0
+    },
+    "either_match": {
+      "matched": 16,
+      "false_matches": 0
+    }
+  },
+  "witnessed": [
+    "paired/sign/counter",
+    "paired/hole/counter",
+    "paired/cancel/counter",
+    "paired/extreme/counter",
+    "independent/wide-pair-swapped",
+    "independent/renumbered-middle",
+    "history/substitution"
+  ],
+  "no_witness": [
+    "paired/dead/counter",
+    "paired/commute/counter"
+  ],
+  "costs": {
+    "generate": {
+      "calls": 16,
+      "steps": 21963,
+      "input_bytes": 312,
+      "stdout_bytes": 6705,
+      "write_ns": 10920200,
+      "process_ns": 482195500,
+      "buffer": 656
+    },
+    "fixed": {
+      "calls": 8,
+      "steps": 29235,
+      "input_bytes": 929,
+      "stdout_bytes": 2792,
+      "write_ns": 6348500,
+      "process_ns": 670541600,
+      "buffer": 1208
+    },
+    "short": {
+      "calls": 8,
+      "steps": 20725,
+      "input_bytes": 712,
+      "stdout_bytes": 2662,
+      "write_ns": 5427400,
+      "process_ns": 666456800,
+      "buffer": 1080
+    },
+    "other": {
+      "calls": 8,
+      "steps": 22464,
+      "input_bytes": 762,
+      "stdout_bytes": 2663,
+      "write_ns": 4220800,
+      "process_ns": 674991300,
+      "buffer": 1336
+    },
+    "counter": {
+      "calls": 8,
+      "steps": 17656,
+      "input_bytes": 690,
+      "stdout_bytes": 2514,
+      "write_ns": 7794000,
+      "process_ns": 771184000,
+      "buffer": 1336
+    },
+    "independent": {
+      "calls": 9,
+      "steps": 21646,
+      "input_bytes": 820,
+      "stdout_bytes": 2801,
+      "write_ns": 6798300,
+      "process_ns": 928232100,
+      "buffer": 952
+    },
+    "history": {
+      "calls": 6,
+      "steps": 14724,
+      "input_bytes": 488,
+      "stdout_bytes": 1988,
+      "write_ns": 4853400,
+      "process_ns": 548196200,
+      "buffer": 696
+    }
+  }
+}

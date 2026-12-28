@@ -1,0 +1,29 @@
+{
+  "requests": [
+    ["one","slot",["alpha"],"base","x_y/1"],
+    ["before","anchor",[0,"beta"],"base","y_x/1"],
+    ["after","anchor",["beta",0],"base","y_x/1"],
+    ["starts","alph",["alpha"],"reverse","x_y/1"],
+    ["eight","readslot",["alphabet",1],"eight","self/1"],
+    ["nine","readslot",["alphabeta",1],"nine","self/1"],
+    ["both","instancezeta",[257,"instancebeta"],"prefix","x_y/1"],
+    ["sibling","instance",["instancealpha",4294967295],"prefix~","y_x/1"],
+    ["edge","aaaaaaaaaaaaaaaaaaaaaaaa",["zzzzzzzzzzzzzzzzzzzzzzzz",42],"base","x_y/1"],
+    ["grew","b",[4294967295,"beta"],"moved","y_x/1"],
+    ["version","parameter",["alpha",256],"moved","k129/1"],
+    ["short","z",["zz"],"eight","add/1"]
+  ],
+  "invalid": {
+    "missing": [1],
+    "empty": [0,1,1,1,97],
+    "none": [1,97,1,0,0],
+    "twice": [1,97,2,1,1,98,1,1,99],
+    "same": [1,97,1,1,1,97],
+    "cap": [1,97,1,1,1,66],
+    "long": [1,97,1,1,25,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98],
+    "wide": [1,97,2,1,1,98,0,4294967296],
+    "extra": [1,97,1,1,1,98,0],
+    "third": [1,97,3,0,1,0,2,1,1,98]
+  },
+  "controls": ["index","target","wrong-slot","literal","export","order","evidence-order","withdraw-used","withdraw-neighbor","conflict","other-mode","same-label","old-layout"]
+}

@@ -28,3 +28,5 @@ docs/evidence/s4/**/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-
 # Keep the byte-linked extracted workload and its frozen inputs unchanged.
 tools/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
 docs/evidence/s2/performance/*/inputs/tools/mfr_workload.py whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol
+# B18 concatenates this byte-verified fragment with the next function.
+examples/b18/compact.cclng whitespace=-blank-at-eof,blank-at-eol,space-before-tab,cr-at-eol

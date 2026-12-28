@@ -1,0 +1,147 @@
+#!ccl locale=en
+# Static, closed B10 packet. The outer reader admits the length fields,
+# byte ranges and B9 objects. No image addresses or write operations.
+fn word(d: Array<I64>, i: I64) -> I64:
+    return d[i] + 256 * d[i+1] + 65536 * d[i+2] + 16777216 * d[i+3]
+
+fn skip(d: Array<I64>, start: I64) -> I64:
+    return start + d[start] + 1
+
+fn equal(d: Array<I64>, left: I64, right: I64) -> Bool:
+    if d[left] != d[right]:
+        return false
+    var j = 1
+    while j <= d[left]:
+        if d[left+j] != d[right+j]:
+            return false
+        j = j + 1
+    return true
+
+# Return -1 for unsupported name, 0 for a different name, 1 for the requested name.
+fn match_name(d: Array<I64>, field: I64, strings: I64, end: I64) -> I64:
+    var p = field
+    var limit = field + 8
+    if word(d,field) == 0:
+        p = strings + word(d,field+4)
+        if p < strings+4 or p >= end:
+            return -1
+        limit = end
+    var n = 0
+    var same = true
+    while p+n < limit and d[p+n] != 0:
+        if n >= 24 or d[p+n] < 97 or d[p+n] > 122:
+            return -1
+        if n >= d[1] or d[2+n] != d[p+n]:
+            same = false
+        n = n + 1
+    if n == 0 or (p != field and p+n == limit):
+        return -1
+    if p == field:
+        var k = n
+        while k < 8:
+            if d[field+k] != 0:
+                return -1
+            k = k + 1
+    if same and n == d[1]:
+        return 1
+    return 0
+
+# GNU as fixture, fourth section .rdata. Inspect the referenced slot and
+# resolve the raw symbol index by walking over primary and auxiliary records.
+fn query(d: Array<I64>, start: I64) -> I64:
+    let b = start + 1
+    let end = skip(d,start)
+    if d[start] < 180 or word(d,b) != 296548 or d[b+16] != 0 or d[b+17] != 0:
+        return -1
+    let h = b + 140
+    if word(d,h) != 1633972782 or word(d,h+4) != 24948 or word(d,h+12) != 0:
+        return -1
+    if word(d,h+32) != 1 or word(d,h+36) != 1078984768:
+        return -1
+    let size = word(d,h+16)
+    let data = b + word(d,h+20)
+    let rel = b + word(d,h+24)
+    let syms = b + word(d,b+8)
+    let count = word(d,b+12)
+    let strings = syms + count*18
+    if data < b+180 or data+size > rel or rel+10 > syms or strings+4 > end:
+        return -1
+    if word(d,strings) < 4 or strings+word(d,strings) > end:
+        return -1
+    let slot = word(d,rel)
+    let index = word(d,rel+4)
+    if d[rel+8] != 1 or d[rel+9] != 0 or (slot != 0 and slot != 8) or slot+8 > size:
+        return -1
+    if word(d,data+slot) != 0 or word(d,data+slot+4) != 0:
+        return -1
+    var i = 0
+    var found = -1
+    while i < count:
+        let p = syms + 18*i
+        if i == index:
+            if word(d,p+8) != 0 or d[p+12] != 0 or d[p+13] != 0 or d[p+16] != 2 or d[p+17] != 0:
+                return -1
+            found = match_name(d,p,strings,strings+word(d,strings))
+        i = i + 1 + d[p+17]
+    if i != count or found < 0:
+        return -1
+    if found == 0 or slot != d[0]:
+        return 1
+    return 0
+
+fn main():
+    let d = read_ints()
+    let wanted = skip(d,1)
+    let consumer = skip(d,wanted)
+    let result = query(d,consumer)
+    if result != 0:
+        print(result)
+        return
+    let total = skip(d,consumer)
+    var obj = total + 1
+    var owner = -1
+    var offset = -1
+    var evidence = -1
+    var k = 0
+    while k < d[total]:
+        let b = obj + 1
+        let syms = b + word(d,b+8)
+        let end = skip(d,obj)
+        var j = 0
+        var hit = false
+        while j < 2:
+            let field = syms + j*18
+            let cmp = match_name(d,field,syms+36,end)
+            if cmp < 0:
+                print(-1)
+                return
+            if cmp == 1:
+                if owner >= 0:
+                    print(3)
+                    return
+                owner = k
+                offset = word(d,field+8)
+                hit = true
+            j = j + 1
+        obj = end
+        # Evidence order is independent of the symbol table.
+        j = 0
+        while j < 2:
+            let origin = skip(d,obj)
+            if hit and equal(d,1,obj):
+                evidence = origin
+            obj = skip(d,origin)
+            j = j + 1
+        k = k + 1
+    if owner < 0:
+        print(2)
+        return
+    if evidence < 0 or d[evidence] == 0:
+        print(4)
+        return
+    if not equal(d,wanted,evidence):
+        print(5)
+        return
+    print(0)
+    print(owner)
+    print(offset)

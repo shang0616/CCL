@@ -1,0 +1,770 @@
+{
+  "A2/G/build": {
+    "steps": 94458,
+    "peak": 10296,
+    "input_bytes": 537,
+    "stdout_bytes": 598,
+    "fetch": 239,
+    "source_words": 204
+  },
+  "A2/H/build": {
+    "steps": 53521,
+    "peak": 9912,
+    "input_bytes": 431,
+    "stdout_bytes": 552,
+    "fetch": 152,
+    "source_words": 156
+  },
+  "A2/F/one": {
+    "steps": 8737,
+    "peak": 8760,
+    "input_bytes": 122,
+    "stdout_bytes": 374,
+    "fetch": 13,
+    "source_words": 44
+  },
+  "A2/G/one": {
+    "steps": 10343,
+    "peak": 8856,
+    "input_bytes": 143,
+    "stdout_bytes": 375,
+    "fetch": 10,
+    "source_words": 56
+  },
+  "A2/H/one": {
+    "steps": 8649,
+    "peak": 8760,
+    "input_bytes": 122,
+    "stdout_bytes": 374,
+    "fetch": 14,
+    "source_words": 44
+  },
+  "A2/G/s16": {
+    "steps": 45024,
+    "peak": 9696,
+    "input_bytes": 419,
+    "stdout_bytes": 2194,
+    "fetch": 177,
+    "source_words": 56
+  },
+  "A2/H/s16": {
+    "steps": 48610,
+    "peak": 9600,
+    "input_bytes": 398,
+    "stdout_bytes": 2194,
+    "fetch": 241,
+    "source_words": 44
+  },
+  "A2/F/s16": {
+    "steps": 47738,
+    "peak": 9600,
+    "input_bytes": 398,
+    "stdout_bytes": 2194,
+    "fetch": 225,
+    "source_words": 44
+  },
+  "A2/H/s128": {
+    "steps": 346440,
+    "peak": 15872,
+    "input_bytes": 2456,
+    "stdout_bytes": 16365,
+    "fetch": 1931,
+    "source_words": 44
+  },
+  "A2/F/s128": {
+    "steps": 338400,
+    "peak": 15872,
+    "input_bytes": 2456,
+    "stdout_bytes": 16365,
+    "fetch": 1803,
+    "source_words": 44
+  },
+  "A2/G/s128": {
+    "steps": 303430,
+    "peak": 15968,
+    "input_bytes": 2477,
+    "stdout_bytes": 16365,
+    "fetch": 1419,
+    "source_words": 56
+  },
+  "A2/F/s512": {
+    "steps": 1335029,
+    "peak": 37376,
+    "input_bytes": 9507,
+    "stdout_bytes": 31777,
+    "fetch": 7214,
+    "source_words": 44
+  },
+  "A2/G/s512": {
+    "steps": 1189467,
+    "peak": 37472,
+    "input_bytes": 9528,
+    "stdout_bytes": 31777,
+    "fetch": 5678,
+    "source_words": 56
+  },
+  "A2/H/s512": {
+    "steps": 1367645,
+    "peak": 37376,
+    "input_bytes": 9507,
+    "stdout_bytes": 31777,
+    "fetch": 7726,
+    "source_words": 44
+  },
+  "A2/G/reload": {
+    "steps": 131214,
+    "peak": 9696,
+    "input_bytes": 419,
+    "stdout_bytes": 2195,
+    "fetch": 177,
+    "source_words": 56
+  },
+  "A2/H/reload": {
+    "steps": 109645,
+    "peak": 9600,
+    "input_bytes": 398,
+    "stdout_bytes": 2195,
+    "fetch": 241,
+    "source_words": 44
+  },
+  "A2/F/reload": {
+    "steps": 111053,
+    "peak": 9600,
+    "input_bytes": 398,
+    "stdout_bytes": 2195,
+    "fetch": 225,
+    "source_words": 44
+  },
+  "A2/H/edges": {
+    "steps": 25339,
+    "peak": 9128,
+    "input_bytes": 256,
+    "stdout_bytes": 1286,
+    "fetch": 92,
+    "source_words": 44
+  },
+  "A2/F/edges": {
+    "steps": 25414,
+    "peak": 9128,
+    "input_bytes": 256,
+    "stdout_bytes": 1286,
+    "fetch": 89,
+    "source_words": 44
+  },
+  "A2/G/edges": {
+    "steps": 25448,
+    "peak": 9224,
+    "input_bytes": 277,
+    "stdout_bytes": 1286,
+    "fetch": 70,
+    "source_words": 56
+  },
+  "A2/F/tight": {
+    "steps": 13307,
+    "peak": 8848,
+    "input_bytes": 151,
+    "stdout_bytes": 596,
+    "fetch": 36,
+    "source_words": 44
+  },
+  "A2/G/tight": {
+    "steps": 14623,
+    "peak": 8944,
+    "input_bytes": 172,
+    "stdout_bytes": 604,
+    "fetch": 30,
+    "source_words": 56
+  },
+  "A2/H/tight": {
+    "steps": 13160,
+    "peak": 8848,
+    "input_bytes": 151,
+    "stdout_bytes": 588,
+    "fetch": 37,
+    "source_words": 44
+  },
+  "A2/H/rename": {
+    "steps": 8649,
+    "peak": 8760,
+    "input_bytes": 122,
+    "stdout_bytes": 374,
+    "fetch": 14,
+    "source_words": 44
+  },
+  "B2/G/build": {
+    "steps": 97798,
+    "peak": 10328,
+    "input_bytes": 549,
+    "stdout_bytes": 630,
+    "fetch": 269,
+    "source_words": 204
+  },
+  "B2/H/build": {
+    "steps": 55345,
+    "peak": 9944,
+    "input_bytes": 443,
+    "stdout_bytes": 572,
+    "fetch": 168,
+    "source_words": 156
+  },
+  "B2/F/one": {
+    "steps": 9734,
+    "peak": 8792,
+    "input_bytes": 134,
+    "stdout_bytes": 384,
+    "fetch": 17,
+    "source_words": 48
+  },
+  "B2/G/one": {
+    "steps": 11953,
+    "peak": 8920,
+    "input_bytes": 159,
+    "stdout_bytes": 385,
+    "fetch": 14,
+    "source_words": 64
+  },
+  "B2/H/one": {
+    "steps": 9646,
+    "peak": 8792,
+    "input_bytes": 134,
+    "stdout_bytes": 384,
+    "fetch": 18,
+    "source_words": 48
+  },
+  "B2/G/s16": {
+    "steps": 48316,
+    "peak": 9760,
+    "input_bytes": 435,
+    "stdout_bytes": 2214,
+    "fetch": 196,
+    "source_words": 64
+  },
+  "B2/H/s16": {
+    "steps": 51289,
+    "peak": 9632,
+    "input_bytes": 410,
+    "stdout_bytes": 2214,
+    "fetch": 260,
+    "source_words": 48
+  },
+  "B2/F/s16": {
+    "steps": 50417,
+    "peak": 9632,
+    "input_bytes": 410,
+    "stdout_bytes": 2214,
+    "fetch": 244,
+    "source_words": 48
+  },
+  "B2/H/s128": {
+    "steps": 362783,
+    "peak": 15904,
+    "input_bytes": 2468,
+    "stdout_bytes": 16497,
+    "fetch": 2072,
+    "source_words": 48
+  },
+  "B2/F/s128": {
+    "steps": 354743,
+    "peak": 15904,
+    "input_bytes": 2468,
+    "stdout_bytes": 16497,
+    "fetch": 1944,
+    "source_words": 48
+  },
+  "B2/G/s128": {
+    "steps": 320386,
+    "peak": 16032,
+    "input_bytes": 2493,
+    "stdout_bytes": 16497,
+    "fetch": 1560,
+    "source_words": 64
+  },
+  "B2/F/s512": {
+    "steps": 1398300,
+    "peak": 37408,
+    "input_bytes": 9519,
+    "stdout_bytes": 32293,
+    "fetch": 7774,
+    "source_words": 48
+  },
+  "B2/G/s512": {
+    "steps": 1253351,
+    "peak": 37536,
+    "input_bytes": 9544,
+    "stdout_bytes": 32293,
+    "fetch": 6238,
+    "source_words": 64
+  },
+  "B2/H/s512": {
+    "steps": 1430916,
+    "peak": 37408,
+    "input_bytes": 9519,
+    "stdout_bytes": 32293,
+    "fetch": 8286,
+    "source_words": 48
+  },
+  "B2/G/reload": {
+    "steps": 148276,
+    "peak": 9760,
+    "input_bytes": 435,
+    "stdout_bytes": 2215,
+    "fetch": 196,
+    "source_words": 64
+  },
+  "B2/H/reload": {
+    "steps": 118699,
+    "peak": 9632,
+    "input_bytes": 410,
+    "stdout_bytes": 2215,
+    "fetch": 260,
+    "source_words": 48
+  },
+  "B2/F/reload": {
+    "steps": 120107,
+    "peak": 9632,
+    "input_bytes": 410,
+    "stdout_bytes": 2215,
+    "fetch": 244,
+    "source_words": 48
+  },
+  "B2/H/edges": {
+    "steps": 25651,
+    "peak": 9160,
+    "input_bytes": 268,
+    "stdout_bytes": 1264,
+    "fetch": 89,
+    "source_words": 48
+  },
+  "B2/F/edges": {
+    "steps": 25987,
+    "peak": 9160,
+    "input_bytes": 268,
+    "stdout_bytes": 1264,
+    "fetch": 89,
+    "source_words": 48
+  },
+  "B2/G/edges": {
+    "steps": 26900,
+    "peak": 9288,
+    "input_bytes": 293,
+    "stdout_bytes": 1264,
+    "fetch": 73,
+    "source_words": 64
+  },
+  "B2/F/tight": {
+    "steps": 13854,
+    "peak": 8880,
+    "input_bytes": 157,
+    "stdout_bytes": 596,
+    "fetch": 36,
+    "source_words": 48
+  },
+  "B2/G/tight": {
+    "steps": 15783,
+    "peak": 9008,
+    "input_bytes": 182,
+    "stdout_bytes": 604,
+    "fetch": 30,
+    "source_words": 64
+  },
+  "B2/H/tight": {
+    "steps": 13707,
+    "peak": 8880,
+    "input_bytes": 157,
+    "stdout_bytes": 588,
+    "fetch": 37,
+    "source_words": 48
+  },
+  "B2/H/rename": {
+    "steps": 9642,
+    "peak": 8792,
+    "input_bytes": 130,
+    "stdout_bytes": 384,
+    "fetch": 18,
+    "source_words": 48
+  },
+  "A4/G/build": {
+    "steps": 115360,
+    "peak": 10296,
+    "input_bytes": 537,
+    "stdout_bytes": 794,
+    "fetch": 437,
+    "source_words": 204
+  },
+  "A4/H/build": {
+    "steps": 53521,
+    "peak": 9912,
+    "input_bytes": 431,
+    "stdout_bytes": 552,
+    "fetch": 152,
+    "source_words": 156
+  },
+  "A4/F/one": {
+    "steps": 10048,
+    "peak": 8776,
+    "input_bytes": 127,
+    "stdout_bytes": 391,
+    "fetch": 25,
+    "source_words": 44
+  },
+  "A4/G/one": {
+    "steps": 19618,
+    "peak": 9256,
+    "input_bytes": 247,
+    "stdout_bytes": 391,
+    "fetch": 20,
+    "source_words": 104
+  },
+  "A4/H/one": {
+    "steps": 10134,
+    "peak": 8776,
+    "input_bytes": 127,
+    "stdout_bytes": 391,
+    "fetch": 28,
+    "source_words": 44
+  },
+  "A4/G/s16": {
+    "steps": 69722,
+    "peak": 10336,
+    "input_bytes": 596,
+    "stdout_bytes": 2395,
+    "fetch": 323,
+    "source_words": 104
+  },
+  "A4/H/s16": {
+    "steps": 70828,
+    "peak": 9856,
+    "input_bytes": 476,
+    "stdout_bytes": 2394,
+    "fetch": 451,
+    "source_words": 44
+  },
+  "A4/F/s16": {
+    "steps": 67172,
+    "peak": 9856,
+    "input_bytes": 476,
+    "stdout_bytes": 2394,
+    "fetch": 403,
+    "source_words": 44
+  },
+  "A4/H/s128": {
+    "steps": 523748,
+    "peak": 17920,
+    "input_bytes": 3084,
+    "stdout_bytes": 17949,
+    "fetch": 3607,
+    "source_words": 44
+  },
+  "A4/F/s128": {
+    "steps": 493436,
+    "peak": 17920,
+    "input_bytes": 3084,
+    "stdout_bytes": 17949,
+    "fetch": 3223,
+    "source_words": 44
+  },
+  "A4/G/s128": {
+    "steps": 443570,
+    "peak": 18400,
+    "input_bytes": 3204,
+    "stdout_bytes": 17950,
+    "fetch": 2583,
+    "source_words": 104
+  },
+  "A4/F/s512": {
+    "steps": 1955065,
+    "peak": 45568,
+    "input_bytes": 12021,
+    "stdout_bytes": 38109,
+    "fetch": 12893,
+    "source_words": 44
+  },
+  "A4/G/s512": {
+    "steps": 1725487,
+    "peak": 46048,
+    "input_bytes": 12141,
+    "stdout_bytes": 38109,
+    "fetch": 10333,
+    "source_words": 104
+  },
+  "A4/H/s512": {
+    "steps": 2076769,
+    "peak": 45568,
+    "input_bytes": 12021,
+    "stdout_bytes": 38109,
+    "fetch": 14429,
+    "source_words": 44
+  },
+  "A4/G/reload": {
+    "steps": 255707,
+    "peak": 10336,
+    "input_bytes": 596,
+    "stdout_bytes": 2396,
+    "fetch": 323,
+    "source_words": 104
+  },
+  "A4/H/reload": {
+    "steps": 131863,
+    "peak": 9856,
+    "input_bytes": 476,
+    "stdout_bytes": 2395,
+    "fetch": 451,
+    "source_words": 44
+  },
+  "A4/F/reload": {
+    "steps": 130487,
+    "peak": 9856,
+    "input_bytes": 476,
+    "stdout_bytes": 2395,
+    "fetch": 403,
+    "source_words": 44
+  },
+  "A4/H/edges": {
+    "steps": 28563,
+    "peak": 9176,
+    "input_bytes": 268,
+    "stdout_bytes": 1286,
+    "fetch": 123,
+    "source_words": 44
+  },
+  "A4/F/edges": {
+    "steps": 28290,
+    "peak": 9176,
+    "input_bytes": 268,
+    "stdout_bytes": 1286,
+    "fetch": 116,
+    "source_words": 44
+  },
+  "A4/G/edges": {
+    "steps": 36102,
+    "peak": 9656,
+    "input_bytes": 388,
+    "stdout_bytes": 1287,
+    "fetch": 93,
+    "source_words": 104
+  },
+  "A4/F/tight": {
+    "steps": 16355,
+    "peak": 8896,
+    "input_bytes": 169,
+    "stdout_bytes": 612,
+    "fetch": 64,
+    "source_words": 44
+  },
+  "A4/G/tight": {
+    "steps": 25503,
+    "peak": 9376,
+    "input_bytes": 289,
+    "stdout_bytes": 629,
+    "fetch": 54,
+    "source_words": 104
+  },
+  "A4/H/tight": {
+    "steps": 16325,
+    "peak": 8896,
+    "input_bytes": 169,
+    "stdout_bytes": 596,
+    "fetch": 67,
+    "source_words": 44
+  },
+  "A4/H/rename": {
+    "steps": 10134,
+    "peak": 8776,
+    "input_bytes": 127,
+    "stdout_bytes": 391,
+    "fetch": 28,
+    "source_words": 44
+  },
+  "B4/G/build": {
+    "steps": 121912,
+    "peak": 10328,
+    "input_bytes": 549,
+    "stdout_bytes": 858,
+    "fetch": 497,
+    "source_words": 204
+  },
+  "B4/H/build": {
+    "steps": 55345,
+    "peak": 9944,
+    "input_bytes": 443,
+    "stdout_bytes": 572,
+    "fetch": 168,
+    "source_words": 156
+  },
+  "B4/F/one": {
+    "steps": 10825,
+    "peak": 8808,
+    "input_bytes": 139,
+    "stdout_bytes": 393,
+    "fetch": 27,
+    "source_words": 48
+  },
+  "B4/G/one": {
+    "steps": 22446,
+    "peak": 9384,
+    "input_bytes": 279,
+    "stdout_bytes": 394,
+    "fetch": 22,
+    "source_words": 120
+  },
+  "B4/H/one": {
+    "steps": 10911,
+    "peak": 8808,
+    "input_bytes": 139,
+    "stdout_bytes": 393,
+    "fetch": 30,
+    "source_words": 48
+  },
+  "B4/G/s16": {
+    "steps": 76246,
+    "peak": 10464,
+    "input_bytes": 628,
+    "stdout_bytes": 2428,
+    "fetch": 358,
+    "source_words": 120
+  },
+  "B4/H/s16": {
+    "steps": 75301,
+    "peak": 9888,
+    "input_bytes": 488,
+    "stdout_bytes": 2427,
+    "fetch": 486,
+    "source_words": 48
+  },
+  "B4/F/s16": {
+    "steps": 71645,
+    "peak": 9888,
+    "input_bytes": 488,
+    "stdout_bytes": 2427,
+    "fetch": 438,
+    "source_words": 48
+  },
+  "B4/H/s128": {
+    "steps": 555549,
+    "peak": 17952,
+    "input_bytes": 3096,
+    "stdout_bytes": 18216,
+    "fetch": 3886,
+    "source_words": 48
+  },
+  "B4/F/s128": {
+    "steps": 525237,
+    "peak": 17952,
+    "input_bytes": 3096,
+    "stdout_bytes": 18216,
+    "fetch": 3502,
+    "source_words": 48
+  },
+  "B4/G/s128": {
+    "steps": 477422,
+    "peak": 18528,
+    "input_bytes": 3236,
+    "stdout_bytes": 18217,
+    "fetch": 2862,
+    "source_words": 120
+  },
+  "B4/F/s512": {
+    "steps": 2080722,
+    "peak": 45600,
+    "input_bytes": 12033,
+    "stdout_bytes": 39179,
+    "fetch": 14010,
+    "source_words": 48
+  },
+  "B4/G/s512": {
+    "steps": 1853195,
+    "peak": 46176,
+    "input_bytes": 12173,
+    "stdout_bytes": 39179,
+    "fetch": 11450,
+    "source_words": 120
+  },
+  "B4/H/s512": {
+    "steps": 2202426,
+    "peak": 45600,
+    "input_bytes": 12033,
+    "stdout_bytes": 39179,
+    "fetch": 15546,
+    "source_words": 48
+  },
+  "B4/G/reload": {
+    "steps": 293851,
+    "peak": 10464,
+    "input_bytes": 628,
+    "stdout_bytes": 2429,
+    "fetch": 358,
+    "source_words": 120
+  },
+  "B4/H/reload": {
+    "steps": 142711,
+    "peak": 9888,
+    "input_bytes": 488,
+    "stdout_bytes": 2428,
+    "fetch": 486,
+    "source_words": 48
+  },
+  "B4/F/reload": {
+    "steps": 141335,
+    "peak": 9888,
+    "input_bytes": 488,
+    "stdout_bytes": 2428,
+    "fetch": 438,
+    "source_words": 48
+  },
+  "B4/H/edges": {
+    "steps": 27159,
+    "peak": 9208,
+    "input_bytes": 280,
+    "stdout_bytes": 1246,
+    "fetch": 103,
+    "source_words": 48
+  },
+  "B4/F/edges": {
+    "steps": 27321,
+    "peak": 9208,
+    "input_bytes": 280,
+    "stdout_bytes": 1246,
+    "fetch": 101,
+    "source_words": 48
+  },
+  "B4/G/edges": {
+    "steps": 37632,
+    "peak": 9784,
+    "input_bytes": 420,
+    "stdout_bytes": 1247,
+    "fetch": 83,
+    "source_words": 120
+  },
+  "B4/F/tight": {
+    "steps": 16896,
+    "peak": 8928,
+    "input_bytes": 169,
+    "stdout_bytes": 612,
+    "fetch": 64,
+    "source_words": 48
+  },
+  "B4/G/tight": {
+    "steps": 28095,
+    "peak": 9504,
+    "input_bytes": 309,
+    "stdout_bytes": 629,
+    "fetch": 54,
+    "source_words": 120
+  },
+  "B4/H/tight": {
+    "steps": 16866,
+    "peak": 8928,
+    "input_bytes": 169,
+    "stdout_bytes": 596,
+    "fetch": 67,
+    "source_words": 48
+  },
+  "B4/H/rename": {
+    "steps": 10907,
+    "peak": 8808,
+    "input_bytes": 135,
+    "stdout_bytes": 393,
+    "fetch": 30,
+    "source_words": 48
+  }
+}

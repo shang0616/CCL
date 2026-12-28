@@ -1,0 +1,48 @@
+{
+  "status": "incomplete",
+  "missing": [
+    "fault/last/gen"
+  ],
+  "calls": 83,
+  "expected_calls": 84,
+  "s0_steps": 3575817,
+  "source_json_sha256": {
+    "G": "563f8000e7d4eefc96d8cedd9410e5deb07e9641c3e906024720604a17edc809",
+    "H": "0a14887dbb5dbef59af506c94fdeb2cb6882c9f05bd896094ecb77399ce1a84b",
+    "M": "0c04c728ce194bec81e678a420b0c109493fe1dfb158fe35182afb3f5f939ccf",
+    "first": "55fe117f2145a3bfd405ccdbdcfd3d6b4d2d695367b37a3535b1182587e01b38"
+  },
+  "withdrawn": [
+    "both",
+    "hidden",
+    "mixed",
+    "triple",
+    "short",
+    "overflow",
+    "limit",
+    "sum",
+    "skip",
+    "fuel"
+  ],
+  "restored": [
+    "one",
+    "both",
+    "hidden",
+    "mixed",
+    "triple",
+    "short",
+    "overflow",
+    "limit",
+    "sum",
+    "skip",
+    "fuel"
+  ],
+  "offline_faults": {
+    "first": [
+      3,
+      10,
+      2,
+      0
+    ]
+  }
+}

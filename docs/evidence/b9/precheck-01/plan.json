@@ -1,0 +1,41 @@
+{
+  "first": {
+    "offsets": {
+      "alpha": 0,
+      "beta": 16
+    },
+    "section_bytes": 32,
+    "single_nop": true
+  },
+  "swap": {
+    "offsets": {
+      "alpha": 16,
+      "beta": 0
+    },
+    "section_bytes": 32,
+    "single_nop": true
+  },
+  "gnu": {
+    "offsets": {
+      "firstlabel": 0,
+      "second": 32
+    },
+    "section_bytes": 48,
+    "single_nop": false
+  },
+  "labels": [
+    "base",
+    "exchange",
+    "reverse",
+    "aligned",
+    "moved",
+    "eight",
+    "nine",
+    "prefix",
+    "long",
+    "twin",
+    "joined"
+  ],
+  "calls": 25,
+  "tool_calls": 33
+}

@@ -1,0 +1,877 @@
+{
+  "counts": {
+    "0": 13,
+    "2": 2,
+    "3": 2,
+    "5": 2,
+    "4": 2,
+    "1": 2,
+    "-1": 5
+  },
+  "steps": 142736,
+  "process_ns": 1772165800,
+  "frame_bytes": 42424,
+  "direct": {
+    "same": 21,
+    "false_accept": [
+      "other-symbol",
+      "other-slot",
+      "index",
+      "auxiliary",
+      "kind",
+      "addend",
+      "cut"
+    ],
+    "missed": []
+  },
+  "by_name": {
+    "same": 24,
+    "false_accept": [
+      "same-label",
+      "other-mode",
+      "mode-unknown",
+      "withheld"
+    ],
+    "missed": []
+  },
+  "cases": {
+    "first": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 5296,
+      "process_ns": 54199600,
+      "frame_bytes": 1429
+    },
+    "second": {
+      "receipt": [
+        0,
+        0,
+        16
+      ],
+      "request": [
+        8,
+        "beta"
+      ],
+      "query": [
+        8,
+        "beta",
+        12
+      ],
+      "direct": [
+        0,
+        0,
+        16
+      ],
+      "by_name": [
+        0,
+        0,
+        16
+      ],
+      "frame_words": 614,
+      "providers": [
+        "base"
+      ],
+      "steps": 5301,
+      "process_ns": 57993400,
+      "frame_bytes": 1473
+    },
+    "changed-offset": {
+      "receipt": [
+        0,
+        0,
+        32
+      ],
+      "request": [
+        8,
+        "beta"
+      ],
+      "query": [
+        8,
+        "beta",
+        12
+      ],
+      "direct": [
+        0,
+        0,
+        32
+      ],
+      "by_name": [
+        0,
+        0,
+        32
+      ],
+      "frame_words": 630,
+      "providers": [
+        "moved"
+      ],
+      "steps": 5376,
+      "process_ns": 56299400,
+      "frame_bytes": 1532
+    },
+    "reversed-body": {
+      "receipt": [
+        0,
+        0,
+        16
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        16
+      ],
+      "by_name": [
+        0,
+        0,
+        16
+      ],
+      "frame_words": 597,
+      "providers": [
+        "reverse"
+      ],
+      "steps": 5296,
+      "process_ns": 55271000,
+      "frame_bytes": 1429
+    },
+    "reordered-symbols": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base~"
+      ],
+      "steps": 5296,
+      "process_ns": 55963600,
+      "frame_bytes": 1429
+    },
+    "ninth": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alphabeta"
+      ],
+      "query": [
+        0,
+        "alphabeta",
+        12
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 640,
+      "providers": [
+        "nine"
+      ],
+      "steps": 5968,
+      "process_ns": 65579500,
+      "frame_bytes": 1544
+    },
+    "shared-prefix": {
+      "receipt": [
+        0,
+        0,
+        16
+      ],
+      "request": [
+        8,
+        "instancealpha"
+      ],
+      "query": [
+        8,
+        "instancealpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        16
+      ],
+      "by_name": [
+        0,
+        0,
+        16
+      ],
+      "frame_words": 662,
+      "providers": [
+        "prefix"
+      ],
+      "steps": 7444,
+      "process_ns": 58851200,
+      "frame_bytes": 1650
+    },
+    "reordered-long": {
+      "receipt": [
+        0,
+        0,
+        16
+      ],
+      "request": [
+        8,
+        "instancealpha"
+      ],
+      "query": [
+        8,
+        "instancealpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        16
+      ],
+      "by_name": [
+        0,
+        0,
+        16
+      ],
+      "frame_words": 662,
+      "providers": [
+        "prefix~"
+      ],
+      "steps": 7444,
+      "process_ns": 57887300,
+      "frame_bytes": 1650
+    },
+    "second-owner": {
+      "receipt": [
+        0,
+        1,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        1,
+        0
+      ],
+      "by_name": [
+        0,
+        1,
+        0
+      ],
+      "frame_words": 796,
+      "providers": [
+        "prefix",
+        "base"
+      ],
+      "steps": 8256,
+      "process_ns": 59066800,
+      "frame_bytes": 1983
+    },
+    "first-owner": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 796,
+      "providers": [
+        "base",
+        "prefix"
+      ],
+      "steps": 8256,
+      "process_ns": 55821600,
+      "frame_bytes": 1983
+    },
+    "no-provider": {
+      "receipt": [
+        2
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        2
+      ],
+      "by_name": [
+        2
+      ],
+      "frame_words": 441,
+      "providers": [],
+      "steps": 3146,
+      "process_ns": 54694200,
+      "frame_bytes": 1021
+    },
+    "other-name": {
+      "receipt": [
+        2
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        2
+      ],
+      "by_name": [
+        2
+      ],
+      "frame_words": 597,
+      "providers": [
+        "eight"
+      ],
+      "steps": 4887,
+      "process_ns": 54322900,
+      "frame_bytes": 1429
+    },
+    "two-different": {
+      "receipt": [
+        3
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        3
+      ],
+      "by_name": [
+        3
+      ],
+      "frame_words": 753,
+      "providers": [
+        "exchange",
+        "base"
+      ],
+      "steps": 6290,
+      "process_ns": 56997200,
+      "frame_bytes": 1837
+    },
+    "two-identical": {
+      "receipt": [
+        3
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        3
+      ],
+      "by_name": [
+        3
+      ],
+      "frame_words": 753,
+      "providers": [
+        "base",
+        "base"
+      ],
+      "steps": 6290,
+      "process_ns": 53623800,
+      "frame_bytes": 1837
+    },
+    "same-label": {
+      "receipt": [
+        5
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        5
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 597,
+      "providers": [
+        "exchange"
+      ],
+      "steps": 5204,
+      "process_ns": 58711700,
+      "frame_bytes": 1429
+    },
+    "other-request": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 597,
+      "providers": [
+        "exchange"
+      ],
+      "steps": 5296,
+      "process_ns": 60719200,
+      "frame_bytes": 1429
+    },
+    "mode-ok": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 613,
+      "providers": [
+        "moved"
+      ],
+      "steps": 5372,
+      "process_ns": 57359900,
+      "frame_bytes": 1489
+    },
+    "other-mode": {
+      "receipt": [
+        5
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        5
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 613,
+      "providers": [
+        "twin"
+      ],
+      "steps": 5256,
+      "process_ns": 67008900,
+      "frame_bytes": 1489
+    },
+    "mode-restored": {
+      "receipt": [
+        0,
+        0,
+        0
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 613,
+      "providers": [
+        "twin"
+      ],
+      "steps": 5372,
+      "process_ns": 72840300,
+      "frame_bytes": 1489
+    },
+    "mode-unknown": {
+      "receipt": [
+        4
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        4
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 603,
+      "providers": [
+        "moved?"
+      ],
+      "steps": 5184,
+      "process_ns": 72397700,
+      "frame_bytes": 1466
+    },
+    "withheld": {
+      "receipt": [
+        4
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "alpha",
+        11
+      ],
+      "direct": [
+        4
+      ],
+      "by_name": [
+        0,
+        0,
+        0
+      ],
+      "frame_words": 587,
+      "providers": [
+        "base?"
+      ],
+      "steps": 5109,
+      "process_ns": 75820500,
+      "frame_bytes": 1407
+    },
+    "other-symbol": {
+      "receipt": [
+        1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        0,
+        "beta",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 3619,
+      "process_ns": 80002600,
+      "frame_bytes": 1427
+    },
+    "other-slot": {
+      "receipt": [
+        1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": [
+        8,
+        "alpha",
+        11
+      ],
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 3676,
+      "process_ns": 67510600,
+      "frame_bytes": 1430
+    },
+    "index": {
+      "receipt": [
+        -1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": null,
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        -1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 3025,
+      "process_ns": 68878100,
+      "frame_bytes": 1429
+    },
+    "auxiliary": {
+      "receipt": [
+        -1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": null,
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        -1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 3025,
+      "process_ns": 72471800,
+      "frame_bytes": 1429
+    },
+    "kind": {
+      "receipt": [
+        -1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": null,
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        -1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 2720,
+      "process_ns": 78443000,
+      "frame_bytes": 1429
+    },
+    "addend": {
+      "receipt": [
+        -1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": null,
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        -1
+      ],
+      "frame_words": 597,
+      "providers": [
+        "base"
+      ],
+      "steps": 2779,
+      "process_ns": 73868300,
+      "frame_bytes": 1429
+    },
+    "cut": {
+      "receipt": [
+        -1
+      ],
+      "request": [
+        0,
+        "alpha"
+      ],
+      "query": null,
+      "direct": [
+        0,
+        0,
+        0
+      ],
+      "by_name": [
+        -1
+      ],
+      "frame_words": 596,
+      "providers": [
+        "base"
+      ],
+      "steps": 2553,
+      "process_ns": 69561700,
+      "frame_bytes": 1427
+    }
+  }
+}

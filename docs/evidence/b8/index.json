@@ -1,0 +1,60 @@
+{
+  "id": "b8.static-leaf@1",
+  "goals": [
+    "N13",
+    "N14",
+    "N20"
+  ],
+  "previous": "docs/evidence/b7/index.json",
+  "scope": "PROBE_ONLY",
+  "decision": "bounded_static_encoding",
+  "formal_freeze": false,
+  "independent_toolchain": false,
+  "native_execution": false,
+  "candidate_object_file": false,
+  "observed": {
+    "ccl_calls": 67,
+    "cpu_s": 3.78125,
+    "wall_s": 6.482100100023672,
+    "peak_commit_bytes": 331976704,
+    "evidence_bytes_excluding_index": 101595
+  },
+  "sha256": {
+    "docs/evidence/b8/precheck/environment.json": "6b22b908dd3072a92e680c8bd45671f52065cff6e332b7c31212001cbfa1d152",
+    "docs/evidence/b8/precheck/plan.json": "01d5a94da6958fba8deca054ff37a92a9b8aa4fe5914720b48954514100511d3",
+    "docs/evidence/b8/precheck/raw.jsonl.gz": "161e17bb65349de332722f01c50717368ef841e5d654053f94b516fb944d8eb2",
+    "docs/evidence/b8/precheck/sources.json": "698d94b133b8dbf46c585c4d89d97742da5c1879f4264bc9b46b50248e63507a",
+    "docs/evidence/b8/review/report.json": "56cbd9f89a1614650c8a82a2e6752634a8b4fafbb5e953b1ec4711e10578ca30",
+    "docs/evidence/b8/review/sources.json": "698d94b133b8dbf46c585c4d89d97742da5c1879f4264bc9b46b50248e63507a",
+    "docs/evidence/b8/run/environment.json": "6b22b908dd3072a92e680c8bd45671f52065cff6e332b7c31212001cbfa1d152",
+    "docs/evidence/b8/run/raw.jsonl.gz": "0f1d9685f1baaa34bb131a14d9c13ccc19b2b8c4072e602d639b69e0c70daeec",
+    "docs/evidence/b8/run/sources.json": "698d94b133b8dbf46c585c4d89d97742da5c1879f4264bc9b46b50248e63507a",
+    "docs/evidence/b8/usage.jsonl": "eca272ac82f9fd702d5bfd18030912d1cff21b326fb3232c2b31fec64a6c244d",
+    "experiments/b8/audit.py": "5fa63350602534632cbdeb970a9c18b05080f47f83da439264b904f3c0cdcb9f",
+    "experiments/b8/cases.json": "47b5c4da9974fc57ec4556432ec6d82fc545f76aeb6b453b70d3a67d424ec1a6",
+    "experiments/b8/contract.json": "a858d6016335a291be1de84d11c5d72b2dd462f35e4dc0d79514c721521e9323",
+    "experiments/b8/leaf.c": "3aead2e14cfdfc6740671fb0b91ea2a0d2d971a09a651694a7fefe1800193cc5",
+    "experiments/b8/review.py": "9c50968564bffa44c334b3a6a8424dc807ee620219b4995438c94b11819e5c77",
+    "experiments/b8/run_probe.py": "4128d1681bdc8e523be4d373421ef5c1c50dda4c4654acae6779356740415ace",
+    "examples/b8/direct.cclng": "4e86b7f335432a89031f6d69fd10a81817f97b103a91971ee6fbcd0b82053681",
+    "examples/b8/emit.cclng": "a693985f989a6841209ddc88f03098b29699458acb591c65fcb8df655c72dade",
+    "experiments/b8/modes.py": "0f48118c3a5bb4cddab91cb9b10236156d67aead7143a039aab9032a41b99239"
+  },
+  "post_review": {
+    "distinct": 24,
+    "modes": [
+      {
+        "register": 8,
+        "wide": 15
+      },
+      {
+        "register": 8,
+        "short": 8,
+        "skip": 2,
+        "wide": 5
+      }
+    ],
+    "swapped_baseline": "rejected",
+    "unreachable_retarget": "rejected"
+  }
+}

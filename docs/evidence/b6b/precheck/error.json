@@ -1,0 +1,3 @@
+{
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\ccl\\experiments\\b5\\budget.py\", line 62, in action\n    yield folder,account,meter\n  File \"D:\\ccl\\experiments\\b6b\\run_probe.py\", line 179, in main\n    write(folder/'predictions.json',simulate())\n                                    ^^^^^^^^^^\n  File \"D:\\ccl\\experiments\\b6b\\run_probe.py\", line 78, in simulate\n    dispatch(send,record)\n  File \"D:\\ccl\\experiments\\b6b\\protocol.py\", line 133, in dispatch\n    check(len(out)>4 and out[0]==out[3]==0 and len(out)==out[2]+4, 'build',group,route)\n  File \"D:\\ccl\\experiments\\b6b\\protocol.py\", line 18, in check\n    raise ValueError(*detail)\nValueError: ('build', 'A2', 'G')\n"
+}

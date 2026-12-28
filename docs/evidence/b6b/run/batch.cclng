@@ -1,0 +1,271 @@
+#!ccl locale=en
+# B5. B4 validation and MA8 execution adapted for private, in-process handoffs.
+fn stop(status: I64, spent: I64, size: I64, returned: I64):
+    print(status)
+    print(spent)
+    print(size)
+    print(returned)
+
+fn scalar(x: I64) -> Bool:
+    return x >= -2147483648 and x <= 2147483647
+
+fn reg(x: I64) -> Bool:
+    return x >= 0 and x < 16
+
+fn valid(d: Array<I64>, start: I64, n: I64) -> Bool:
+    if n < 4 or n > 512 or n % 4 != 0 or d[start + n - 4] != 4:
+        return false
+    var i = start
+    while i < start + n:
+        let op = d[i]
+        let a = d[i + 1]
+        let b = d[i + 2]
+        let c = d[i + 3]
+        if not reg(a) or op < 0 or op >= 8:
+            return false
+        if op == 0 and c != 0:
+            return false
+        if (op == 1 or op >= 6) and (not reg(b) or c != 0):
+            return false
+        if op == 2 and (not reg(b) or not reg(c)):
+            return false
+        if op == 3 and (not reg(b) or c < 0 or c >= n / 4):
+            return false
+        if (op == 4 or op == 5) and (b != 0 or c != 0):
+            return false
+        i = i + 4
+    return true
+
+# Recover the names at an image PC directly from source order.
+fn at_target(d: Array<I64>, first: I64, end: I64, target: I64, label: I64) -> Bool:
+    var pos = first
+    var pc = 0
+    while pos < end and pc <= target:
+        if d[pos] == 0:
+            if pc == target and d[pos + 1] == label:
+                return true
+        else:
+            pc = pc + 1
+        pos = pos + 4
+    return false
+
+# Compare against an already structurally checked image. Check even dead rows.
+fn matches(d: Array<I64>, first: I64, end: I64, img: Array<I64>, start: I64, n: I64) -> Bool:
+    if d[end - 4] != 5:
+        return false
+    var p = first
+    var q = start
+    while p < end:
+        let op = d[p]
+        let a = d[p + 1]
+        let b = d[p + 2]
+        let c = d[p + 3]
+        if op == 0:
+            if b != 0 or c != 0:
+                return false
+            var k = first
+            while k < p:
+                if d[k] == 0 and d[k + 1] == a:
+                    return false
+                k = k + 4
+        else:
+            if q >= start + n:
+                return false
+            if op != img[q] + 1 or a != img[q + 1]:
+                return false
+            let y = img[q + 2]
+            let z = img[q + 3]
+            if op != 4 and c != 0:
+                return false
+            if op == 3:
+                if y != a or z != b:
+                    return false
+            else:
+                if y != b:
+                    return false
+                if op == 4 and not at_target(d, first, end, z, c):
+                    return false
+            q = q + 4
+        p = p + 4
+    return q == start + n
+
+# Small provisional lowering in S0. It never decides whether its own output is valid.
+fn resolve(d: Array<I64>, first: I64, end: I64, name: I64) -> I64:
+    var pos = first
+    var pc = 0
+    while pos < end:
+        if d[pos] == 0:
+            if d[pos + 1] == name:
+                return pc
+        else:
+            pc = pc + 1
+        pos = pos + 4
+    return -1
+
+fn lower(d: Array<I64>, first: I64, end: I64, mut dst: Array<I64>) -> I64:
+    var p = first
+    var size = 0
+    while p < end:
+        let op = d[p]
+        if op != 0:
+            if size >= 512 or op < 1 or op > 8:
+                return -1
+            let a = d[p + 1]
+            let b = d[p + 2]
+            set(mut dst, size, op - 1)
+            set(mut dst, size + 1, a)
+            if op == 3:
+                set(mut dst, size + 2, a)
+                set(mut dst, size + 3, b)
+            else:
+                set(mut dst, size + 2, b)
+                var z = 0
+                if op == 4:
+                    z = resolve(d, first, end, d[p + 3])
+                set(mut dst, size + 3, z)
+            size = size + 4
+        p = p + 4
+    if not valid(dst, 0, size) or not matches(d, first, end, dst, 0, size):
+        return -1
+    return size
+
+fn same(left: Array<I64>, base: I64, n: I64, right: Array<I64>, used: I64) -> Bool:
+    if used != n:
+        return false
+    var i = 0
+    while i < used:
+        if left[base + i] != right[i]:
+            return false
+        i = i + 1
+    return true
+
+# Source and inputs live in the request. The instructions come from a separate
+# read-only view, used for both validation and fetch. Only this stage owns dst.
+fn run_checked(d: Array<I64>, img: Array<I64>, start: I64, offset: I64, size: I64, fuel: I64, cap: I64, slots: I64, mut dst: Array<I64>) -> I64:
+    var r = 0..16
+    var mem = 0..slots
+    var j = 0
+    while j < slots:
+        set(mut mem, j, 0)
+        j = j + 1
+    set(mut r, 0, size)
+    j = 1
+    while j < 16:
+        set(mut r, j, 0)
+        j = j + 1
+    var spent = 0
+    var staged = 0
+    var pc = 0
+    while spent < fuel:
+        spent = spent + 1
+        let at = start + 4 * pc
+        let op = img[at]
+        let a = img[at + 1]
+        let b = img[at + 2]
+        let c = img[at + 3]
+        pc = pc + 1
+        if op == 0:
+            set(mut r, a, b)
+        if op == 1:
+            let idx = r[b]
+            if idx < 0 or idx >= size:
+                stop(3, spent, staged, 0)
+                return -1
+            let read_value = d[offset + idx]
+            set(mut r, a, read_value)
+        if op == 2:
+            let total = r[b] + r[c]
+            if not scalar(total):
+                stop(4, spent, staged, 0)
+                return -1
+            set(mut r, a, total)
+        if op == 3 and r[a] < r[b]:
+            pc = c
+        if op == 4:
+            if r[a] != 0:
+                stop(7, spent, staged, r[a])
+                return -1
+            stop(0, spent, staged, 0)
+            return staged
+        if op == 5:
+            if staged >= cap:
+                stop(6, spent, staged, 0)
+                return -1
+            set(mut dst, staged, r[a])
+            staged = staged + 1
+        if op >= 6:
+            let address = r[b]
+            if address < 0 or address >= slots:
+                stop(8, spent, staged, 0)
+                return -1
+            if op == 6:
+                let old = mem[address]
+                set(mut r, a, old)
+            else:
+                let stored = r[a]
+                set(mut mem, address, stored)
+    stop(5, spent, staged, 0)
+    return -1
+
+fn shape(n: I64, limit: I64) -> Bool:
+    return n >= 4 and n <= limit and n % 4 == 0
+
+fn bounded(n: I64, limit: I64) -> Bool:
+    return n >= 0 and n <= limit
+
+# B6b. Bind one pre-authorized MA8 source to all requests in a window.
+# lower already checks valid and matches. Only its private output can reach run_checked.
+fn main():
+    let d = read_ints()
+    if len(d) < 4:
+        stop(1, 0, 0, 0)
+        return
+    let width = d[0]
+    let repeat = d[1]
+    let count = d[2]
+    let reload = d[3]
+    if not shape(width, 600) or repeat < 1 or repeat > 4 or count < 1 or count > 512 or not bounded(reload, 1):
+        stop(1, 0, 0, 0)
+        return
+    let start = 4 + width
+    if start > len(d):
+        stop(1, 0, 0, 0)
+        return
+    var at = 4
+    while at < len(d):
+        if not scalar(d[at]):
+            stop(1, 0, 0, 0)
+            return
+        at = at + 1
+    at = start
+    var j = 0
+    while j < count:
+        if at + 4 > len(d):
+            stop(1, 0, 0, 0)
+            return
+        if d[at] < 1 or d[at] > 600 or d[at + 3] != repeat or not bounded(d[at + 1], 65536) or not bounded(d[at + 2], 512):
+            stop(1, 0, 0, 0)
+            return
+        at = at + 3 + d[at]
+        j = j + 1
+    if at != len(d):
+        stop(1, 0, 0, 0)
+        return
+    var product = 0..512
+    var used = 0
+    j = 0
+    at = start
+    while j < count:
+        if j == 0 or reload == 1:
+            used = lower(d, 4, start, mut product)
+            if used < 0:
+                stop(9, 0, 0, 0)
+                return
+        var answer = 0..512
+        let size = run_checked(d, product, 0, at + 3, d[at], d[at + 1], d[at + 2], 0, mut answer)
+        var k = 0
+        while k < size:
+            print(answer[k])
+            k = k + 1
+        at = at + 3 + d[at]
+        j = j + 1

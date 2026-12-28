@@ -1,0 +1,337 @@
+{
+  "precheck": {
+    "processes": 15,
+    "costs": {
+      "generate": {
+        "calls": 4,
+        "steps": 3169415,
+        "program_bytes": 59188,
+        "input_bytes": 93814,
+        "process_ns": 678657100,
+        "write_ns": 4888900,
+        "peak_buffer": 67416
+      },
+      "seed": {
+        "calls": 3,
+        "steps": 1101965,
+        "program_bytes": 20685,
+        "input_bytes": 50838,
+        "process_ns": 261027400,
+        "write_ns": 3395400,
+        "peak_buffer": 44384
+      },
+      "assemble": {
+        "calls": 2,
+        "steps": 1988148,
+        "program_bytes": 17852,
+        "input_bytes": 47200,
+        "process_ns": 204442600,
+        "write_ns": 2330200,
+        "peak_buffer": 66808
+      },
+      "use": {
+        "calls": 2,
+        "steps": 239384,
+        "program_bytes": 14254,
+        "input_bytes": 510,
+        "process_ns": 288297600,
+        "write_ns": 1761500,
+        "peak_buffer": 2928
+      },
+      "direct": {
+        "calls": 2,
+        "steps": 18169,
+        "program_bytes": 10948,
+        "input_bytes": 510,
+        "process_ns": 242077400,
+        "write_ns": 2617400,
+        "peak_buffer": 2496
+      },
+      "plain": {
+        "calls": 2,
+        "steps": 15849,
+        "program_bytes": 10368,
+        "input_bytes": 510,
+        "process_ns": 237083600,
+        "write_ns": 2538400,
+        "peak_buffer": 2496
+      }
+    },
+    "stages": {
+      "1": 3,
+      "-5": 1
+    },
+    "gates": {
+      "allow": 2,
+      "coverage": 1
+    },
+    "faults": {
+      "translation": 1
+    },
+    "tapes": 3,
+    "images": 2,
+    "matches": 10,
+    "pairs": 91,
+    "ns": {
+      "frame": 230000,
+      "permit": 4387900,
+      "inject": 1141500,
+      "seed_frame": 52100,
+      "early": 651400,
+      "stage_frame": 81000,
+      "permit2": 2755300,
+      "observe": 567700
+    }
+  },
+  "main": {
+    "processes": 63,
+    "costs": {
+      "generate": {
+        "calls": 17,
+        "steps": 14551632,
+        "program_bytes": 251549,
+        "input_bytes": 398842,
+        "process_ns": 2672507100,
+        "write_ns": 24278900,
+        "peak_buffer": 68272
+      },
+      "seed": {
+        "calls": 14,
+        "steps": 5158611,
+        "program_bytes": 96530,
+        "input_bytes": 238058,
+        "process_ns": 1175343900,
+        "write_ns": 30625200,
+        "peak_buffer": 45240
+      },
+      "assemble": {
+        "calls": 8,
+        "steps": 7991913,
+        "program_bytes": 71408,
+        "input_bytes": 189573,
+        "process_ns": 823229200,
+        "write_ns": 12766000,
+        "peak_buffer": 67664
+      },
+      "use": {
+        "calls": 8,
+        "steps": 7435287,
+        "program_bytes": 57297,
+        "input_bytes": 111972,
+        "process_ns": 1181800400,
+        "write_ns": 14845800,
+        "peak_buffer": 46984
+      },
+      "direct": {
+        "calls": 8,
+        "steps": 2418179,
+        "program_bytes": 44015,
+        "input_bytes": 111972,
+        "process_ns": 963117600,
+        "write_ns": 17122400,
+        "peak_buffer": 46552
+      },
+      "plain": {
+        "calls": 8,
+        "steps": 2358700,
+        "program_bytes": 41695,
+        "input_bytes": 111972,
+        "process_ns": 964269300,
+        "write_ns": 14397800,
+        "peak_buffer": 46552
+      }
+    },
+    "stages": {
+      "1": 14,
+      "-5": 2,
+      "-2": 1
+    },
+    "gates": {
+      "allow": 8,
+      "order": 2,
+      "coverage": 3,
+      "translation": 1
+    },
+    "faults": {
+      "translation": 2,
+      "boundary": 1,
+      "plan": 1,
+      "image": 2,
+      "input": 1,
+      "frame": 2,
+      "contract": 1
+    },
+    "tapes": 8,
+    "images": 6,
+    "matches": 1171,
+    "pairs": 1843,
+    "ns": {
+      "frame": 572000,
+      "permit": 15373800,
+      "inject": 4167200,
+      "seed_frame": 170700,
+      "early": 2268100,
+      "stage_frame": 213000,
+      "permit2": 9586700,
+      "observe": 847100
+    }
+  },
+  "paired": {
+    "single": {
+      "processes": 8,
+      "steps": 8084100,
+      "peak_buffer": 68272,
+      "explicit_copies": 0,
+      "process_ns": 1290202200,
+      "host_write_ns": 8360100,
+      "program_bytes": 118376,
+      "input_bytes": 188629,
+      "stdout_bytes": 334400
+    },
+    "two": {
+      "processes": 16,
+      "steps": 10949947,
+      "peak_buffer": 67664,
+      "explicit_copies": 0,
+      "process_ns": 1502354300,
+      "host_write_ns": 35667700,
+      "program_bytes": 126568,
+      "input_bytes": 326066,
+      "stdout_bytes": 337883
+    },
+    "late": {
+      "processes": 6,
+      "steps": 6028289,
+      "peak_buffer": 67416,
+      "explicit_copies": 0,
+      "process_ns": 955013300,
+      "host_write_ns": 11624900,
+      "program_bytes": 88782,
+      "input_bytes": 140667,
+      "stdout_bytes": 249420
+    },
+    "early": {
+      "processes": 6,
+      "steps": 2200577,
+      "peak_buffer": 44384,
+      "explicit_copies": 0,
+      "process_ns": 496218800,
+      "host_write_ns": 7723500,
+      "program_bytes": 41370,
+      "input_bytes": 101565,
+      "stdout_bytes": 12678
+    },
+    "failed": {
+      "processes": 3,
+      "steps": 439243,
+      "peak_buffer": 60096,
+      "explicit_copies": 0,
+      "process_ns": 427291600,
+      "host_write_ns": 4293900,
+      "program_bytes": 44391,
+      "input_bytes": 69546,
+      "stdout_bytes": 4131
+    },
+    "all_single": {
+      "processes": 14,
+      "steps": 14112389,
+      "peak_buffer": 68272,
+      "explicit_copies": 0,
+      "process_ns": 2245215500,
+      "host_write_ns": 19985000,
+      "program_bytes": 207158,
+      "input_bytes": 329296,
+      "stdout_bytes": 583820
+    },
+    "all_two": {
+      "processes": 22,
+      "steps": 13150524,
+      "peak_buffer": 67664,
+      "explicit_copies": 0,
+      "process_ns": 1998573100,
+      "host_write_ns": 43391200,
+      "program_bytes": 167938,
+      "input_bytes": 427631,
+      "stdout_bytes": 350561
+    }
+  },
+  "pre_costs": {
+    "single": {
+      "processes": 2,
+      "steps": 2011339,
+      "peak_buffer": 67416,
+      "explicit_copies": 0,
+      "process_ns": 341433900,
+      "host_write_ns": 1831900,
+      "program_bytes": 29594,
+      "input_bytes": 46964,
+      "stdout_bytes": 83140
+    },
+    "two": {
+      "processes": 4,
+      "steps": 2723937,
+      "peak_buffer": 66808,
+      "explicit_copies": 0,
+      "process_ns": 377108800,
+      "host_write_ns": 4635800,
+      "program_bytes": 31642,
+      "input_bytes": 81130,
+      "stdout_bytes": 84014
+    },
+    "late": {
+      "processes": 1,
+      "steps": 1004221,
+      "peak_buffer": 67176,
+      "explicit_copies": 0,
+      "process_ns": 167244700,
+      "host_write_ns": 1967900,
+      "program_bytes": 14797,
+      "input_bytes": 23425,
+      "stdout_bytes": 41570
+    },
+    "early": {
+      "processes": 1,
+      "steps": 366176,
+      "peak_buffer": 44144,
+      "explicit_copies": 0,
+      "process_ns": 88361200,
+      "host_write_ns": 1089800,
+      "program_bytes": 6895,
+      "input_bytes": 16908,
+      "stdout_bytes": 2113
+    },
+    "failed": {
+      "processes": 1,
+      "steps": 153855,
+      "peak_buffer": 59960,
+      "explicit_copies": 0,
+      "process_ns": 169978500,
+      "host_write_ns": 1089100,
+      "program_bytes": 14797,
+      "input_bytes": 23425,
+      "stdout_bytes": 1916
+    },
+    "all_single": {
+      "processes": 3,
+      "steps": 3015560,
+      "peak_buffer": 67416,
+      "explicit_copies": 0,
+      "process_ns": 508678600,
+      "host_write_ns": 3799800,
+      "program_bytes": 44391,
+      "input_bytes": 70389,
+      "stdout_bytes": 124710
+    },
+    "all_two": {
+      "processes": 5,
+      "steps": 3090113,
+      "peak_buffer": 66808,
+      "explicit_copies": 0,
+      "process_ns": 465470000,
+      "host_write_ns": 5725600,
+      "program_bytes": 38537,
+      "input_bytes": 98038,
+      "stdout_bytes": 86127
+    }
+  }
+}

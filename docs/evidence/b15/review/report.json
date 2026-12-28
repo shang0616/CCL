@@ -1,0 +1,53 @@
+{
+  "trials": 38,
+  "forms": {
+    "1": 29,
+    "3": 8,
+    "0": 1
+  },
+  "totals": {
+    "local": 22,
+    "whole": 16,
+    "byte_match": 11,
+    "original_pair": 7
+  },
+  "same_return_despite_mismatch": [],
+  "costs": {
+    "original": {
+      "calls": 6,
+      "steps": 109860,
+      "input_bytes": 740,
+      "stdout_bytes": 10206,
+      "write_ns": 2780300,
+      "process_ns": 231246400,
+      "buffer": 4776
+    },
+    "direct": {
+      "calls": 7,
+      "steps": 1098,
+      "input_bytes": 172,
+      "stdout_bytes": 1685,
+      "write_ns": 3275000,
+      "process_ns": 127086600,
+      "buffer": 80
+    },
+    "rebuild": {
+      "calls": 6,
+      "steps": 109860,
+      "input_bytes": 740,
+      "stdout_bytes": 10206,
+      "write_ns": 2991500,
+      "process_ns": 224261900,
+      "buffer": 4776
+    },
+    "inspect": {
+      "calls": 38,
+      "steps": 823181,
+      "input_bytes": 30397,
+      "stdout_bytes": 22338,
+      "write_ns": 25716000,
+      "process_ns": 5262157700,
+      "buffer": 6504
+    }
+  }
+}

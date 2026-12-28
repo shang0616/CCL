@@ -1,0 +1,94 @@
+#!ccl locale=en
+# B25. From B16. Non-target UTF-8 bytes are opaque.
+fn letters(d: Array<I64>, start: I64) -> I64:
+    var p = start
+    while p < len(d) and d[p] >= 97 and d[p] <= 122:
+        p = p + 1
+    return p-start
+
+fn same(d: Array<I64>, x: I64, y: I64, n: I64) -> Bool:
+    var j = 0
+    while j < n:
+        if d[x+j] != d[y+j]:
+            return false
+        j = j+1
+    return true
+
+fn prefix(d: Array<I64>, p: I64, key: Array<I64>) -> Bool:
+    if p+len(key) > len(d):
+        return false
+    var j = 0
+    while j < len(key):
+        if d[p+j] != key[j]:
+            return false
+        j = j+1
+    return true
+
+fn locate(d: Array<I64>) -> I64:
+    if len(d) < 3 or d[0] < 1 or d[0] > 16 or len(d) <= 1+d[0] or len(d) > 32769+d[0]:
+        return -1
+    let n = d[0]
+    var p = 1
+    while p <= n:
+        if d[p] < 97 or d[p] > 122:
+            return -1
+        p = p+1
+    let head = [102,110,32]
+    var found = -2
+    while p < len(d):
+        if d[p] != 10 and (d[p] < 32 or d[p] > 255):
+            return -1
+        if (p == n+1 or d[p-1] == 10) and p+3+n < len(d) and prefix(d,p,head):
+            if same(d,p+3,1,n) and d[p+3+n] == 40:
+                if found >= 0:
+                    return -3
+                found = p+4+n
+        p = p+1
+    return found
+
+fn emit(mut t: Array<I64>, op: I64, value: I64) -> Bool:
+    let n = t[1]
+    if n >= 64:
+        return false
+    set(mut t,2+n*2,op)
+    set(mut t,3+n*2,value)
+    set(mut t,1,n+1)
+    return true
+
+
+# Store each formal as a pair (start, length). Entry zero is the array.
+fn roles(d: Array<I64>, a: I64, mut names: Array<I64>, mut t: Array<I64>) -> I64:
+    let first = [58,32,65,114,114,97,121,60,73,54,52,62,44,32]
+    let scalar = [58,32,73,54,52]
+    let next = [44,32]
+    let last = [41,32,45,62,32,73,54,52,58,10,32,32,32,32,114,101,116,117,114,110,32]
+    var p = a
+    var count = 0
+    while count <= 3:
+        let size = letters(d,p)
+        if size < 1 or size > 16:
+            return -4
+        var j = 0
+        while j < count:
+            if names[2*j+1] == size and same(d,names[2*j],p,size):
+                return -4
+            j = j+1
+        set(mut names,2*count,p)
+        set(mut names,2*count+1,size)
+        p = p+size
+        if count == 0:
+            if not prefix(d,p,first):
+                return -4
+            p = p+len(first)
+        else:
+            if not prefix(d,p,scalar):
+                return -4
+            p = p+len(scalar)
+            if prefix(d,p,last):
+                set(mut t,0,count)
+                return p+len(last)
+            if not prefix(d,p,next):
+                return -4
+            p = p+len(next)
+        count = count+1
+    return -4

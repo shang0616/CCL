@@ -1,0 +1,292 @@
+#!ccl locale=en
+# B22. One immutable input containing a B18 tape, VM length, VM, original file.
+# Adapted from B20 threading and B21 assembly. No caller-specific rewriting at launch.
+fn letter(c: I64) -> Bool:
+    return (c >= 97 and c <= 122) or (c >= 65 and c <= 90) or c == 95
+
+fn token(d: Array<I64>, p: I64, n: I64, word: Array<I64>) -> Bool:
+    if len(word) != n:
+        return false
+    var j = 0
+    while j < n:
+        if d[p+j] != word[j]:
+            return false
+        j = j+1
+    return true
+
+# Reserved nodes 0 (external) and 1 (entry). Intern forward references too.
+fn intern(d: Array<I64>, p: I64, n: I64, mut names: Array<I64>) -> I64:
+    let ext = [112,114,101,102,105,120]
+    let root = [109,97,105,110]
+    if token(d,p,n,ext):
+        return 0
+    if token(d,p,n,root):
+        return 1
+    var i = 2
+    while i < 24:
+        let base = names[i*2]
+        if base == 0:
+            set(mut names,i*2,p)
+            set(mut names,i*2+1,n)
+            return i
+        if names[i*2+1] == n:
+            var j = 0
+            while j < n and d[base+j] == d[p+j]:
+                j = j+1
+            if j == n:
+                return i
+        i = i+1
+    return -1
+
+fn matches(d: Array<I64>, p: I64, end: I64, key: Array<I64>) -> Bool:
+    if p+len(key) > end:
+        return false
+    var j = 0
+    while j < len(key):
+        if d[p+j] != key[j]:
+            return false
+        j = j+1
+    return true
+
+fn send(key: Array<I64>):
+    var j = 0
+    while j < len(key):
+        print(key[j])
+        j = j+1
+
+fn separate(d: Array<I64>, body: I64, mut span: Array<I64>) -> Bool:
+    let header = [102,110,32,112,114,101,102,105,120,40]
+    var first = -1
+    var p = body
+    while p < len(d):
+        if matches(d,p,len(d),header):
+            if first >= 0:
+                return false
+            first = p
+        while p < len(d) and d[p] != 10:
+            p = p+1
+        p = p+1
+    if first < 0:
+        return false
+    p = first
+    while p+1 < len(d) and (d[p] != 10 or d[p+1] != 10):
+        p = p+1
+    if p+1 >= len(d):
+        return false
+    set(mut span,0,first)
+    set(mut span,1,p+2)
+    return true
+
+fn route(d: Array<I64>, body: I64, cut: I64, stop: I64, mut edits: Array<I64>) -> I64:
+    let lengthkey = [108,101,110]
+    let writekey = [115,101,116]
+    let showkey = [112,114,105,110,116]
+    let inputkey = [114,101,97,100,95,105,110,116,115]
+    let param = [116,97,112,101]
+    var names = 0..48
+    var defined = 0..24
+    var collision = 0..24
+    var live = 0..24
+    # S0 ranges contain their indices. Clear every flag and dictionary sentinel.
+    var slot = 0
+    while slot < 24:
+        set(mut names,slot*2,0)
+        set(mut defined,slot,0)
+        set(mut collision,slot,0)
+        set(mut live,slot,0)
+        slot = slot+1
+    # For every site: offset, definition/call, owner, target.
+    var sites = 0..640
+    var end = 0
+    var owner = -1
+    var p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if p < len(d) and d[p] == 35:
+            while p < len(d) and d[p] != 10:
+                p = p+1
+        else:
+            if p < len(d) and letter(d[p]):
+                let begin = p
+                p = p+1
+                while p < len(d) and (letter(d[p]) or (d[p] >= 48 and d[p] <= 57)):
+                    p = p+1
+                let size = p-begin
+                if owner >= 0 and token(d,begin,size,param):
+                    set(mut collision,owner,1)
+                if p < len(d) and d[p] == 40:
+                    let decl = begin >= body+3 and d[begin-3] == 102 and d[begin-2] == 110 and d[begin-1] == 32
+                    let builtin = token(d,begin,size,lengthkey) or token(d,begin,size,writekey) or token(d,begin,size,showkey) or token(d,begin,size,inputkey)
+                    if not builtin:
+                        let target = intern(d,begin,size,mut names)
+                        if end >= 640 or target < 0:
+                            return -3
+                        var kind = 2
+                        if decl:
+                            if target == 0 or defined[target] == 1:
+                                return -3
+                            kind = 1
+                            owner = target
+                            set(mut defined,target,1)
+                        else:
+                            if target == 1 or owner < 0:
+                                return -3
+                        # Keep absolute indexes until we export the witness.
+                        set(mut sites,end,p+1)
+                        set(mut sites,end+1,kind)
+                        set(mut sites,end+2,owner)
+                        set(mut sites,end+3,target)
+                        end = end+4
+            else:
+                p = p+1
+    var i = 1
+    while i < 24:
+        if (i == 1 or names[i*2] != 0) and defined[i] == 0:
+            return -3
+        i = i+1
+    set(mut live,0,1)
+    var changed = true
+    while changed:
+        changed = false
+        i = 0
+        while i < end:
+            let src = sites[i+2]
+            if sites[i+1] == 2 and live[sites[i+3]] == 1 and live[src] == 0:
+                set(mut live,src,1)
+                changed = true
+            i = i+4
+    if live[1] == 0:
+        return -3
+    i = 1
+    while i < 24:
+        if live[i] == 1 and collision[i] == 1:
+            return -3
+        i = i+1
+    set(mut live,1,0)
+    var count = 0
+    i = 0
+    while i < end:
+        if live[sites[i+3]] == 1:
+            set(mut edits,count*2,sites[i])
+            set(mut edits,count*2+1,sites[i+1])
+            count = count+1
+        i = i+4
+    return count
+
+fn render(d: Array<I64>, vm: I64, body: I64, cut: I64, stop: I64, edits: Array<I64>, count: I64):
+    let entry = [102,110,32,109,97,105,110,40,41,58,10]
+    let result = [32,32,32,32,112,114,105,110,116,40,115,116,97,116,117,115,41,10]
+    let dispatch = [102,110,32,100,105,115,112,97,116,99,104,40]
+    let prefix = [102,110,32,112,114,101,102,105,120,40]
+    let marker = [32,32,32,32,112,114,105,110,116,40,45,50,48,41,10]
+    let literal = [32,32,32,32,108,101,116,32,116,97,112,101,32,61,32,91]
+    let formal = [116,97,112,101,58,32,65,114,114,97,121,60,73,54,52,62,44,32]
+    let actual = [116,97,112,101,44]
+    var insert = -1
+    var mark = -1
+    var rename = -1
+    var p = vm
+    while p < body:
+        if matches(d,p,body,dispatch):
+            if rename >= 0:
+                print(-4)
+                return
+            rename = p
+        while p < body and d[p] != 10:
+            p = p+1
+        p = p+1
+    p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if matches(d,p,len(d),entry):
+            if insert >= 0:
+                print(-4)
+                return
+            insert = p+len(entry)
+        if matches(d,p,len(d),result):
+            if mark >= 0:
+                print(-4)
+                return
+            mark = p
+        while p < len(d) and d[p] != 10:
+            p = p+1
+        p = p+1
+    if rename < 0 or insert < 0 or mark <= insert:
+        print(-4)
+        return
+    # The certificate uses coordinates in the original for removal and in the remainder for edits.
+    print(1)
+    print(cut-body)
+    print(stop-cut)
+    print(count)
+    var j = 0
+    while j < count*2:
+        var index = edits[j]-body
+        if edits[j] >= stop:
+            index = index-(stop-cut)
+        print(index)
+        print(edits[j+1])
+        j = j+2
+    j = 0
+    p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if p == insert:
+            send(literal)
+            var k = 0
+            while k < vm-1:
+                if k > 0:
+                    print(44)
+                if d[k] >= 10:
+                    print(48+d[k]/10)
+                print(48+d[k]%10)
+                k = k+1
+            print(93)
+            print(10)
+        if p == mark:
+            send(marker)
+        if j < count*2 and p == edits[j]:
+            if edits[j+1] == 1:
+                send(formal)
+            else:
+                send(actual)
+            j = j+2
+        if p < len(d):
+            print(d[p])
+            p = p+1
+    print(10)
+    p = vm
+    while p < body:
+        if p == rename:
+            send(prefix)
+            p = p+len(dispatch)
+        else:
+            print(d[p])
+            p = p+1
+
+fn main():
+    let d = read_ints()
+    let vm = 55
+    if len(d) <= vm or d[0] != 1 or d[1] != 26 or d[54] <= 0 or d[54] >= len(d)-vm:
+        print(-1)
+        return
+    var i = 0
+    while i < 54:
+        if d[i] < 0 or d[i] > 99:
+            print(-1)
+            return
+        i = i+1
+    let body = vm+d[54]
+    var span = 0..2
+    if not separate(d,body,mut span):
+        print(-2)
+        return
+    var edits = 0..320
+    let count = route(d,body,span[0],span[1],mut edits)
+    if count <= 0:
+        print(-3)
+        return
+    render(d,vm,body,span[0],span[1],edits,count)

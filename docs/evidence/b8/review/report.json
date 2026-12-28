@@ -1,0 +1,307 @@
+{
+  "programs": 16,
+  "pairs": 196,
+  "images": 32,
+  "invalid": 16,
+  "comparisons": 6272,
+  "instructions": 272,
+  "steps": {
+    "direct": 404531,
+    "0": 18251,
+    "1": 16473,
+    "invalid": 1602
+  },
+  "sizes": {
+    "0": 355,
+    "1": 313
+  },
+  "shorter": [
+    "plus_zero",
+    "k127",
+    "k128",
+    "km128",
+    "cancel",
+    "gap",
+    "leaf",
+    "chain"
+  ],
+  "answers": {
+    "ok": 2392,
+    "1": 633,
+    "2": 87,
+    "4": 14,
+    "3": 10
+  },
+  "controls": {
+    "read-y": {
+      "parent": "x_y/1",
+      "offset": 1,
+      "blob": "89d029d070034898c3b801000080c3",
+      "why": "wrong accumulator initialization"
+    },
+    "clobber-ebx": {
+      "parent": "x_y/1",
+      "offset": 1,
+      "blob": "89cb29d070034898c3b801000080c3",
+      "why": "expected EAX destination and ECX/EDX source at 0"
+    },
+    "add-instead": {
+      "parent": "x_y/1",
+      "offset": 2,
+      "blob": "89c801d070034898c3b801000080c3",
+      "why": "wrong signed operation at step 1"
+    },
+    "wrong-flag": {
+      "parent": "x_y/1",
+      "offset": 4,
+      "blob": "89c829d072034898c3b801000080c3",
+      "why": "unsupported encoding at 4"
+    },
+    "into-tag": {
+      "parent": "x_y/1",
+      "offset": 5,
+      "blob": "89c829d070044898c3b801000080c3",
+      "why": "invalid target, reused block or wrong step at 4"
+    },
+    "wrong-index": {
+      "parent": "x_y/1",
+      "offset": 10,
+      "blob": "89c829d070034898c3b802000080c3",
+      "why": "invalid target, reused block or wrong step at 4"
+    },
+    "lost-extension": {
+      "parent": "x_y/1",
+      "offset": 6,
+      "blob": "89c829d070036698c3b801000080c3",
+      "why": "unsupported encoding at 6"
+    },
+    "wrong-sign": {
+      "parent": "k128/1",
+      "offset": 3,
+      "blob": "89c883c08070034898c3b801000080c3",
+      "why": "wrong signed operation at step 1"
+    },
+    "same-low-bits": {
+      "parent": "sub_min/1",
+      "offset": 2,
+      "blob": "89c8050000008070034898c3b801000080c3",
+      "why": "wrong signed operation at step 1"
+    },
+    "gap-renumber": {
+      "parent": "gap/1",
+      "offset": 10,
+      "blob": "89d001c870034898c3b801000080c3",
+      "why": "wrong signed operation at step 1"
+    },
+    "swapped": {
+      "blob": "89d029c870034898c3b801000080c3",
+      "why": "wrong accumulator initialization"
+    },
+    "cancelled-overflow": {
+      "blob": "89c84898c3",
+      "why": "missing final operation"
+    },
+    "truncated": {
+      "blob": "89c829d0700d83e880700e83c080700f4898c3b801000080c3b802000080c3b803000080",
+      "why": "wrong error block count or extra instructions"
+    },
+    "extra": {
+      "blob": "89c829d0700d83e880700e83c080700f4898c3b801000080c3b802000080c3b803000080c3c3",
+      "why": "wrong error block count or extra instructions"
+    }
+  },
+  "images_by_case": {
+    "x_y/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 0,
+      "size": 15
+    },
+    "x_y/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 15,
+      "size": 15
+    },
+    "y_x/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 30,
+      "size": 15
+    },
+    "y_x/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 45,
+      "size": 15
+    },
+    "add/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 60,
+      "size": 15
+    },
+    "add/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 75,
+      "size": 15
+    },
+    "self/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 90,
+      "size": 15
+    },
+    "self/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 105,
+      "size": 15
+    },
+    "plus_zero/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 120,
+      "size": 18
+    },
+    "plus_zero/1": {
+      "instructions": 3,
+      "branches": 0,
+      "offset": 138,
+      "size": 5
+    },
+    "k127/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 143,
+      "size": 18
+    },
+    "k127/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 161,
+      "size": 16
+    },
+    "k128/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 177,
+      "size": 18
+    },
+    "k128/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 195,
+      "size": 16
+    },
+    "k129/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 211,
+      "size": 18
+    },
+    "k129/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 229,
+      "size": 18
+    },
+    "km128/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 247,
+      "size": 18
+    },
+    "km128/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 265,
+      "size": 16
+    },
+    "km129/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 281,
+      "size": 18
+    },
+    "km129/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 299,
+      "size": 18
+    },
+    "min/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 317,
+      "size": 18
+    },
+    "min/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 335,
+      "size": 18
+    },
+    "sub_min/0": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 353,
+      "size": 18
+    },
+    "sub_min/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 371,
+      "size": 18
+    },
+    "cancel/0": {
+      "instructions": 11,
+      "branches": 2,
+      "offset": 389,
+      "size": 31
+    },
+    "cancel/1": {
+      "instructions": 11,
+      "branches": 2,
+      "offset": 420,
+      "size": 27
+    },
+    "gap/0": {
+      "instructions": 11,
+      "branches": 2,
+      "offset": 447,
+      "size": 28
+    },
+    "gap/1": {
+      "instructions": 7,
+      "branches": 1,
+      "offset": 475,
+      "size": 15
+    },
+    "leaf/0": {
+      "instructions": 15,
+      "branches": 3,
+      "offset": 490,
+      "size": 41
+    },
+    "leaf/1": {
+      "instructions": 15,
+      "branches": 3,
+      "offset": 531,
+      "size": 37
+    },
+    "chain/0": {
+      "instructions": 19,
+      "branches": 4,
+      "offset": 568,
+      "size": 51
+    },
+    "chain/1": {
+      "instructions": 19,
+      "branches": 4,
+      "offset": 619,
+      "size": 49
+    }
+  }
+}

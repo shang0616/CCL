@@ -1,0 +1,289 @@
+#!ccl locale=en
+# B12. Two bound integer kernels and one reference, all in one S0 request.
+# B8 arithmetic and fault paths, returning the actual body length.
+fn valid(d: Array<I64>) -> Bool:
+    if len(d) < 5 or len(d) > 14 or (len(d) - 2) % 3 != 0:
+        return false
+    if d[0] < 0 or d[0] > 1 or d[1] < 0 or d[1] > 1:
+        return false
+    var i = 2
+    while i < len(d):
+        if d[i] != 1 and d[i] != -1:
+            return false
+        if d[i + 1] < 0 or d[i + 1] > 2:
+            return false
+        if d[i + 1] != 2 and d[i + 2] != 0:
+            return false
+        if d[i + 2] < -2147483648 or d[i + 2] > 2147483647:
+            return false
+        i = i + 3
+    return true
+
+fn put32(mut buf: Array<I64>, pos: I64, value: I64):
+    var v = value
+    if v < 0:
+        v = v + 4294967296
+    var j = 0
+    while j < 4:
+        set(mut buf, pos + j, v % 256)
+        v = v / 256
+        j = j + 1
+
+fn leaf(d: Array<I64>, mut buf: Array<I64>) -> I64:
+    if not valid(d):
+        return -1
+    # MOV EAX, r32. ECX and EDX remain available for later uses.
+    set(mut buf, 0, 137)
+    set(mut buf, 1, 192 + 8 * (1 + d[1]))
+    var pc = 2
+    var patches = 0..4
+    var i = 2
+    while i < len(d):
+        let sign = d[i]
+        let source = d[i + 1]
+        let delta = sign * d[i + 2]
+        let start = pc
+        if source < 2:
+            var opcode = 1
+            if sign < 0:
+                opcode = 41
+            set(mut buf, pc, opcode)
+            set(mut buf, pc + 1, 192 + 8 * (1 + source))
+            pc = pc + 2
+        else:
+            if d[0] == 0:
+                var wide = 5
+                if sign < 0:
+                    wide = 45
+                set(mut buf, pc, wide)
+                put32(mut buf, pc + 1, d[i + 2])
+                pc = pc + 5
+            else:
+                if delta != 0:
+                    if delta >= -128 and delta <= 128:
+                        set(mut buf, pc, 131)
+                        if delta == 128:
+                            # SUB -128 can represent +128 in a signed byte.
+                            set(mut buf, pc + 1, 232)
+                            set(mut buf, pc + 2, 128)
+                        else:
+                            set(mut buf, pc + 1, 192)
+                            set(mut buf, pc + 2, (delta + 256) % 256)
+                        pc = pc + 3
+                    else:
+                        if delta == 2147483648:
+                            set(mut buf, pc, 45)
+                            put32(mut buf, pc + 1, -2147483648)
+                        else:
+                            set(mut buf, pc, 5)
+                            put32(mut buf, pc + 1, delta)
+                        pc = pc + 5
+        if pc > start:
+            set(mut buf, pc, 112)
+            set(mut patches, (i - 2) / 3, pc + 1)
+            pc = pc + 2
+        else:
+            set(mut patches, (i - 2) / 3, 0)
+        i = i + 3
+    # CDQE and RET. Then one distinct exit per retained arithmetic site.
+    set(mut buf, pc, 72)
+    set(mut buf, pc + 1, 152)
+    set(mut buf, pc + 2, 195)
+    pc = pc + 3
+    var j = 0
+    while j < (len(d) - 2) / 3:
+        let site = patches[j]
+        if site != 0:
+            set(mut buf, site, pc - site - 1)
+            set(mut buf, pc, 184)
+            put32(mut buf, pc + 1, 2147483649 + j)
+            set(mut buf, pc + 5, 195)
+            pc = pc + 6
+        j = j + 1
+    return pc
+
+fn valid_name(d: Array<I64>, at: I64) -> Bool:
+    if at >= len(d) or d[at] < 1 or d[at] > 24 or at + d[at] >= len(d):
+        return false
+    var i = 1
+    while i <= d[at]:
+        if d[at+i] < 97 or d[at+i] > 122:
+            return false
+        i = i + 1
+    return true
+
+fn append(mut b: Array<I64>, pos: I64, d: Array<I64>, start: I64, count: I64):
+    var j = 0
+    while j < count:
+        set(mut b, pos + j, d[start + j])
+        j = j + 1
+
+fn compare(d: Array<I64>, a: I64, b: I64) -> I64:
+    var j = 1
+    while j <= d[a] and j <= d[b]:
+        if d[a+j] != d[b+j]:
+            return d[a+j] - d[b+j]
+        j = j + 1
+    return d[a] - d[b]
+
+# B9 and B11 share the same external-label and string table encoding.
+fn symbol(mut b: Array<I64>, pos: I64, table: I64, used: I64, d: Array<I64>, name: I64, section: I64) -> I64:
+    var dest = pos
+    var next = used
+    if d[name] > 8:
+        put32(mut b,pos+4,used)
+        dest = table + used
+        next = used + d[name] + 1
+    var j = 0
+    while j < d[name]:
+        set(mut b,dest+j,d[name+1+j])
+        j = j + 1
+    set(mut b,pos+12,section)
+    set(mut b,pos+16,2)
+    return next
+
+fn header(mut b: Array<I64>, syms: I64):
+    set(mut b,0,100)
+    set(mut b,1,134)
+    set(mut b,2,1)
+    put32(mut b,8,syms)
+    set(mut b,12,2)
+    put32(mut b,40,60)
+
+fn clear(mut b: Array<I64>):
+    var i = 0
+    while i < len(b):
+        set(mut b,i,0)
+        i = i + 1
+
+fn body(mut b: Array<I64>, pos: I64, d: Array<I64>, field: I64) -> I64:
+    let n = d[field]
+    var desc = 0..n
+    append(mut desc,0,d,field+1,n)
+    var buf = 0..64
+    let size = leaf(desc,mut buf)
+    if size < 0:
+        return -1
+    append(mut b,60+pos,buf,0,size)
+    var cursor = pos + size
+    while cursor % 16 != 0:
+        set(mut b,60+cursor,144)
+        cursor = cursor + 1
+    return cursor
+
+fn program(d: Array<I64>, start: I64) -> I64:
+    if not valid_name(d,start):
+        return -1
+    let at = start+1+d[start]
+    if at >= len(d) or d[at] < 5 or d[at] > 14 or at+d[at] >= len(d):
+        return -1
+    return at
+
+fn definitions(mut b: Array<I64>, d: Array<I64>, first: I64, second: I64, other: I64) -> I64:
+    let entry = body(mut b,0,d,first)
+    if entry < 0:
+        return -1
+    let size = body(mut b,entry,d,other)
+    if size < 0:
+        return -1
+    let syms = 60 + size
+    let strings = syms + 36
+    header(mut b,syms)
+    put32(mut b,20,2019914798)
+    set(mut b,24,116)
+    put32(mut b,36,size)
+    put32(mut b,56,1615855648)
+    var used = 4
+    if compare(d,0,second) < 0:
+        used = symbol(mut b,syms,strings,used,d,0,1)
+        used = symbol(mut b,syms+18,strings,used,d,second,1)
+        put32(mut b,syms+26,entry)
+    else:
+        used = symbol(mut b,syms,strings,used,d,second,1)
+        used = symbol(mut b,syms+18,strings,used,d,0,1)
+        put32(mut b,syms+8,entry)
+    put32(mut b,strings,used)
+    return strings + used
+
+# Check reference scope before exposing any definition bytes.
+fn reference(mut b: Array<I64>, d: Array<I64>, label: I64, second: I64) -> I64:
+    if not valid_name(d,label):
+        return -1
+    if compare(d,label,0) == 0 or compare(d,label,second) == 0:
+        return -1
+    let count = label + 1 + d[label]
+    if count >= len(d) or d[count] < 1 or d[count] > 2:
+        return -1
+    var pos = count + 1
+    var data = 60
+    var target = -1
+    var slot = -1
+    while pos < len(d) and data < 60 + 8*d[count]:
+        if d[pos] == 0:
+            if pos+1 >= len(d) or d[pos+1] < 0 or d[pos+1] > 4294967295:
+                return -1
+            put32(mut b,data,d[pos+1])
+            pos = pos + 2
+        else:
+            if d[pos] != 1 or target >= 0 or not valid_name(d,pos+1):
+                return -1
+            slot = data - 60
+            target = pos + 1
+            pos = target + 1 + d[target]
+        data = data + 8
+    if target < 0 or pos != len(d) or data != 60 + 8*d[count]:
+        return -1
+    if compare(d,target,0) != 0 and compare(d,target,second) != 0:
+        return -1
+    let syms = data + 10
+    let strings = syms + 36
+    header(mut b,syms)
+    put32(mut b,20,1633972782)
+    put32(mut b,24,24948)
+    put32(mut b,36,data-60)
+    put32(mut b,44,data)
+    set(mut b,52,1)
+    put32(mut b,56,1077936192)
+    put32(mut b,data,slot)
+    set(mut b,data+8,1)
+    var used = 4
+    if compare(d,label,target) < 0:
+        set(mut b,data+4,1)
+        used = symbol(mut b,syms,strings,used,d,label,1)
+        used = symbol(mut b,syms+18,strings,used,d,target,0)
+    else:
+        used = symbol(mut b,syms,strings,used,d,target,0)
+        used = symbol(mut b,syms+18,strings,used,d,label,1)
+    put32(mut b,strings,used)
+    return strings + used
+
+fn send(b: Array<I64>, n: I64):
+    print(n)
+    var i = 0
+    while i < n:
+        print(b[i])
+        i = i + 1
+
+fn main():
+    let d = read_ints()
+    let first = program(d,0)
+    if first < 0 or len(d) > 134:
+        print(-1)
+        return
+    let second = first + 1 + d[first]
+    let other = program(d,second)
+    if other < 0 or compare(d,0,second) == 0:
+        print(-1)
+        return
+    let label = other + 1 + d[other]
+    var x = 0..278
+    var y = 0..176
+    clear(mut x)
+    clear(mut y)
+    let a = definitions(mut x,d,first,second,other)
+    let r = reference(mut y,d,label,second)
+    if a < 0 or r < 0:
+        print(-1)
+        return
+    send(x,a)
+    send(y,r)

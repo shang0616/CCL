@@ -1,0 +1,173 @@
+{
+  "completed": false,
+  "calls": 83,
+  "applications": 49,
+  "generators": 34,
+  "missing": "fault/last/gen",
+  "sufficient_budget_cost": {
+    "G/gen": {
+      "calls": 10,
+      "steps": 1001222,
+      "fetch": 2921,
+      "input_bytes": 5406,
+      "stdout_bytes": 6517,
+      "process_ns": 1204344000,
+      "write_ns": 3855500,
+      "intermediate_words": 692,
+      "peak_bytes": 10328
+    },
+    "G/app": {
+      "calls": 10,
+      "steps": 182013,
+      "fetch": 128,
+      "input_bytes": 1731,
+      "stdout_bytes": 3780,
+      "process_ns": 1244230300,
+      "write_ns": 3414900,
+      "intermediate_words": 0,
+      "peak_bytes": 9392
+    },
+    "W/app": {
+      "calls": 10,
+      "steps": 89751,
+      "fetch": 67,
+      "input_bytes": 1028,
+      "stdout_bytes": 3721,
+      "process_ns": 1342625700,
+      "write_ns": 6445500,
+      "intermediate_words": 0,
+      "peak_bytes": 8720
+    },
+    "H/gen": {
+      "calls": 10,
+      "steps": 540682,
+      "fetch": 1568,
+      "input_bytes": 4346,
+      "stdout_bytes": 5580,
+      "process_ns": 1220545500,
+      "write_ns": 3500700,
+      "intermediate_words": 452,
+      "peak_bytes": 9944
+    },
+    "H/app": {
+      "calls": 10,
+      "steps": 120903,
+      "fetch": 170,
+      "input_bytes": 1288,
+      "stdout_bytes": 3780,
+      "process_ns": 1292907900,
+      "write_ns": 6644300,
+      "intermediate_words": 0,
+      "peak_bytes": 8816
+    },
+    "R/gen": {
+      "calls": 10,
+      "steps": 1001222,
+      "fetch": 2921,
+      "input_bytes": 5406,
+      "stdout_bytes": 6517,
+      "process_ns": 1222521600,
+      "write_ns": 4077300,
+      "intermediate_words": 692,
+      "peak_bytes": 10328
+    },
+    "R/app": {
+      "calls": 10,
+      "steps": 182013,
+      "fetch": 128,
+      "input_bytes": 1731,
+      "stdout_bytes": 3780,
+      "process_ns": 1191675400,
+      "write_ns": 4389400,
+      "intermediate_words": 0,
+      "peak_bytes": 9392
+    },
+    "M/app": {
+      "calls": 4,
+      "steps": 58116,
+      "fetch": 44,
+      "input_bytes": 609,
+      "stdout_bytes": 1504,
+      "process_ns": 468374800,
+      "write_ns": 1356500,
+      "intermediate_words": 0,
+      "peak_bytes": 8872
+    }
+  },
+  "offline_binding_checks": {
+    "one/G/gen": "flat",
+    "one/H/gen": "loop",
+    "one/R/gen": "flat",
+    "both/G/gen": "flat",
+    "both/H/gen": "loop",
+    "both/R/gen": "flat",
+    "hidden/G/gen": "flat",
+    "hidden/H/gen": "loop",
+    "hidden/R/gen": "flat",
+    "mixed/G/gen": "flat",
+    "mixed/H/gen": "loop",
+    "mixed/R/gen": "flat",
+    "triple/G/gen": "flat",
+    "triple/H/gen": "loop",
+    "triple/R/gen": "flat",
+    "short/G/gen": "flat",
+    "short/H/gen": "loop",
+    "short/R/gen": "flat",
+    "overflow/G/gen": "flat",
+    "overflow/H/gen": "loop",
+    "overflow/R/gen": "flat",
+    "limit/G/gen": "flat",
+    "limit/H/gen": "loop",
+    "limit/R/gen": "flat",
+    "sum/G/gen": "flat",
+    "sum/H/gen": "loop",
+    "sum/R/gen": "flat",
+    "skip/G/gen": "flat",
+    "skip/H/gen": "loop",
+    "skip/R/gen": "flat",
+    "fuel/G/gen": "flat",
+    "fuel/H/gen": "loop",
+    "fuel/R/gen": "flat",
+    "fault/first/gen": "wrong"
+  },
+  "offline_check_ns": 460400,
+  "tight_limit": {
+    "G": [
+      0,
+      10,
+      2,
+      0,
+      1,
+      2
+    ],
+    "W": [
+      0,
+      6,
+      1,
+      0,
+      1
+    ],
+    "H": [
+      5,
+      10,
+      1,
+      0
+    ],
+    "R": [
+      0,
+      10,
+      2,
+      0,
+      1,
+      2
+    ],
+    "M": [
+      0,
+      10,
+      2,
+      0,
+      1,
+      2
+    ]
+  }
+}

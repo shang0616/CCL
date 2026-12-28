@@ -1,0 +1,153 @@
+#!ccl locale=en
+# Policy and raw caller bytes. No list of internal functions or call positions.
+fn letter(c: I64) -> Bool:
+    return (c >= 97 and c <= 122) or (c >= 65 and c <= 90) or c == 95
+
+fn token(d: Array<I64>, p: I64, n: I64, word: Array<I64>) -> Bool:
+    if len(word) != n:
+        return false
+    var j = 0
+    while j < n:
+        if d[p+j] != word[j]:
+            return false
+        j = j+1
+    return true
+
+# Reserved nodes 0 (external) and 1 (entry). Intern forward references too.
+fn intern(d: Array<I64>, p: I64, n: I64, mut names: Array<I64>) -> I64:
+    let ext = [112,114,101,102,105,120]
+    let root = [109,97,105,110]
+    if token(d,p,n,ext):
+        return 0
+    if token(d,p,n,root):
+        return 1
+    var i = 2
+    while i < 24:
+        let base = names[i*2]
+        if base == 0:
+            set(mut names,i*2,p)
+            set(mut names,i*2+1,n)
+            return i
+        if names[i*2+1] == n:
+            var j = 0
+            while j < n and d[base+j] == d[p+j]:
+                j = j+1
+            if j == n:
+                return i
+        i = i+1
+    return -1
+
+fn main():
+    let d = read_ints()
+    if len(d) < 2 or d[0] < 0 or d[0] > 2:
+        print(-1)
+        return
+    let lengthkey = [108,101,110]
+    let writekey = [115,101,116]
+    let showkey = [112,114,105,110,116]
+    let inputkey = [114,101,97,100,95,105,110,116,115]
+    let param = [116,97,112,101]
+    var names = 0..48
+    var defined = 0..24
+    var collision = 0..24
+    var live = 0..24
+    # S0 ranges contain their indices. Clear every flag and dictionary sentinel.
+    var slot = 0
+    while slot < 24:
+        set(mut names,slot*2,0)
+        set(mut defined,slot,0)
+        set(mut collision,slot,0)
+        set(mut live,slot,0)
+        slot = slot+1
+    # For every site: offset, definition/call, owner, target.
+    var sites = 0..640
+    var end = 0
+    var owner = -1
+    var p = 1
+    while p < len(d):
+        if d[p] == 35:
+            while p < len(d) and d[p] != 10:
+                p = p+1
+        else:
+            if letter(d[p]):
+                let begin = p
+                p = p+1
+                while p < len(d) and (letter(d[p]) or (d[p] >= 48 and d[p] <= 57)):
+                    p = p+1
+                let size = p-begin
+                if owner >= 0 and token(d,begin,size,param):
+                    set(mut collision,owner,1)
+                if p < len(d) and d[p] == 40:
+                    let decl = begin >= 4 and d[begin-3] == 102 and d[begin-2] == 110 and d[begin-1] == 32
+                    let builtin = token(d,begin,size,lengthkey) or token(d,begin,size,writekey) or token(d,begin,size,showkey) or token(d,begin,size,inputkey)
+                    if not builtin:
+                        let target = intern(d,begin,size,mut names)
+                        if end >= 640 or target < 0:
+                            print(-1)
+                            return
+                        var kind = 2
+                        if decl:
+                            if target == 0 or defined[target] == 1:
+                                print(-1)
+                                return
+                            kind = 1
+                            owner = target
+                            set(mut defined,target,1)
+                        else:
+                            if target == 1 or owner < 0:
+                                print(-1)
+                                return
+                        # The frame has one leading word. p is the byte offset after '('.
+                        set(mut sites,end,p)
+                        set(mut sites,end+1,kind)
+                        set(mut sites,end+2,owner)
+                        set(mut sites,end+3,target)
+                        end = end+4
+            else:
+                p = p+1
+    var i = 1
+    while i < 24:
+        if (i == 1 or names[i*2] != 0) and defined[i] == 0:
+            print(-1)
+            return
+        i = i+1
+    if d[0] == 2:
+        print(end)
+        return
+    set(mut live,0,1)
+    var changed = true
+    while changed:
+        changed = false
+        i = 0
+        while i < end:
+            let src = sites[i+2]
+            if sites[i+1] == 2 and live[sites[i+3]] == 1 and live[src] == 0:
+                set(mut live,src,1)
+                changed = true
+            i = i+4
+    if live[1] == 0:
+        print(-1)
+        return
+    i = 1
+    while i < 24:
+        if d[0] == 1 and defined[i] == 1:
+            set(mut live,i,1)
+        if live[i] == 1 and collision[i] == 1:
+            print(-1)
+            return
+        i = i+1
+    set(mut live,1,0)
+    var count = 0
+    i = 0
+    while i < end:
+        if live[sites[i+3]] == 1:
+            count = count+1
+        i = i+4
+    print(1)
+    print(count)
+    i = 0
+    while i < end:
+        if live[sites[i+3]] == 1:
+            print(sites[i])
+            print(sites[i+1])
+        i = i+4

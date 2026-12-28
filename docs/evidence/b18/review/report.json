@@ -1,0 +1,150 @@
+{
+  "checked": 49,
+  "approved": 42,
+  "refused": [
+    "deny/missing",
+    "deny/unknown_op",
+    "deny/wrong_exit",
+    "deny/truncated",
+    "deny/other_source",
+    "deny/same_words_other_record",
+    "deny/no_progress"
+  ],
+  "precheck_ns": 1313300,
+  "verification_ns": 5359100,
+  "distinct_approved": 6,
+  "probes": 11,
+  "downstream": 18,
+  "predicates": 611,
+  "comparisons": 1356,
+  "outcomes": {
+    "1": 13,
+    "-2": 2,
+    "-4": 3
+  },
+  "again": {
+    "exact": {
+      "invocations": 233,
+      "matches": 25,
+      "reads": 443,
+      "sha256": "effe4cbf4605350c8389ad61a9a8b8e9304e85811b5604fb62e01931a2cb9ebb"
+    },
+    "reverse": {
+      "invocations": 233,
+      "matches": 25,
+      "reads": 444,
+      "sha256": "86cd87acd312b3ced7fe6906267410ea39a0b8e546abf889b97d42790578e4af"
+    }
+  },
+  "restored": "real",
+  "costs": {
+    "seed": {
+      "calls": 8,
+      "steps": 2935008,
+      "input_bytes": 135488,
+      "stdout_bytes": 16904,
+      "write_ns": 3346300,
+      "process_ns": 664737200,
+      "buffer": 44384
+    },
+    "unit": {
+      "calls": 11,
+      "steps": 72442,
+      "input_bytes": 1507,
+      "stdout_bytes": 4629,
+      "write_ns": 3233500,
+      "process_ns": 416505400,
+      "buffer": 1136
+    },
+    "unit_direct": {
+      "calls": 11,
+      "steps": 3245,
+      "input_bytes": 176,
+      "stdout_bytes": 3657,
+      "write_ns": 3591000,
+      "process_ns": 170199300,
+      "buffer": 128
+    },
+    "next": {
+      "calls": 19,
+      "steps": 6503699,
+      "input_bytes": 73320,
+      "stdout_bytes": 72338,
+      "write_ns": 9832100,
+      "process_ns": 2701337800,
+      "buffer": 92104
+    },
+    "direct": {
+      "calls": 19,
+      "steps": 1567084,
+      "input_bytes": 71021,
+      "stdout_bytes": 47733,
+      "write_ns": 9448700,
+      "process_ns": 2338488900,
+      "buffer": 46552
+    },
+    "bare": {
+      "calls": 8,
+      "steps": 2549000,
+      "input_bytes": 36096,
+      "stdout_bytes": 15257,
+      "write_ns": 3390000,
+      "process_ns": 1129713200,
+      "buffer": 92104
+    },
+    "plain": {
+      "calls": 8,
+      "steps": 739879,
+      "input_bytes": 35128,
+      "stdout_bytes": 3355,
+      "write_ns": 3178100,
+      "process_ns": 960129800,
+      "buffer": 46552
+    },
+    "fixed": {
+      "calls": 8,
+      "steps": 742657,
+      "input_bytes": 35128,
+      "stdout_bytes": 3355,
+      "write_ns": 6823100,
+      "process_ns": 1031274300,
+      "buffer": 46552
+    },
+    "rebuild": {
+      "calls": 2,
+      "steps": 3291804,
+      "input_bytes": 34172,
+      "stdout_bytes": 41411,
+      "write_ns": 1189500,
+      "process_ns": 239184900,
+      "buffer": 86968
+    },
+    "observed_seed": {
+      "calls": 2,
+      "steps": 763135,
+      "input_bytes": 33930,
+      "stdout_bytes": 26527,
+      "write_ns": 793400,
+      "process_ns": 160089000,
+      "buffer": 44384
+    },
+    "absent": {
+      "calls": 1,
+      "steps": 24195,
+      "input_bytes": 18579,
+      "stdout_bytes": 242,
+      "write_ns": 815800,
+      "process_ns": 149383400,
+      "buffer": 44688
+    },
+    "recovery": {
+      "calls": 1,
+      "steps": 398278,
+      "input_bytes": 18577,
+      "stdout_bytes": 8372,
+      "write_ns": 490400,
+      "process_ns": 125962300,
+      "buffer": 46552
+    }
+  }
+}

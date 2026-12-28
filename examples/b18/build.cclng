@@ -1,0 +1,157 @@
+# B18: after the B16 location and emission library. Emit a bounded loop, not its answer.
+fn skip(d: Array<I64>, start: I64) -> I64:
+    var x = start
+    while x < len(d) and d[x] == 32:
+        x = x+1
+    return x
+
+# Left fold in the admitted forms. Array indices have their own fold.
+fn expr(d: Array<I64>, start: I64, local: I64, width: I64, inner: Bool, mut t: Array<I64>) -> I64:
+    let size = [108,101,110,40,100,41]
+    let other = [108,101,110,40,107,101,121,41]
+    let data = [100,91]
+    let pattern = [107,101,121,91]
+    let diff = [33,61]
+    let ge = [62,61]
+    var pos = start
+    var pending = 0
+    var more = true
+    while more:
+        pos = skip(d,pos)
+        if pos >= len(d):
+            return -1
+        let c = d[pos]
+        var tag = 0
+        var arg = 0
+        if c >= 48 and c <= 57:
+            arg = c-48
+            pos = pos+1
+        else:
+            if prefix(d,pos,size):
+                tag = 2
+                pos = pos+len(size)
+            if tag == 0 and prefix(d,pos,other):
+                tag = 3
+                pos = pos+len(other)
+            if tag == 0 and not inner and (prefix(d,pos,data) or prefix(d,pos,pattern)):
+                tag = 6
+                if c == 107:
+                    tag = 7
+                pos = expr(d,pos+2+2*(tag-6),local,width,true,mut t)
+                if pos < 0 or pos >= len(d) or d[pos] != 93:
+                    return -1
+                pos = pos+1
+            if tag == 0:
+                let n = letters(d,pos)
+                if n == 1 and c == 112:
+                    tag = 1
+                else:
+                    if width == 0 or n != width or not same(d,pos,local,n):
+                        return -1
+                    tag = 4
+                pos = pos+n
+        if not emit(mut t,tag,arg):
+            return -1
+        if pending != 0 and not emit(mut t,pending,0):
+            return -1
+        pos = skip(d,pos)
+        if pos == len(d):
+            return -1
+        let op = d[pos]
+        pending = 0
+        if op == 43:
+            pending = 8
+        if op == 45:
+            pending = 9
+        if op == 62:
+            pending = 10
+        if op == 60:
+            pending = 12
+        if prefix(d,pos,ge):
+            pending = 11
+            pos = pos+1
+        if prefix(d,pos,diff):
+            pending = 13
+            pos = pos+1
+        more = pending != 0
+        if more:
+            pos = pos+1
+    return pos
+
+fn build(d: Array<I64>, mut t: Array<I64>) -> Bool:
+    let signature = [100,58,32,65,114,114,97,121,60,73,54,52,62,44,32,112,58,32,73,54,52,44,32,107,101,121,58,32,65,114,114,97,121,60,73,54,52,62,41,32,45,62,32,66,111,111,108,58,10]
+    let guard = [32,32,32,32,105,102,32]
+    let fail = [58,10,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let decl = [32,32,32,32,118,97,114,32]
+    let assign = [32,61,32]
+    let loophead = [32,32,32,32,119,104,105,108,101,32]
+    let body = [58,10]
+    let check = [32,32,32,32,32,32,32,32,105,102,32]
+    let stop = [58,10,32,32,32,32,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let indent = [32,32,32,32,32,32,32,32]
+    let done = [32,32,32,32,114,101,116,117,114,110,32,116,114,117,101,10]
+    let head = locate(d)
+    if head < 0 or not prefix(d,head,signature):
+        return false
+    var pos = head+len(signature)
+    if not prefix(d,pos,guard):
+        return false
+    pos = expr(d,pos+len(guard),0,0,false,mut t)
+    if pos < 0 or not prefix(d,pos,fail) or not emit(mut t,14,0):
+        return false
+    pos = pos+len(fail)
+    if not prefix(d,pos,decl):
+        return false
+    let local = pos+len(decl)
+    let width = letters(d,local)
+    if width == 0 or width > 12 or not prefix(d,local+width,assign):
+        return false
+    pos = expr(d,local+width+len(assign),0,0,false,mut t)
+    if pos < 0 or d[pos] != 10 or not emit(mut t,5,0) or not prefix(d,pos+1,loophead):
+        return false
+    let begin = t[1]
+    pos = expr(d,pos+1+len(loophead),local,width,false,mut t)
+    if pos < 0 or not prefix(d,pos,body):
+        return false
+    let exitcell = 3+2*t[1]
+    if not emit(mut t,15,0):
+        return false
+    pos = pos+len(body)
+    var statements = 0
+    while statements < 2:
+        if prefix(d,pos,check):
+            pos = expr(d,pos+len(check),local,width,false,mut t)
+            if pos < 0 or not prefix(d,pos,stop) or not emit(mut t,14,0):
+                return false
+            pos = pos+len(stop)
+        else:
+            if not prefix(d,pos,indent):
+                return false
+            pos = pos+len(indent)
+            if letters(d,pos) != width or not same(d,pos,local,width) or not prefix(d,pos+width,assign):
+                return false
+            pos = expr(d,pos+width+len(assign),local,width,false,mut t)
+            if pos < 0 or d[pos] != 10 or not emit(mut t,5,0):
+                return false
+            pos = pos+1
+        statements = statements+1
+    if not prefix(d,pos,done) or not emit(mut t,16,begin):
+        return false
+    let target = t[1]
+    set(mut t,exitcell,target)
+    return emit(mut t,17,0)
+
+fn main():
+    let d = read_ints()
+    var t = 0..130
+    set(mut t,1,0)
+    let ok = build(d,mut t)
+    print(-20)
+    if not ok:
+        print(-1)
+        return
+    print(1)
+    var j = 1
+    while j < 2+2*t[1]:
+        print(t[j])
+        j = j+1

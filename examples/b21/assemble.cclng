@@ -1,0 +1,115 @@
+#!ccl locale=en
+# Trusted B20 edits, B18 words, untouched VM bytes and the remaining caller.
+fn matches(d: Array<I64>, p: I64, end: I64, key: Array<I64>) -> Bool:
+    if p+len(key) > end:
+        return false
+    var j = 0
+    while j < len(key):
+        if d[p+j] != key[j]:
+            return false
+        j = j+1
+    return true
+
+fn send(key: Array<I64>):
+    var j = 0
+    while j < len(key):
+        print(key[j])
+        j = j+1
+
+fn main():
+    let d = read_ints()
+    if len(d) < 60 or d[0] != 1 or d[1] < 1 or d[1] > 160:
+        print(-1)
+        return
+    let tape = 2+2*d[1]
+    if tape+55 >= len(d) or d[tape] != 1 or d[tape+1] != 26:
+        print(-1)
+        return
+    let vm = tape+55
+    if d[vm-1] <= 0 or d[vm-1] >= len(d)-vm:
+        print(-1)
+        return
+    let body = vm+d[vm-1]
+    let entry = [102,110,32,109,97,105,110,40,41,58,10]
+    let result = [32,32,32,32,112,114,105,110,116,40,115,116,97,116,117,115,41,10]
+    let dispatch = [102,110,32,100,105,115,112,97,116,99,104,40]
+    let prefix = [102,110,32,112,114,101,102,105,120,40]
+    let marker = [32,32,32,32,112,114,105,110,116,40,45,50,48,41,10]
+    let literal = [32,32,32,32,108,101,116,32,116,97,112,101,32,61,32,91]
+    let formal = [116,97,112,101,58,32,65,114,114,97,121,60,73,54,52,62,44,32]
+    let actual = [116,97,112,101,44]
+    var insert = -1
+    var mark = -1
+    var rename = -1
+    var p = vm
+    while p < len(d):
+        if p == vm or p == body or d[p-1] == 10:
+            if p < body:
+                if matches(d,p,body,dispatch):
+                    if rename >= 0:
+                        print(-1)
+                        return
+                    rename = p
+            else:
+                if matches(d,p,len(d),entry):
+                    if insert >= 0:
+                        print(-1)
+                        return
+                    insert = p+len(entry)
+                if matches(d,p,len(d),result):
+                    if mark >= 0:
+                        print(-1)
+                        return
+                    mark = p
+        p = p+1
+    if rename < 0 or insert < 0 or mark <= insert:
+        print(-1)
+        return
+    var j = 2
+    var last = 0
+    while j < tape:
+        if d[j] <= last or d[j] >= len(d)-body or d[body+d[j]-1] != 40 or (d[j+1] != 1 and d[j+1] != 2):
+            print(-1)
+            return
+        last = d[j]
+        j = j+2
+    while j < vm-1:
+        if d[j] < 0 or d[j] > 99:
+            print(-1)
+            return
+        j = j+1
+    # From here on every printed number is one byte of the final S0 unit.
+    j = 2
+    p = body
+    while p < len(d):
+        if p == insert:
+            send(literal)
+            var k = tape
+            while k < vm-1:
+                if k > tape:
+                    print(44)
+                if d[k] >= 10:
+                    print(48+d[k]/10)
+                print(48+d[k]%10)
+                k = k+1
+            print(93)
+            print(10)
+        if p == mark:
+            send(marker)
+        if j < tape and p-body == d[j]:
+            if d[j+1] == 1:
+                send(formal)
+            else:
+                send(actual)
+            j = j+2
+        print(d[p])
+        p = p+1
+    print(10)
+    p = vm
+    while p < body:
+        if p == rename:
+            send(prefix)
+            p = p+len(dispatch)
+        else:
+            print(d[p])
+            p = p+1

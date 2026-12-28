@@ -1,0 +1,42 @@
+#!ccl locale=en
+# One external definition in an otherwise complete B16-family caller.
+fn main():
+    let d = read_ints()
+    let header = [102,110,32,112,114,101,102,105,120,40]
+    var start = -1
+    var p = 0
+    while p+len(header) <= len(d):
+        if p == 0 or d[p-1] == 10:
+            var j = 0
+            while j < len(header) and d[p+j] == header[j]:
+                j = j+1
+            if j == len(header):
+                if start >= 0:
+                    print(-1)
+                    return
+                start = p
+        p = p+1
+    if start < 0:
+        print(-1)
+        return
+    p = start
+    while p+1 < len(d) and (d[p] != 10 or d[p+1] != 10):
+        p = p+1
+    if p+1 >= len(d):
+        print(-1)
+        return
+    let stop = p+2
+    print(1)
+    print(start)
+    print(stop-start)
+    p = start
+    while p < stop:
+        print(d[p])
+        p = p+1
+    p = 0
+    while p < len(d):
+        if p == start:
+            p = stop
+        else:
+            print(d[p])
+            p = p+1

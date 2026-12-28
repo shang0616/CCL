@@ -1,0 +1,209 @@
+{
+  "rows": {
+    "base": {
+      "source": "044f164a8fcc21b7f513c001a5f60728a1f48798765f59220225f6b06b594b8f",
+      "split": "allow",
+      "faults": {
+        "input": {
+          "gate": "input",
+          "program": "ee871daffb1a3a06152984188ef8d4b79456bb7d9124f8c4c437496e5c5613e2",
+          "size": 7127,
+          "receipt": 1,
+          "input": "26946d45736f2c4299724b25971fca639f7a4468d51d77b3de65a7295339a2fa",
+          "mutation": {
+            "input_index": 77,
+            "old": 10,
+            "new": 11
+          }
+        }
+      },
+      "offset": 429,
+      "removed": 233,
+      "body": "dab5a49a71158fa9935e53adbeafd39268df90fe54c8aadc3465a00a1f2dbac9",
+      "edits": [
+        1,
+        7,
+        439,
+        1,
+        902,
+        2,
+        1363,
+        1,
+        1424,
+        2,
+        1687,
+        2,
+        1846,
+        2,
+        4799,
+        2
+      ],
+      "static": {
+        "gate": "allow",
+        "program": "ee871daffb1a3a06152984188ef8d4b79456bb7d9124f8c4c437496e5c5613e2",
+        "size": 7127,
+        "receipt": 1,
+        "input": "19f94a921f46fe332e5fc3f43de2f78c6edcbebedffe734054a05a3d25bc31ff",
+        "matches": 5,
+        "pairs": 45,
+        "result": [
+          1,
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          7,
+          3,
+          0
+        ]
+      },
+      "dynamic": {
+        "gate": "allow",
+        "program": "d701b31b5c87a307b10bb4afc90400220ddce43aa6f9eeb7c44f9fcb645b55b7",
+        "size": 7550,
+        "receipt": 1,
+        "input": "cf3c297f848a08690ab9f710c9b4288767a687f2e655ec4e3da59ce94eabdd44",
+        "matches": 5,
+        "pairs": 45,
+        "result": [
+          1,
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          7,
+          3,
+          0
+        ]
+      },
+      "fixed": {
+        "gate": "allow",
+        "program": "ee871daffb1a3a06152984188ef8d4b79456bb7d9124f8c4c437496e5c5613e2",
+        "size": 7127,
+        "receipt": 1,
+        "input": "19f94a921f46fe332e5fc3f43de2f78c6edcbebedffe734054a05a3d25bc31ff",
+        "matches": 5,
+        "pairs": 45,
+        "result": [
+          1,
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          7,
+          3,
+          0
+        ]
+      }
+    },
+    "hop": {
+      "source": "40da2c596365285ef6dfcfeef775dcf6920242cdffc31a2d3731c1853cf68300",
+      "split": "allow",
+      "faults": {},
+      "offset": 429,
+      "removed": 233,
+      "body": "f66a1c8a8bcffc347ea993af04d221d12dc4cd604f0adaf1f5f61c0055310131",
+      "edits": [
+        1,
+        9,
+        439,
+        1,
+        902,
+        2,
+        1363,
+        1,
+        1425,
+        2,
+        1688,
+        2,
+        1847,
+        2,
+        4800,
+        2,
+        4949,
+        1,
+        4990,
+        2
+      ],
+      "static": {
+        "gate": "allow",
+        "program": "f679c95ff34ac002b55f710c93721ae1d5fba01288b404b50ca778e9ce1dbfce",
+        "size": 7207,
+        "receipt": 1,
+        "input": "19f94a921f46fe332e5fc3f43de2f78c6edcbebedffe734054a05a3d25bc31ff",
+        "matches": 5,
+        "pairs": 45,
+        "result": [
+          1,
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          7,
+          3,
+          0
+        ]
+      },
+      "dynamic": {
+        "gate": "allow",
+        "program": "c6fd565fe8a15c6acd80e38b136bec9b1899096aba6b62ea1898e81f30eb1797",
+        "size": 7630,
+        "receipt": 1,
+        "input": "cf3c297f848a08690ab9f710c9b4288767a687f2e655ec4e3da59ce94eabdd44",
+        "matches": 5,
+        "pairs": 45,
+        "result": [
+          1,
+          4,
+          1,
+          0,
+          2,
+          0,
+          0,
+          7,
+          3,
+          0
+        ]
+      },
+      "fixed": {
+        "gate": "image",
+        "program": "545facff7aedbd5ac13d9e76bf9ba968549e80f5ccfdbf18790755be96c58799",
+        "size": 7184,
+        "receipt": 1,
+        "input": "19f94a921f46fe332e5fc3f43de2f78c6edcbebedffe734054a05a3d25bc31ff"
+      }
+    },
+    "absent": {
+      "source": "dab5a49a71158fa9935e53adbeafd39268df90fe54c8aadc3465a00a1f2dbac9",
+      "split": "definition",
+      "faults": {}
+    }
+  },
+  "ns": {
+    "registry": 10825000,
+    "split/base": 105700,
+    "verify_plan/base": 347900,
+    "check_static/base": 877200,
+    "check_fault/base/input": 450500,
+    "build_dynamic/base": 93100,
+    "check_dynamic/base": 356600,
+    "build_fixed/base": 338200,
+    "check_fixed/base": 403600,
+    "split/hop": 53000,
+    "verify_plan/hop": 213300,
+    "check_static/hop": 521000,
+    "build_dynamic/hop": 112000,
+    "check_dynamic/hop": 408100,
+    "build_fixed/hop": 241200,
+    "check_fixed/hop": 531300,
+    "split/absent": 32900
+  }
+}

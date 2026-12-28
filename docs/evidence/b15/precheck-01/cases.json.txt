@@ -1,0 +1,18 @@
+{
+  "requests": {
+    "base": {"xy":[2147483647,1],"decl":[["twig",[0,0,-1,1,0]],["bud",[1,0,1,1,0]],"word",[27,"bud"]]},
+    "moved": {"xy":[2147483647,1],"decl":[["twig",[0,0,-1,2,1025]],["bud",[1,0,1,1,0]],"word",[27,"bud"]]},
+    "first": {"xy":[-2147483648,1],"decl":[["twig",[0,0,-1,1,0]],["bud",[1,0,1,1,0]],"word",["twig",27]]},
+    "twin": {"xy":[2147483647,1],"decl":[["twig",[0,0,-1,1,0]],["bud",[0,0,1,1,0]],"word",[27,"bud"]]},
+    "names": {"xy":[-2147483648,0],"decl":[["longbranch",[1,0,1,2,125]],["longbranches",[1,1,1,2,0,-1,0,0]],"longbaseline",["longbranches"]]},
+    "chain": {"xy":[3,2147483634],"decl":[["red",[1,1,1,2,13,1,2,257]],["black",[0,1,-1,2,-2147483648]],"gold",["red",4294967295]]}
+  },
+  "controls": {
+    "base":["clean","repeat","other_mode","low_tag","normal_zero","same_size","other_bad","other_changed","literal","high_word","alias","wrong_slot","addend","bad_index","wrong_label","missing"],
+    "moved":["clean","old_pair","old_reference","other_padding","target_padding","truncated"],
+    "first":["clean","reverse_symbols","alternate","target_unknown"],
+    "twin":["clean","other_mode"],
+    "names":["clean","reverse_symbols","alternate","wrong_suffix","long_overlap"],
+    "chain":["clean","swap_operands","reverse_exits","wrong_tag","break_jump"]
+  }
+}

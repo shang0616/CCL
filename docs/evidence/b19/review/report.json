@@ -1,0 +1,137 @@
+{
+  "precheck": {
+    "costs": {
+      "fixed": {
+        "calls": 4,
+        "steps": 730397,
+        "process_ns": 179679700,
+        "write_ns": 3522000,
+        "input_bytes": 68003,
+        "stdout_bytes": 1464,
+        "buffer": 43664
+      },
+      "use_fixed": {
+        "calls": 2,
+        "steps": 2866701,
+        "process_ns": 397656900,
+        "write_ns": 6967800,
+        "input_bytes": 37396,
+        "stdout_bytes": 31365,
+        "buffer": 92104
+      },
+      "inspect": {
+        "calls": 4,
+        "steps": 730904,
+        "process_ns": 134483000,
+        "write_ns": 3134000,
+        "input_bytes": 67903,
+        "stdout_bytes": 1465,
+        "buffer": 43664
+      },
+      "use_inspect": {
+        "calls": 3,
+        "steps": 2987880,
+        "process_ns": 458518800,
+        "write_ns": 3224600,
+        "input_bytes": 37772,
+        "stdout_bytes": 32646,
+        "buffer": 92104
+      }
+    },
+    "denied": {
+      "behavior": 1
+    },
+    "registry_ns": 29208400,
+    "replayed_gate_ns": {},
+    "authorization_ns": {
+      "fixed": 13117400,
+      "inspect": 3583200,
+      "fault": 425800
+    },
+    "additional": [
+      "free"
+    ],
+    "results": {
+      "fixed": {
+        "1": 2
+      },
+      "inspect": {
+        "1": 3
+      }
+    }
+  },
+  "main": {
+    "costs": {
+      "fixed": {
+        "calls": 23,
+        "steps": 4099341,
+        "process_ns": 916971300,
+        "write_ns": 22644000,
+        "input_bytes": 392097,
+        "stdout_bytes": 8385,
+        "buffer": 43736
+      },
+      "use_fixed": {
+        "calls": 12,
+        "steps": 9584662,
+        "process_ns": 1870174500,
+        "write_ns": 19040100,
+        "input_bytes": 132766,
+        "stdout_bytes": 110509,
+        "buffer": 92104
+      },
+      "inspect": {
+        "calls": 23,
+        "steps": 4101256,
+        "process_ns": 959553600,
+        "write_ns": 26206900,
+        "input_bytes": 391515,
+        "stdout_bytes": 8388,
+        "buffer": 43736
+      },
+      "use_inspect": {
+        "calls": 15,
+        "steps": 11513522,
+        "process_ns": 2406947700,
+        "write_ns": 16237800,
+        "input_bytes": 152216,
+        "stdout_bytes": 129973,
+        "buffer": 92104
+      }
+    },
+    "denied": {
+      "behavior": 2,
+      "request": 1,
+      "delivery": 2,
+      "source": 2,
+      "membership": 2
+    },
+    "registry_ns": 11799900,
+    "replayed_gate_ns": {
+      "fixed/forward": 4418100,
+      "inspect/forward": 1002000
+    },
+    "authorization_ns": {
+      "fixed": 15745900,
+      "inspect": 25011400,
+      "fault": 3585800
+    },
+    "additional": [
+      "cosmetic",
+      "differentorder",
+      "rightonly"
+    ],
+    "results": {
+      "fixed": {
+        "1": 9,
+        "-2": 2,
+        "-4": 1
+      },
+      "inspect": {
+        "1": 12,
+        "-2": 2,
+        "-4": 1
+      }
+    }
+  }
+}

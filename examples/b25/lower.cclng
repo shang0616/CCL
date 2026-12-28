@@ -1,0 +1,105 @@
+fn lower(d: Array<I64>, mut t: Array<I64>) -> I64:
+    let a = locate(d)
+    if a < 0:
+        return a
+    var names = 0..8
+    var p = roles(d,a,mut names,mut t)
+    if p < 0:
+        return p
+    var stack = 0..64
+    var h = 0
+    var operand = true
+    while p < len(d) and d[p] != 10:
+        let c = d[p]
+        p = p+1
+        if c != 32:
+            if operand:
+                if c >= 48 and c <= 57:
+                    var v = c-48
+                    let start = p-1
+                    while p < len(d) and d[p] >= 48 and d[p] <= 57:
+                        if p-start >= 8 or c == 48:
+                            return -4
+                        v = v*10+d[p]-48
+                        p = p+1
+                    if not emit(mut t,0,v):
+                        return -5
+                    operand = false
+                else:
+                    var marker = c
+                    if c != 40:
+                        let x = p-1
+                        let n = letters(d,x)
+                        p = x+n
+                        var slot = 0
+                        while slot <= t[0] and (n != names[2*slot+1] or not same(d,x,names[2*slot],n)):
+                            slot = slot+1
+                        if slot > t[0]:
+                            return -4
+                        if slot > 0:
+                            if not emit(mut t,1,slot-1):
+                                return -5
+                            operand = false
+                        else:
+                            while p < len(d) and d[p] == 32:
+                                p = p+1
+                            if p == len(d) or d[p] != 91:
+                                return -4
+                            marker = 91
+                            p = p+1
+                    if operand:
+                        if h == 64:
+                            return -5
+                        set(mut stack,h,marker)
+                        h = h+1
+            else:
+                var op = 0
+                if c == 43:
+                    op = 3
+                if c == 45:
+                    op = 4
+                if c == 42:
+                    op = 5
+                while h > 0 and stack[h-1] <= 5 and (op != 5 or stack[h-1] == 5):
+                    h = h-1
+                    if not emit(mut t,stack[h],0):
+                        return -5
+                if op != 0:
+                    if h == 64:
+                        return -5
+                    set(mut stack,h,op)
+                    h = h+1
+                    operand = true
+                else:
+                    if h == 0 or not ((c == 41 and stack[h-1] == 40) or (c == 93 and stack[h-1] == 91)):
+                        return -4
+                    h = h-1
+                    if c == 93 and not emit(mut t,2,0):
+                        return -5
+    if operand:
+        return -4
+    while p < len(d) and d[p] == 10:
+        p = p+1
+    if p < len(d) and d[p] == 32:
+        return -4
+    while h > 0:
+        h = h-1
+        if stack[h] > 5:
+            return -4
+        if not emit(mut t,stack[h],0):
+            return -5
+    return 1
+
+fn main():
+    let d = read_ints()
+    var t = 0..130
+    set(mut t,1,0)
+    let status = lower(d,mut t)
+    if status != 1:
+        print(status)
+        return
+    print(2)
+    var j = 0
+    while j < 2+2*t[1]:
+        print(t[j])
+        j = j+1

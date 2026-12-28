@@ -1,0 +1,26 @@
+{
+  "pre":[
+    ["base","plain","exact/clean"],
+    ["late","relay","exact/clean"],
+    ["absent","missing","exact/clean"]
+  ],
+  "main":[
+    ["original","plain","exact/real"],
+    ["indirect","relay","exact/real"],
+    ["shared","bridge","reverse/real"],
+    ["renamed","rename","exact/second"],
+    ["comments","comments","exact/middle"],
+    ["firstpath","pair","exact/clean"],
+    ["otherpath","swap","exact/clean"],
+    ["unrelated","local","exact/type"],
+    ["recursive","build","seed/reverse"],
+    ["recursivebridge","buildrelay","seed/exact"],
+    ["missing","missing","exact/clean"],
+    ["duplicate","duplicate","exact/clean"],
+    ["parameter","parameter","exact/clean"],
+    ["entry","entry","exact/clean"],
+    ["restore","plain","exact/real"]
+  ],
+  "scan":["base","original","recursive"],
+  "faults":{"base":["input"],"original":["source","words","input","program","extra"],"indirect":["omit","offset"],"recursive":["input","program"]}
+}

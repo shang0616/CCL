@@ -1,0 +1,56 @@
+# B6b. Bind one pre-authorized MA8 source to all requests in a window.
+# lower already checks valid and matches. Only its private output can reach run_checked.
+fn main():
+    let d = read_ints()
+    if len(d) < 4:
+        stop(1, 0, 0, 0)
+        return
+    let width = d[0]
+    let repeat = d[1]
+    let count = d[2]
+    let reload = d[3]
+    if not shape(width, 600) or repeat < 1 or repeat > 4 or count < 1 or count > 512 or not bounded(reload, 1):
+        stop(1, 0, 0, 0)
+        return
+    let start = 4 + width
+    if start > len(d):
+        stop(1, 0, 0, 0)
+        return
+    var at = 4
+    while at < len(d):
+        if not scalar(d[at]):
+            stop(1, 0, 0, 0)
+            return
+        at = at + 1
+    at = start
+    var j = 0
+    while j < count:
+        if at + 4 > len(d):
+            stop(1, 0, 0, 0)
+            return
+        if d[at] < 1 or d[at] > 600 or d[at + 3] != repeat or not bounded(d[at + 1], 65536) or not bounded(d[at + 2], 512):
+            stop(1, 0, 0, 0)
+            return
+        at = at + 3 + d[at]
+        j = j + 1
+    if at != len(d):
+        stop(1, 0, 0, 0)
+        return
+    var product = 0..512
+    var used = 0
+    j = 0
+    at = start
+    while j < count:
+        if j == 0 or reload == 1:
+            used = lower(d, 4, start, mut product)
+            if used < 0:
+                stop(9, 0, 0, 0)
+                return
+        var answer = 0..512
+        let size = run_checked(d, product, 0, at + 3, d[at], d[at + 1], d[at + 2], 0, mut answer)
+        var k = 0
+        while k < size:
+            print(answer[k])
+            k = k + 1
+        at = at + 3 + d[at]
+        j = j + 1

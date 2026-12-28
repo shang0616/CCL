@@ -1,0 +1,46 @@
+{
+  "good": {
+    "trace": [
+      1,
+      0,
+      1,
+      2,
+      0,
+      17,
+      10,
+      1
+    ],
+    "sample": {
+      "normal_pairs": 120,
+      "normal_equal": 120,
+      "differences": 0,
+      "both_failed_different_tags": 0,
+      "first": null
+    }
+  },
+  "bad": {
+    "trace": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      17,
+      10,
+      2
+    ],
+    "sample": {
+      "normal_pairs": 120,
+      "normal_equal": 120,
+      "differences": 24,
+      "both_failed_different_tags": 24,
+      "first": [
+        2147483647,
+        0,
+        2147483649,
+        2147483650
+      ]
+    }
+  },
+  "planned": 63
+}

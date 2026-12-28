@@ -1,0 +1,356 @@
+{
+  "precheck": {
+    "costs": {
+      "lower": {
+        "calls": 3,
+        "steps": 52013,
+        "faults": 0,
+        "program_bytes": 18246,
+        "input_bytes": 1857,
+        "output_bytes": 1571,
+        "process_ns": 240474500,
+        "write_ns": 3536600,
+        "peak_buffer": 4072
+      },
+      "verify": {
+        "calls": 3,
+        "steps": 40794,
+        "faults": 0,
+        "program_bytes": 16446,
+        "input_bytes": 1956,
+        "output_bytes": 1306,
+        "process_ns": 275561100,
+        "write_ns": 3571200,
+        "peak_buffer": 2992
+      },
+      "legacy": {
+        "calls": 1,
+        "steps": 10687,
+        "faults": 0,
+        "program_bytes": 5169,
+        "input_bytes": 373,
+        "output_bytes": 419,
+        "process_ns": 115746200,
+        "write_ns": 1743000,
+        "peak_buffer": 2736
+      },
+      "reject": {
+        "calls": 1,
+        "steps": 5833,
+        "faults": 0,
+        "program_bytes": 5482,
+        "input_bytes": 471,
+        "output_bytes": 407,
+        "process_ns": 87517200,
+        "write_ns": 1082700,
+        "peak_buffer": 1528
+      },
+      "direct": {
+        "calls": 3,
+        "steps": 250,
+        "faults": 2,
+        "program_bytes": 909,
+        "input_bytes": 41,
+        "output_bytes": 1067,
+        "process_ns": 49874300,
+        "write_ns": 2923200,
+        "peak_buffer": 48
+      },
+      "apply": {
+        "calls": 3,
+        "steps": 2941,
+        "faults": 2,
+        "program_bytes": 4284,
+        "input_bytes": 152,
+        "output_bytes": 1579,
+        "process_ns": 51567500,
+        "write_ns": 3040000,
+        "peak_buffer": 856
+      },
+      "link": {
+        "calls": 1,
+        "steps": 53692,
+        "faults": 0,
+        "program_bytes": 4437,
+        "input_bytes": 3937,
+        "output_bytes": 6895,
+        "process_ns": 49971500,
+        "write_ns": 1156100,
+        "peak_buffer": 12456
+      },
+      "check": {
+        "calls": 1,
+        "steps": 689,
+        "faults": 0,
+        "program_bytes": 1208,
+        "input_bytes": 9,
+        "output_bytes": 348,
+        "process_ns": 15377800,
+        "write_ns": 1147800,
+        "peak_buffer": 712
+      }
+    },
+    "calls": 16,
+    "ns": {
+      "reference": 618200,
+      "oracle": 210500,
+      "permit": 140500
+    },
+    "outcomes": {
+      "OK": 1,
+      "E_BOUNDS": 1,
+      "E_OVERFLOW": 1
+    },
+    "applications": {}
+  },
+  "translation": {
+    "costs": {
+      "reject": {
+        "calls": 4,
+        "steps": 932271,
+        "faults": 0,
+        "program_bytes": 22504,
+        "input_bytes": 63089,
+        "output_bytes": 1423,
+        "process_ns": 401414400,
+        "write_ns": 4420100,
+        "peak_buffer": 105008
+      }
+    },
+    "calls": 4,
+    "ns": {
+      "reference": 1303600
+    },
+    "outcomes": {},
+    "applications": {}
+  },
+  "transfer": {
+    "costs": {
+      "lower": {
+        "calls": 2,
+        "steps": 40361,
+        "faults": 0,
+        "program_bytes": 12164,
+        "input_bytes": 1152,
+        "output_bytes": 1178,
+        "process_ns": 148856500,
+        "write_ns": 1451600,
+        "peak_buffer": 2976
+      },
+      "verify": {
+        "calls": 2,
+        "steps": 48540,
+        "faults": 0,
+        "program_bytes": 10964,
+        "input_bytes": 1284,
+        "output_bytes": 872,
+        "process_ns": 176481200,
+        "write_ns": 1695300,
+        "peak_buffer": 2008
+      },
+      "reject": {
+        "calls": 2,
+        "steps": 14674,
+        "faults": 0,
+        "program_bytes": 10964,
+        "input_bytes": 1254,
+        "output_bytes": 814,
+        "process_ns": 175634700,
+        "write_ns": 1889700,
+        "peak_buffer": 1944
+      },
+      "direct": {
+        "calls": 24,
+        "steps": 4909,
+        "faults": 14,
+        "program_bytes": 61870,
+        "input_bytes": 578,
+        "output_bytes": 8292,
+        "process_ns": 1604693400,
+        "write_ns": 24877600,
+        "peak_buffer": 368
+      },
+      "apply": {
+        "calls": 24,
+        "steps": 45078,
+        "faults": 14,
+        "program_bytes": 34272,
+        "input_bytes": 2322,
+        "output_bytes": 13956,
+        "process_ns": 400895800,
+        "write_ns": 26515900,
+        "peak_buffer": 1384
+      }
+    },
+    "calls": 54,
+    "ns": {
+      "history": 15577000,
+      "receipt": 2488100,
+      "reference": 601400,
+      "oracle": 2917900
+    },
+    "outcomes": {
+      "OK": 10,
+      "E_BOUNDS": 10,
+      "E_OVERFLOW": 4
+    },
+    "applications": {}
+  },
+  "integration": {
+    "costs": {
+      "link": {
+        "calls": 4,
+        "steps": 2328522,
+        "faults": 0,
+        "program_bytes": 17748,
+        "input_bytes": 84542,
+        "output_bytes": 137850,
+        "process_ns": 246953200,
+        "write_ns": 3881200,
+        "peak_buffer": 97856
+      },
+      "original": {
+        "calls": 10,
+        "steps": 24325,
+        "faults": 0,
+        "program_bytes": 53724,
+        "input_bytes": 818,
+        "output_bytes": 3884,
+        "process_ns": 1384664100,
+        "write_ns": 10027600,
+        "peak_buffer": 824
+      },
+      "silent": {
+        "calls": 10,
+        "steps": 297830,
+        "faults": 0,
+        "program_bytes": 62974,
+        "input_bytes": 818,
+        "output_bytes": 33891,
+        "process_ns": 1376439800,
+        "write_ns": 9165400,
+        "peak_buffer": 1536
+      },
+      "watch": {
+        "calls": 10,
+        "steps": 27655,
+        "faults": 0,
+        "program_bytes": 54662,
+        "input_bytes": 818,
+        "output_bytes": 8175,
+        "process_ns": 1382746500,
+        "write_ns": 9114800,
+        "peak_buffer": 824
+      },
+      "trace": {
+        "calls": 10,
+        "steps": 325788,
+        "faults": 0,
+        "program_bytes": 63844,
+        "input_bytes": 818,
+        "output_bytes": 77505,
+        "process_ns": 1415197500,
+        "write_ns": 9670900,
+        "peak_buffer": 1536
+      }
+    },
+    "calls": 44,
+    "ns": {
+      "history": 15593600,
+      "receipt": 2420900,
+      "permit": 1274100
+    },
+    "outcomes": {},
+    "applications": {
+      "app/nested/match": [
+        2,
+        8
+      ],
+      "app/nested/mismatch": [
+        2,
+        8
+      ],
+      "app/nested/short": [
+        0,
+        0
+      ],
+      "app/nested/badret": [
+        1,
+        4
+      ],
+      "app/col/origin": [
+        50,
+        50
+      ],
+      "app/col/conflict": [
+        73,
+        73
+      ],
+      "app/col/withdraw": [
+        67,
+        67
+      ],
+      "app/col/lost": [
+        44,
+        44
+      ],
+      "app/col/partial": [
+        54,
+        54
+      ],
+      "app/col/invalid": [
+        25,
+        25
+      ]
+    }
+  },
+  "interrupted": {
+    "calls": 23,
+    "costs": {
+      "lower": {
+        "calls": 6,
+        "steps": 1397792,
+        "faults": 0,
+        "program_bytes": 36492,
+        "input_bytes": 66902,
+        "output_bytes": 3551,
+        "process_ns": 501104000,
+        "write_ns": 7141100,
+        "peak_buffer": 46296
+      },
+      "verify": {
+        "calls": 6,
+        "steps": 597322,
+        "faults": 0,
+        "program_bytes": 32892,
+        "input_bytes": 67311,
+        "output_bytes": 2628,
+        "process_ns": 610564900,
+        "write_ns": 7608900,
+        "peak_buffer": 45472
+      },
+      "legacy": {
+        "calls": 4,
+        "steps": 1262417,
+        "faults": 0,
+        "program_bytes": 20676,
+        "input_bytes": 66053,
+        "output_bytes": 1911,
+        "process_ns": 518119400,
+        "write_ns": 8480800,
+        "peak_buffer": 46552
+      },
+      "reject": {
+        "calls": 7,
+        "steps": 838742,
+        "faults": 0,
+        "program_bytes": 38374,
+        "input_bytes": 104562,
+        "output_bytes": 3013,
+        "process_ns": 650889500,
+        "write_ns": 9419000,
+        "peak_buffer": 45472
+      }
+    }
+  }
+}

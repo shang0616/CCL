@@ -1,0 +1,998 @@
+{
+  "one/G/gen": {
+    "steps": 84007,
+    "peak": 10296,
+    "header": [
+      0,
+      140,
+      32,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 501
+  },
+  "one/G/app": {
+    "steps": 8619,
+    "peak": 8672,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 96,
+    "stdout_bytes": 369
+  },
+  "one/W/app": {
+    "steps": 8621,
+    "peak": 8672,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 98,
+    "stdout_bytes": 369
+  },
+  "one/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "one/H/app": {
+    "steps": 10903,
+    "peak": 8768,
+    "header": [
+      0,
+      8,
+      1,
+      0
+    ],
+    "input_bytes": 124,
+    "stdout_bytes": 370
+  },
+  "one/R/gen": {
+    "steps": 84007,
+    "peak": 10296,
+    "header": [
+      0,
+      140,
+      32,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 501
+  },
+  "one/R/app": {
+    "steps": 8619,
+    "peak": 8672,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 96,
+    "stdout_bytes": 369
+  },
+  "both/G/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "both/G/app": {
+    "steps": 14415,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 145,
+    "stdout_bytes": 375
+  },
+  "both/W/app": {
+    "steps": 8621,
+    "peak": 8672,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 98,
+    "stdout_bytes": 369
+  },
+  "both/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "both/H/app": {
+    "steps": 11504,
+    "peak": 8768,
+    "header": [
+      0,
+      14,
+      2,
+      0
+    ],
+    "input_bytes": 124,
+    "stdout_bytes": 375
+  },
+  "both/R/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "both/R/app": {
+    "steps": 14415,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 145,
+    "stdout_bytes": 375
+  },
+  "both/M/app": {
+    "steps": 14423,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 153,
+    "stdout_bytes": 375
+  },
+  "hidden/G/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "hidden/G/app": {
+    "steps": 14633,
+    "peak": 8864,
+    "header": [
+      0,
+      12,
+      4,
+      0
+    ],
+    "input_bytes": 143,
+    "stdout_bytes": 383
+  },
+  "hidden/W/app": {
+    "steps": 8729,
+    "peak": 8672,
+    "header": [
+      0,
+      7,
+      2,
+      0
+    ],
+    "input_bytes": 96,
+    "stdout_bytes": 373
+  },
+  "hidden/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "hidden/H/app": {
+    "steps": 11722,
+    "peak": 8768,
+    "header": [
+      0,
+      16,
+      4,
+      0
+    ],
+    "input_bytes": 122,
+    "stdout_bytes": 383
+  },
+  "hidden/R/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "hidden/R/app": {
+    "steps": 14633,
+    "peak": 8864,
+    "header": [
+      0,
+      12,
+      4,
+      0
+    ],
+    "input_bytes": 143,
+    "stdout_bytes": 383
+  },
+  "hidden/M/app": {
+    "steps": 14641,
+    "peak": 8864,
+    "header": [
+      0,
+      12,
+      4,
+      0
+    ],
+    "input_bytes": 151,
+    "stdout_bytes": 383
+  },
+  "mixed/G/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "mixed/G/app": {
+    "steps": 14556,
+    "peak": 8872,
+    "header": [
+      0,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 147,
+    "stdout_bytes": 379
+  },
+  "mixed/W/app": {
+    "steps": 8652,
+    "peak": 8680,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 100,
+    "stdout_bytes": 369
+  },
+  "mixed/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "mixed/H/app": {
+    "steps": 11645,
+    "peak": 8776,
+    "header": [
+      0,
+      15,
+      3,
+      0
+    ],
+    "input_bytes": 126,
+    "stdout_bytes": 379
+  },
+  "mixed/R/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "mixed/R/app": {
+    "steps": 14556,
+    "peak": 8872,
+    "header": [
+      0,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 147,
+    "stdout_bytes": 379
+  },
+  "mixed/M/app": {
+    "steps": 14564,
+    "peak": 8872,
+    "header": [
+      0,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 155,
+    "stdout_bytes": 379
+  },
+  "triple/G/gen": {
+    "steps": 104909,
+    "peak": 10296,
+    "header": [
+      0,
+      338,
+      80,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 696
+  },
+  "triple/G/app": {
+    "steps": 21187,
+    "peak": 9064,
+    "header": [
+      0,
+      16,
+      5,
+      0
+    ],
+    "input_bytes": 196,
+    "stdout_bytes": 388
+  },
+  "triple/W/app": {
+    "steps": 8652,
+    "peak": 8680,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 100,
+    "stdout_bytes": 369
+  },
+  "triple/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "triple/H/app": {
+    "steps": 12356,
+    "peak": 8776,
+    "header": [
+      0,
+      22,
+      5,
+      0
+    ],
+    "input_bytes": 126,
+    "stdout_bytes": 388
+  },
+  "triple/R/gen": {
+    "steps": 104909,
+    "peak": 10296,
+    "header": [
+      0,
+      338,
+      80,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 696
+  },
+  "triple/R/app": {
+    "steps": 21187,
+    "peak": 9064,
+    "header": [
+      0,
+      16,
+      5,
+      0
+    ],
+    "input_bytes": 196,
+    "stdout_bytes": 388
+  },
+  "short/G/gen": {
+    "steps": 104909,
+    "peak": 10296,
+    "header": [
+      0,
+      338,
+      80,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 696
+  },
+  "short/G/app": {
+    "steps": 20567,
+    "peak": 9056,
+    "header": [
+      3,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 193,
+    "stdout_bytes": 367
+  },
+  "short/W/app": {
+    "steps": 8730,
+    "peak": 8672,
+    "header": [
+      0,
+      7,
+      2,
+      0
+    ],
+    "input_bytes": 97,
+    "stdout_bytes": 373
+  },
+  "short/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "short/H/app": {
+    "steps": 11561,
+    "peak": 8768,
+    "header": [
+      3,
+      15,
+      3,
+      0
+    ],
+    "input_bytes": 123,
+    "stdout_bytes": 367
+  },
+  "short/R/gen": {
+    "steps": 104909,
+    "peak": 10296,
+    "header": [
+      0,
+      338,
+      80,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 696
+  },
+  "short/R/app": {
+    "steps": 20567,
+    "peak": 9056,
+    "header": [
+      3,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 193,
+    "stdout_bytes": 367
+  },
+  "overflow/G/gen": {
+    "steps": 97798,
+    "peak": 10328,
+    "header": [
+      0,
+      269,
+      64,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 630
+  },
+  "overflow/G/app": {
+    "steps": 16351,
+    "peak": 8928,
+    "header": [
+      4,
+      11,
+      2,
+      0
+    ],
+    "input_bytes": 170,
+    "stdout_bytes": 367
+  },
+  "overflow/W/app": {
+    "steps": 9722,
+    "peak": 8704,
+    "header": [
+      0,
+      8,
+      2,
+      0
+    ],
+    "input_bytes": 119,
+    "stdout_bytes": 383
+  },
+  "overflow/H/gen": {
+    "steps": 55345,
+    "peak": 9944,
+    "header": [
+      0,
+      168,
+      48,
+      0
+    ],
+    "input_bytes": 443,
+    "stdout_bytes": 572
+  },
+  "overflow/H/app": {
+    "steps": 12287,
+    "peak": 8800,
+    "header": [
+      4,
+      13,
+      2,
+      0
+    ],
+    "input_bytes": 145,
+    "stdout_bytes": 367
+  },
+  "overflow/R/gen": {
+    "steps": 97798,
+    "peak": 10328,
+    "header": [
+      0,
+      269,
+      64,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 630
+  },
+  "overflow/R/app": {
+    "steps": 16351,
+    "peak": 8928,
+    "header": [
+      4,
+      11,
+      2,
+      0
+    ],
+    "input_bytes": 170,
+    "stdout_bytes": 367
+  },
+  "limit/G/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "limit/G/app": {
+    "steps": 14480,
+    "peak": 8864,
+    "header": [
+      6,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 142,
+    "stdout_bytes": 367
+  },
+  "limit/W/app": {
+    "steps": 8728,
+    "peak": 8672,
+    "header": [
+      0,
+      7,
+      2,
+      0
+    ],
+    "input_bytes": 95,
+    "stdout_bytes": 373
+  },
+  "limit/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "limit/H/app": {
+    "steps": 11394,
+    "peak": 8768,
+    "header": [
+      6,
+      13,
+      3,
+      0
+    ],
+    "input_bytes": 121,
+    "stdout_bytes": 367
+  },
+  "limit/R/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "limit/R/app": {
+    "steps": 14480,
+    "peak": 8864,
+    "header": [
+      6,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 142,
+    "stdout_bytes": 367
+  },
+  "limit/M/app": {
+    "steps": 14488,
+    "peak": 8864,
+    "header": [
+      6,
+      11,
+      3,
+      0
+    ],
+    "input_bytes": 150,
+    "stdout_bytes": 367
+  },
+  "sum/G/gen": {
+    "steps": 121912,
+    "peak": 10328,
+    "header": [
+      0,
+      497,
+      120,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 858
+  },
+  "sum/G/app": {
+    "steps": 33071,
+    "peak": 9392,
+    "header": [
+      0,
+      24,
+      7,
+      0
+    ],
+    "input_bytes": 280,
+    "stdout_bytes": 401
+  },
+  "sum/W/app": {
+    "steps": 9775,
+    "peak": 8720,
+    "header": [
+      0,
+      8,
+      2,
+      0
+    ],
+    "input_bytes": 114,
+    "stdout_bytes": 374
+  },
+  "sum/H/gen": {
+    "steps": 55345,
+    "peak": 9944,
+    "header": [
+      0,
+      168,
+      48,
+      0
+    ],
+    "input_bytes": 443,
+    "stdout_bytes": 572
+  },
+  "sum/H/app": {
+    "steps": 14304,
+    "peak": 8816,
+    "header": [
+      0,
+      32,
+      7,
+      0
+    ],
+    "input_bytes": 140,
+    "stdout_bytes": 400
+  },
+  "sum/R/gen": {
+    "steps": 121912,
+    "peak": 10328,
+    "header": [
+      0,
+      497,
+      120,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 858
+  },
+  "sum/R/app": {
+    "steps": 33071,
+    "peak": 9392,
+    "header": [
+      0,
+      24,
+      7,
+      0
+    ],
+    "input_bytes": 280,
+    "stdout_bytes": 401
+  },
+  "skip/G/gen": {
+    "steps": 109855,
+    "peak": 10328,
+    "header": [
+      0,
+      383,
+      92,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 744
+  },
+  "skip/G/app": {
+    "steps": 24134,
+    "peak": 9160,
+    "header": [
+      0,
+      16,
+      4,
+      0
+    ],
+    "input_bytes": 219,
+    "stdout_bytes": 384
+  },
+  "skip/W/app": {
+    "steps": 9521,
+    "peak": 8712,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 111,
+    "stdout_bytes": 369
+  },
+  "skip/H/gen": {
+    "steps": 55345,
+    "peak": 9944,
+    "header": [
+      0,
+      168,
+      48,
+      0
+    ],
+    "input_bytes": 443,
+    "stdout_bytes": 572
+  },
+  "skip/H/app": {
+    "steps": 13227,
+    "peak": 8808,
+    "header": [
+      0,
+      22,
+      4,
+      0
+    ],
+    "input_bytes": 137,
+    "stdout_bytes": 384
+  },
+  "skip/R/gen": {
+    "steps": 109855,
+    "peak": 10328,
+    "header": [
+      0,
+      383,
+      92,
+      0
+    ],
+    "input_bytes": 549,
+    "stdout_bytes": 744
+  },
+  "skip/R/app": {
+    "steps": 24134,
+    "peak": 9160,
+    "header": [
+      0,
+      16,
+      4,
+      0
+    ],
+    "input_bytes": 219,
+    "stdout_bytes": 384
+  },
+  "fuel/G/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "fuel/G/app": {
+    "steps": 14414,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 144,
+    "stdout_bytes": 375
+  },
+  "fuel/W/app": {
+    "steps": 8620,
+    "peak": 8672,
+    "header": [
+      0,
+      6,
+      1,
+      0
+    ],
+    "input_bytes": 97,
+    "stdout_bytes": 369
+  },
+  "fuel/H/gen": {
+    "steps": 53521,
+    "peak": 9912,
+    "header": [
+      0,
+      152,
+      44,
+      0
+    ],
+    "input_bytes": 431,
+    "stdout_bytes": 552
+  },
+  "fuel/H/app": {
+    "steps": 11130,
+    "peak": 8768,
+    "header": [
+      5,
+      10,
+      1,
+      0
+    ],
+    "input_bytes": 123,
+    "stdout_bytes": 367
+  },
+  "fuel/R/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  },
+  "fuel/R/app": {
+    "steps": 14414,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 144,
+    "stdout_bytes": 375
+  },
+  "fuel/M/app": {
+    "steps": 14422,
+    "peak": 8864,
+    "header": [
+      0,
+      10,
+      2,
+      0
+    ],
+    "input_bytes": 152,
+    "stdout_bytes": 375
+  },
+  "fault/first/gen": {
+    "steps": 94458,
+    "peak": 10296,
+    "header": [
+      0,
+      239,
+      56,
+      0
+    ],
+    "input_bytes": 537,
+    "stdout_bytes": 598
+  }
+}

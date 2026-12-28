@@ -1,0 +1,48 @@
+{
+  "id": "b12.declared-pair@1",
+  "goals": [
+    "N11",
+    "N13",
+    "N14",
+    "N20"
+  ],
+  "previous": "docs/evidence/b11/index.json",
+  "scope": "PROBE_ONLY",
+  "decision": "bounded_pair_generation",
+  "formal_freeze": false,
+  "independent_toolchain": false,
+  "native_execution": false,
+  "linked": false,
+  "address_written": false,
+  "actual_delivery": false,
+  "cache_measured": false,
+  "observed": {
+    "ccl_calls": 67,
+    "cpu_s": 3.0625,
+    "wall_s": 2.533217899999727,
+    "peak_commit_bytes": 24666112,
+    "evidence_bytes_excluding_index": 33820
+  },
+  "sha256": {
+    "docs/evidence/b12/precheck-01/environment.json": "bcffb96c3bb8d3439709726e7c3574dcf5f2a79a46e6cf144609b5693c488fe2",
+    "docs/evidence/b12/precheck-01/plan.json": "b07c88b4508551411defaf71de8bb0fdf2fca6cdae89b4a1c9f9adce059d99c6",
+    "docs/evidence/b12/precheck-01/raw.jsonl.gz": "62ce3b2ca4920635f57b242ec7adf8ab797b9a0314991c1e9f0658cecebc52ed",
+    "docs/evidence/b12/precheck-01/sources.json": "fabdc7e47fb87a95306a64799895a00e048c882e986bdc89e3bac03cd45e3a0f",
+    "docs/evidence/b12/review/report.json": "0fbd9bda4bb8befc1b81c5e7aff1194f1eddaf074bd0e8f87fd93a5a4c484f67",
+    "docs/evidence/b12/review/sources.json": "fabdc7e47fb87a95306a64799895a00e048c882e986bdc89e3bac03cd45e3a0f",
+    "docs/evidence/b12/run/environment.json": "bcffb96c3bb8d3439709726e7c3574dcf5f2a79a46e6cf144609b5693c488fe2",
+    "docs/evidence/b12/run/objects.zip": "887752b505705c5e867e3d50c39a40edf01e1264c2bc041b37c5ce540ba8d8b8",
+    "docs/evidence/b12/run/raw.jsonl.gz": "1612e67d98867d0d7d47ec232c3157119b0da6d00aca1ce717cf7980711aff59",
+    "docs/evidence/b12/run/results.json": "52ec43be0c353c0e46af22ab9f92d28db11dcb40dddaf4b1f9c53803a3962b07",
+    "docs/evidence/b12/run/sources.json": "fabdc7e47fb87a95306a64799895a00e048c882e986bdc89e3bac03cd45e3a0f",
+    "docs/evidence/b12/usage.jsonl": "4f3a58d72fd28e7cf67a9d5b725085cab37b354fa0c6085ef91ccc77d23c0fc2",
+    "experiments/b12/cases.json": "60152a24a3060ba039183b5c56ca27a76d873d4553650407c676a55232150a98",
+    "experiments/b12/contract-cases.json": "c4d89c0a4062122d848307cbb833482ae299dfa36d99882c524d3b6db3f6acda",
+    "experiments/b12/contract.json": "7f237fabb2f594ee7e13a0b775297b46e95e3fbc27a45fdbe58715f9fe98404d",
+    "experiments/b12/delivery.py": "297e8c4c655d66dde0fcdcdb375d72c72c36f582c39eb2393bbe057488909f3e",
+    "experiments/b12/probe.py": "49677e625f1e45f6dabd0eb06ea51058ddaec8b775f162d1516b1bd9b110e6c2",
+    "experiments/b12/protocol.py": "b12b1d67dbe847e4af048d47a82c6a60cf65be205402949e85dd16e14ca9a7f2",
+    "experiments/b12/review.py": "34b6bc362724bc523f8f58eab506e7cb26e28ba27454613e026a7b270aef0bfd",
+    "examples/b12/pair.cclng": "9db8f2880ad14b2fdce27ce0f8df2043a51316a7343925d03229957f9697a28f"
+  }
+}

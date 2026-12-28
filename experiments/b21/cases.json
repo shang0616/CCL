@@ -1,0 +1,18 @@
+{
+  "pre":[["base","original","exact/clean"],["hop","relay","exact/clean"],["absent","missing","exact/clean"]],
+  "main":[
+    ["original","original","exact/real"],
+    ["opposite","original","reverse/real"],
+    ["moved","end","exact/second"],
+    ["comments","comments","exact/fake"],
+    ["relay","relay","exact/real"],
+    ["renamed","renamed","exact/clean"],
+    ["combined","combined","reverse/last"],
+    ["missing","missing","exact/clean"],
+    ["duplicate","duplicate","exact/clean"],
+    ["altered","altered","exact/clean"],
+    ["collision","collision","exact/clean"],
+    ["restore","original","exact/real"]
+  ],
+  "inject":{"base":["input"],"original":["short","extra","receipt","literal","input","operator","boundary"],"relay":["route","fragment"],"opposite":["exchange"]}
+}

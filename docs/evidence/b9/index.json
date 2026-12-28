@@ -1,0 +1,69 @@
+{
+  "id": "b9.static-coff@1",
+  "goals": [
+    "N13",
+    "N14",
+    "N20"
+  ],
+  "previous": "docs/evidence/b8/index.json",
+  "scope": "PROBE_ONLY",
+  "decision": "interrupted_at_empty_input",
+  "formal_freeze": false,
+  "independent_toolchain": false,
+  "native_execution": false,
+  "linked": false,
+  "candidate_object_file": true,
+  "main_complete": false,
+  "separate_boundary": {
+    "cases": 11,
+    "expected_output": [
+      -1
+    ],
+    "steps": 8868
+  },
+  "observed": {
+    "ccl_calls": 26,
+    "cpu_s": 3.546875,
+    "wall_s": 4.749645600037184,
+    "peak_commit_bytes": 24330240,
+    "evidence_bytes_excluding_index": 79747
+  },
+  "sha256": {
+    "docs/evidence/b9/boundary/environment.json": "63eac5b66610c8bee731971d206f000f941ad4b73747910186ebce8fb295e708",
+    "docs/evidence/b9/boundary/raw.jsonl.gz": "7fc064dd2cd638e04db12635a2ee00f528c309ee204394ba5a4589af8ae86e53",
+    "docs/evidence/b9/boundary/sources.json": "9e461d98365773117f0759436a898e6144446b3dc933d4941fe9ddcac48ff620",
+    "docs/evidence/b9/hand/environment.json": "63eac5b66610c8bee731971d206f000f941ad4b73747910186ebce8fb295e708",
+    "docs/evidence/b9/hand/raw.jsonl.gz": "2203998513b81697742da30fb0ba406db2002cf7e4398bd810c4570f48518e06",
+    "docs/evidence/b9/hand/result.json": "dfe7d1a4dcdcf4fb21495cafb0f555b633d565b7ead7f962714873f767510931",
+    "docs/evidence/b9/hand/sources.json": "9a8f274ec6362481d7ccc6ed1a59af4b84f79bf582c98af4d5494b60a6e65df4",
+    "docs/evidence/b9/precheck-01/environment.json": "63eac5b66610c8bee731971d206f000f941ad4b73747910186ebce8fb295e708",
+    "docs/evidence/b9/precheck-01/plan.json": "da51b28c043e8403159d1436c840392bf457eb4cfad0644ba5b2d916e0bb3a5c",
+    "docs/evidence/b9/precheck-01/raw.jsonl.gz": "be3971ff5d635371c494ad9054865ba3ee021370e474a96e2382cfde4b18384f",
+    "docs/evidence/b9/precheck-01/sources.json": "20faa0c768ef83390faf4874bf639bb23cf10ca4f4e3ced0347e538517c3131a",
+    "docs/evidence/b9/review/report.json": "0c5939f92436ba863b6158bfbf566a69312f24ca94be8087b910ccbdf3fc50a0",
+    "docs/evidence/b9/review/sources.json": "9e461d98365773117f0759436a898e6144446b3dc933d4941fe9ddcac48ff620",
+    "docs/evidence/b9/run/audit.py.txt": "f429fd2a26322cf2b894ef5b8dcb4e8d047b8f5e7cde6b3a66f96d7670c92dde",
+    "docs/evidence/b9/run/cases.json.txt": "162c6027cadf0e199b977d9a5ad989e66cfb0d46138025a2209d4d6101dac513",
+    "docs/evidence/b9/run/coff.cclng.txt": "4f0578fad7d711f6c2491b33418ba72ebd805637c63720ab30e07feebb0d6d32",
+    "docs/evidence/b9/run/common.py.txt": "949a52a4f7ef19c5d3e161c3e8022c122145cd2a6014c117f9cda792a2437db0",
+    "docs/evidence/b9/run/contract.json.txt": "f11b613c4b3dd34ed1e0b9447626b0f6d4c2aeb1f9893ed5c6ae409cfda1562a",
+    "docs/evidence/b9/run/environment.json": "63eac5b66610c8bee731971d206f000f941ad4b73747910186ebce8fb295e708",
+    "docs/evidence/b9/run/error.json": "31082b83a33c358a23d5984dedd748bae559c8914bdab67a03c62a2930c5f712",
+    "docs/evidence/b9/run/hand.py.txt": "10db13ae8845610e4e2a4e1bff654a521b6619c95455dee9c22afe16503e67a8",
+    "docs/evidence/b9/run/objects.zip": "17913bb6a56c0def128d976078dbbf0c87ac95212178306f5c99229327441a1e",
+    "docs/evidence/b9/run/raw.jsonl.gz": "d6472508edb40a4911f3632724eb93f9238a5da3120e7e746c579cebecbf5173",
+    "docs/evidence/b9/run/review.py.txt": "605ac1aa6903f33c85dafd7a2e5a93054e3ddc17e9d0e9cb7f55299a541c856b",
+    "docs/evidence/b9/run/run_probe.py.txt": "1843e4673899e0b8e4bbec11198eb648d54ec838c71e95379439e404ff745e24",
+    "docs/evidence/b9/run/sources.json": "20faa0c768ef83390faf4874bf639bb23cf10ca4f4e3ced0347e538517c3131a",
+    "docs/evidence/b9/usage.jsonl": "24f6679d00d9c4a25e58a1974270d0f95c5d9d0e90934616640622299cd5ee2a",
+    "experiments/b9/audit.py": "e45b406b984e8d164ecfc4e7209674172170828fc46c6eb9087760e2b1f28b68",
+    "experiments/b9/cases.json": "162c6027cadf0e199b977d9a5ad989e66cfb0d46138025a2209d4d6101dac513",
+    "experiments/b9/common.py": "949a52a4f7ef19c5d3e161c3e8022c122145cd2a6014c117f9cda792a2437db0",
+    "experiments/b9/contract.json": "f11b613c4b3dd34ed1e0b9447626b0f6d4c2aeb1f9893ed5c6ae409cfda1562a",
+    "experiments/b9/hand.py": "10db13ae8845610e4e2a4e1bff654a521b6619c95455dee9c22afe16503e67a8",
+    "experiments/b9/recover.py": "b8a984b66eebca3b1ec128875f7dfb63f1763df6b6679ed0f1a8c0cf6254d328",
+    "experiments/b9/review.py": "605ac1aa6903f33c85dafd7a2e5a93054e3ddc17e9d0e9cb7f55299a541c856b",
+    "experiments/b9/run_probe.py": "fc7ff4e7c2ad1a9e1c06876125bbf87e1f8c778e7b1962f9ff2f76a944eac5c1",
+    "examples/b9/coff.cclng": "4f0578fad7d711f6c2491b33418ba72ebd805637c63720ab30e07feebb0d6d32"
+  }
+}

@@ -1,0 +1,9 @@
+# Fixed exact comparator for nonnegative bounded positions.
+fn prefix(d: Array<I64>, p: I64, key: Array<I64>) -> Bool:
+    if len(key) > len(d)-p:
+        return false
+    var i = 0
+    while i < len(key) and d[p+i] == key[i]:
+        i = i+1
+    return i == len(key)
+

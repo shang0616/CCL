@@ -1,0 +1,218 @@
+{
+  "precheck": {
+    "processes": 12,
+    "costs": {
+      "scan": {
+        "calls": 1,
+        "steps": 329576,
+        "program_bytes": 4897,
+        "input_bytes": 16144,
+        "process_ns": 92739100,
+        "write_ns": 930500,
+        "peak_buffer": 45968
+      },
+      "plan_need": {
+        "calls": 3,
+        "steps": 1000913,
+        "program_bytes": 14691,
+        "input_bytes": 48612,
+        "process_ns": 259578500,
+        "write_ns": 3397600,
+        "peak_buffer": 46392
+      },
+      "use_need": {
+        "calls": 2,
+        "steps": 242362,
+        "program_bytes": 15176,
+        "input_bytes": 752,
+        "process_ns": 262931600,
+        "write_ns": 1955500,
+        "peak_buffer": 3992
+      },
+      "plan_all": {
+        "calls": 3,
+        "steps": 1001666,
+        "program_bytes": 14691,
+        "input_bytes": 48612,
+        "process_ns": 257534300,
+        "write_ns": 3047300,
+        "peak_buffer": 46392
+      },
+      "use_all": {
+        "calls": 2,
+        "steps": 242388,
+        "program_bytes": 15404,
+        "input_bytes": 752,
+        "process_ns": 271543400,
+        "write_ns": 2351400,
+        "peak_buffer": 3992
+      },
+      "use_fixed": {
+        "calls": 1,
+        "steps": 121179,
+        "program_bytes": 7550,
+        "input_bytes": 376,
+        "process_ns": 136473100,
+        "write_ns": 1032200,
+        "peak_buffer": 3992
+      }
+    },
+    "methods": {
+      "need": {
+        "decisions": {
+          "allow": 2,
+          "refused": 1
+        },
+        "edits": 16,
+        "definitions": 5,
+        "calls": 10,
+        "reads": 90
+      },
+      "all": {
+        "decisions": {
+          "allow": 2,
+          "refused": 1
+        },
+        "edits": 46,
+        "definitions": 11,
+        "calls": 10,
+        "reads": 90
+      },
+      "fixed": {
+        "decisions": {
+          "allow": 1,
+          "patch": 1,
+          "invalid": 1
+        },
+        "edits": 7,
+        "definitions": 2,
+        "calls": 5,
+        "reads": 45
+      }
+    },
+    "ns": {
+      "registry": 16090800,
+      "build/need": 558100,
+      "check/need": 846500,
+      "check/reject": 345200,
+      "build/all": 372700,
+      "check/all": 639000,
+      "static/fixed": 340800,
+      "build/fixed": 661900,
+      "check/fixed": 684600
+    },
+    "injections": {
+      "input": 1
+    }
+  },
+  "main": {
+    "processes": 58,
+    "costs": {
+      "scan": {
+        "calls": 2,
+        "steps": 782096,
+        "program_bytes": 9794,
+        "input_bytes": 38511,
+        "process_ns": 173365300,
+        "write_ns": 2195900,
+        "peak_buffer": 59656
+      },
+      "plan_need": {
+        "calls": 15,
+        "steps": 5305764,
+        "program_bytes": 73455,
+        "input_bytes": 256945,
+        "process_ns": 1419145500,
+        "write_ns": 17804000,
+        "peak_buffer": 60160
+      },
+      "use_need": {
+        "calls": 11,
+        "steps": 9760231,
+        "program_bytes": 87406,
+        "input_bytes": 125563,
+        "process_ns": 1705794200,
+        "write_ns": 16988600,
+        "peak_buffer": 92104
+      },
+      "plan_all": {
+        "calls": 15,
+        "steps": 5308170,
+        "program_bytes": 73455,
+        "input_bytes": 256945,
+        "process_ns": 1400273100,
+        "write_ns": 22035900,
+        "peak_buffer": 60160
+      },
+      "use_all": {
+        "calls": 10,
+        "steps": 9727946,
+        "program_bytes": 81126,
+        "input_bytes": 125187,
+        "process_ns": 1413337200,
+        "write_ns": 11357900,
+        "peak_buffer": 92104
+      },
+      "use_fixed": {
+        "calls": 5,
+        "steps": 4061169,
+        "program_bytes": 39681,
+        "input_bytes": 55291,
+        "process_ns": 692858600,
+        "write_ns": 5049700,
+        "peak_buffer": 92104
+      }
+    },
+    "methods": {
+      "need": {
+        "decisions": {
+          "allow": 11,
+          "refused": 4
+        },
+        "edits": 133,
+        "definitions": 29,
+        "calls": 1408,
+        "reads": 2349
+      },
+      "all": {
+        "decisions": {
+          "allow": 10,
+          "refused": 5
+        },
+        "edits": 294,
+        "definitions": 61,
+        "calls": 1404,
+        "reads": 2340
+      },
+      "fixed": {
+        "decisions": {
+          "allow": 5,
+          "patch": 6,
+          "invalid": 4
+        },
+        "edits": 58,
+        "definitions": 11,
+        "calls": 628,
+        "reads": 949
+      }
+    },
+    "ns": {
+      "registry": 15799100,
+      "build/need": 3203200,
+      "check/need": 5113500,
+      "check/reject": 2813600,
+      "build/all": 2243800,
+      "check/all": 3818800,
+      "static/fixed": 1363100,
+      "build/fixed": 3867800,
+      "check/fixed": 4393400
+    },
+    "injections": {
+      "source": 1,
+      "words": 1,
+      "input": 2,
+      "program": 2,
+      "patch": 3
+    }
+  }
+}

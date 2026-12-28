@@ -1,5 +1,6 @@
 """Project v2 goals to review files. No v1 generator or evidence writer is invoked."""
 import argparse
+from collections import Counter
 import csv
 import hashlib
 import io
@@ -31,6 +32,27 @@ B2D = "docs/evidence/b2d/index.json"
 B3 = "docs/evidence/b3/index.json"
 B4 = "docs/evidence/b4/index.json"
 B5 = "docs/evidence/b5/index.json"
+B6 = "docs/evidence/b6/index.json"
+B6B = "docs/evidence/b6b/index.json"
+B7 = "docs/evidence/b7/index.json"
+B8 = "docs/evidence/b8/index.json"
+B9 = "docs/evidence/b9/index.json"
+B10 = "docs/evidence/b10/index.json"
+B11 = "docs/evidence/b11/index.json"
+B12 = "docs/evidence/b12/index.json"
+B13 = "docs/evidence/b13/index.json"
+B14 = "docs/evidence/b14/index.json"
+B15 = "docs/evidence/b15/index.json"
+B16 = "docs/evidence/b16/index.json"
+B17 = "docs/evidence/b17/index.json"
+B18 = "docs/evidence/b18/index.json"
+B19 = "docs/evidence/b19/index.json"
+B20 = "docs/evidence/b20/index.json"
+B21 = "docs/evidence/b21/index.json"
+B22 = "docs/evidence/b22/index.json"
+B23 = "docs/evidence/b23/index.json"
+B24 = "docs/evidence/b24/index.json"
+B25 = "docs/evidence/b25/index.json"
 PROBE_LOGS = {"M0": M0, "B1": B1}
 
 
@@ -42,7 +64,28 @@ def probe_files(manifest=M0):
                 B2D: ("docs/evidence/b2d/", "experiments/b2d/", "examples/b2d/"),
                 B3: ("docs/evidence/b3/", "experiments/b3/", "examples/b3/"),
                 B4: ("docs/evidence/b4/", "experiments/b4/", "examples/b4/"),
-                B5: ("docs/evidence/b5/", "experiments/b5/", "examples/b5/")}[manifest]
+                B5: ("docs/evidence/b5/", "experiments/b5/", "examples/b5/"),
+                B6: ("docs/evidence/b6/", "experiments/b6/", "examples/b6/"),
+                B6B: ("docs/evidence/b6b/", "experiments/b6b/", "examples/b6b/"),
+                B7: ("docs/evidence/b7/", "experiments/b7/", "examples/b7/"),
+                B8: ("docs/evidence/b8/", "experiments/b8/", "examples/b8/"),
+                B9: ("docs/evidence/b9/", "experiments/b9/", "examples/b9/"),
+                B10: ("docs/evidence/b10/", "experiments/b10/", "examples/b10/"),
+                B11: ("docs/evidence/b11/", "experiments/b11/", "examples/b11/"),
+                B12: ("docs/evidence/b12/", "experiments/b12/", "examples/b12/"),
+                B13: ("docs/evidence/b13/", "experiments/b13/", "examples/b13/"),
+                B14: ("docs/evidence/b14/", "experiments/b14/", "examples/b14/"),
+                B15: ("docs/evidence/b15/", "experiments/b15/", "examples/b15/"),
+                B16: ("docs/evidence/b16/", "experiments/b16/", "examples/b16/"),
+                B17: ("docs/evidence/b17/", "experiments/b17/", "examples/b17/"),
+                B18: ("docs/evidence/b18/", "experiments/b18/", "examples/b18/"),
+                B19: ("docs/evidence/b19/", "experiments/b19/", "examples/b19/"),
+                B20: ("docs/evidence/b20/", "experiments/b20/", "examples/b20/"),
+                B21: ("docs/evidence/b21/", "experiments/b21/", "examples/b21/"),
+                B22: ("docs/evidence/b22/", "experiments/b22/", "examples/b22/"),
+                B23: ("docs/evidence/b23/", "experiments/b23/", "examples/b23/"),
+                B24: ("docs/evidence/b24/", "experiments/b24/", "examples/b24/"),
+                B25: ("docs/evidence/b25/", "experiments/b25/", "examples/b25/")}[manifest]
     members = json.loads((ROOT / manifest).read_bytes())["sha256"]
     if not all(p.startswith(prefixes) and p != manifest
                and ".." not in Path(p).parts and Path(p).as_posix() == p for p in members):
@@ -55,10 +98,33 @@ INPUTS = (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLE
           "docs/research/knowledge.md", "docs/research/machine-native.md",
           "docs/research/bootstrap.md", reference.CATALOG, "tools/reference.py", RECEIPT,
           S0_CATALOG, M0, *probe_files(), B1, *probe_files(B1), B2, *probe_files(B2),
-          B2D, *probe_files(B2D), B3, *probe_files(B3), B4, *probe_files(B4), B5, *probe_files(B5))
-ADDITIONS = {"N16": ("0016", "L1"), "N17": ("0016", "L1"), "N18": ("0016", "D1"),
-             "N19": ("0017", "I1"), "N20": ("0018", "Q1")}
-RESERVED_PROBES = {probe for _, probe in ADDITIONS.values()}
+          B2D, *probe_files(B2D), B3, *probe_files(B3), B4, *probe_files(B4), B5, *probe_files(B5),
+          B6, *probe_files(B6), B6B, *probe_files(B6B), B7, *probe_files(B7), B8, *probe_files(B8),
+          B9, *probe_files(B9), B10, *probe_files(B10), B11, *probe_files(B11), B12, *probe_files(B12),
+          B13, *probe_files(B13), B14, *probe_files(B14), B15, *probe_files(B15),
+          B16, *probe_files(B16), B17, *probe_files(B17),
+          B18, *probe_files(B18), B19, *probe_files(B19), B20, *probe_files(B20),
+          B21, *probe_files(B21), B22, *probe_files(B22), B23, *probe_files(B23), B24, *probe_files(B24),
+          B25, *probe_files(B25), "examples/e1/lineage.cclng", "runtime/bound_input.rs",
+          "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
+          "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
+# The set of probes alone cannot detect swaps between goals under the same ADR.
+GOAL_ROUTES = {
+    goal: (decision, probe)
+    for decision, probe, goals in (
+        ("0015", "M0", ("N01", "N02", "N05", "N11", "N12")),
+        ("0015", "P1", ("N03", "N04")),
+        ("0015", "C1", ("N06", "N07", "N08")),
+        ("0015", "X1", ("N09", "N10")),
+        ("0015", "B1", ("N13",)),
+        ("0015", "K1", ("N14", "N15")),
+        ("0016", "L1", ("N16", "N17")),
+        ("0016", "D1", ("N18",)),
+        ("0017", "I1", ("N19",)),
+        ("0018", "Q1", ("N20",)),
+    )
+    for goal in goals
+}
 
 
 def digest(data):
@@ -78,15 +144,13 @@ def parse(spec, table):
     for (i, key, title), row in zip(sections, rows):
         if list(row) != FIELDS or not all(v and v.strip() == v for v in row.values()):
             raise ValueError(f"{key}: unexpected schema, whitespace or missing field")
-        decision, probe = ADDITIONS.get(key, ("0015", None))
+        decision, probe = GOAL_ROUTES[key]
         if row["goal"] != title or row["decision"] != decision:
             raise ValueError(f"{key}: wrong title or decision")
-        if (probe and row["probe"] != probe) or (not probe and row["probe"] in RESERVED_PROBES):
+        if row["probe"] != probe:
             raise ValueError(f"{key}: incorrect probe")
         # Probe records are scoped observations, not completed language goals.
         probe_log = PROBE_LOGS.get(row["probe"], "-")
-        if (key == "N13") != (row["probe"] == "B1"):
-            raise ValueError(f"{key}: incorrect bootstrap probe")
         if (row["implementation"], row["evidence"], row["status"]) != ("-", probe_log, "OPEN"):
             raise ValueError(f"{key}: v{VERSION} has no implementation or validation decisions")
         end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith("#")), len(lines))
@@ -105,7 +169,7 @@ def check_reference(raw, root):
     if data != json.loads(raw[S0_CATALOG]):
         raise ValueError("S0 catalog projection drift")
     expected = []
-    for folder, manifest in (("b1", B1), ("b2", B2), ("b2d", B2D), ("b3", B3), ("b4", B4), ("b5", B5)):
+    for folder, manifest in (("b1", B1), ("b2", B2), ("b2d", B2D), ("b3", B3), ("b4", B4), ("b5", B5), ("b6", B6), ("b6b", B6B), ("b7", B7), ("b8", B8), ("b9", B9), ("b10", B10), ("b11", B11), ("b12", B12), ("b13", B13), ("b14", B14), ("b15", B15), ("b16", B16), ("b17", B17), ("b18", B18), ("b19", B19), ("b20", B20), ("b21", B21), ("b22", B22), ("b23", B23), ("b24", B24), ("b25", B25)):
         path = f"experiments/{folder}/contract.json"
         spec = json.loads(raw[path])
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
@@ -360,6 +424,1181 @@ def check_handoff(raw):
         raise ValueError("B5 result mismatch")
 
 
+def check_b6(raw):
+    """A valid archive of an interrupted preflight must stay interrupted."""
+    base = 'docs/evidence/b6/'
+    index = json.loads(raw[B6])
+    members = index['sha256']
+    required = {
+        'examples/b6/': 'expand.ma loop.ma manual.ma',
+        'experiments/b6/': 'contract.json cases.json probe.py binding.py review.py audit.py countercheck.py',
+        base: 'usage.jsonl precheck/predictions.json precheck/sources.json countercheck/results.json countercheck/probe.py.txt',
+        base+'run/': 'calls.json environment.json error.json raw.jsonl.gz probe.py.txt binding.py.txt',
+        base+'audit/': 'independent.json costs.json sources.json',
+    }
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b6.local-binding@1" or index["previous"] != B5
+            or index["goals"] != ["N13","N15"] or index["decision"] != "incomplete"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","complete"))):
+        raise ValueError("B6 archive or scope mismatch")
+    for stage in ("precheck", "audit"):
+        for path, h in json.loads(raw[base+stage+"/sources.json"]).items():
+            # The live trial runner has a corrected schedule. Retain the exact failed version.
+            source = (base+"run/"+Path(path).name+".txt"
+                      if path in ("experiments/b6/probe.py", "experiments/b6/binding.py") else path)
+            if source not in raw or digest(raw[source]) != h:
+                raise ValueError(f"B6 input drift: {source}")
+    usage = [json.loads(line) for line in raw[base+"usage.jsonl"].splitlines()]
+    totals = dict(ccl_calls=sum(t["calls"] for t in usage), cpu_s=sum(t["cpu"] for t in usage),
+                  wall_s=sum(t["wall"] for t in usage), peak_commit_bytes=max(t["peak_commit"] for t in usage),
+                  evidence_bytes_excluding_index=sum(len(raw[p]) for p in members if p.startswith(base)))
+    check = json.loads(raw[base+"audit/independent.json"])
+    limits = json.loads(raw["experiments/b6/contract.json"])["limits"]
+    post = json.loads(raw[base+"countercheck/results.json"])
+    if (index["observed"] != totals or index["planned"] != 84 or index["missing"] != ["fault/last/gen"]
+            or check["status"] != "incomplete" or check["missing"] != index["missing"]
+            or check["expected_calls"] != 84 or check["calls"] != 83
+            or len(post["schedule"]) != 84 or post["schedule"][-1:] != index["missing"]
+            or post["completed"] is not False or set(check["offline_faults"]) != {"first"}
+            or [(t["action"],t["calls"],t["passed"]) for t in usage] !=
+               [("precheck",0,True),("run",83,False),("audit",0,True),("countercheck",0,True)]
+            or any(totals[k] > limits[k] for k in ("cpu_s","wall_s","ccl_calls"))
+            or totals["peak_commit_bytes"] > limits["commit_mib"] * 1024**2
+            or totals["evidence_bytes_excluding_index"] + len(raw[B6]) > limits["output_mib"] * 1024**2):
+        raise ValueError("B6 interruption or budget mismatch")
+
+
+def check_probe_usage(raw, manifest, expected):
+    base = manifest.rsplit("/", 1)[0]+"/"
+    index = json.loads(raw[manifest])
+    limits = json.loads(raw["experiments/"+Path(base).name+"/contract.json"])["limits"]
+    usage = [json.loads(line) for line in raw[base+"usage.jsonl"].splitlines()]
+    totals = dict(ccl_calls=sum(t["calls"] for t in usage), cpu_s=sum(t["cpu"] for t in usage),
+                  wall_s=sum(t["wall"] for t in usage), peak_commit_bytes=max(t["peak_commit"] for t in usage),
+                  evidence_bytes_excluding_index=sum(len(raw[p]) for p in index["sha256"] if p.startswith(base)))
+    if (index["observed"] != totals or [(t["action"], t["calls"], t["passed"]) for t in usage] != expected
+            or any(totals[k] > limits[k] for k in ("cpu_s","wall_s","ccl_calls"))
+            or totals["peak_commit_bytes"] > limits["commit_mib"] * 1024**2
+            or totals["evidence_bytes_excluding_index"] + len(raw[manifest]) > limits["output_mib"] * 1024**2):
+        raise ValueError(f"{Path(base).name.capitalize()} usage mismatch")
+
+
+def check_b6b(raw):
+    """Keep the failed development check and the one independent comparison distinct."""
+    base = "docs/evidence/b6b/"
+    index = json.loads(raw[B6B])
+    members = index["sha256"]
+    required = {
+        "examples/b6b/": "a.ma b.ma window.cclng",
+        "experiments/b6b/": "contract.json protocol.py run_probe.py review.py",
+        base: "usage.jsonl",
+        base+"precheck/": "sources.json error.json run_probe.py.txt protocol.py.txt",
+        base+"precheck-02/": "sources.json predictions.json syntax.json",
+        base+"run/": "sources.json environment.json gates.json cost.json raw.jsonl.gz batch.cclng",
+        base+"review/": "independent.json source.json",
+    }
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b6b.direct-reuse@1" or index["previous"] != B6
+            or index["scope"] != "PROBE_ONLY" or index["goals"] != ["N13","N15"]
+            or index["decision"] != "fixed_default_expansion_conditional"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain"))):
+        raise ValueError("B6b evidence or scope mismatch")
+    load = lambda name: json.loads(raw[base+name+".json"])
+    if load("precheck-02/sources") != load("run/sources"):
+        raise ValueError("B6b sources changed")
+    for stage in ("precheck/sources", "run/sources", "review/source"):
+        for path, h in load(stage).items():
+            source = base+"run/"+path if path == "batch.cclng" else path
+            if stage.startswith("precheck/") and path in ("experiments/b6b/protocol.py","experiments/b6b/run_probe.py"):
+                source = base+"precheck/"+Path(path).name+".txt"
+            if source not in raw or digest(raw[source]) != h:
+                raise ValueError(f"B6b input drift: {source}")
+    check_probe_usage(raw, B6B, [("precheck",0,False),("precheck-02",1,True),("run",96,True),("review",0,True)])
+    review = load("review/independent")
+    costs, plan = load("run/cost"), load("precheck-02/predictions")
+    gates = load("run/gates")
+    if (load("precheck-02/syntax")["code"] != 0 or list(costs) != plan["schedule"]
+            or not (review["calls"] == len(costs) == index["planned"] == 96)
+            or not (review["sessions"] == index["sessions"] == 8224)
+            or review["s0_steps"] != sum(c["steps"] for c in costs.values())
+            or review["ma8_fetches"] != sum(c["fetch"] for c in costs.values())
+            or review["batch_sha256"] != members[base+"run/batch.cclng"]):
+        raise ValueError("B6b result or budget mismatch")
+    if (len(gates) != 118 or len(plan["controls"]) != len(gates)
+            or {g["name"]:g["status"] for g in gates} != plan["controls"]
+            or Counter(g["status"] for g in gates) != index["controls"]
+            or index["controls"] != {"wrong":12,"unknown":4,"stale":6,"invalid":4,"revoked":4,"pass":88}
+            or [g["name"] for g in gates if g["status"] == "pass"] !=
+               [name for name in costs if not name.endswith("/build")]):
+        raise ValueError("B6b release mismatch")
+    cold = review["cold_s0_steps"]
+    if set(cold) != {"A2","B2","A4","B4"} or any(
+            set(w) != {"one","s16","s128","s512","reload"} or
+            not (w["s512"]["G"] < w["s512"]["F"] and w["s128"]["G"] > w["s128"]["F"])
+            for w in cold.values()):
+        raise ValueError("B6b comparison scope mismatch")
+    for group, windows in cold.items():
+        for window, counts in windows.items():
+            for route in "FGH":
+                build = 0 if route == "F" else costs[f"{group}/{route}/build"]["steps"]
+                if counts[route] != build + costs[f"{group}/{route}/{window}"]["steps"]:
+                    raise ValueError("B6b generation cost missing")
+
+
+def check_b7(raw):
+    """The post-review witness is outside the original comparison."""
+    base = "docs/evidence/b7/"
+    index = json.loads(raw[B7])
+    members = index["sha256"]
+    required = {
+        "examples/b7/": "verify.ma",
+        "experiments/b7/": "contract.json workload.py run_probe.py preflight.py review.py edge.py",
+        base: "usage.jsonl",
+        base+"precheck/": "error.json run_probe.py.txt sources.json workload.py.txt",
+        base+"precheck-02/": "predictions.json sources.json",
+        base+"run/": "cost.json environment.json gates.json raw.jsonl.gz sources.json",
+        base+"review/": "independent.json sources.json",
+        base+"countercheck/": "cost.json edge.py.txt finding.json initial-index.json plan.json raw.jsonl.gz review.py.txt workload.py.txt",
+    }
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b7.guest-validation@1" or index["goals"] != ["N13","N15"]
+            or index["previous"] != B6B or index["scope"] != "PROBE_ONLY" or index["decision"] != "retain_b4"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","self_validation"))
+            or index["revision"] != "offline_only" or index["post_review_finding"] != "unclassified"):
+        raise ValueError("B7 archive or scope mismatch")
+    check_probe_usage(raw, B7, [("precheck",0,False),("precheck-02",0,True),("run",77,True),
+                                ("review",0,True),("countercheck",3,True)])
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    def historical(path):
+        if path in ("experiments/b7/workload.py", "experiments/b7/review.py"):
+            return base+"countercheck/"+Path(path).name+".txt"
+        return path
+
+    for k,h in load("countercheck/initial-index")["sha256"].items():
+        # The last line accounts for the post-review challenge.
+        data = raw[historical(k)]
+        if k == base+"usage.jsonl":
+            data = b"".join(data.splitlines(keepends=True)[:-1])
+        if digest(data) != h:
+            raise ValueError(f"B7 original input drift: {k}")
+    for phase in ("precheck","precheck-02","run","review"):
+        sources = load(phase+"/sources")
+        if phase != "precheck" and sources != load("run/sources"):
+            raise ValueError("B7 source change")
+        for path,h in sources.items():
+            k = historical(path)
+            if phase == "precheck" and path in ("experiments/b7/workload.py","experiments/b7/run_probe.py"):
+                k = base+"precheck/"+Path(path).name+".txt"
+            if k not in raw or digest(raw[k]) != h:
+                raise ValueError(f"B7 source identity: {k}")
+
+    costs, plan, review = load("run/cost"), load("precheck-02/predictions"), load("review/independent")
+    edge = load("countercheck/finding")
+    events = load("run/gates")
+    if (list(costs) != plan["jobs"] or not (index["original_calls"] == review["calls"] == len(costs) == 77)
+            or not (index["post_review_calls"] == len(load("countercheck/cost")) == 3)
+            or review["s0_steps"] != sum(t["steps"] for t in costs.values())
+            or [review[k] for k in ("cases","accepted","rejected","unresolved","applications","builds")]
+               != [30,10,18,2,10,4]
+            or Counter(e["status"] for e in events) != {"grant":10, "reject":18, "unresolved":2}
+            or [e["name"]+"/app" for e in events if e["status"]=="grant"] !=
+               [k for k in costs if k.endswith("/app")]
+            or load("countercheck/plan")["raw"] != members[base+"run/raw.jsonl.gz"]
+            or load("countercheck/plan")["script"] != members[base+"countercheck/edge.py.txt"]
+            or edge["validator"] != [5,65536,1,0] or edge["baseline"] != [0,1,0,0]
+            or edge["application_calls"] != 0 or edge["observed"] != "unclassified"
+            or edge["expected"] != "unresolved"):
+        raise ValueError("B7 comparison or counterexample mismatch")
+
+
+def check_b8(raw):
+    """Separate static code data and compiled controls from execution evidence."""
+    base = "docs/evidence/b8/"
+    index = json.loads(raw[B8])
+    members = index["sha256"]
+    required = {
+        "examples/b8/": "direct.cclng emit.cclng",
+        "experiments/b8/": "cases.json contract.json review.py audit.py modes.py run_probe.py leaf.c",
+        base: "usage.jsonl",
+        base+"precheck/": "environment.json plan.json raw.jsonl.gz sources.json",
+        base+"run/": "environment.json raw.jsonl.gz sources.json",
+        base+"review/": "report.json sources.json",
+    }
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b8.static-leaf@1" or index["goals"] != ["N13","N14","N20"]
+            or index["previous"] != B7 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_static_encoding"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain",
+                                                  "native_execution","candidate_object_file"))):
+        raise ValueError("B8 evidence or scope mismatch")
+    check_probe_usage(raw, B8, [("precheck",3,True),("run",64,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    sources = load("run/sources")
+    s0 = json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+    if (sources != load("precheck/sources") or sources != load("review/sources")
+            or any(path not in raw or digest(raw[path]) != h for path,h in sources.items())
+            or load("precheck/environment") != load("run/environment")
+            or s0 not in load("run/environment")["tools"].values()):
+        raise ValueError("B8 source or tool identity mismatch")
+    plan, report = load("precheck/plan"), load("review/report")
+    if (len(set(plan["jobs"])) != 64 or plan["target"] != "x86_64-w64-mingw32"
+            or [report[k] for k in ("programs","pairs","images","invalid","comparisons")] !=
+               [16,196,32,16,6272] or len(report["controls"]) != 14
+            or report["sizes"] != {"0":355,"1":313} or len(report["images_by_case"]) != 32
+            or index["post_review"] != dict(distinct=24, swapped_baseline="rejected",
+                unreachable_retarget="rejected", modes=[dict(register=8,wide=15),
+                                                      dict(register=8,wide=5,short=8,skip=2)])):
+        raise ValueError("B8 coverage or mode mismatch")
+
+
+def check_b9(raw):
+    """Bind the failed prefix, unchanged writer, later offline review and separate frame checks."""
+    base = "docs/evidence/b9/"
+    index = json.loads(raw[B9])
+    members = index["sha256"]
+    common = "environment.json raw.jsonl.gz sources.json"
+    snapshots = "audit.py cases.json coff.cclng common.py contract.json hand.py review.py run_probe.py"
+    required = {
+        "examples/b9/": "coff.cclng",
+        "experiments/b9/": "audit.py cases.json common.py contract.json hand.py recover.py review.py run_probe.py",
+        base: "usage.jsonl",
+        base+"hand/": common+" result.json",
+        base+"precheck-01/": common+" plan.json",
+        base+"run/": common+" error.json objects.zip "+" ".join(n+".txt" for n in snapshots.split()),
+        base+"review/": "report.json sources.json",
+        base+"boundary/": common,
+    }
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b9.static-coff@1" or index["goals"] != ["N13","N14","N20"]
+            or index["previous"] != B8 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "interrupted_at_empty_input" or index["candidate_object_file"] is not True
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain",
+                                                  "native_execution","linked","main_complete"))):
+        raise ValueError("B9 evidence or scope mismatch")
+    check_probe_usage(raw, B9, [("hand",1,True),("precheck-01",0,True),("run",14,False),
+                               ("review",0,True),("boundary",11,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    initial, before, after = (load(k+"/sources") for k in ("hand","run","review"))
+    probe = "experiments/b9/"
+    changes = {probe+"audit.py",probe+"run_probe.py"}
+    if (len(initial) != 16 or set(initial) | changes != set(before)
+            or before != load("precheck-01/sources") or after != load("boundary/sources")
+            or set(after) != set(before) | {probe+"recover.py","runtime/bound_input.rs"}
+            or {k:v for k,v in before.items() if k not in changes} != initial
+            or any(path not in raw or digest(raw[path]) != h for group in (initial,after)
+                   for path,h in group.items())
+            or any(digest(raw[base+"run/"+Path(p).name+".txt"]) != h for p,h in before.items()
+                   if p.startswith((probe,"examples/b9/")))
+            or any(load(k+"/environment") != load("hand/environment") for k in ("precheck-01","run","boundary"))
+            or json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+               not in load("run/environment")["tools"].values()):
+        raise ValueError("B9 snapshot or environment mismatch")
+    plan, report = load("precheck-01/plan"), load("review/report")
+    if (plan["calls"] != 25 or plan["tool_calls"] != 33 or len(report["cases"]) != 11
+            or list(report["cases"]) != plan["labels"] or report["interrupted"] is not True
+            or report["input_fault"] != "E_INPUT_EMPTY" or report["invalid"] != []
+            or "invalid/empty" not in load("run/error")["traceback"] or len(set(report["unrun"])) != 11
+            or report["distinct"] != 10 or report["template"] != 5 or len(report["controls"]) != 10
+            or index["separate_boundary"] != dict(cases=11,expected_output=[-1],steps=8868)):
+        raise ValueError("B9 interruption or supplementary coverage mismatch")
+
+
+def check_b10(raw):
+    """One static reference, under an explicit provenance ledger. No linked address."""
+    base = "docs/evidence/b10/"
+    index = json.loads(raw[B10])
+    common = "environment.json sources.json raw.jsonl.gz"
+    required = {
+        "examples/b10/": "resolve.cclng",
+        "experiments/b10/": "capture.py cases.json contract.json probe.py protocol.py review.py",
+        base: "usage.jsonl", base+"dry/": common, base+"precheck-01/": common+" plan.json",
+        base+"run/": common+" results.json", base+"review/": "sources.json report.json",
+    }
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b10.static-reference@1" or index["goals"] != ["N13","N14","N20"]
+            or index["previous"] != B9 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_static_correspondence"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain",
+                     "native_execution","linked","address_written","source_identity_from_bytes"))):
+        raise ValueError("B10 evidence or scope mismatch")
+    check_probe_usage(raw, B10, [("dry",0,True),("precheck-01",3,True),("run",28,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    before, sources = load("dry/sources"), load("run/sources")
+    if (len(before) != 12 or len(sources) != 27 or B9 not in before
+            or not before.items() <= sources.items() or sources != load("precheck-01/sources")
+            or sources != load("review/sources") or any(p not in raw or digest(raw[p]) != h
+                                                        for p,h in sources.items())
+            or not load("dry/environment") == load("precheck-01/environment") == load("run/environment")
+            or load("run/environment")["tools"]["s0"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B10 input or environment drift")
+    report, plan, results = load("review/report"), load("precheck-01/plan"), load("run/results")
+    labels = [r[0] for r in json.loads(raw["experiments/b10/cases.json"])["cases"]]
+    rows = report["cases"]
+    if (len(rows) != plan["planned"] or len(rows) != 28 or plan["tools"] != 12
+            or list(rows) != labels or list(results) != labels
+            or any(not results[k].items() <= rows[k].items() for k in rows)
+            or Counter(str(r["receipt"][0]) for r in rows.values()) != report["counts"]
+            or report["counts"] != {"0":13,"-1":5,"1":2,"2":2,"3":2,"4":2,"5":2}
+            or rows["other-mode"]["receipt"] != [5] or rows["mode-unknown"]["receipt"] != [4]
+            or rows["changed-offset"]["receipt"] != [0,0,32] or rows["second-owner"]["receipt"] != [0,1,0]
+            or report["direct"]["same"] != 21 or report["by_name"]["same"] != 24):
+        raise ValueError("B10 case drift")
+
+
+def check_b11(raw):
+    """CCL generation, a failed comparison prefix and a disjoint supplement."""
+    base = "docs/evidence/b11/"
+    index = json.loads(raw[B11])
+    common = "environment.json sources.json raw.jsonl.gz"
+    source = "cases.json compare.py contract.json probe.py record.py review.py"
+    entries = "emit.cclng resolve.cclng"
+    copies = " ".join(s+".txt" for s in (source+" "+entries).split())
+    required = {
+        "examples/b11/": entries, "experiments/b11/": source,
+        base: "usage.jsonl", base+"precheck-01/": common+" plan.json",
+        base+"generate/": common+" objects.zip", base+"compare/": common+" error.json "+copies,
+        base+"review/": "sources.json report.json", base+"supplement/": common+" results.json",
+    }
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b11.readonly-emission@1" or index["goals"] != ["N13","N14","N20"]
+            or index["previous"] != B10 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "generated_without_as_comparison_interrupted"
+            or index["generation_tools"] != ["s0"]
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain",
+                     "native_execution","linked","address_written","comparison_complete"))):
+        raise ValueError("B11 evidence or scope mismatch")
+    check_probe_usage(raw, B11, [("precheck-01",4,True),("generate",22,True),("compare",33,False),
+                               ("review",0,True),("supplement",5,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    before, after = load("generate/sources"), load("review/sources")
+    env = load("generate/environment")
+    s0 = json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+    if (len(before) != 36 or set(before) != set(after) or B10 not in before
+            or not load("precheck-01/sources") == before == load("compare/sources")
+            or after != load("supplement/sources")
+            or {p for p in before if before[p]!=after[p]} !=
+               {"experiments/b11/"+p+".py" for p in ("record","probe","compare")}
+            or any(p not in raw or digest(raw[p]) != h for p,h in after.items())
+            or any(digest(raw[base+"compare/"+Path(p).name+".txt"]) != h
+                   for p,h in before.items() if "/b11/" in p)
+            or env["s0_path"] or env["tools"] != {"s0":s0} or env["entries"] != ["examples/b11/emit.cclng"]
+            or any(load(k+"/environment")["tools"]["s0"] != s0 for k in ("precheck-01","compare","supplement"))):
+        raise ValueError("B11 source or tool mismatch")
+
+    report = load("review/report")
+    controls = report["reconstructed"]["controls"]
+    rest = load("supplement/results")
+    expected = json.loads(raw["experiments/b11/cases.json"])["controls"]
+    if (report["interrupted"] is not True or "withdraw-neighbor" not in load("compare/error")["traceback"]
+            or load("precheck-01/plan")["compare"] != 38 or report["controls"] != 8
+            or list(controls) != expected[:8] or list(rest) != report["unrun"] or list(rest) != expected[8:]
+            or [report[k] for k in ("count","matched","fixed","invalid","size","gnu")] != [12,10,7,10,1598,5222]
+            or report["counterexample"] != {"shared":[4],"isolated":[0,0,0]}
+            or controls["withdraw-used"]["reference"] != [4] or rest["withdraw-neighbor"]["reference"] != [0,0,0]
+            or any(controls[k]["full_object"] or controls[k]["reference"][0] != 0 for k in ("literal","export"))):
+        raise ValueError("B11 comparison or supplement mismatch")
+
+
+def check_b12(raw):
+    """Static pair generation. Local binding, declaration and receipt identity are distinct."""
+    base = "docs/evidence/b12/"
+    index = json.loads(raw[B12])
+    common = "environment.json sources.json raw.jsonl.gz"
+    required = {
+        "examples/b12/": "pair.cclng",
+        "experiments/b12/": "cases.json contract-cases.json contract.json probe.py protocol.py delivery.py review.py",
+        base: "usage.jsonl", base+"precheck-01/": common+" plan.json",
+        base+"run/": common+" results.json objects.zip", base+"review/": "sources.json report.json",
+    }
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b12.declared-pair@1" or index["goals"] != ["N11","N13","N14","N20"]
+            or index["previous"] != B11 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_pair_generation"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain",
+                     "native_execution","linked","address_written","actual_delivery","cache_measured"))):
+        raise ValueError("B12 evidence or scope mismatch")
+    check_probe_usage(raw, B12, [("precheck-01",7,True),("run",60,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    sources, env = load("run/sources"), load("run/environment")
+    if (len(sources) != 24 or not {B8,B9,B10,B11} <= sources.keys()
+            or not load("precheck-01/sources") == sources == load("review/sources")
+            or any(p not in raw or digest(raw[p]) != h for p,h in sources.items())
+            or load("precheck-01/environment") != env or env["path"] != ""
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B12 input or environment drift")
+    report, cases = load("review/report"), json.loads(raw["experiments/b12/cases.json"])
+    trials = report["trials"]
+    costs = report["costs"]
+    if (load("precheck-01/plan")["planned"] != 60 or list(load("run/results")) != list(cases["requests"])
+            or list(report["tickets"]) != list(cases["requests"]) or list(trials) != cases["checks"]
+            or [report[k] for k in ("count","distinct","bytes")] != [10,8,2846]
+            or [costs[k]["calls"] for k in ("joint","split","invalid")] != [10,40,10]
+            or [sum(t[k] for t in trials.values()) for k in ("local_match","whole","byte_match")] != [13,11,10]
+            or [k for k,t in trials.items() if t["eligibility"]=="eligible"] != ["clean","unrelated","restore"]
+            or any(trials[k]["eligibility"]!="other-call" for k in ("other-mode","repeat","mixed","split"))):
+        raise ValueError("B12 handoff or coverage mismatch")
+
+
+def check_b13(raw):
+    """In-call reuse of two bounded buffers. No target execution or persistent cache."""
+    base = "docs/evidence/b13/"
+    index = json.loads(raw[B13])
+    common = "environment.json sources.json raw.jsonl.gz"
+    required = {
+        "examples/b13/": "edits.cclng",
+        "experiments/b13/": "cases.json contract.json probe.py series.py review.py",
+        base: "usage.jsonl", base+"precheck-01/": common+" plan.json",
+        base+"run/": common+" results.json timings.json", base+"review/": "sources.json report.json",
+    }
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b13.edit-series@1" or index["goals"] != ["N02","N05","N11","N13","N19","N20"]
+            or index["previous"] != B12 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_reuse_steps_only"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                   "linked","actual_delivery","streaming","persistent_cache","wall_time_advantage"))):
+        raise ValueError("B13 evidence or scope mismatch")
+    check_probe_usage(raw, B13, [("precheck-01",9,True),("run",122,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    sources, env = load("run/sources"), load("run/environment")
+    prefix, _ = raw["examples/b12/pair.cclng"].split(b"fn main():")
+    if (len(sources) != 24 or not {B12, "examples/b13/edits.cclng", "experiments/b13/review.py"} <= sources.keys()
+            or not load("precheck-01/sources") == sources == load("review/sources")
+            or any(p not in raw or digest(raw[p]) != h for p,h in sources.items())
+            or load("precheck-01/environment") != env or env["path"] != ""
+            or env["driver_sha256"] != digest(prefix + raw["examples/b13/edits.cclng"])
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B13 input or environment drift")
+    plan, results, report = load("precheck-01/plan"), load("run/results"), load("review/report")
+    cases = json.loads(raw["experiments/b13/cases.json"])
+    lanes = ("full","whole","part")
+    totals = report["totals"]
+    savings = {key:min(report["costs"][key+"/"+m]["steps"] for m in lanes[:2])
+                   - report["costs"][key+"/part"]["steps"] for key in cases}
+    if (not plan["forged_origin_rejected"] or plan["planned"] != 122 or report["versions"] != 25
+            or list(results) != list(cases) or list(cases) != ["data","layout","repeat","cold","fence"]
+            or any(set(results[key]) != set(lanes) or len(cases[key]) != 5 or
+                   any(len(results[key][m]) != 5 for m in lanes) for key in cases)
+            or [totals[m]["calls"] for m in (*lanes,"single","split","prefix")] != [5,5,5,25,80,2]
+            or [totals[m]["reused"] for m in lanes] != [0,4,12]
+            or any(totals[m]["rejected"] != 2 for m in lanes)
+            or [v["offset"] for v in results["layout"]["part"]] != [16,32,32,32,16]
+            or [v.get("origins") for v in results["fence"]["part"]] != [[1,1],None,[3,3],None,[5,5]]
+            or report["steps_saved_vs_better_simple"] != savings
+            or report["keep_local"] is not (savings["data"] > 0 and savings["layout"] > 0)
+            or totals["part"]["checked_ns"] <= totals["full"]["checked_ns"]):
+        raise ValueError("B13 revision or cost mismatch")
+
+
+def check_b14(raw):
+    """B8 ordered contract, with behavior and origin claims kept separate."""
+    base = "docs/evidence/b14/"
+    index = json.loads(raw[B14])
+    common = "environment.json sources.json raw.jsonl.gz"
+    required = {
+        "examples/b14/": "check.cclng",
+        "experiments/b14/": "cases.json contract.json independent.json probe.py protocol.py",
+        base: "usage.jsonl", base+"precheck-01/": common+" plan.json",
+        base+"run/": common+" results.json", base+"review/": "sources.json report.json",
+    }
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b14.static-translation-check@1" or index["goals"] != ["N11","N13","N14","N20"]
+            or index["previous"] != B13 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_ordered_check"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "linked","general_equivalence","origin_verified"))):
+        raise ValueError("B14 evidence or scope mismatch")
+    check_probe_usage(raw, B14, [("precheck-01",9,True),("run",63,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    sources, env = load("run/sources"), load("run/environment")
+    if (len(sources) != 17 or not {B8,B13,"docs/evidence/b13/run/raw.jsonl.gz","experiments/b8/review.py",
+                                   "examples/b14/check.cclng","experiments/b14/independent.json"} <= sources.keys()
+            or not load("precheck-01/sources") == sources == load("review/sources")
+            or any(p not in raw or digest(raw[p]) != h for p,h in sources.items())
+            or load("precheck-01/environment") != env or env["path"] != ""
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B14 input or environment drift")
+    results, report = load("run/results"), load("review/report")
+    separate = json.loads(raw["experiments/b14/independent.json"])
+    labels = [r["trace"][0] for r in results.values()]
+    counts = {str(i):labels.count(i) for i in range(4)}
+    gaps = [k for k,r in results.items() if r["trace"][0] == 2 and not r["sample"]["differences"]]
+    if (load("precheck-01/plan")["planned"] != 63 or len(results) != 47 or len(separate) != 9
+            or any(results["independent/"+r["name"]]["trace"][0] != r["expect"] for r in separate)
+            or counts != {"0":1,"1":32,"2":9,"3":5} or counts != report["counts"]
+            or any(r["sample"]["differences"] for r in results.values() if r["trace"][0] == 1)
+            or gaps != ["paired/dead/counter","paired/commute/counter"] or gaps != report["no_witness"]
+            or report["paired"] != 32 or report["positive"] != 24
+            or report["baselines"] != {"fixed_match":{"matched":9,"false_matches":0},
+                                       "either_match":{"matched":16,"false_matches":0}}
+            or report["costs"]["generate"]["calls"] != 16
+            or sum(v["calls"] for v in report["costs"].values()) != 63):
+        raise ValueError("B14 coverage or claim mismatch")
+
+
+def check_b15(raw):
+    """Static whole-object inputs. A reference, a declaration and an origin differ."""
+    base = "docs/evidence/b15/"
+    index = json.loads(raw[B15])
+    common = "environment.json sources.json raw.jsonl.gz"
+    required = {
+        "examples/b15/": "objects.cclng",
+        "experiments/b15/": "cases.json contract.json review.py probe.py protocol.py",
+        base: "usage.jsonl", base+"precheck-02/": common+" plan.json",
+        base+"run/": common+" results.json", base+"review/": "sources.json report.json",
+    }
+    snapshot = [path+f for path,names in required.items() if not path.startswith(base) for f in names.split()]
+    failed = base+"precheck-01/"
+    required[failed] = common+" error.json "+" ".join(Path(p).name+".txt" for p in snapshot)
+    members = index["sha256"]
+    if (set(members) != {p+f for p,names in required.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b15.object-check@1" or index["goals"] != ["N11","N13","N14","N20"]
+            or index["previous"] != B14 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "bounded_object_check"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "linked","address_written","actual_delivery","origin_from_bytes"))):
+        raise ValueError("B15 evidence or scope mismatch")
+    check_probe_usage(raw, B15, [("precheck-01",3,False),("precheck-02",11,True),("run",57,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    sources, env = load("run/sources"), load("run/environment")
+    before = load("precheck-01/sources")
+    prefix, _ = raw["examples/b14/check.cclng"].split(b"fn main():")
+    if (len(sources) != 28 or not {B8,B9,B11,B12,B14,*snapshot} <= sources.keys()
+            or not load("precheck-02/sources") == sources == load("review/sources")
+            or any(p not in raw or digest(raw[p]) != h for p,h in sources.items())
+            or before.keys() != sources.keys()
+            or [p for p in before if before[p] != sources[p]] != ["examples/b15/objects.cclng"]
+            or any(before[p] != digest(raw[failed+Path(p).name+".txt"]) for p in snapshot)
+            or b"E_NAME" not in raw[failed+"error.json"]
+            or load("precheck-01/environment")["driver_sha256"] != digest(prefix+raw[failed+"objects.cclng.txt"])
+            or load("precheck-02/environment") != env or env["path"] != ""
+            or env["driver_sha256"] != digest(prefix+raw["examples/b15/objects.cclng"])
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B15 failure or dependency drift")
+    cases = json.loads(raw["experiments/b15/cases.json"])
+    results, report = load("run/results"), load("review/report")
+    fields = ("local","whole","byte_match","original_pair")
+    if (load("precheck-02/plan")["planned"] != 57 or report["trials"] != 38 or len(results) != 38
+            or list(results) != [k+"/"+v for k,group in cases["controls"].items() for v in group]
+            or [report["costs"][k]["calls"] for k in ("original","direct","rebuild","inspect")] != [6,7,6,38]
+            or report["totals"] != {f:sum(r[f] for r in results.values()) for f in fields}
+            or [report["totals"][f] for f in fields] != [22,16,11,7]
+            or results["base/low_tag"]["reply"][8:] != [1,2,9,-2147483648,0]
+            or results["base/normal_zero"]["reply"][8:] != [0,-1,-1,0,0]
+            or [results[k+"/clean"]["reply"][3] for k in ("base","moved")] != [16,32]):
+        raise ValueError("B15 scope or coverage mismatch")
+
+
+def check_b16(raw):
+    """Pin interrupted stages, transport change and limited joint coverage separately."""
+    base = "docs/evidence/b16/"
+    index = json.loads(raw[B16])
+    common = "environment.json sources.json raw.jsonl.gz"
+    originals = ["examples/b16/"+f for f in ("apply.cclng","lower.cclng")]
+    originals += ["experiments/b16/"+f for f in ("cases.json","contract.json","probe.py","protocol.py","review.py")]
+    added = {"examples/b16/unpack.cclng","experiments/b16/transport.json"}
+    failed = common+" error.json "+" ".join(Path(p).name+".txt" for p in originals)
+    groups = {"":"usage.jsonl","precheck-01/":common+" plan.json","run/":failed,"supplement/":failed,
+              "transport/":common+" results.json","review/":"sources.json report.json"}
+    expected = {base+p+f for p,files in groups.items() for f in files.split()} | added | set(originals)
+    members = index["sha256"]
+    if (members.keys() != expected or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b16.word-lowering@1" or index["goals"] != ["N01","N11","N13","N15","N20"]
+            or index["previous"] != B15 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "interrupted_with_separate_transport_check"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "self_hosted","uninterrupted_run"))):
+        raise ValueError("B16 evidence or scope mismatch")
+    check_probe_usage(raw, B16, [("precheck-01",10,True),("run",0,False),("supplement",43,False),
+                               ("transport",59,True),("review",0,True)])
+
+    def load(name):
+        return json.loads(raw[base+name+".json"])
+
+    first, second, final = (load(k+"/sources") for k in ("run","supplement","transport"))
+    env, after = load("run/environment"), load("transport/environment")
+    packed = raw["examples/b16/lower.cclng"].replace(b"    let d = read_ints()\n",raw["examples/b16/unpack.cclng"])
+    if (len(final) != 20 or not {B10,B14,B15,*originals,*added} <= final.keys()
+            or first != load("precheck-01/sources") or final != load("review/sources")
+            or first.keys() != second.keys() or final.keys()-added != first.keys()
+            or {k for k in first if first[k]!=second[k]} != {"experiments/b16/probe.py","experiments/b16/protocol.py"}
+            or [k for k in second if second[k]!=final[k]] != ["experiments/b16/probe.py"]
+            or any(digest(raw[k]) != h for k,h in final.items())
+            or any(digest(raw[base+stage+"/"+Path(p).name+".txt"]) != src[p]
+                   for stage,src in (("run",first),("supplement",second)) for p in originals)
+            or b"not enough values to unpack" not in raw[base+"run/error.json"]
+            or b"E_INPUT_ELEMENTS" not in raw[base+"supplement/error.json"]
+            or not env == load("precheck-01/environment") == load("supplement/environment")
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+            or after != {**env,"programs":{**env["programs"],"packed":digest(packed)}}):
+        raise ValueError("B16 snapshot, dependency or transport drift")
+    merged, report = load("transport/results"), load("review/report")
+    results, tables = merged["results"], merged["tables"]
+    if (load("precheck-01/plan")["planned"] != 101 or len(tables) != report["tables"] or len(tables) != 8
+            or len({tuple(t) for t in tables.values()}) != 6 or len(results) != report["trials"] or len(results) != 40
+            or len(merged["rejected"]) != report["rejected"] or report["rejected"] != 13
+            or Counter(r["status"] for r in results.values()) != report["outcomes"]
+            or report["outcomes"] != {"OK":21,"E_BOUNDS":10,"E_OVERFLOW":9}
+            or report["template"] != {"match":23,"outside":10,"different":7}
+            or report["packed"] != {"lower/driver":[13809,3454],"reject/dupe":[11165,2793]}
+            or [sum(v["calls"] for v in report[k].values()) for k in ("prefix_costs","costs")] != [42,59]):
+        raise ValueError("B16 joint coverage mismatch")
+
+
+def check_b17(raw):
+    """A measured prefix is not a whole function or a lossless source map."""
+    base = "docs/evidence/b17/"
+    index = json.loads(raw[B17])
+    common = "environment.json sources.json raw.jsonl.gz"
+    groups = {"examples/b17/":"derive.cclng execute.cclng",
+              "experiments/b17/":"contract.json cases.json review.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":common+" plan.json",
+              base+"run/":common+" results.json",base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys() != {p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b17.guarded-reads@1" or index["goals"] != ["N01","N08","N11","N13","N20"]
+            or index["previous"] != B16 or index["scope"] != "PROBE_ONLY" or index["decision"] != "guard_prefix_only"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "self_hosted","whole_function","source_grouping_preserved"))):
+        raise ValueError("B17 evidence or scope mismatch")
+    check_probe_usage(raw,B17,[("precheck-01",14,True),("run",120,True),("review",0,True)])
+
+    def load(name):
+        return json.loads(raw[base+name+".json"])
+
+    sources,env = load("run/sources"),load("run/environment")
+    programs = env["programs"]
+    derive = raw["examples/b16/lower.cclng"].split(b"fn main():")[0]+raw["examples/b17/derive.cclng"].replace(
+        b"    # Insert B16 unpack here.\n",raw["examples/b16/unpack.cclng"])
+    execute = raw["examples/b16/apply.cclng"].split(b"fn main():")[0]+raw["examples/b17/execute.cclng"]
+    if (len(sources) != 21 or not {B14,B15,B16,*(p for p in members if not p.startswith(base))} <= sources.keys()
+            or any(digest(raw[k]) != h for k,h in sources.items())
+            or not load("precheck-01/sources") == sources == load("review/sources")
+            or load("precheck-01/environment") != env or env["path"] != ""
+            or env["sha256"] != json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+            or programs["derive"] != digest(derive) or programs["execute"] != digest(execute)):
+        raise ValueError("B17 dependency drift")
+    cases = json.loads(raw["experiments/b17/cases.json"])
+    results,report = load("run/results"),load("review/report")
+    rows,tables = results["results"],results["tables"]
+    if (load("precheck-01/plan")["planned"] != 120 or list(tables) != list(cases["groups"])
+            or list(rows) != [k+"/"+v for k,labels in cases["groups"].items() for v in labels]
+            or not len(tables) == report["tables"] == 8 or not len(rows) == report["trials"] == 34
+            or not len({tuple(t) for t in tables.values()}) == report["distinct"] == 6
+            or not tables["origin"] == tables["split"] == tables["rename"]
+            or results["rejected"] != {k:[-1] for k in cases["invalid"]+cases["bad_tables"]}
+            or not len(results["rejected"]) == report["rejected"] == 10
+            or not Counter(r["prefix"] for r in rows.values()) == report["outcomes"] == {"PASS":15,"REJECT":17,"E_BOUNDS":2}
+            or not sum(len(r["attempts"]) for r in rows.values()) == report["attempted_bytes"] == 1221
+            or not [k for k,r in rows.items() if r["prefix"]=="PASS" and r["full"]==0] == report["later_reject"]
+            or len(report["later_reject"]) != 5
+            or [report["costs"][k]["calls"] for k in ("derive","execute","plain","traced","reject")] != [8,34,34,34,10]):
+        raise ValueError("B17 coverage mismatch")
+    for mode,counts in (("fixed",(9,3)),("eager",(4,6))):
+        changed = [k for k,r in rows.items() if r[mode][0] != r["prefix"]]
+        trace = [k for k,r in rows.items() if r[mode][0] == r["prefix"] and r[mode][1] != r["attempts"]]
+        if ((len(changed),len(trace)) != counts or report["offline"][mode] !=
+                dict(status_change=changed,trace_only=trace,attempted_bytes=sum(len(r[mode][1]) for r in rows.values()))):
+            raise ValueError("B17 offline control mismatch")
+
+
+def check_b18_bindings(cases,run):
+    """Post-run check against the task list, separate from Batch.use's receipt-derived source."""
+    expected = {}
+    for label in cases["direct"]:
+        src = label if label in cases["builds"] else "exact"
+        expected["unit/"+label] = (src,src)
+    for src,labels in cases["next"].items():
+        for label in labels:
+            expected[f"next/{src}/{label}"] = (src,src)
+            if src=="exact":
+                expected["bare/exact/"+label] = (src,src)
+    for src in cases["regenerate"]:
+        expected["rebuild/"+src] = ("exact","exact")
+        expected["verify/"+src] = (src,"again_"+src)
+    expected["next/again_reverse/second"] = ("reverse","again_reverse")
+    gates = run["gates"]
+    actual = {k:(g["source"],g["receipt"]) for k,g in gates.items() if g["identity"] and g["semantic"]}
+    if actual != expected or any(gates[k]["tape"]!=run["tapes"][receipt] for k,(_,receipt) in expected.items()):
+        raise ValueError("B18 task to receipt mismatch")
+
+
+def check_b18(raw):
+    """Pin source, product, execution boundary and evidence for the second extraction."""
+    base = "docs/evidence/b18/"
+    index = json.loads(raw[B18])
+    common = "environment.json sources.json raw.jsonl.gz"
+    groups = {"examples/b18/":"build.cclng compact.cclng machine.cclng",
+              "experiments/b18/":"contract.json cases.json link.py review.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":common+" plan.json",
+              base+"run/":common+" results.json",base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys() != {p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k]) != h for k,h in members.items())
+            or index["id"] != "b18.prefix-transfer@1" or index["goals"] != ["N01","N08","N11","N13","N15"]
+            or index["previous"] != B17 or index["scope"] != "PROBE_ONLY"
+            or index["decision"] != "limited_prefix_transfer_keep_direct"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "self_hosted","host_wiring_removed","speedup"))):
+        raise ValueError("B18 evidence or scope mismatch")
+    check_probe_usage(raw,B18,[("precheck-01",14,True),("run",98,True),("review",0,True)])
+
+    def load(name):
+        return json.loads(raw[base+name+".json"])
+
+    sources,env = load("run/sources"),load("run/environment")
+    if (len(sources)!=19 or not {B10,B14,B16,*(p for p in members if not p.startswith(base))} <= sources.keys()
+            or any(digest(raw[k])!=h for k,h in sources.items())
+            or not load("precheck-01/sources")==sources==load("review/sources")
+            or load("precheck-01/environment")!=env or env["path"]!=""
+            or env["sha256"]!=json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B18 dependency drift")
+    cases = json.loads(raw["experiments/b18/cases.json"])
+    pre,run,report = load("precheck-01/plan"),load("run/results"),load("review/report")
+    check_b18_bindings(cases,run)
+    gates,tapes,rows = run["gates"],run["tapes"],run["downstream"]
+    approved = [k for k,g in gates.items() if g["identity"] and g["semantic"]]
+    denied = [k for k in gates if k not in approved]
+    if (pre["planned"]!=98 or not len(gates)==report["checked"]==49 or not len(approved)==report["approved"]==42
+            or not denied==report["refused"]==["deny/"+k for k in cases["denials"]]
+            or not gates["deny/same_words_other_record"]["semantic"] or not gates["deny/no_progress"]["identity"]
+            or any(gates[k]["tape"]!=tapes[gates[k]["receipt"]] for k in approved)
+            or not len({tuple(gates[k]["tape"]) for k in approved})==report["distinct_approved"]==6
+            or any(tapes["again_"+k]!=tapes[k] for k in cases["regenerate"])
+            or report["again"]!=run["again"] or run["reused"]["result"]!=rows["exact/second"]["result"]
+            or run["verification_ns"].keys()!=gates.keys() or sum(run["verification_ns"].values())!=report["verification_ns"]
+            or sum(pre["verification_ns"].values())!=report["precheck_ns"]):
+        raise ValueError("B18 handoff mismatch")
+    if (not len(run["probes"])==report["probes"]==11 or not len(rows)==report["downstream"]==18
+            or {k:r["result"][0] for k,r in rows.items()}!={k+"/"+t:v for k,m in cases["next"].items() for t,v in m.items()}
+            or not sum(r["invocations"] for r in rows.values())==report["predicates"]==611
+            or not sum(r["reads"] for r in rows.values())==report["comparisons"]==1356
+            or rows["exact/real"]["sha256"]==rows["reverse/real"]["sha256"]
+            or rows["exact/real"]["result"]!=rows["reverse/real"]["result"]
+            or rows["exact/fake"]["result"]==rows["skip/fake"]["result"]
+            or not run["restored"]==report["restored"]==cases["recover"]
+            or [report["costs"][k]["calls"] for k in
+                ("seed","unit","unit_direct","next","direct","bare","plain","fixed","rebuild","observed_seed","absent","recovery")]
+                !=[8,11,11,19,19,8,8,8,2,2,1,1]):
+        raise ValueError("B18 coverage mismatch")
+
+
+def check_b19(raw):
+    """Keep the interrupted prefix as evidence, never count it twice."""
+    base = "docs/evidence/b19/"
+    index = json.loads(raw[B19])
+    local = "contract.json cases.json permit.py protocol.py probe.py"
+    snapshots = " ".join(f+".txt" for f in ("select.cclng "+local).split())
+    common = "environment.json sources.json raw.jsonl.gz "
+    groups = {"examples/b19/":"select.cclng","experiments/b19/":local,
+              base:"usage.jsonl",base+"precheck-01/":common+"results.json",
+              base+"run/":common+"error.json "+snapshots,base+"complete/":common+"results.json",
+              base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys() != {p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b19.caller-binding@1" or index["previous"]!=B18
+            or index["goals"]!=["N01","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="finite_caller_binding_keep_simple_registry"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "self_hosted","host_wiring_removed","speedup","uninterrupted"))):
+        raise ValueError("B19 scope or member mismatch")
+    check_probe_usage(raw,B19,[("precheck-01",13,True),("run",4,False),("complete",69,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    old,new = load("run/sources"),load("complete/sources")
+    env = load("complete/environment")
+    if (not old==load("precheck-01/sources") or not new==load("review/sources")
+            or len(new)!=27 or old.keys()!=new.keys()
+            or not {B18,"docs/evidence/b18/run/raw.jsonl.gz",*(k for k in members if not k.startswith(base))}<=new.keys()
+            or any(digest(raw[k])!=h for k,h in new.items())
+            or {k for k in old if old[k]!=new[k]}!={"experiments/b19/protocol.py","experiments/b19/probe.py"}
+            or any(digest(raw[base+"run/"+Path(k).name+".txt"])!=old[k] for k in members if not k.startswith(base))
+            or raw[base+"run/protocol.py.txt"].replace(b"C[group+'_faults']",b"C['pre_faults' if pre else 'faults']")
+               != raw["experiments/b19/protocol.py"]
+            or "KeyError: 'main_faults'" not in load("run/error")["traceback"]
+            or not env==load("run/environment")==load("precheck-01/environment") or env["path"]!=""
+            or env["sha256"]!=json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]
+            or env["programs"]["select"]!=digest(raw["examples/b19/select.cclng"])):
+        raise ValueError("B19 interruption or dependency mismatch")
+    rows = load("complete/results")["rows"]
+    report = load("review/report")["main"]
+    cases = json.loads(raw["experiments/b19/cases.json"])
+    denials = {r["gate"] for k,r in rows.items() if k.startswith("fault/")}
+    if (set(rows)!={m+"/"+r[0] for m in ["fixed","inspect"] for r in cases["main"]} |
+                     {"fault/"+r[0] for r in cases["faults"]}
+            or len(rows)!=55 or denials!={"behavior","source","delivery","request","membership"}
+            or Counter(r["gate"] for k,r in rows.items() if k.startswith("fault/"))!=report["denied"]
+            or set(report["replayed_gate_ns"])!={"fixed/forward","inspect/forward"}
+            or report["additional"]!=["cosmetic","differentorder","rightonly"]
+            or [report["costs"][k]["calls"] for k in ("fixed","inspect","use_fixed","use_inspect")]!=[23,23,12,15]
+            or [rows["inspect/"+k].get("seq") for k in ("forward","backward","pinned","lost","restored","sameorigin")]
+               !=[7,2,1,None,1,91]
+            or any(rows["inspect/"+k]["proposal"]!=[-1] for k in ("mixed","comment","unbound","ambiguous"))):
+        raise ValueError("B19 coverage mismatch")
+    for method,ok in (("fixed",9),("inspect",12)):
+        status = Counter(str(r["result"][0]) for k,r in rows.items() if k.startswith(method+"/") and "result" in r)
+        if not status==report["results"][method]=={"1":ok,"-2":2,"-4":1}:
+            raise ValueError("B19 execution mismatch")
+
+
+def check_b20(raw):
+    """Bind both scanner versions, authorized image history and limited decisions."""
+    base = "docs/evidence/b20/"
+    index = json.loads(raw[B20])
+    local = "cases.json contract.json probe.py protocol.py verify.py workload.py"
+    snapshots = " ".join(f+".txt" for f in ("thread.cclng "+local).split())
+    common = "environment.json sources.json raw.jsonl.gz "
+    groups = {"examples/b20/":"thread.cclng","experiments/b20/":local,base:"usage.jsonl",
+              base+"precheck-01/":common+"error.json "+snapshots,base+"precheck-02/":common+"results.json",
+              base+"run/":common+"results.json",base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys()!={p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b20.thread-argument@1" or index["previous"]!=B19
+            or index["goals"]!=["N01","N05","N11","N13","N15"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="limited_threading_keep_independent_gate"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                                  "self_hosted","host_assembly_removed","speedup","universal_minimum"))):
+        raise ValueError("B20 scope or member mismatch")
+    check_probe_usage(raw,B20,[("precheck-01",1,False),("precheck-02",12,True),("run",58,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    initial,src = load("precheck-01/sources"),load("run/sources")
+    env = load("run/environment")
+    if (len(src)!=30 or not initial.keys()==src.keys() or not src==load("precheck-02/sources")==load("review/sources")
+            or not {B18,B19,"docs/evidence/b18/run/raw.jsonl.gz","experiments/b19/permit.py",
+                    *(k for k in members if not k.startswith(base))}<=src.keys()
+            or any(digest(raw[k])!=v for k,v in src.items())
+            or {k for k in initial if initial[k]!=src[k]}!={"examples/b20/thread.cclng"}
+            or any(digest(raw[base+"precheck-01/"+Path(k).name+".txt"])!=initial[k]
+                   for k in members if not k.startswith(base))
+            or "ValueError: ('scan',)" not in load("precheck-01/error")["traceback"]
+            or not env==load("precheck-01/environment")==load("precheck-02/environment") or env["path"]!=""
+            or env["sha256"]!=json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B20 dependency or failed scanner snapshot mismatch")
+    report = load("review/report")
+    rows = load("run/results")["rows"]
+    if (report["precheck"]["processes"]!=12 or report["main"]["processes"]!=58
+            or report["main"]["injections"]!={"source":1,"words":1,"input":2,"program":2,"patch":3}
+            or len(rows)!=56 or rows["need/original"]!=rows["need/restore"]
+            or rows["need/firstpath"]["edits"]==rows["need/otherpath"]["edits"]
+            or rows["all/unrelated"]["gate"]!="refused" or rows["need/unrelated"]["result"]!=[-4]
+            or any("result" in r for k,r in rows.items() if k.startswith("reject/"))):
+        raise ValueError("B20 coverage mismatch")
+    for method,expected in (("need",(11,133,29,1408,2349)),("all",(10,294,61,1404,2340)),
+                            ("fixed",(5,58,11,628,949))):
+        group = [v for k,v in rows.items() if k.startswith(method+"/")]
+        used = [r for r in group if r["gate"]=="allow"]
+        totals = dict(edits=sum(r["edits"][1] for r in used),definitions=sum(r["edits"][3::2].count(1) for r in used),
+                      calls=sum(r["calls"] for r in used),reads=sum(r["reads"] for r in used))
+        if (len(group)!=15 or (len(used),*totals.values())!=expected or report["main"]["methods"][method]!=
+                dict(decisions=Counter(r["gate"] for r in group),**totals)):
+            raise ValueError("B20 execution mismatch")
+
+
+def check_b21(raw):
+    """Keep source, handoff, image and execution evidence distinct."""
+    base = "docs/evidence/b21/"
+    index = json.loads(raw[B21])
+    batch = "environment.json sources.json raw.jsonl.gz results.json"
+    groups = {"examples/b21/":"separate.cclng assemble.cclng",
+              "experiments/b21/":"contract.json cases.json authority.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":batch,base+"run/":batch,
+              base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys()!={p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b21.consumer-image@1" or index["previous"]!=B20
+            or index["goals"]!=["N01","N05","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="limited_static_assembly_keep_dynamic_alternative"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                                      "self_hosted","host_transport_removed","whole_pipeline_speedup","general_specializer"))):
+        raise ValueError("B21 scope or member mismatch")
+    check_probe_usage(raw,B21,[("precheck-01",12,True),("run",50,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    src,env = load("run/sources"),load("run/environment")
+    if (len(src)!=38 or not src==load("precheck-01/sources")==load("review/sources")
+            or not {B20,"examples/b16/lower.cclng","examples/b18/machine.cclng","examples/b20/thread.cclng",
+                    "docs/evidence/b18/run/raw.jsonl.gz",*(k for k in members if not k.startswith(base))}<=src.keys()
+            or any(digest(raw[k])!=v for k,v in src.items()) or env!=load("precheck-01/environment")
+            or env["path"]!="" or env["sha256"]!=json.loads(raw["docs/evidence/b5/public-01/environment.json"])["s0"]):
+        raise ValueError("B21 dependency mismatch")
+    rows = load("run/results")["rows"]
+    main = load("review/report")["main"]
+    first,other = rows["original"],rows["opposite"]
+    valid = [row for row in rows.values() if "static" in row]
+    faults = [r for row in rows.values() for r in row["faults"].values()]
+    if (len(rows)!=12 or len(valid)!=8 or main["processes"]!=50
+            or [rows[k]["split"] for k in ("missing","duplicate","altered")]!=["definition","definition","body"]
+            or rows["collision"]["edits"]!=[-1] or [first["offset"],rows["moved"]["offset"]]!=[429,4937]
+            or first["source"]!=digest(raw["examples/b16/lower.cclng"]) or first["source"]!=other["source"]
+            or first["static"]!=rows["restore"]["static"] or first["static"]["program"]==other["static"]["program"]
+            or first["dynamic"]["program"]!=other["dynamic"]["program"] or first["static"]["size"]!=7127
+            or [r["static"]["pairs"] for r in (first,other)]!=[246,422]
+            or not Counter(r["gate"] for r in faults)==main["faults"]==
+                    {"boundary":1,"receipt":2,"image":6,"input":1}
+            or any("result" in r for r in faults)
+            or any(r["static"]["result"]!=r["dynamic"]["result"] or r["static"]["gate"]!="allow"
+                   or r["dynamic"]["gate"]!="allow" for r in valid)
+            or {k for k,r in rows.items() if "fixed" in r and r["fixed"]["gate"]!="allow"}
+               !={"relay","renamed","combined"}):
+        raise ValueError("B21 assembly or handoff mismatch")
+
+
+def check_b22(raw):
+    """The equal output of two distinct original definitions cannot certify the source."""
+    base = "docs/evidence/b22/"
+    index = json.loads(raw[B22])
+    batch = "environment.json sources.json raw.jsonl.gz results.json"
+    groups = {"examples/b22/":"generate.cclng",
+              "experiments/b22/":"contract.json cases.json compare.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":batch,base+"run/":batch,
+              base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys()!={p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b22.single-build@1" or index["previous"]!=B21
+            or index["goals"]!=["N01","N02","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="single_build_keep_staged_for_early_checks"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                        "self_hosted","host_authorization_removed","whole_pipeline_speedup","original_recoverable_from_output"))):
+        raise ValueError("B22 scope or member mismatch")
+    check_probe_usage(raw,B22,[("precheck-01",6,True),("run",24,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    src,env = load("run/sources"),load("run/environment")
+    if (len(src)!=47 or not src==load("precheck-01/sources")==load("review/sources")
+            or not {B21,"examples/b16/lower.cclng","examples/b18/machine.cclng","experiments/b21/authority.py",
+                    "docs/evidence/b21/run/raw.jsonl.gz","docs/evidence/b21/precheck-01/raw.jsonl.gz",
+                    *(k for k in members if not k.startswith(base))}<=src.keys()
+            or any(digest(raw[k])!=v for k,v in src.items()) or env!=load("precheck-01/environment")
+            or env!=json.loads(raw["docs/evidence/b21/run/environment.json"])):
+        raise ValueError("B22 historical dependencies or platform mismatch")
+    rows = load("run/results")["rows"]
+    report = load("review/report")
+    main,paired = report["main"],report["paired"]
+    used = {k for k,v in rows.items() if v.get("gate")=="allow"}
+    faults = Counter(f["gate"] for v in rows.values() for f in v["faults"].values())
+    if (len(rows)!=15 or main["processes"]!=24 or report["precheck"]["processes"]!=6
+            or not used==set(paired["paired"])|{"between"} or len(used)!=9
+            or not faults==main["faults"]=={"boundary":3,"plan":1,"image":3,"receipt":2,"input":1,"frame":1}
+            or {k:v["stage"] for k,v in rows.items() if v["stage"]!=1}!=
+               {"badframe":-1,"missing":-2,"duplicate":-2,"collision":-3,"badvm":-4}
+            or rows["altered"]["gate"]!="definition" or "image" in rows["altered"]
+            or not rows["original"]["image"]==rows["between"]["image"]==rows["restore"]["image"]
+            or (rows["original"]["start"],rows["between"]["start"])!=(429,1089)
+            or [paired[k]["processes"] for k in ("old","single","old_rejected","single_rejected")]!=[24,8,5,4]
+            or main["results"]!={"1":7,"-2":1,"-4":1} or main["matches"]!=1132 or main["pairs"]!=1675):
+        raise ValueError("B22 scope of comparison or rejection mismatch")
+
+
+def check_b23(raw):
+    """Translation, replacement policy and execution are separate obligations."""
+    base = "docs/evidence/b23/"
+    index = json.loads(raw[B23])
+    batch = "environment.json sources.json raw.jsonl.gz results.json"
+    groups = {"examples/b23/":"generate.cclng",
+              "experiments/b23/":"contract.json cases.json authority.py compare.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":batch,base+"run/":batch,
+              base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys()!={p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b23.source-tape@1" or index["previous"]!=B22
+            or index["goals"]!=["N01","N02","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="source_tape_keep_direct_and_early_gate"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                        "self_hosted","host_authorization_removed","whole_pipeline_speedup","host_supplied_candidate_tape"))):
+        raise ValueError("B23 scope or member mismatch")
+    check_probe_usage(raw,B23,[("precheck-01",15,True),("run",63,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    src,env = load("run/sources"),load("run/environment")
+    if (len(src)!=55 or not src==load("precheck-01/sources")==load("review/sources")
+            or not {B22,"examples/b16/lower.cclng","examples/b18/machine.cclng","examples/b18/build.cclng",
+                    "experiments/b18/review.py","examples/b22/generate.cclng","experiments/b20/verify.py",
+                    *(k for k in members if not k.startswith(base))}<=src.keys()
+            or any(digest(raw[k])!=v for k,v in src.items()) or env!=load("precheck-01/environment")
+            or env!=json.loads(raw["docs/evidence/b22/run/environment.json"])):
+        raise ValueError("B23 historical dependencies or platform mismatch")
+    rows,report = load("run/results")["rows"],load("review/report")
+    main,paired = report["main"],report["paired"]
+    used = {k for k,v in rows.items() if v.get("gate")=="allow"}
+    if (len(rows)!=17 or main["processes"]!=63 or report["precheck"]["processes"]!=15
+            or used!={"original","backward","alias","operands","combined","hop","edge","restore"}
+            or {k:v["stage"] for k,v in rows.items() if v["stage"]!=1}!={"syntax":-5,"extra":-5,"missing":-2}
+            or any("image" in v for k,v in rows.items() if k not in used)
+            or main["gates"]!={"allow":8,"coverage":3,"order":2,"translation":1}
+            or main["faults"]!={"translation":2,"boundary":1,"plan":1,"image":2,"input":1,"frame":2,"contract":1}
+            or any(rows[a]["source"]!=rows[b]["source"] or rows[a]["tape"]!=rows[b]["tape"]
+                   or rows[b]["gate"]!="order" for a,b in (("backward","pinned"),("operands","wrongfirst")))
+            or not rows["original"]["image"]==rows["alias"]["image"]==rows["restore"]["image"]
+            or rows["original"]["source"]==rows["alias"]["source"]
+            or [paired[k]["steps"] for k in ("single","two","late","early")]!=[8084100,10949947,6028289,2200577]
+            or [paired[k]["steps"] for k in ("all_single","all_two")]!=[14112389,13150524]
+            or main["matches"]!=1171 or main["pairs"]!=1843):
+        raise ValueError("B23 comparison or authorization mismatch")
+
+
+def check_b24(raw):
+    """A local correspondence or a cached verdict cannot authorize an entire consumer."""
+    base = "docs/evidence/b24/"
+    index = json.loads(raw[B24])
+    batch = "environment.json sources.json raw.jsonl.gz results.json"
+    groups = {"examples/b24/":"check.cclng",
+              "experiments/b24/":"contract.json cases.json review.py protocol.py probe.py",
+              base:"usage.jsonl",base+"precheck-01/":batch,base+"run/":batch,
+              base+"review/":"sources.json report.json"}
+    members = index["sha256"]
+    if (members.keys()!={p+f for p,names in groups.items() for f in names.split()}
+            or any(digest(raw[k])!=v for k,v in members.items())
+            or index["id"]!="b24.reverse-check@1" or index["previous"]!=B23
+            or index["goals"]!=["N01","N02","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["decision"]!="local_correspondence_keep_outer_close_prefix"
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                        "self_hosted","host_authorization_removed","whole_program_verified",
+                        "general_equivalence","subject_execution"))):
+        raise ValueError("B24 scope or member mismatch")
+    check_probe_usage(raw,B24,[("precheck-01",8,True),("run",52,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    src,env = load("run/sources"),load("run/environment")
+    if (len(src)!=63 or not src==load("precheck-01/sources")==load("review/sources")
+            or not {B23,"docs/evidence/b23/run/raw.jsonl.gz","experiments/b23/authority.py",
+                    "experiments/b18/review.py",*(k for k in members if not k.startswith(base))}<=src.keys()
+            or any(digest(raw[k])!=v for k,v in src.items()) or env!=load("precheck-01/environment")
+            or env!=json.loads(raw["docs/evidence/b23/run/environment.json"])):
+        raise ValueError("B24 historical dependencies or platform mismatch")
+    rows,report = load("run/results")["rows"],load("review/report")
+    main = report["main"]
+    if (len(rows)!=52 or main["processes"]!=52 or report["precheck"]["processes"]!=8
+            or set(main["costs"])!={"check"} or main["max_words"]!=3211
+            or not Counter(r["status"] for r in rows.values())==main["status"]==
+               {"ok":12,"coverage":5,"order":3,"different":15,"unfinished":4,"invalid":4,"source":4,"image":5}
+            or sum(main["unlisted"].values())!=32
+            or any(rows[k]["status"]!="ok" or rows[k]["outer"]!="image" for k in ("other_vm","no_call"))
+            or any(rows[k]["reply"][1]!=0 for k in rows if rows[k]["status"] in ("unfinished","different"))
+            or [rows[k]["status"] for k in ("exit_hidden","exit_seen","combined","combined_forward")]!=
+               ["unfinished","different","ok","order"]):
+        raise ValueError("B24 limited verification mismatch")
+
+
+def check_b25(raw):
+    """Keep the interrupted prefix, its distinct continuation and two consumers together."""
+    base = "docs/evidence/b25/"
+    index = json.loads(raw[B25])
+    batch = "environment.json sources.json raw.jsonl.gz results.json"
+    groups = {"examples/b25/":"header.cclng lower.cclng check.cclng apply.cclng reader.cclng link.cclng",
+              "experiments/b25/":"contract.json cases.json external.json integration.py review.py protocol.py probe.py resume.py",
+              base:"usage.jsonl",base+"review/":"sources.json report.json",
+              base+"translation/":"environment.json sources.json raw.jsonl.gz error.json",
+              **{base+stage+"/":batch for stage in ("precheck-01","suffix","transfer","integration")}}
+    members = index["sha256"]
+    expected = {p+f for p,names in groups.items() for f in names.split()}
+    saved = {k:base+"translation/"+Path(k).name+".txt" for k in expected
+             if not k.startswith(base) and not k.endswith("/resume.py")}
+    if (members.keys()!=expected|set(saved.values()) or any(digest(raw[k])!=v for k,v in members.items())
+            or any(raw[k]!=raw[snapshot] for k,snapshot in saved.items())
+            or index["id"]!="b25.read-bridge@1" or index["previous"]!=B24
+            or index["goals"]!=["N01","N02","N11","N13","N15","N20"] or index["scope"]!="PROBE_ONLY"
+            or index["stages"]!=["B25","B26","B27"] or index["decision"]!="shared_reader_keep_direct"
+            or index["translation_interrupted"] is not True
+            or index["continuation"]!={"prefix":23,"suffix":4,"logical":10497,"packed":2626,"rerun_calls":0}
+            or any(index[k] is not False for k in ("formal_freeze","independent_toolchain","native_execution",
+                        "self_hosted","host_authorization_removed","whole_pipeline_speedup","new_cognitive_result"))):
+        raise ValueError("B25 scope, interruption or member mismatch")
+    check_probe_usage(raw,B25,[("precheck-01",16,True),("translation",23,False),("suffix",4,True),
+                               ("transfer",54,True),("integration",44,True),("review",0,True)])
+
+    def load(path):
+        return json.loads(raw[base+path+".json"])
+
+    old,src = load("translation/sources"),load("suffix/sources")
+    env = load("translation/environment")
+    if (len(old)!=28 or old!=load("precheck-01/sources")
+            or not src==load("transfer/sources")==load("integration/sources")==load("review/sources")
+            or src.keys()!=old.keys()|{"experiments/b25/resume.py","examples/b16/unpack.cclng"}
+            or not {B24,"examples/e1/lineage.cclng","examples/b10/resolve.cclng","examples/b14/check.cclng",
+                    "examples/b16/lower.cclng",*saved}<=old.keys() or any(src[k]!=v for k,v in old.items())
+            or any(digest(raw[k])!=v for k,v in src.items())
+            or any(load(k+"/environment")!=env for k in ("precheck-01","suffix","transfer","integration"))
+            or env!=json.loads(raw["docs/evidence/b24/run/environment.json"])
+            or "('limit', 'reject/duplicate')" not in load("translation/error")["traceback"]):
+        raise ValueError("B25 historical dependencies or interruption mismatch")
+    report = load("review/report")
+    rows = load("suffix/results")["rows"]
+    data = load("transfer/results")["rows"]
+    apps = load("integration/results")["rows"]
+    if (rows["reject/duplicate"]!=-3 or rows["reject/depth"]!=-5
+            or rows["col"]["table"]!=rows["same"]["table"] or rows["alias"]["gate"]!="source"
+            or report["interrupted"]["calls"]!=23 or report["translation"]["calls"]!=4
+            or report["transfer"]["outcomes"]!={"OK":10,"E_OVERFLOW":4,"E_BOUNDS":10}
+            or any(data["new"+n]["known_table"] for n in ("0","1"))
+            or data["use/col/1"]["reads"]==data["use/swap/1"]["reads"]
+            or [data["use/new"+n+"/2"]["result"] for n in ("0","1")]!=["E_OVERFLOW","E_BOUNDS"]
+            or sum(k.startswith("app/") for k in apps)!=10
+            or sum(v["calls"] for k,v in apps.items() if k.startswith("app/"))!=318
+            or Counter(v for k,v in apps.items() if k.startswith("fault/"))!={"source":2,"outer":4,"binding":2}
+            or [report["integration"]["costs"][k]["steps"] for k in ("original","silent")]!=[24325,297830]):
+        raise ValueError("B25–B27 transfer or adoption mismatch")
+
+
 def render(root):
     raw = {p: (root / p).read_bytes() for p in INPUTS}
     spec = raw[SPEC].decode("utf-8")
@@ -373,7 +1612,7 @@ def render(root):
     related = {}
     for key, expected in (("N19", ["N05", "N08", "N11", "N14", "N17"]),
                           ("N20", ["N02", "N06", "N08", "N09", "N11", "N17", "N19"])):
-        decision = decisions[ADDITIONS[key][0]]
+        decision = decisions[GOAL_ROUTES[key][0]]
         related[key] = re.findall(r"^\|(N\d+) ", raw[decision].decode("utf-8"), re.M)
         if sorted(related[key]) != expected:
             raise ValueError(f"{key} cross-goal mapping mismatch")
@@ -385,6 +1624,27 @@ def render(root):
     check_binding(raw)
     check_translation(raw)
     check_handoff(raw)
+    check_b6(raw)
+    check_b6b(raw)
+    check_b7(raw)
+    check_b8(raw)
+    check_b9(raw)
+    check_b10(raw)
+    check_b11(raw)
+    check_b12(raw)
+    check_b13(raw)
+    check_b14(raw)
+    check_b15(raw)
+    check_b16(raw)
+    check_b17(raw)
+    check_b18(raw)
+    check_b19(raw)
+    check_b20(raw)
+    check_b21(raw)
+    check_b22(raw)
+    check_b23(raw)
+    check_b24(raw)
+    check_b25(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24
@@ -398,7 +1658,7 @@ def render(root):
           "[规范](../../SPEC.md) · [原表](requirements.csv) · "
           + " · ".join(f"[ADR {n}](../adr/{Path(p).name})" for n, p in decisions.items())
           + " · [验证路线](../planning/m0.md) · [原文行号与哈希](source-map.json)",
-          "", "全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d](../evidence/b2d/index.json)、[B3](../evidence/b3/index.json)、[B4](../evidence/b4/index.json)、[B5](../evidence/b5/index.json) 仅检验局部命题，尚无第二代验收。", "",
+          "", "全部为开放目标。[M0](../evidence/m0/index.json)、[B1](../evidence/b1/index.json)、[B2](../evidence/b2/index.json) 与 N13、N15 的 [B2d](../evidence/b2d/index.json)、[B3](../evidence/b3/index.json)、[B4](../evidence/b4/index.json)、[B5](../evidence/b5/index.json) 仅检验局部命题，尚无第二代验收。首个探针对应问题入口，后续批次独立登记。[B6 预检](../evidence/b6/index.json)在 83/84 次时中断，复核仅确认已保存前缀，不能登记整批通过。[B6b](../evidence/b6b/index.json)另计固定循环与生成复用的成本。[B7](../evidence/b7/index.json)保留受限验译与未决分类反例。[B8](../evidence/b8/index.json)只核对叶函数指令编码和静态行为。[B9](../evidence/b9/index.json)主批在空文件处中断，静态对象复核与非空异常帧另列。[B10](../evidence/b10/index.json)用来源表核对单个静态引用，未链接。[B11](../evidence/b11/index.json)生成单节引用对象，对照中断及独立补查分列。[B12](../evidence/b12/index.json)检验一份声明生成一对对象，交接资格仅离线核对。[B13](../evidence/b13/index.json)逐版核对单次调用内的局部复用，减少部分编辑的解释器步数，未证实墙钟优势。[B14](../evidence/b14/index.json)核对限定叶的运算顺序及故障出口，保留合同不符但返回值相同的反例。[B15](../evidence/b15/index.json)从两个完整静态对象核对目标、故障及邻接内容，保留首次预检失败。[B16](../evidence/b16/index.json)从实际函数提取受检计算，原批中断，长帧补查及合并覆盖另计。[B17](../evidence/b17/index.json)检验调用前段的动态下标与短路，单列后段拒绝和分组信息损失。[B18](../evidence/b18/index.json)让已核准的循环产物参与下一次提取，保留直调，接线仍依赖宿主。[B19](../evidence/b19/index.json)从调用点核对产物要求，主批中断后只补未执行后缀，有限来源清单亦可覆盖。[B20](../evidence/b20/index.json)由 CCL 按调用依赖确定传参位置，保留首次预检失败和宿主装配边界。[B21](../evidence/b21/index.json)从原件生成完整消费者，保留运行时传表对照、宿主转运与独立核准。[B22](../evidence/b22/index.json)撤去生成阶段间的转运，保留原件核对、较高峰值和迟拒成本。[B23](../evidence/b23/index.json)由工具内的定义生成指令表，保留直调和分段早拒。[B24](../evidence/b24/index.json)独立逆查局部表及读序，保留未核完状态和外层整件核准。[B25–B27](../evidence/b25/index.json)共用同一读表工具链，保留 B25 中断、续行、跨来源核对及直调优势。", "",
           "N19 关联 " + "、".join(related["N19"]) + "。[交互反馈研究](../research/interactive-feedback.md)提出的 I1 尚未实施。", "",
           "N20 关联 " + "、".join(related["N20"]) + "。[保真研究](../research/fidelity.md)提出的 Q1 尚未实施。N17 的自主诊断按 L1 另验。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]
@@ -413,7 +1673,12 @@ def render(root):
             "matrix-summary.json": encode(dict(version=VERSION, requirements=len(rows),
                                                open=len(rows), validated=0)),
             "source-map.json": encode(dict(source=SPEC, lines_inclusive=spans, related=related,
-                                           followups={"N13": [B2, B2D, B3, B4, B5], "N15": [B2D, B3, B4, B5]},
+                                           followups={"N01": [B16, B17, B18, B19, B20, B21, B22, B23, B24, B25], "N02": [B13, B22, B23, B24, B25], "N05": [B13, B20, B21], "N08": [B17, B18],
+                                                      "N11": [B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25],
+                                                      "N13": [B2, B2D, B3, B4, B5, B6, B6B, B7, B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25],
+                                                      "N14": [B8, B9, B10, B11, B12, B14, B15],
+                                                      "N15": [B2D, B3, B4, B5, B6, B6B, B7, B16, B18, B19, B20, B21, B22, B23, B24, B25], "N19": [B13],
+                                                      "N20": [B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B19, B21, B22, B23, B24, B25]},
                                            sha256={p: digest(data) for p, data in raw.items()}))}
 
 

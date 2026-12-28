@@ -1,0 +1,164 @@
+{
+  "program": [
+    0,
+    1,
+    2,
+    0,
+    -1,
+    2,
+    0,
+    1,
+    1,
+    0
+  ],
+  "accepted": "8bc183c000700d03c270034898c3b803000080c3b802000080c3",
+  "shape": {
+    "instructions": 11,
+    "branches": 2
+  },
+  "rejected": "8bc183c000700803c270034898c3b803000080c3b802000080c3",
+  "reason": "invalid target, reused block or wrong step at 5",
+  "values": [
+    [
+      "x_y",
+      7,
+      3,
+      4
+    ],
+    [
+      "y_x",
+      7,
+      3,
+      -4
+    ],
+    [
+      "min",
+      0,
+      0,
+      -2147483648
+    ],
+    [
+      "sub_min",
+      0,
+      0,
+      2147483649
+    ],
+    [
+      "cancel",
+      2147483647,
+      0,
+      2147483649
+    ],
+    [
+      "plus_zero",
+      2147483647,
+      0,
+      2147483647
+    ],
+    [
+      "gap",
+      1,
+      2147483647,
+      2147483650
+    ],
+    [
+      "leaf",
+      2147483647,
+      0,
+      2147483650
+    ],
+    [
+      "leaf",
+      -2147483648,
+      1,
+      2147483649
+    ],
+    [
+      "leaf",
+      7,
+      3,
+      4
+    ]
+  ],
+  "tool_versions": {
+    "gcc.exe": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r2) 14.2.0",
+    "objdump.exe": "GNU objdump (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r2) 2.43.1"
+  },
+  "target": "x86_64-w64-mingw32",
+  "objects": {
+    "direct": {
+      "c_bytes": 17072,
+      "object_bytes": 24782
+    },
+    "leaf": {
+      "c_bytes": 421,
+      "object_bytes": 764
+    }
+  },
+  "jobs": [
+    "x_y/direct",
+    "x_y/0",
+    "x_y/1",
+    "y_x/direct",
+    "y_x/0",
+    "y_x/1",
+    "add/direct",
+    "add/0",
+    "add/1",
+    "self/direct",
+    "self/0",
+    "self/1",
+    "plus_zero/direct",
+    "plus_zero/0",
+    "plus_zero/1",
+    "k127/direct",
+    "k127/0",
+    "k127/1",
+    "k128/direct",
+    "k128/0",
+    "k128/1",
+    "k129/direct",
+    "k129/0",
+    "k129/1",
+    "km128/direct",
+    "km128/0",
+    "km128/1",
+    "km129/direct",
+    "km129/0",
+    "km129/1",
+    "min/direct",
+    "min/0",
+    "min/1",
+    "sub_min/direct",
+    "sub_min/0",
+    "sub_min/1",
+    "cancel/direct",
+    "cancel/0",
+    "cancel/1",
+    "gap/direct",
+    "gap/0",
+    "gap/1",
+    "leaf/direct",
+    "leaf/0",
+    "leaf/1",
+    "chain/direct",
+    "chain/0",
+    "chain/1",
+    "bad0/0",
+    "bad0/1",
+    "bad1/0",
+    "bad1/1",
+    "bad2/0",
+    "bad2/1",
+    "bad3/0",
+    "bad3/1",
+    "bad4/0",
+    "bad4/1",
+    "bad5/0",
+    "bad5/1",
+    "bad6/0",
+    "bad6/1",
+    "bad7/0",
+    "bad7/1"
+  ]
+}

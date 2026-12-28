@@ -1,0 +1,110 @@
+{
+  "precheck": {
+    "processes": 8,
+    "costs": {
+      "check": {
+        "calls": 8,
+        "steps": 7517867,
+        "program_bytes": 81784,
+        "input_bytes": 255847,
+        "process_ns": 1277528900,
+        "write_ns": 24801100,
+        "peak_buffer": 129384
+      }
+    },
+    "status": {
+      "ok": 3,
+      "different": 1,
+      "coverage": 1,
+      "unfinished": 1,
+      "invalid": 1,
+      "source": 1
+    },
+    "exact": {
+      "ok": 4,
+      "unlisted": 1,
+      "coverage": 1,
+      "unavailable": 1,
+      "source": 1
+    },
+    "unlisted": {
+      "different": 1
+    },
+    "outer": {
+      "allow": 4,
+      "translation": 2,
+      "coverage": 1,
+      "unavailable": 1
+    },
+    "ns": {
+      "archive": 58189000,
+      "pack": 3798200,
+      "decode": 3850900,
+      "exact": 6900,
+      "reference": 2053300,
+      "outer": 10331700
+    },
+    "max_words": 3148,
+    "max_bytes": 12575
+  },
+  "main": {
+    "processes": 52,
+    "costs": {
+      "check": {
+        "calls": 52,
+        "steps": 52644785,
+        "program_bytes": 531596,
+        "input_bytes": 1664396,
+        "process_ns": 5408713600,
+        "write_ns": 113141700,
+        "peak_buffer": 129384
+      }
+    },
+    "status": {
+      "ok": 12,
+      "order": 3,
+      "coverage": 5,
+      "source": 4,
+      "different": 15,
+      "image": 5,
+      "invalid": 4,
+      "unfinished": 4
+    },
+    "exact": {
+      "ok": 10,
+      "order": 2,
+      "coverage": 3,
+      "source": 1,
+      "unlisted": 32,
+      "unavailable": 4
+    },
+    "unlisted": {
+      "different": 15,
+      "order": 1,
+      "coverage": 2,
+      "ok": 4,
+      "source": 3,
+      "image": 5,
+      "unfinished": 2
+    },
+    "outer": {
+      "allow": 10,
+      "order": 3,
+      "coverage": 4,
+      "translation": 19,
+      "image": 5,
+      "frame": 7,
+      "unavailable": 4
+    },
+    "ns": {
+      "archive": 61876400,
+      "pack": 24003500,
+      "decode": 24278600,
+      "exact": 86000,
+      "reference": 11360500,
+      "outer": 74685600
+    },
+    "max_words": 3211,
+    "max_bytes": 12827
+  }
+}

@@ -1,0 +1,26 @@
+#!ccl locale=en
+# S0 reference. Separate input, no byte encoding. The host supplies well-formed p and I32 pairs.
+fn value(d: Array<I64>, at: I64) -> I64:
+    var acc = d[at + d[1]]
+    var i = 2
+    while i <= d[0]:
+        var rhs = d[i + 2]
+        if d[i + 1] == 0:
+            rhs = d[at]
+        if d[i + 1] == 1:
+            rhs = d[at + 1]
+        if d[i] == 1:
+            acc = acc + rhs
+        else:
+            acc = acc - rhs
+        if acc < -2147483648 or acc > 2147483647:
+            return 2147483649 + (i - 2) / 3
+        i = i + 3
+    return acc
+
+fn main():
+    let d = read_ints()
+    var j = 1 + d[0]
+    while j < len(d):
+        print(value(d, j))
+        j = j + 2

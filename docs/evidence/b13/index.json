@@ -1,0 +1,49 @@
+{
+  "id": "b13.edit-series@1",
+  "goals": [
+    "N02",
+    "N05",
+    "N11",
+    "N13",
+    "N19",
+    "N20"
+  ],
+  "previous": "docs/evidence/b12/index.json",
+  "scope": "PROBE_ONLY",
+  "decision": "bounded_reuse_steps_only",
+  "formal_freeze": false,
+  "independent_toolchain": false,
+  "native_execution": false,
+  "linked": false,
+  "actual_delivery": false,
+  "streaming": false,
+  "persistent_cache": false,
+  "wall_time_advantage": false,
+  "observed": {
+    "ccl_calls": 131,
+    "cpu_s": 5.6875,
+    "wall_s": 5.552552699995431,
+    "peak_commit_bytes": 24690688,
+    "evidence_bytes_excluding_index": 67864
+  },
+  "sha256": {
+    "docs/evidence/b13/precheck-01/environment.json": "b8493a627451153dff284da49089b7f886eb0b5afb1355c0dc118d6896a6f940",
+    "docs/evidence/b13/precheck-01/plan.json": "157d473a3d2609626f0b2fd1e3a74812eaeafd7f6d832cdf859847656d2aeaca",
+    "docs/evidence/b13/precheck-01/raw.jsonl.gz": "1d37a144bfcb59bedc889736f593d6865913599a7472cb65e6dcb4b0d857b097",
+    "docs/evidence/b13/precheck-01/sources.json": "137aa85c33d7492da0bd8b9d4d6211c45458dae42ab127be28d38dc5dd8997c3",
+    "docs/evidence/b13/review/report.json": "e3fc2eae1c295fd1c927944dfb9acb526408aa405db6d3c0fe487378f2a9d8b0",
+    "docs/evidence/b13/review/sources.json": "137aa85c33d7492da0bd8b9d4d6211c45458dae42ab127be28d38dc5dd8997c3",
+    "docs/evidence/b13/run/environment.json": "b8493a627451153dff284da49089b7f886eb0b5afb1355c0dc118d6896a6f940",
+    "docs/evidence/b13/run/raw.jsonl.gz": "bf72653f473d2b3b07ae4848fd353551bf23acedc8e5dbac6113d301b828ecb9",
+    "docs/evidence/b13/run/results.json": "107757a6dc857ad63def213d17f92050a14a364beeea7cb20004a8aee3981b98",
+    "docs/evidence/b13/run/sources.json": "137aa85c33d7492da0bd8b9d4d6211c45458dae42ab127be28d38dc5dd8997c3",
+    "docs/evidence/b13/run/timings.json": "e13f161897cf1562e18e3c72d756ddb2b8a95f236d474b4aea9cf464b934cde6",
+    "docs/evidence/b13/usage.jsonl": "34b9343e7c0a5d4da1130acab7edf1c2df66ff0bfe151290e53f8098c6362ab9",
+    "examples/b13/edits.cclng": "5395add7dd78613c4ebae94becd2501e297af3589fb1bcecc1a312ecc24b07d3",
+    "experiments/b13/cases.json": "687ca6aafb714838c7a445bb33a47ee18e724edd8ecb0b6f6878b3bab43b350a",
+    "experiments/b13/contract.json": "d61c729b26961d77de1a6c9b28f8a09b1ac1032df2cee10e4ea170f4f08a9223",
+    "experiments/b13/probe.py": "8d3c44d8cfd902f02522521323eadce8094446d5db1af399791a7ee9dd619377",
+    "experiments/b13/review.py": "546e49ec12d810435e138bec1147c7f2c40154fb8d98fa0b80417414c28c09ce",
+    "experiments/b13/series.py": "6ce77a2095a04d3440e727d7217164556563df371b71a18641414fa6256bb2cb"
+  }
+}

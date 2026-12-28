@@ -1,0 +1,104 @@
+{
+  "tables": 8,
+  "distinct": 6,
+  "trials": 34,
+  "rejected": 10,
+  "outcomes": {
+    "PASS": 15,
+    "REJECT": 17,
+    "E_BOUNDS": 2
+  },
+  "attempted_bytes": 1221,
+  "later_reject": [
+    "origin/tail",
+    "origin/newpos",
+    "origin/field",
+    "rename/newpos",
+    "binding/bindok"
+  ],
+  "offline": {
+    "fixed": {
+      "status_change": [
+        "origin/moved",
+        "origin/chain",
+        "origin/newpos",
+        "reverse/onepast",
+        "reverse/huge",
+        "rename/moved",
+        "rename/newpos",
+        "shift/shiftok",
+        "binding/bindok"
+      ],
+      "trace_only": [
+        "origin/alias",
+        "shift/base",
+        "binding/base"
+      ],
+      "attempted_bytes": 1224
+    },
+    "eager": {
+      "status_change": [
+        "origin/onepast",
+        "origin/huge",
+        "origin/tiny",
+        "origin/minimum"
+      ],
+      "trace_only": [
+        "origin/early",
+        "origin/mid",
+        "origin/earlytwo",
+        "origin/inside",
+        "strict/base",
+        "order/earlytwo"
+      ],
+      "attempted_bytes": 1291
+    }
+  },
+  "costs": {
+    "derive": {
+      "calls": 8,
+      "steps": 21735784,
+      "input_bytes": 289118,
+      "stdout_bytes": 29169,
+      "write_ns": 4783600,
+      "process_ns": 1557815200,
+      "buffer": 252000
+    },
+    "execute": {
+      "calls": 34,
+      "steps": 1117695,
+      "input_bytes": 23265,
+      "stdout_bytes": 26560,
+      "write_ns": 21568900,
+      "process_ns": 2034863100,
+      "buffer": 5000
+    },
+    "plain": {
+      "calls": 34,
+      "steps": 30772,
+      "input_bytes": 11449,
+      "stdout_bytes": 8396,
+      "write_ns": 19839600,
+      "process_ns": 4027314500,
+      "buffer": 1312
+    },
+    "traced": {
+      "calls": 34,
+      "steps": 41210,
+      "input_bytes": 11449,
+      "stdout_bytes": 15743,
+      "write_ns": 14195600,
+      "process_ns": 4020022100,
+      "buffer": 1312
+    },
+    "reject": {
+      "calls": 10,
+      "steps": 9171444,
+      "input_bytes": 218115,
+      "stdout_bytes": 14742,
+      "write_ns": 8104100,
+      "process_ns": 1275299400,
+      "buffer": 141344
+    }
+  }
+}

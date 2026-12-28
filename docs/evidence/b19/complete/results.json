@@ -1,0 +1,1622 @@
+{
+  "rows": {
+    "fixed/forward": {
+      "proposal": [
+        2,
+        0,
+        49
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/forward": {
+      "proposal": [
+        2,
+        0,
+        28
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fault/wrongmeaning": {
+      "submitted": [
+        2,
+        0,
+        11
+      ],
+      "seq": 3,
+      "gate": "behavior",
+      "words": "fcaa0feafb83c4eea17d29d3fd14922daa951ec19da352d0bbc40d747304fa6e"
+    },
+    "fault/wrongread": {
+      "submitted": [
+        2,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "behavior",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7"
+    },
+    "fault/wrongrequest": {
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "request",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7"
+    },
+    "fixed/backward": {
+      "proposal": [
+        3,
+        0,
+        63
+      ],
+      "caller": "d14baac8b2548e6c3b0f92758f2c900e78c4315a63cd44a7598ec93ace84eca7",
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "allow",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7",
+      "control": "reverse/real",
+      "invocations": 194,
+      "reads": 422,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/backward": {
+      "proposal": [
+        3,
+        0,
+        63
+      ],
+      "caller": "d14baac8b2548e6c3b0f92758f2c900e78c4315a63cd44a7598ec93ace84eca7",
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "allow",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7",
+      "control": "reverse/real",
+      "invocations": 194,
+      "reads": 422,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fault/changedwords": {
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "delivery",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fixed/pinned": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/pinned": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fault/samewords": {
+      "submitted": [
+        2,
+        4518244,
+        28
+      ],
+      "seq": 7,
+      "gate": "source",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fault/afterchoice": {
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 7,
+      "gate": "delivery",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fixed/value": {
+      "proposal": [
+        1,
+        0,
+        49
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        1,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/value": {
+      "proposal": [
+        1,
+        0,
+        28
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        1,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fixed/permutation": {
+      "proposal": [
+        2,
+        0,
+        49
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/permutation": {
+      "proposal": [
+        2,
+        0,
+        28
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fixed/identifiers": {
+      "proposal": [
+        2,
+        0,
+        19
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        19
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/identifiers": {
+      "proposal": [
+        2,
+        0,
+        19
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        19
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/real",
+      "invocations": 194,
+      "reads": 246,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fixed/declaration": {
+      "proposal": [
+        3,
+        0,
+        63
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "allow",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7",
+      "control": "reverse/real",
+      "invocations": 194,
+      "reads": 422,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "inspect/declaration": {
+      "proposal": [
+        3,
+        0,
+        63
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        3,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "allow",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7",
+      "control": "reverse/real",
+      "invocations": 194,
+      "reads": 422,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fixed/cosmetic": {
+      "proposal": [
+        1,
+        0,
+        0
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf"
+    },
+    "inspect/cosmetic": {
+      "proposal": [
+        1,
+        0,
+        28
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        1,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "fault/outside": {
+      "submitted": [
+        1,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "membership",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fixed/lost": {
+      "proposal": [
+        2,
+        4518244,
+        0
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47"
+    },
+    "inspect/lost": {
+      "proposal": [
+        2,
+        4518244,
+        0
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47"
+    },
+    "fault/lostsource": {
+      "submitted": [
+        2,
+        4518244,
+        28
+      ],
+      "seq": 7,
+      "gate": "source",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fixed/restored": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "inspect/restored": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "fixed/sameorigin": {
+      "proposal": [
+        2,
+        4518244,
+        76
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        76
+      ],
+      "seq": 91,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "inspect/sameorigin": {
+      "proposal": [
+        2,
+        4518244,
+        76
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        76
+      ],
+      "seq": 91,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "fixed/differentorder": {
+      "proposal": [
+        1,
+        0,
+        0
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf"
+    },
+    "inspect/differentorder": {
+      "proposal": [
+        1,
+        0,
+        34
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        1,
+        0,
+        34
+      ],
+      "seq": 5,
+      "gate": "allow",
+      "words": "a8440e48579db822d7438af8865867e672d43826991b57eeb986f85689a7e591",
+      "control": "swapped/clean",
+      "invocations": 5,
+      "reads": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "fixed/requireorder": {
+      "proposal": [
+        2,
+        0,
+        0
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "inspect/requireorder": {
+      "proposal": [
+        2,
+        0,
+        0
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "fixed/rightonly": {
+      "proposal": [
+        1,
+        0,
+        0
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf"
+    },
+    "inspect/rightonly": {
+      "proposal": [
+        1,
+        0,
+        63
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf",
+      "submitted": [
+        1,
+        0,
+        63
+      ],
+      "seq": 2,
+      "gate": "allow",
+      "words": "d0301de9a02047823bca24bbdb59e7a45d4ad71b649de5fb95accff33fa7c3d7",
+      "control": "reverse/real",
+      "invocations": 194,
+      "reads": 422,
+      "result": [
+        1,
+        23,
+        1,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        256,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        2,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0,
+        5,
+        0,
+        3,
+        0
+      ]
+    },
+    "fixed/nomatch": {
+      "proposal": [
+        1,
+        0,
+        0
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf"
+    },
+    "inspect/nomatch": {
+      "proposal": [
+        1,
+        0,
+        0
+      ],
+      "caller": "0419a3426c7d76c4f702e2e74f28e11827e40e7c25a8ca598d61988cb2690edf"
+    },
+    "fixed/empty": {
+      "proposal": [
+        2,
+        0,
+        0
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "inspect/empty": {
+      "proposal": [
+        2,
+        0,
+        0
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "fault/nooffer": {
+      "submitted": [
+        2,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "membership",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371"
+    },
+    "fixed/mixed": {
+      "proposal": [
+        -1
+      ],
+      "caller": "a72768f94b90e85fb273c92bcb4dc9c02f9a5bf1f19bffc7c34e6e2e0bd71bd5"
+    },
+    "inspect/mixed": {
+      "proposal": [
+        -1
+      ],
+      "caller": "a72768f94b90e85fb273c92bcb4dc9c02f9a5bf1f19bffc7c34e6e2e0bd71bd5"
+    },
+    "fixed/comment": {
+      "proposal": [
+        -1
+      ],
+      "caller": "ae73a363d35c9babeefbaee724f52dcba47869e0a3c23746f42f3dfdd45893c6"
+    },
+    "inspect/comment": {
+      "proposal": [
+        -1
+      ],
+      "caller": "ae73a363d35c9babeefbaee724f52dcba47869e0a3c23746f42f3dfdd45893c6"
+    },
+    "fixed/unbound": {
+      "proposal": [
+        -1
+      ],
+      "caller": "8c6f1e6c83ddaada0cdc449c9f66f926b9f4c93fe25bd7cbda94c3263b8a1874"
+    },
+    "inspect/unbound": {
+      "proposal": [
+        -1
+      ],
+      "caller": "8c6f1e6c83ddaada0cdc449c9f66f926b9f4c93fe25bd7cbda94c3263b8a1874"
+    },
+    "fixed/ambiguous": {
+      "proposal": [
+        -1
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "inspect/ambiguous": {
+      "proposal": [
+        -1
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d"
+    },
+    "fixed/wronghead": {
+      "proposal": [
+        2,
+        0,
+        49
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/fake",
+      "invocations": 3,
+      "reads": 3,
+      "result": [
+        -2
+      ]
+    },
+    "inspect/wronghead": {
+      "proposal": [
+        2,
+        0,
+        28
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/fake",
+      "invocations": 3,
+      "reads": 3,
+      "result": [
+        -2
+      ]
+    },
+    "fixed/badmiddle": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/middle",
+      "invocations": 3,
+      "reads": 4,
+      "result": [
+        -2
+      ]
+    },
+    "inspect/badmiddle": {
+      "proposal": [
+        2,
+        4518244,
+        49
+      ],
+      "caller": "2bce892628b65ae0ae549bc2711a8ac3efc90323f2926ce283f8cd0ab6e19a47",
+      "submitted": [
+        2,
+        4518244,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/middle",
+      "invocations": 3,
+      "reads": 4,
+      "result": [
+        -2
+      ]
+    },
+    "fixed/badtype": {
+      "proposal": [
+        2,
+        0,
+        49
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        49
+      ],
+      "seq": 1,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/type",
+      "invocations": 4,
+      "reads": 9,
+      "result": [
+        -4
+      ]
+    },
+    "inspect/badtype": {
+      "proposal": [
+        2,
+        0,
+        28
+      ],
+      "caller": "35062b5fd01dde54f3a1cc44f5febee50bbd07794278572554f40eee62093c5d",
+      "submitted": [
+        2,
+        0,
+        28
+      ],
+      "seq": 7,
+      "gate": "allow",
+      "words": "c43507be99c353b971dfcaa2cdf8b4fc7af3f1319bcd2378fcba8233e4876371",
+      "control": "exact/type",
+      "invocations": 4,
+      "reads": 9,
+      "result": [
+        -4
+      ]
+    }
+  },
+  "registry_ns": 11799900,
+  "gate_ns": {
+    "fixed/forward": 4418100,
+    "inspect/forward": 1002000,
+    "fault/wrongmeaning": 439600,
+    "fault/wrongread": 375200,
+    "fault/wrongrequest": 298200,
+    "fixed/backward": 1048600,
+    "inspect/backward": 1116900,
+    "fault/changedwords": 288600,
+    "fixed/pinned": 1076700,
+    "inspect/pinned": 1046300,
+    "fault/samewords": 301200,
+    "fault/afterchoice": 265600,
+    "fixed/value": 1018500,
+    "inspect/value": 1328400,
+    "fixed/permutation": 1048700,
+    "inspect/permutation": 1073300,
+    "fixed/identifiers": 1270400,
+    "inspect/identifiers": 2530000,
+    "fixed/declaration": 1359900,
+    "inspect/declaration": 1271600,
+    "inspect/cosmetic": 2033500,
+    "fault/outside": 577100,
+    "fault/lostsource": 541300,
+    "fixed/restored": 1128900,
+    "inspect/restored": 1852200,
+    "fixed/sameorigin": 1836300,
+    "inspect/sameorigin": 2470600,
+    "inspect/differentorder": 2277600,
+    "inspect/rightonly": 2489300,
+    "fault/nooffer": 499000,
+    "fixed/wronghead": 2161800,
+    "inspect/wronghead": 2534500,
+    "fixed/badmiddle": 1905000,
+    "inspect/badmiddle": 1162500,
+    "fixed/badtype": 1891100,
+    "inspect/badtype": 1824700
+  }
+}

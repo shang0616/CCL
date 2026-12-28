@@ -1,0 +1,35 @@
+# Only use after external approval of source, tape shape, arity and delivery.
+fn readop(code: Array<I64>, data: Array<I64>, args: Array<I64>) -> I64:
+    var stack = 0..64
+    var h = 0
+    var j = 0
+    while j < code[2]:
+        let op = code[3+2*j]
+        let x = code[4+2*j]
+        print(-9091)
+        print(j+1)
+        if op < 2:
+            var v = x
+            if op == 1:
+                v = args[x]
+            set(mut stack,h,v)
+            h = h+1
+        if op == 2:
+            let at = stack[h-1]
+            print(-9092)
+            print(at)
+            set(mut stack,h-1,data[at])
+        if op > 2:
+            let a = stack[h-2]
+            let b = stack[h-1]
+            var value = 0
+            if op == 3:
+                value = a+b
+            if op == 4:
+                value = a-b
+            if op == 5:
+                value = a*b
+            h = h-1
+            set(mut stack,h-1,value)
+        j = j+1
+    return stack[0]

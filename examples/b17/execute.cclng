@@ -1,0 +1,131 @@
+# B17. B16 valid() is prepended. Guard table validation must precede all probes.
+fn boundary(d: Array<I64>) -> I64:
+    if not valid(d):
+        return -1
+    let start = 2+2*d[1]
+    let count = d[start]
+    if count < 1 or count > 64 or len(d) < start+1+2*count:
+        return -1
+    let last = start+1+2*count
+    var pos = start+1
+    var depth = 0
+    var slots = 0
+    var checks = 0
+    while pos < last:
+        let op = d[pos]
+        let arg = d[pos+1]
+        if op < 0 or op > 10 or arg < 0 or arg > 99999999:
+            return -1
+        if op != 0 and op != 2 and op != 6 and arg != 0:
+            return -1
+        if op <= 2:
+            if op == 2 and arg >= slots:
+                return -1
+            depth = depth+1
+        if op == 3 or op == 4:
+            if depth < 2:
+                return -1
+            depth = depth-1
+        if op == 5 and depth < 1:
+            return -1
+        if op == 6:
+            if depth != 1 or arg != slots or slots == 8:
+                return -1
+            slots = slots+1
+            depth = 0
+        if op >= 7:
+            if depth != 2:
+                return -1
+            checks = checks+1
+            depth = 0
+        pos = pos+2
+    if depth != 0 or checks == 0:
+        return -1
+    return last
+
+# The B16 evaluator loop, tracing actual subscript attempts instead of instruction numbers.
+fn load(d: Array<I64>, at: I64, data: Array<I64>) -> I64:
+    var s = 0..64
+    var h = 0
+    var j = 0
+    while j < d[1]:
+        let op = d[2+2*j]
+        if op < 2:
+            var v = d[3+2*j]
+            if op == 1:
+                v = at
+            set(mut s,h,v)
+            h = h+1
+        if op == 2:
+            let k = s[h-1]
+            print(k)
+            set(mut s,h-1,data[k])
+        if op > 2:
+            let a = s[h-2]
+            let b = s[h-1]
+            var value = 0
+            if op == 3:
+                value = a+b
+            if op == 4:
+                value = a-b
+            if op == 5:
+                value = a*b
+            h = h-1
+            set(mut s,h-1,value)
+        j = j+1
+    return s[0]
+
+fn main():
+    let d = read_ints()
+    let end = boundary(d)
+    if end < 0:
+        print(-1)
+        return
+    let size = len(d)-end
+    var data = 0..size
+    var j = 0
+    while j < size:
+        if d[end+j] < 0 or d[end+j] > 255:
+            print(-1)
+            return
+        set(mut data,j,d[end+j])
+        j = j+1
+    var slots = 0..8
+    var s = 0..64
+    var h = 0
+    var pos = 3+2*d[1]
+    while pos < end:
+        let op = d[pos]
+        let arg = d[pos+1]
+        if op <= 2:
+            var v = arg
+            if op == 1:
+                v = size
+            if op == 2:
+                v = slots[arg]
+            set(mut s,h,v)
+            h = h+1
+        if op == 3 or op == 4:
+            let a = s[h-2]
+            let b = s[h-1]
+            h = h-1
+            if op == 3:
+                set(mut s,h-1,a+b)
+            else:
+                set(mut s,h-1,a-b)
+        if op == 5:
+            let at = s[h-1]
+            let v = load(d,at,data)
+            set(mut s,h-1,v)
+        if op == 6:
+            set(mut slots,arg,s[0])
+            h = 0
+        if op >= 7:
+            let a = s[0]
+            let b = s[1]
+            if (op == 7 and a < b) or (op == 8 and a > b) or (op == 9 and a != b) or (op == 10 and a == b):
+                print(-2)
+                return
+            h = 0
+        pos = pos+2
+    print(-3)

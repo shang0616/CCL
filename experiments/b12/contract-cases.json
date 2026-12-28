@@ -1,0 +1,19 @@
+{
+  "fields": ["scenario", "requested", "definition_from", "reference_from", "view", "local_match", "whole", "eligibility"],
+  "trials": [
+    ["clean","base","base","base","full",true,true,"eligible"],
+    ["wrong-neighbor","base","neighbor","base","full",true,false,"content"],
+    ["wrong-literal","base","base","literal","full",true,false,"content"],
+    ["retarget","base","base","switch","full",false,false,"content"],
+    ["other-mode","wider","othermode","othermode","full",true,true,"other-call"],
+    ["repeat","base","again","again","full",true,true,"other-call"],
+    ["mixed","base","base","again","full",true,true,"other-call"],
+    ["absent","base","base","base","unrecorded",true,true,"unknown"],
+    ["withdraw-definition","base","base","base","drop-def",true,true,"withdrawn"],
+    ["withdraw-reference","base","base","base","drop-ref",true,true,"withdrawn"],
+    ["unrelated","base","base","base","drop-else",true,true,"eligible"],
+    ["restore","base","base","base","restore",true,true,"eligible"],
+    ["split","base","base","base","segmented",true,true,"other-call"],
+    ["reorder","base","base","base","changed-order",true,true,"different-bytes"]
+  ]
+}

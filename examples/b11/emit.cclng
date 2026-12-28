@@ -1,0 +1,117 @@
+#!ccl locale=en
+# One or two 8-byte cells. Exactly one cell names an external reference.
+fn valid_name(d: Array<I64>, at: I64) -> Bool:
+    if at >= len(d) or d[at] < 1 or d[at] > 24 or at + d[at] >= len(d):
+        return false
+    var i = 1
+    while i <= d[at]:
+        if d[at+i] < 97 or d[at+i] > 122:
+            return false
+        i = i + 1
+    return true
+
+fn compare(d: Array<I64>, other: I64) -> I64:
+    var j = 1
+    while j <= d[0] and j <= d[other]:
+        if d[j] != d[other+j]:
+            return d[j] - d[other+j]
+        j = j + 1
+    return d[0] - d[other]
+
+fn u32(mut b: Array<I64>, at: I64, v: I64):
+    var k = 0
+    var x = v
+    while k < 4:
+        set(mut b, at+k, x % 256)
+        x = x / 256
+        k = k + 1
+
+fn symbol(mut b: Array<I64>, pos: I64, table: I64, used: I64, d: Array<I64>, name: I64) -> I64:
+    var dest = pos
+    var next = used
+    if d[name] > 8:
+        u32(mut b,pos+4,used)
+        dest = table + used
+        next = used + d[name] + 1
+    var j = 0
+    while j < d[name]:
+        set(mut b,dest+j,d[name+1+j])
+        j = j + 1
+    if name == 0:
+        set(mut b,pos+12,1)
+    set(mut b,pos+16,2)
+    return next
+
+fn main():
+    let d = read_ints()
+    if not valid_name(d,0):
+        print(-1)
+        return
+    let count = 1 + d[0]
+    if count >= len(d) or d[count] < 1 or d[count] > 2:
+        print(-1)
+        return
+    # Header 60 + cells 16 + relocation 10 + symbols 36 + string table 54.
+    var b = 0..176
+    var i = 0
+    while i < 176:
+        set(mut b,i,0)
+        i = i + 1
+    var pos = count + 1
+    var data = 60
+    var target = -1
+    var slot = -1
+    while pos < len(d) and data < 60 + 8*d[count]:
+        if d[pos] == 0:
+            if pos+1 >= len(d) or d[pos+1] < 0 or d[pos+1] > 4294967295:
+                print(-1)
+                return
+            u32(mut b,data,d[pos+1])
+            pos = pos + 2
+        else:
+            if d[pos] != 1 or target >= 0 or not valid_name(d,pos+1):
+                print(-1)
+                return
+            slot = data - 60
+            target = pos + 1
+            pos = target + 1 + d[target]
+        data = data + 8
+    if target < 0 or pos != len(d) or data != 60 + 8*d[count]:
+        print(-1)
+        return
+    let order = compare(d,target)
+    if order == 0:
+        print(-1)
+        return
+    let syms = data + 10
+    let strings = syms + 36
+    # 0x8664, one section. Zero timestamp and optional header size.
+    set(mut b,0,100)
+    set(mut b,1,134)
+    set(mut b,2,1)
+    u32(mut b,8,syms)
+    set(mut b,12,2)
+    # .rdata, initialized read-only data with eight-byte alignment.
+    u32(mut b,20,1633972782)
+    u32(mut b,24,24948)
+    u32(mut b,36,data-60)
+    u32(mut b,40,60)
+    u32(mut b,44,data)
+    set(mut b,52,1)
+    u32(mut b,56,1077936192)
+    # ADDR64, zero addend. Sort symbols by name, not by role.
+    u32(mut b,data,slot)
+    set(mut b,data+8,1)
+    var used = 4
+    if order < 0:
+        set(mut b,data+4,1)
+        used = symbol(mut b,syms,strings,used,d,0)
+        used = symbol(mut b,syms+18,strings,used,d,target)
+    else:
+        used = symbol(mut b,syms,strings,used,d,target)
+        used = symbol(mut b,syms+18,strings,used,d,0)
+    u32(mut b,strings,used)
+    i = 0
+    while i < strings + used:
+        print(b[i])
+        i = i + 1

@@ -1,0 +1,105 @@
+#!ccl locale=en
+# B19. Input is a trusted envelope. Inspect calls before reading providers.
+fn occurs(d: Array<I64>, p: I64, end: I64, pattern: Array<I64>) -> Bool:
+    if p+len(pattern) > end:
+        return false
+    var j = 0
+    while j < len(pattern):
+        if d[p+j] != pattern[j]:
+            return false
+        j = j+1
+    return true
+
+fn equal(d: Array<I64>, a: I64, b: I64, size: I64) -> Bool:
+    var j = 0
+    while j < size:
+        if d[a+j] != d[b+j]:
+            return false
+        j = j+1
+    return true
+
+# Locate the three signatures in the actual caller. Ignore line comments.
+fn findname(d: Array<I64>, end: I64, mut name: Array<I64>) -> Bool:
+    let head = [40,100,44,112,44,104,101,97,100,41]
+    let first = [40,100,44,97,43,97,110,44,102,105,114,115,116,41]
+    let last = [40,100,44,98,43,98,110,44,108,97,115,116,41]
+    var seen = 0
+    var p = 2
+    while p < end:
+        if d[p] == 35:
+            while p < end and d[p] != 10:
+                p = p+1
+        if p < end and d[p] == 40:
+            var site = 0
+            if occurs(d,p,end,head):
+                site = 1
+            if occurs(d,p,end,first):
+                site = 2
+            if occurs(d,p,end,last):
+                site = 3
+            if site > 0:
+                var a = p
+                while a > 2 and d[a-1] >= 97 and d[a-1] <= 122:
+                    a = a-1
+                if site != seen+1 or a == p or a <= 2 or d[a-1] != 32:
+                    return false
+                if seen == 0:
+                    set(mut name,0,a)
+                    set(mut name,1,p-a)
+                else:
+                    if p-a != name[1] or not equal(d,a,name[0],p-a):
+                        return false
+                seen = site
+        p = p+1
+    return seen == 3
+
+# Only for B18 grammar-checked records. t points at the two-word header.
+# op 4 is the guard, op 6 initializes the counter, op 21 carries the stride.
+fn fits(d: Array<I64>, t: I64, demand: I64) -> Bool:
+    if d[t+10] != 10:
+        return false
+    if d[t+14] == 3:
+        return demand == 1 or (demand == 3 and d[t+34] == 1)
+    if d[t+15] != 0 or d[t+45] != 1:
+        return false
+    return demand == 1 or (demand == 2 and d[t+26] == 1)
+
+fn main():
+    let d = read_ints()
+    let end = 2+d[1]
+    var name = 0..2
+    if not findname(d,end,mut name):
+        print(-1)
+        return
+    var pos = end+1
+    var i = 0
+    var rule = 0
+    while i < d[end]:
+        let size = d[pos]
+        if size == name[1] and equal(d,pos+1,name[0],size):
+            if rule != 0:
+                print(-1)
+                return
+            rule = pos+size+1
+        pos = pos+size+4
+        i = i+1
+    if rule == 0:
+        print(-1)
+        return
+    let demand = d[rule]
+    let source = d[rule+1]
+    let count = d[pos]
+    var best = 0
+    pos = pos+1
+    i = 0
+    while i < count:
+        let id = d[pos]
+        let origin = d[pos+1]
+        if (source == 0 or origin == source) and (best == 0 or id < best):
+            if (d[0] == 0 and origin == d[rule+2]) or (d[0] == 1 and fits(d,pos+2,demand)):
+                best = id
+        pos = pos+56
+        i = i+1
+    print(demand)
+    print(source)
+    print(best)

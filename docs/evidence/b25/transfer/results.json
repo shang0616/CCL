@@ -1,0 +1,301 @@
+{
+  "rows": {
+    "new0": {
+      "table": [
+        2,
+        3,
+        14,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        3,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2,
+        4,
+        0,
+        5,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "source": "d0340d2db23cd1c24c8aa44a31af7b74db5fcd9f08e913c9a3fdd9e8689474c0",
+      "name": "pivot",
+      "known_table": false
+    },
+    "reject/new0": 0,
+    "use/new0/0": {
+      "result": -9,
+      "reads": [
+        1,
+        3,
+        2
+      ],
+      "steps": 14
+    },
+    "use/new0/1": {
+      "result": "E_BOUNDS",
+      "reads": [
+        0,
+        -1
+      ],
+      "steps": 5
+    },
+    "use/new0/2": {
+      "result": "E_OVERFLOW",
+      "reads": [
+        2,
+        0
+      ],
+      "steps": 9
+    },
+    "new1": {
+      "table": [
+        2,
+        3,
+        14,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        3,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2,
+        4,
+        0,
+        5,
+        0,
+        3,
+        0
+      ],
+      "source": "c8204a13f33dcfab9bb11469a64415a06d53dc55f3320d0e50584722cf0c1503",
+      "name": "shunt",
+      "known_table": false
+    },
+    "reject/new1": 0,
+    "use/new1/0": {
+      "result": -9,
+      "reads": [
+        2,
+        1,
+        3
+      ],
+      "steps": 14
+    },
+    "use/new1/1": {
+      "result": "E_BOUNDS",
+      "reads": [
+        1,
+        0,
+        -1
+      ],
+      "steps": 9
+    },
+    "use/new1/2": {
+      "result": "E_BOUNDS",
+      "reads": [
+        3
+      ],
+      "steps": 4
+    },
+    "use/flat/0": {
+      "result": 2972587523,
+      "reads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 23
+    },
+    "use/flat/1": {
+      "result": "E_OVERFLOW",
+      "reads": [
+        0,
+        1
+      ],
+      "steps": 8
+    },
+    "use/flat/2": {
+      "result": "E_BOUNDS",
+      "reads": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": 21
+    },
+    "use/flat/3": {
+      "result": "E_BOUNDS",
+      "reads": [
+        -1
+      ],
+      "steps": 2
+    },
+    "use/nested/0": {
+      "result": 2972587523,
+      "reads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "steps": 23
+    },
+    "use/nested/1": {
+      "result": "E_BOUNDS",
+      "reads": [
+        0,
+        1,
+        2
+      ],
+      "steps": 12
+    },
+    "use/nested/2": {
+      "result": "E_BOUNDS",
+      "reads": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": 17
+    },
+    "use/nested/3": {
+      "result": "E_BOUNDS",
+      "reads": [
+        -1
+      ],
+      "steps": 2
+    },
+    "use/skip/0": {
+      "result": 6,
+      "reads": [
+        1
+      ],
+      "steps": 6
+    },
+    "use/skip/1": {
+      "result": "E_OVERFLOW",
+      "reads": [
+        1
+      ],
+      "steps": 4
+    },
+    "use/skip/2": {
+      "result": "E_BOUNDS",
+      "reads": [
+        0
+      ],
+      "steps": 3
+    },
+    "use/col/0": {
+      "result": 20,
+      "reads": [
+        20
+      ],
+      "steps": 10
+    },
+    "use/col/1": {
+      "result": 7,
+      "reads": [
+        20
+      ],
+      "steps": 10
+    },
+    "use/col/2": {
+      "result": "E_BOUNDS",
+      "reads": [
+        8
+      ],
+      "steps": 10
+    },
+    "use/col/3": {
+      "result": "E_OVERFLOW",
+      "reads": [],
+      "steps": 6
+    },
+    "use/swap/0": {
+      "result": 10,
+      "reads": [
+        10
+      ],
+      "steps": 10
+    },
+    "use/swap/1": {
+      "result": 7,
+      "reads": [
+        10
+      ],
+      "steps": 10
+    },
+    "use/same/0": {
+      "result": 20,
+      "reads": [
+        20
+      ],
+      "steps": 10
+    }
+  },
+  "ns": {
+    "history": 15577000,
+    "receipt": 2488100,
+    "reference/new0": 245200,
+    "oracle/new0/0": 79500,
+    "oracle/new0/1": 72200,
+    "oracle/new0/2": 85000,
+    "reference/new1": 356200,
+    "oracle/new1/0": 83700,
+    "oracle/new1/1": 81700,
+    "oracle/new1/2": 84400,
+    "oracle/flat/0": 126200,
+    "oracle/flat/1": 114600,
+    "oracle/flat/2": 120000,
+    "oracle/flat/3": 115000,
+    "oracle/nested/0": 376700,
+    "oracle/nested/1": 140300,
+    "oracle/nested/2": 148800,
+    "oracle/nested/3": 229100,
+    "oracle/skip/0": 123500,
+    "oracle/skip/1": 100700,
+    "oracle/skip/2": 100200,
+    "oracle/col/0": 118900,
+    "oracle/col/1": 131500,
+    "oracle/col/2": 124100,
+    "oracle/col/3": 131500,
+    "oracle/swap/0": 90100,
+    "oracle/swap/1": 69500,
+    "oracle/same/0": 70700
+  }
+}

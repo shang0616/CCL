@@ -1,0 +1,214 @@
+{
+  "precheck": {
+    "processes": 12,
+    "costs": {
+      "separate": {
+        "calls": 3,
+        "steps": 742039,
+        "program_bytes": 3051,
+        "input_bytes": 50054,
+        "process_ns": 88449500,
+        "write_ns": 3058900,
+        "peak_buffer": 41888
+      },
+      "plan": {
+        "calls": 2,
+        "steps": 669906,
+        "program_bytes": 9794,
+        "input_bytes": 32386,
+        "process_ns": 175644200,
+        "write_ns": 30769100,
+        "peak_buffer": 46304
+      },
+      "assemble": {
+        "calls": 2,
+        "steps": 1067252,
+        "program_bytes": 6768,
+        "input_bytes": 45820,
+        "process_ns": 149653100,
+        "write_ns": 8085300,
+        "peak_buffer": 57232
+      },
+      "use_static": {
+        "calls": 2,
+        "steps": 236724,
+        "program_bytes": 14334,
+        "input_bytes": 510,
+        "process_ns": 267143400,
+        "write_ns": 2040200,
+        "peak_buffer": 2928
+      },
+      "use_dynamic": {
+        "calls": 2,
+        "steps": 242362,
+        "program_bytes": 15180,
+        "input_bytes": 752,
+        "process_ns": 291577600,
+        "write_ns": 2446000,
+        "peak_buffer": 3992
+      },
+      "use_fixed": {
+        "calls": 1,
+        "steps": 118360,
+        "program_bytes": 7127,
+        "input_bytes": 255,
+        "process_ns": 131891300,
+        "write_ns": 891900,
+        "peak_buffer": 2928
+      }
+    },
+    "ns": {
+      "registry": 10825000,
+      "split": 191600,
+      "verify_plan": 561200,
+      "check_static": 1398200,
+      "check_fault": 450500,
+      "build_dynamic": 205100,
+      "check_dynamic": 764700,
+      "build_fixed": 579400,
+      "check_fixed": 934900
+    },
+    "groups": {
+      "static": {
+        "used": 2,
+        "images": 2,
+        "matches": 10,
+        "pairs": 90,
+        "status": {
+          "1": 2
+        }
+      },
+      "dynamic": {
+        "used": 2,
+        "images": 2,
+        "matches": 10,
+        "pairs": 90,
+        "status": {
+          "1": 2
+        }
+      },
+      "fixed": {
+        "used": 1,
+        "images": 1,
+        "matches": 5,
+        "pairs": 45,
+        "status": {
+          "1": 1
+        }
+      }
+    },
+    "faults": {
+      "input": 1
+    }
+  },
+  "main": {
+    "processes": 50,
+    "costs": {
+      "separate": {
+        "calls": 12,
+        "steps": 3212112,
+        "program_bytes": 12204,
+        "input_bytes": 203472,
+        "process_ns": 383925100,
+        "write_ns": 46206700,
+        "peak_buffer": 43304
+      },
+      "plan": {
+        "calls": 9,
+        "steps": 3004240,
+        "program_bytes": 44073,
+        "input_bytes": 145731,
+        "process_ns": 863203500,
+        "write_ns": 22381700,
+        "peak_buffer": 46800
+      },
+      "assemble": {
+        "calls": 8,
+        "steps": 4266600,
+        "program_bytes": 27072,
+        "input_bytes": 183288,
+        "process_ns": 616587300,
+        "write_ns": 18709200,
+        "peak_buffer": 57728
+      },
+      "use_static": {
+        "calls": 8,
+        "steps": 5799637,
+        "program_bytes": 57300,
+        "input_bytes": 90047,
+        "process_ns": 1169218400,
+        "write_ns": 21348900,
+        "peak_buffer": 46984
+      },
+      "use_dynamic": {
+        "calls": 8,
+        "steps": 6375833,
+        "program_bytes": 60684,
+        "input_bytes": 91015,
+        "process_ns": 1317616900,
+        "write_ns": 26552200,
+        "peak_buffer": 92104
+      },
+      "use_fixed": {
+        "calls": 5,
+        "steps": 4556083,
+        "program_bytes": 35695,
+        "input_bytes": 70960,
+        "process_ns": 797117200,
+        "write_ns": 11121900,
+        "peak_buffer": 46984
+      }
+    },
+    "ns": {
+      "registry": 10699300,
+      "split": 1277200,
+      "verify_plan": 3297900,
+      "check_static": 5381900,
+      "check_fault": 3234000,
+      "build_dynamic": 1229900,
+      "check_dynamic": 3613700,
+      "build_fixed": 3494200,
+      "check_fixed": 5835700
+    },
+    "groups": {
+      "static": {
+        "used": 8,
+        "images": 7,
+        "matches": 938,
+        "pairs": 1429,
+        "status": {
+          "1": 6,
+          "-2": 1,
+          "-4": 1
+        }
+      },
+      "dynamic": {
+        "used": 8,
+        "images": 6,
+        "matches": 938,
+        "pairs": 1429,
+        "status": {
+          "1": 6,
+          "-2": 1,
+          "-4": 1
+        }
+      },
+      "fixed": {
+        "used": 5,
+        "images": 4,
+        "matches": 734,
+        "pairs": 1116,
+        "status": {
+          "1": 4,
+          "-2": 1
+        }
+      }
+    },
+    "faults": {
+      "image": 6,
+      "receipt": 2,
+      "input": 1,
+      "boundary": 1
+    }
+  }
+}

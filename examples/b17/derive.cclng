@@ -1,0 +1,168 @@
+# B17. Prepended B16 library supplies letters, prefix, locate, emit and lower.
+fn spaces(d: Array<I64>, x: I64) -> I64:
+    var pos = x
+    while pos < len(d) and d[pos] == 32:
+        pos = pos+1
+    return pos
+
+fn slot(d: Array<I64>, names: Array<I64>, count: I64, x: I64, n: I64) -> I64:
+    var j = 0
+    while j < count:
+        if names[2*j+1] == n and same(d,x,names[2*j],n):
+            return j
+        j = j+1
+    return -1
+
+# Returns a cursor, never a value from the target data.
+fn expression(d: Array<I64>, start: I64, names: Array<I64>, count: I64, inner: Bool, mut t: Array<I64>) -> I64:
+    let sizeop = [108,101,110,40,98,41]
+    let loadop = [119,111,114,100,40,98,44]
+    var pos = start
+    var pending = 0
+    var more = true
+    while more:
+        pos = spaces(d,pos)
+        if pos >= len(d):
+            return -1
+        var tag = 0
+        var arg = 0
+        let x = pos
+        if d[pos] >= 48 and d[pos] <= 57:
+            while pos < len(d) and d[pos] >= 48 and d[pos] <= 57:
+                if pos-x == 8 or (pos > x and d[x] == 48):
+                    return -1
+                arg = arg*10+d[pos]-48
+                pos = pos+1
+        else:
+            if prefix(d,pos,sizeop):
+                tag = 1
+                pos = pos+len(sizeop)
+            else:
+                if not inner and prefix(d,pos,loadop):
+                    pos = expression(d,pos+len(loadop),names,count,true,mut t)
+                    if pos < 0 or pos >= len(d) or d[pos] != 41:
+                        return -1
+                    pos = pos+1
+                    tag = 5
+                else:
+                    let n = letters(d,pos)
+                    arg = slot(d,names,count,pos,n)
+                    if arg < 0:
+                        return -1
+                    tag = 2
+                    pos = pos+n
+        if not emit(mut t,tag,arg):
+            return -1
+        if pending != 0 and not emit(mut t,pending,0):
+            return -1
+        pos = spaces(d,pos)
+        if pos < len(d) and (d[pos] == 43 or d[pos] == 45):
+            pending = 3
+            if d[pos] == 45:
+                pending = 4
+            pos = pos+1
+        else:
+            more = false
+    return pos
+
+fn guards(d: Array<I64>, mut t: Array<I64>) -> Bool:
+    let head = [98,58,32,65,114,114,97,121,60,73,54,52,62,44,32,114,101,102,58,32,66,111,111,108,41,32,45,62,32,66,111,111,108,58,10]
+    let bind = [32,32,32,32,108,101,116,32]
+    let assignment = [32,61,32]
+    let guard = [32,32,32,32,105,102,32]
+    let link = [111,114,32]
+    let deny = [58,10,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let end = [32,32,32,32,105,102,32,114,101,102,58,10]
+    let neq = [33,61]
+    let flag = [114,101,102]
+    let eq = [61,61]
+    let first = locate(d)
+    if first < 0 or not prefix(d,first,head):
+        return false
+    var pos = first+len(head)
+    var names = 0..16
+    var count = 0
+    var tests = 0
+    while not prefix(d,pos,end):
+        if prefix(d,pos,bind):
+            let x = pos+len(bind)
+            let n = letters(d,x)
+            if n == 0 or n > 16 or count == 8 or slot(d,names,count,x,n) >= 0 or not prefix(d,x+n,assignment):
+                return false
+            if (n == 1 and d[x] == 98) or (n == 3 and prefix(d,x,flag)):
+                return false
+            pos = expression(d,x+n+len(assignment),names,count,false,mut t)
+            if pos < 0 or pos >= len(d) or d[pos] != 10 or not emit(mut t,6,count):
+                return false
+            set(mut names,2*count,x)
+            set(mut names,2*count+1,n)
+            count = count+1
+            pos = pos+1
+        else:
+            if not prefix(d,pos,guard):
+                return false
+            pos = pos+len(guard)
+            var more = true
+            while more:
+                pos = expression(d,pos,names,count,false,mut t)
+                if pos < 0 or pos >= len(d):
+                    return false
+                var op = 0
+                if d[pos] == 60:
+                    op = 7
+                if d[pos] == 62:
+                    op = 8
+                if prefix(d,pos,neq):
+                    op = 9
+                if prefix(d,pos,eq):
+                    op = 10
+                if op == 0:
+                    return false
+                pos = pos+1
+                if op >= 9:
+                    pos = pos+1
+                pos = expression(d,pos,names,count,false,mut t)
+                if pos < 0 or not emit(mut t,op,0):
+                    return false
+                tests = tests+1
+                more = prefix(d,pos,link) and d[pos-1] == 32
+                if more:
+                    pos = pos+len(link)
+            if not prefix(d,pos,deny):
+                return false
+            pos = pos+len(deny)
+    return tests > 0
+
+# Reuse the exact source body. Only the requested function name is changed.
+fn callee(d: Array<I64>, mut t: Array<I64>) -> Bool:
+    let name = [4,119,111,114,100]
+    let start = d[0]+1
+    let size = len(d)-start+5
+    var dst = 0..size
+    var j = 0
+    while j < 5:
+        set(mut dst,j,name[j])
+        j = j+1
+    while j < size:
+        set(mut dst,j,d[start+j-5])
+        j = j+1
+    return lower(dst,mut t) == 1
+
+fn main():
+    # Insert B16 unpack here.
+    var plan = 0..130
+    var body = 0..130
+    set(mut plan,1,0)
+    set(mut body,1,0)
+    if not guards(d,mut plan) or not callee(d,mut body):
+        print(-1)
+        return
+    print(1)
+    var cursor = 1
+    while cursor < 2+2*body[1]:
+        print(body[cursor])
+        cursor = cursor+1
+    cursor = 1
+    while cursor < 2+2*plan[1]:
+        print(plan[cursor])
+        cursor = cursor+1

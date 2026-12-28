@@ -1,0 +1,192 @@
+#!ccl locale=en
+# B14: inspect static B8 integer leaves. Input contains no mode or location map.
+fn fits(d: Array<I64>, n: I64) -> Bool:
+    if n == 0:
+        return true
+    if n < 4 or (n - 1) % 3 != 0 or d[1] < 0 or d[1] > 1:
+        return false
+    var i = 2
+    while i <= n:
+        if d[i] != -1 and d[i] != 1:
+            return false
+        if d[i+1] < 0 or d[i+1] > 2:
+            return false
+        if d[i+1] < 2 and d[i+2] != 0:
+            return false
+        if d[i+2] < -2147483648 or d[i+2] > 2147483647:
+            return false
+        i = i + 3
+    return true
+
+fn word(b: Array<I64>, i: I64) -> I64:
+    return b[i] + 256 * (b[i+1] + 256 * (b[i+2] + 256 * b[i+3]))
+
+fn signed(v: I64, width: I64) -> I64:
+    if v >= width / 2:
+        return v - width
+    return v
+
+# Only allow register sources ECX and EDX, with destination EAX.
+fn arg(op: I64, field: I64) -> I64:
+    if op == 137 or op == 1 or op == 41:
+        if field == 200:
+            return 1
+        if field == 208:
+            return 2
+    if op == 139 or op == 3 or op == 43:
+        if field == 193:
+            return 1
+        if field == 194:
+            return 2
+    return 0
+
+# Trace entries: pc, signed register (or 0), mathematical delta, exit pc, original ordinal.
+# Decode independently of the declared operations. Fall through only to CDQE; RET.
+fn decode(b: Array<I64>, mut t: Array<I64>) -> Bool:
+    if len(b) < 5 or b[0] != 137 and b[0] != 139:
+        return false
+    let seed = arg(b[0],b[1])
+    if seed == 0:
+        return false
+    set(mut t,0,seed-1)
+    var pos = 2
+    var count = 0
+    while pos < len(b) and b[pos] != 72:
+        if count == 4 or pos + 1 >= len(b):
+            return false
+        let cell = 2 + 5 * count
+        set(mut t,cell,pos)
+        let op = b[pos]
+        let field = b[pos+1]
+        var reg = 0
+        var delta = 0
+        if op == 1 or op == 3 or op == 41 or op == 43:
+            reg = arg(op,field)
+            if reg == 0:
+                return false
+            if op == 41 or op == 43:
+                reg = -reg
+            pos = pos + 2
+        else:
+            var sign = 1
+            if op == 5 or op == 45:
+                if op == 45:
+                    sign = -1
+                pos = pos + 1
+            else:
+                if op != 129 and op != 131:
+                    return false
+                if field != 192 and field != 232:
+                    return false
+                if field == 232:
+                    sign = -1
+                pos = pos + 2
+            if op == 131:
+                if pos >= len(b):
+                    return false
+                delta = sign * signed(b[pos],256)
+                pos = pos + 1
+            else:
+                if pos + 4 > len(b):
+                    return false
+                delta = sign * signed(word(b,pos),4294967296)
+                pos = pos + 4
+        if pos + 2 > len(b) or b[pos] != 112:
+            return false
+        set(mut t,cell+1,reg)
+        set(mut t,cell+2,delta)
+        set(mut t,cell+3,pos+2+signed(b[pos+1],256))
+        pos = pos + 2
+        count = count + 1
+    if pos + 3 > len(b) or b[pos] != 72 or b[pos+1] != 152 or b[pos+2] != 195:
+        return false
+    pos = pos + 3
+    set(mut t,1,count)
+    # Read the physical blocks in order. Each must have exactly one incoming edge.
+    var blocks = 0
+    while blocks < count:
+        if pos >= len(b):
+            return false
+        var owner = -1
+        var j = 0
+        while j < count:
+            if t[5+5*j] == pos:
+                if owner >= 0:
+                    return false
+                owner = j
+            j = j + 1
+        if owner < 0:
+            return false
+        if b[pos] == 184:
+            pos = pos + 1
+        else:
+            if pos + 1 >= len(b) or b[pos] != 199 or b[pos+1] != 192:
+                return false
+            pos = pos + 2
+        if pos + 5 > len(b) or b[pos+4] != 195:
+            return false
+        set(mut t,6+5*owner,word(b,pos)-2147483648)
+        pos = pos + 5
+        blocks = blocks + 1
+    return pos == len(b)
+
+# Walk the original order. Only an omitted literal-zero operation can be skipped.
+fn conforms(d: Array<I64>, t: Array<I64>) -> Bool:
+    if d[1] != t[0]:
+        return false
+    var j = 0
+    var i = 2
+    var ordinal = 1
+    while i <= d[0]:
+        let k = 2 + 5*j
+        if j < t[1] and t[k+4] == ordinal:
+            if d[i+1] == 2:
+                if t[k+1] != 0 or t[k+2] != d[i]*d[i+2]:
+                    return false
+            else:
+                if t[k+1] != d[i]*(d[i+1]+1):
+                    return false
+            j = j + 1
+        else:
+            if d[i+1] != 2 or d[i+2] != 0:
+                return false
+        i = i + 3
+        ordinal = ordinal + 1
+    return j == t[1]
+
+fn main():
+    let d = read_ints()
+    if len(d) < 2 or d[0] < 0 or d[0] > 13 or d[0]+1 >= len(d):
+        print(-1)
+        return
+    let n = d[0]
+    let size = d[n+1]
+    if size < 0 or size > 65 or size + 2 + n != len(d) or not fits(d,n):
+        print(-1)
+        return
+    var i = 0
+    while i < size:
+        if d[n+2+i] < 0 or d[n+2+i] > 255:
+            print(-1)
+            return
+        i = i + 1
+    if n == 0 or size == 0:
+        print(0)
+        return
+    var b = 0..size
+    i = 0
+    while i < size:
+        set(mut b,i,d[n+2+i])
+        i = i + 1
+    var t = 0..22
+    if not decode(b,mut t):
+        print(3)
+        return
+    if conforms(d,t):
+        print(1)
+    else:
+        print(2)
+    i = 0
+    while i < 2 + 5*t[1]:
+        print(t[i])
+        i = i + 1

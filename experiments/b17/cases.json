@@ -1,0 +1,22 @@
+{
+  "records":["base","moved","chain","names"],
+  "mutations":{
+    "onepast":[8,93],"huge":[8,4294967295],"badlength":[128,5],
+    "tail":[20,0],"alias":[8,0],"newpos":[8,88,124,8],"field":[36,999],
+    "early":[0,0],"mid":[12,3],"late":[48,1],"earlytwo":[0,0,4,9],
+    "shiftok":[124,8],"bindok":[68,64]
+  },
+  "truncate":{"tiny":3,"inside":99,"minimum":100},
+  "groups":{
+    "origin":["base","moved","chain","names","onepast","huge","badlength","tail","alias","newpos","field","early","mid","late","earlytwo","tiny","inside","minimum"],
+    "reverse":["base","onepast","huge","badlength"],
+    "rename":["moved","newpos"],
+    "strict":["base","names"],
+    "shift":["base","shiftok"],
+    "binding":["base","bindok"],
+    "order":["base","earlytwo"],
+    "split":["onepast","base"]
+  },
+  "invalid":["missing","unknown","rebind","return_true","unsupported","no_boundary"],
+  "bad_tables":["extra_operand","unbound_slot","bad_word","invalid_tail"]
+}

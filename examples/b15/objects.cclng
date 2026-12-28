@@ -1,0 +1,304 @@
+# B15 entry. probe.py prepends the unchanged functions from B14 before main.
+# The only boundaries supplied by the host are for the declaration and two objects.
+fn copy_slice(mut dst: Array<I64>, src: Array<I64>, at: I64):
+    var i = 0
+    while i < len(dst):
+        set(mut dst,i,src[at+i])
+        i = i + 1
+
+fn label_ok(d: Array<I64>, i: I64) -> Bool:
+    if i >= len(d) or d[i] < 1 or d[i] > 24 or i+d[i] >= len(d):
+        return false
+    var k = 1
+    while k <= d[i]:
+        if d[i+k] < 97 or d[i+k] > 122:
+            return false
+        k = k + 1
+    return true
+
+fn same(d: Array<I64>, a: I64, b: I64) -> Bool:
+    if d[a] != d[b]:
+        return false
+    var k = 1
+    while k <= d[a]:
+        if d[a+k] != d[b+k]:
+            return false
+        k = k + 1
+    return true
+
+# Original label positions, export, requested target, slot, size and optional literal.
+fn declared(d: Array<I64>, mut h: Array<I64>) -> Bool:
+    var i = 0
+    var j = 0
+    while j < 2:
+        if not label_ok(d,i):
+            return false
+        set(mut h,j,i)
+        i = i + 1 + d[i]
+        if i >= len(d) or d[i] < 5 or d[i] > 14 or i+d[i] >= len(d):
+            return false
+        if d[i+1] != 0 and d[i+1] != 1:
+            return false
+        let size = d[i]
+        var p = 0..size
+        copy_slice(mut p,d,i+1)
+        set(mut p,0,size-1)
+        if not fits(p,len(p)-1):
+            return false
+        i = i + 1 + d[i]
+        j = j + 1
+    if same(d,0,h[1]) or not label_ok(d,i) or same(d,0,i) or same(d,h[1],i):
+        return false
+    set(mut h,2,i)
+    i = i + 1 + d[i]
+    if i >= len(d) or d[i] < 1 or d[i] > 2:
+        return false
+    let count = d[i]
+    set(mut h,5,8*count)
+    set(mut h,3,-1)
+    i = i + 1
+    j = 0
+    while j < count:
+        if i+1 >= len(d):
+            return false
+        if d[i] == 0:
+            if d[i+1] < 0 or d[i+1] > 4294967295:
+                return false
+            set(mut h,6,d[i+1])
+            i = i + 2
+        else:
+            if d[i] != 1 or h[3] >= 0 or not label_ok(d,i+1):
+                return false
+            if not same(d,i+1,0) and not same(d,i+1,h[1]):
+                return false
+            set(mut h,3,i+1)
+            set(mut h,4,8*j)
+            i = i + 2 + d[i+1]
+        j = j + 1
+    return i == len(d) and h[3] >= 0
+
+# Check all header fields, and bound both symbol records and the string table.
+fn shell(b: Array<I64>, ref: Bool) -> Bool:
+    if len(b) < 100 or word(b,0) != 99940 or word(b,4) != 0 or word(b,12) != 2 or word(b,16) != 0:
+        return false
+    if word(b,28) != 0 or word(b,32) != 0 or word(b,40) != 60 or word(b,48) != 0:
+        return false
+    let size = word(b,36)
+    let sym = word(b,8)
+    if sym + 40 > len(b) or word(b,sym+36) != len(b)-sym-36:
+        return false
+    if ref:
+        if size != 8 and size != 16:
+            return false
+        return word(b,20) == 1633972782 and word(b,24) == 24948 and word(b,44) == 60+size and word(b,52) == 1 and word(b,56) == 1077936192 and sym == 70+size
+    if size < 32 or size > 128 or size % 16 != 0:
+        return false
+    return word(b,20) == 2019914798 and word(b,24) == 116 and word(b,44) == 0 and word(b,52) == 0 and word(b,56) == 1615855648 and sym == 60+size
+
+# Negative on mismatch. Zero denotes an inline label; long labels return table offsets.
+fn symbol_key(b: Array<I64>, s: I64, d: Array<I64>, name: I64, section: I64) -> I64:
+    if word(b,s+12) != section or b[s+16] != 2 or b[s+17] != 0:
+        return -1
+    let n = d[name]
+    var key = 0
+    var p = s
+    if n > 8:
+        key = word(b,s+4)
+        p = word(b,8) + 36 + key
+        if word(b,s) != 0 or key < 4 or p+n >= len(b) or b[p+n] != 0:
+            return -1
+    else:
+        var tail = n
+        while tail < 8:
+            if b[p+tail] != 0:
+                return -1
+            tail = tail + 1
+    var k = 0
+    while k < n:
+        if b[p+k] != d[name+1+k]:
+            return -1
+        k = k + 1
+    return key
+
+fn covered(b: Array<I64>, u: I64, a: I64, v: I64, c: I64) -> Bool:
+    if u < 0 or v < 0:
+        return false
+    let size = len(b)-word(b,8)-36
+    if u == 0:
+        return v == 0 and size == 4 or v == 4 and size == 5+c
+    if v == 0:
+        return u == 4 and size == 5+a
+    return size == 6+a+c and (u == 4 and v == 5+a or v == 4 and u == 5+c)
+
+fn boundary(b: Array<I64>, d: Array<I64>, h: Array<I64>) -> I64:
+    let s = word(b,8)
+    var left = s
+    var right = s+18
+    if word(b,s+8) != 0:
+        left = s+18
+        right = s
+    let cut = word(b,right+8)
+    let rest = word(b,36)-cut
+    if word(b,left+8) != 0 or cut < 16 or cut > 64 or cut % 16 != 0 or rest < 16 or rest > 64:
+        return -1
+    let k = symbol_key(b,left,d,0,1)
+    let m = symbol_key(b,right,d,h[1],1)
+    if not covered(b,k,d[0],m,d[h[1]]):
+        return -1
+    return cut
+
+fn resolve(b: Array<I64>, d: Array<I64>, h: Array<I64>) -> I64:
+    let r = word(b,44)
+    let slot = word(b,r)
+    let index = word(b,r+4)
+    if word(b,36) != h[5] or slot != h[4] or index > 1 or b[r+8] != 1 or b[r+9] != 0:
+        return -1
+    if word(b,60+slot) != 0 or word(b,64+slot) != 0:
+        return -1
+    let importpos = word(b,8) + 18*index
+    let exportpos = word(b,8) + 18*(1-index)
+    if word(b,importpos+8) != 0 or word(b,exportpos+8) != 0:
+        return -1
+    let k = symbol_key(b,exportpos,d,h[2],1)
+    var id = 0
+    while id < 2:
+        let m = symbol_key(b,importpos,d,h[id],0)
+        if covered(b,k,d[h[2]],m,d[h[id]]) and same(d,h[3],h[id]):
+            return id
+        id = id + 1
+    return -1
+
+fn inspect(a: Array<I64>, begin: I64, end: I64, d: Array<I64>, name: I64, mut t: Array<I64>) -> I64:
+    var last = end
+    while last > begin and a[60+last-1] == 144:
+        last = last - 1
+    if last == begin or end-last >= 16:
+        return 3
+    let span = last-begin
+    var body = 0..span
+    copy_slice(mut body,a,60+begin)
+    if not decode(body,mut t):
+        return 3
+    let field = name + 1 + d[name]
+    let n = d[field]
+    var p = 0..n
+    copy_slice(mut p,d,field+1)
+    set(mut p,0,n-1)
+    if conforms(p,t):
+        return 1
+    return 2
+
+# Mathematical projection of a decoded trace. Observe the branch before reading its tag.
+fn consequence(t: Array<I64>, x: I64, y: I64):
+    var v = x
+    if t[0] == 1:
+        v = y
+    var j = 0
+    while j < t[1]:
+        let i = 2 + 5*j
+        let reg = t[i+1]
+        var delta = t[i+2]
+        if reg == 1 or reg == -1:
+            delta = reg*x
+        if reg == 2 or reg == -2:
+            delta = reg*y/2
+        v = v + delta
+        if v < -2147483648 or v > 2147483647:
+            print(1)
+            print(t[i])
+            print(t[i+3])
+            print(t[i+4])
+            print(t[i+4]+2147483648)
+            return
+        j = j + 1
+    print(0)
+    print(-1)
+    print(-1)
+    print(0)
+    print(v)
+
+fn frame_ok(f: Array<I64>) -> Bool:
+    if len(f) < 5 or f[0] < -2147483648 or f[0] > 2147483647 or f[1] < -2147483648 or f[1] > 2147483647:
+        return false
+    var pos = 2
+    var i = 0
+    while i < 3:
+        var limit = 134
+        if i == 1:
+            limit = 278
+        if i == 2:
+            limit = 176
+        if pos >= len(f) or f[pos] < 0 or f[pos] > limit or pos+f[pos] >= len(f):
+            return false
+        let end = pos + 1 + f[pos]
+        if i > 0:
+            var k = pos+1
+            while k < end:
+                if f[k] < 0 or f[k] > 255:
+                    return false
+                k = k + 1
+        pos = end
+        i = i + 1
+    return pos == len(f)
+
+fn main():
+    let f = read_ints()
+    if not frame_ok(f):
+        print(-1)
+        return
+    let n = f[2]
+    if n == 0:
+        print(0)
+        return
+    var d = 0..n
+    copy_slice(mut d,f,3)
+    var h = 0..7
+    if not declared(d,mut h):
+        print(-1)
+        return
+    let size = f[3+n]
+    let count = f[4+n+size]
+    if size == 0 or count == 0:
+        print(0)
+        return
+    var a = 0..size
+    var b = 0..count
+    copy_slice(mut a,f,4+n)
+    copy_slice(mut b,f,5+n+size)
+    if not shell(a,false) or not shell(b,true):
+        print(3)
+        return
+    let cut = boundary(a,d,h)
+    let target = resolve(b,d,h)
+    if cut < 0 or target < 0:
+        print(3)
+        return
+    var literal = 1
+    let slot = word(b,word(b,44))
+    if h[5] == 16:
+        let at = 60 + 8 - slot
+        if word(b,at) != h[6] or word(b,at+4) != 0:
+            literal = 0
+    var left = 0..22
+    var right = 0..22
+    let first = inspect(a,0,cut,d,0,mut left)
+    let second = inspect(a,cut,word(a,36),d,h[1],mut right)
+    print(1)
+    print(slot)
+    print(target)
+    print(target*cut)
+    if target == 0:
+        print(first)
+        print(second)
+    else:
+        print(second)
+        print(first)
+    print(literal)
+    if literal == 1 and first == 1 and second == 1:
+        print(1)
+    else:
+        print(0)
+    if target == 0 and first != 3:
+        consequence(left,f[0],f[1])
+    if target == 1 and second != 3:
+        consequence(right,f[0],f[1])

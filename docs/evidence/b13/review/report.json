@@ -1,0 +1,371 @@
+{
+  "versions": 25,
+  "costs": {
+    "data/single": {
+      "calls": 5,
+      "steps": 106093,
+      "input_bytes": 948,
+      "stdout_bytes": 9760,
+      "write_ns": 2614500,
+      "process_ns": 192494400,
+      "buffer": 4712,
+      "checked_ns": 203672800
+    },
+    "data/split": {
+      "calls": 20,
+      "steps": 113118,
+      "input_bytes": 1833,
+      "stdout_bytes": 14310,
+      "write_ns": 9023700,
+      "process_ns": 506130200,
+      "buffer": 2832,
+      "checked_ns": 540759000
+    },
+    "data/full": {
+      "calls": 1,
+      "steps": 111292,
+      "input_bytes": 967,
+      "stdout_bytes": 8852,
+      "write_ns": 483300,
+      "process_ns": 45882300,
+      "buffer": 7128,
+      "checked_ns": 49945000,
+      "reused": 0,
+      "rejected": 0
+    },
+    "data/whole": {
+      "calls": 1,
+      "steps": 116536,
+      "input_bytes": 967,
+      "stdout_bytes": 8852,
+      "write_ns": 435300,
+      "process_ns": 46673900,
+      "buffer": 7128,
+      "checked_ns": 49819200,
+      "reused": 0,
+      "rejected": 0
+    },
+    "data/part": {
+      "calls": 1,
+      "steps": 78700,
+      "input_bytes": 967,
+      "stdout_bytes": 8123,
+      "write_ns": 457700,
+      "process_ns": 47573800,
+      "buffer": 7128,
+      "checked_ns": 50476800,
+      "reused": 4,
+      "rejected": 0
+    },
+    "layout/single": {
+      "calls": 5,
+      "steps": 88189,
+      "input_bytes": 531,
+      "stdout_bytes": 8388,
+      "write_ns": 2652000,
+      "process_ns": 186309300,
+      "buffer": 4504,
+      "checked_ns": 196488100
+    },
+    "layout/split": {
+      "calls": 20,
+      "steps": 91698,
+      "input_bytes": 1049,
+      "stdout_bytes": 12337,
+      "write_ns": 11800600,
+      "process_ns": 550495700,
+      "buffer": 2584,
+      "checked_ns": 590237100
+    },
+    "layout/whole": {
+      "calls": 1,
+      "steps": 91795,
+      "input_bytes": 550,
+      "stdout_bytes": 7479,
+      "write_ns": 2606800,
+      "process_ns": 95017200,
+      "buffer": 6000,
+      "checked_ns": 103132400,
+      "reused": 0,
+      "rejected": 0
+    },
+    "layout/part": {
+      "calls": 1,
+      "steps": 74391,
+      "input_bytes": 550,
+      "stdout_bytes": 7479,
+      "write_ns": 937200,
+      "process_ns": 63669600,
+      "buffer": 6000,
+      "checked_ns": 67519400,
+      "reused": 4,
+      "rejected": 0
+    },
+    "layout/full": {
+      "calls": 1,
+      "steps": 90973,
+      "input_bytes": 550,
+      "stdout_bytes": 7479,
+      "write_ns": 940000,
+      "process_ns": 48748400,
+      "buffer": 6000,
+      "checked_ns": 52776700,
+      "reused": 0,
+      "rejected": 0
+    },
+    "layout/prefix": {
+      "calls": 1,
+      "steps": 46632,
+      "input_bytes": 332,
+      "stdout_bytes": 4619,
+      "write_ns": 417600,
+      "process_ns": 45507500,
+      "buffer": 5408,
+      "checked_ns": 47984300
+    },
+    "repeat/single": {
+      "calls": 5,
+      "steps": 87478,
+      "input_bytes": 521,
+      "stdout_bytes": 8289,
+      "write_ns": 2932700,
+      "process_ns": 203331200,
+      "buffer": 4504,
+      "checked_ns": 213890900
+    },
+    "repeat/split": {
+      "calls": 20,
+      "steps": 90903,
+      "input_bytes": 1033,
+      "stdout_bytes": 12225,
+      "write_ns": 9848500,
+      "process_ns": 510770100,
+      "buffer": 2592,
+      "checked_ns": 546307900
+    },
+    "repeat/part": {
+      "calls": 1,
+      "steps": 66743,
+      "input_bytes": 540,
+      "stdout_bytes": 7016,
+      "write_ns": 438400,
+      "process_ns": 45326500,
+      "buffer": 6000,
+      "checked_ns": 49521400,
+      "reused": 4,
+      "rejected": 0
+    },
+    "repeat/full": {
+      "calls": 1,
+      "steps": 90262,
+      "input_bytes": 540,
+      "stdout_bytes": 7380,
+      "write_ns": 737600,
+      "process_ns": 48957600,
+      "buffer": 6000,
+      "checked_ns": 53387000,
+      "reused": 0,
+      "rejected": 0
+    },
+    "repeat/whole": {
+      "calls": 1,
+      "steps": 66735,
+      "input_bytes": 540,
+      "stdout_bytes": 7016,
+      "write_ns": 1017200,
+      "process_ns": 48338300,
+      "buffer": 6000,
+      "checked_ns": 53106300,
+      "reused": 4,
+      "rejected": 0
+    },
+    "cold/single": {
+      "calls": 5,
+      "steps": 91206,
+      "input_bytes": 597,
+      "stdout_bytes": 8688,
+      "write_ns": 3638400,
+      "process_ns": 209912600,
+      "buffer": 4528,
+      "checked_ns": 225090400
+    },
+    "cold/split": {
+      "calls": 20,
+      "steps": 95155,
+      "input_bytes": 1154,
+      "stdout_bytes": 12704,
+      "write_ns": 14299600,
+      "process_ns": 593772900,
+      "buffer": 2616,
+      "checked_ns": 648125600
+    },
+    "cold/full": {
+      "calls": 1,
+      "steps": 94305,
+      "input_bytes": 616,
+      "stdout_bytes": 7779,
+      "write_ns": 710700,
+      "process_ns": 50527500,
+      "buffer": 6144,
+      "checked_ns": 55455200,
+      "reused": 0,
+      "rejected": 0
+    },
+    "cold/whole": {
+      "calls": 1,
+      "steps": 95325,
+      "input_bytes": 616,
+      "stdout_bytes": 7779,
+      "write_ns": 651900,
+      "process_ns": 49602400,
+      "buffer": 6144,
+      "checked_ns": 54007700,
+      "reused": 0,
+      "rejected": 0
+    },
+    "cold/part": {
+      "calls": 1,
+      "steps": 96185,
+      "input_bytes": 616,
+      "stdout_bytes": 7779,
+      "write_ns": 692900,
+      "process_ns": 50675900,
+      "buffer": 6144,
+      "checked_ns": 54692900,
+      "reused": 0,
+      "rejected": 0
+    },
+    "fence/single": {
+      "calls": 5,
+      "steps": 75518,
+      "input_bytes": 525,
+      "stdout_bytes": 5807,
+      "write_ns": 3295900,
+      "process_ns": 208109500,
+      "buffer": 4504,
+      "checked_ns": 221995100
+    },
+    "fence/whole": {
+      "calls": 1,
+      "steps": 78630,
+      "input_bytes": 544,
+      "stdout_bytes": 4882,
+      "write_ns": 658700,
+      "process_ns": 49962900,
+      "buffer": 6000,
+      "checked_ns": 54185300,
+      "reused": 0,
+      "rejected": 2
+    },
+    "fence/part": {
+      "calls": 1,
+      "steps": 58266,
+      "input_bytes": 544,
+      "stdout_bytes": 4518,
+      "write_ns": 674900,
+      "process_ns": 51410900,
+      "buffer": 6000,
+      "checked_ns": 55168400,
+      "reused": 0,
+      "rejected": 2
+    },
+    "fence/full": {
+      "calls": 1,
+      "steps": 78274,
+      "input_bytes": 544,
+      "stdout_bytes": 4882,
+      "write_ns": 826200,
+      "process_ns": 51640000,
+      "buffer": 6000,
+      "checked_ns": 55308800,
+      "reused": 0,
+      "rejected": 2
+    },
+    "fence/prefix": {
+      "calls": 1,
+      "steps": 38414,
+      "input_bytes": 328,
+      "stdout_bytes": 3093,
+      "write_ns": 686600,
+      "process_ns": 49652100,
+      "buffer": 5408,
+      "checked_ns": 53350500
+    }
+  },
+  "totals": {
+    "single": {
+      "calls": 25,
+      "steps": 448484,
+      "input_bytes": 3122,
+      "stdout_bytes": 40932,
+      "write_ns": 15133500,
+      "process_ns": 1000157000,
+      "buffer": 4712,
+      "checked_ns": 1061137300
+    },
+    "split": {
+      "calls": 80,
+      "steps": 390874,
+      "input_bytes": 5069,
+      "stdout_bytes": 51576,
+      "write_ns": 44972400,
+      "process_ns": 2161168900,
+      "buffer": 2832,
+      "checked_ns": 2325429600
+    },
+    "full": {
+      "calls": 5,
+      "steps": 465106,
+      "input_bytes": 3217,
+      "stdout_bytes": 36372,
+      "write_ns": 3697800,
+      "process_ns": 245755800,
+      "buffer": 7128,
+      "checked_ns": 266872700,
+      "reused": 0,
+      "rejected": 2
+    },
+    "whole": {
+      "calls": 5,
+      "steps": 449021,
+      "input_bytes": 3217,
+      "stdout_bytes": 36008,
+      "write_ns": 5369900,
+      "process_ns": 289594700,
+      "buffer": 7128,
+      "checked_ns": 314250900,
+      "reused": 4,
+      "rejected": 2
+    },
+    "part": {
+      "calls": 5,
+      "steps": 374285,
+      "input_bytes": 3217,
+      "stdout_bytes": 34915,
+      "write_ns": 3201100,
+      "process_ns": 258656700,
+      "buffer": 7128,
+      "checked_ns": 277378900,
+      "reused": 12,
+      "rejected": 2
+    },
+    "prefix": {
+      "calls": 2,
+      "steps": 85046,
+      "input_bytes": 660,
+      "stdout_bytes": 7712,
+      "write_ns": 1104200,
+      "process_ns": 95159600,
+      "buffer": 5408,
+      "checked_ns": 101334800
+    }
+  },
+  "steps_saved_vs_better_simple": {
+    "data": 32592,
+    "layout": 16582,
+    "repeat": -8,
+    "cold": -1880,
+    "fence": 20008
+  },
+  "keep_local": true
+}

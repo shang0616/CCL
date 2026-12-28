@@ -1,0 +1,68 @@
+{
+  "fresh": {
+    "left": [
+      1,
+      -1,
+      0,
+      0,
+      1,
+      2,
+      -9
+    ],
+    "right": [
+      0,
+      1,
+      2,
+      0,
+      -1,
+      1,
+      0
+    ]
+  },
+  "pairs": {
+    "base": [
+      ["alpha", "x_y/1"],
+      ["beta", "y_x/1"]
+    ],
+    "exchange": [
+      ["alpha", "y_x/1"],
+      ["beta", "x_y/1"]
+    ],
+    "reverse": [
+      ["beta", "y_x/1"],
+      ["alpha", "x_y/1"]
+    ],
+    "aligned": [
+      ["alpha", "k128/1"],
+      ["beta", "y_x/1"]
+    ],
+    "moved": [
+      ["alpha", "k129/1"],
+      ["beta", "y_x/1"]
+    ],
+    "eight": [
+      ["alphabet", "self/1"],
+      ["z", "add/1"]
+    ],
+    "nine": [
+      ["alphabeta", "self/1"],
+      ["z", "add/1"]
+    ],
+    "prefix": [
+      ["instancebeta", "x_y/1"],
+      ["instancealpha", "y_x/1"]
+    ],
+    "long": [
+      ["zzzzzzzzzzzzzzzzzzzzzzzz", "chain/1"],
+      ["aaaaaaaaaaaaaaaaaaaaaaaa", "leaf/1"]
+    ],
+    "twin": [
+      ["alpha", "k129/0"],
+      ["beta", "y_x/1"]
+    ],
+    "joined": [
+      ["computedleft", "left"],
+      ["computedright", "right"]
+    ]
+  }
+}

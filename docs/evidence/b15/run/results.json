@@ -1,0 +1,867 @@
+{
+  "base/clean": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/base",
+      "original/base"
+    ],
+    "original_pair": true
+  },
+  "base/repeat": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "rebuild/base",
+      "rebuild/base"
+    ],
+    "original_pair": false
+  },
+  "base/other_mode": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/twin",
+      "original/twin"
+    ],
+    "original_pair": false
+  },
+  "base/low_tag": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      9,
+      -2147483648,
+      0
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "base/normal_zero": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      0
+    ],
+    "direct": 0,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/base",
+      "original/base"
+    ],
+    "original_pair": true
+  },
+  "base/same_size": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      2,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      2147483646
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "base/other_bad": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      3,
+      1,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "base/other_changed": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "base/literal": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      0,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/high_word": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      0,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/alias": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "base/wrong_slot": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/addend": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/bad_index": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/wrong_label": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      null
+    ],
+    "original_pair": false
+  },
+  "base/missing": {
+    "reply": [
+      0
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "moved/clean": {
+    "reply": [
+      1,
+      8,
+      1,
+      32,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/moved",
+      "original/moved"
+    ],
+    "original_pair": true
+  },
+  "moved/old_pair": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      2,
+      1,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/base",
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "moved/old_reference": {
+    "reply": [
+      1,
+      8,
+      1,
+      32,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/moved",
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "moved/other_padding": {
+    "reply": [
+      1,
+      8,
+      1,
+      32,
+      1,
+      3,
+      1,
+      0,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/moved"
+    ],
+    "original_pair": false
+  },
+  "moved/target_padding": {
+    "reply": [
+      1,
+      8,
+      1,
+      32,
+      3,
+      1,
+      1,
+      0
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/moved"
+    ],
+    "original_pair": false
+  },
+  "moved/truncated": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/moved",
+      null
+    ],
+    "original_pair": false
+  },
+  "first/clean": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/first",
+      "original/first"
+    ],
+    "original_pair": true
+  },
+  "first/reverse_symbols": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": false,
+    "origins": [
+      null,
+      null
+    ],
+    "original_pair": false
+  },
+  "first/alternate": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/first"
+    ],
+    "original_pair": false
+  },
+  "first/target_unknown": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      3,
+      1,
+      1,
+      0
+    ],
+    "direct": 2147483649,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/first"
+    ],
+    "original_pair": false
+  },
+  "twin/clean": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/twin",
+      "original/twin"
+    ],
+    "original_pair": true
+  },
+  "twin/other_mode": {
+    "reply": [
+      1,
+      8,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      1,
+      2147483649
+    ],
+    "direct": 2147483649,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/base",
+      "original/base"
+    ],
+    "original_pair": false
+  },
+  "names/clean": {
+    "reply": [
+      1,
+      0,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      2,
+      2147483650
+    ],
+    "direct": 2147483650,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/names",
+      "original/names"
+    ],
+    "original_pair": true
+  },
+  "names/reverse_symbols": {
+    "reply": [
+      1,
+      0,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      2,
+      2147483650
+    ],
+    "direct": 2147483650,
+    "local": true,
+    "whole": true,
+    "byte_match": false,
+    "origins": [
+      null,
+      null
+    ],
+    "original_pair": false
+  },
+  "names/alternate": {
+    "reply": [
+      1,
+      0,
+      1,
+      16,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      9,
+      2,
+      2147483650
+    ],
+    "direct": 2147483650,
+    "local": true,
+    "whole": true,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/names"
+    ],
+    "original_pair": false
+  },
+  "names/wrong_suffix": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483650,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      "original/names",
+      null
+    ],
+    "original_pair": false
+  },
+  "names/long_overlap": {
+    "reply": [
+      3
+    ],
+    "direct": 2147483650,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/names"
+    ],
+    "original_pair": false
+  },
+  "chain/clean": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      7,
+      23,
+      2,
+      2147483650
+    ],
+    "direct": 2147483650,
+    "local": true,
+    "whole": true,
+    "byte_match": true,
+    "origins": [
+      "original/chain",
+      "original/chain"
+    ],
+    "original_pair": true
+  },
+  "chain/swap_operands": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      17,
+      1,
+      2147483649
+    ],
+    "direct": 2147483650,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/chain"
+    ],
+    "original_pair": false
+  },
+  "chain/reverse_exits": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      7,
+      17,
+      2,
+      2147483650
+    ],
+    "direct": 2147483650,
+    "local": true,
+    "whole": true,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/chain"
+    ],
+    "original_pair": false
+  },
+  "chain/wrong_tag": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      1,
+      7,
+      23,
+      1,
+      2147483649
+    ],
+    "direct": 2147483650,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/chain"
+    ],
+    "original_pair": false
+  },
+  "chain/break_jump": {
+    "reply": [
+      1,
+      0,
+      0,
+      0,
+      3,
+      1,
+      1,
+      0
+    ],
+    "direct": 2147483650,
+    "local": false,
+    "whole": false,
+    "byte_match": false,
+    "origins": [
+      null,
+      "original/chain"
+    ],
+    "original_pair": false
+  }
+}

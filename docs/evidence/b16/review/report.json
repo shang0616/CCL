@@ -1,0 +1,92 @@
+{
+  "tables": 8,
+  "trials": 40,
+  "outcomes": {
+    "OK": 21,
+    "E_BOUNDS": 10,
+    "E_OVERFLOW": 9
+  },
+  "template": {
+    "match": 23,
+    "outside": 10,
+    "different": 7
+  },
+  "rejected": 13,
+  "packed": {
+    "lower/driver": [
+      13809,
+      3454
+    ],
+    "reject/dupe": [
+      11165,
+      2793
+    ]
+  },
+  "prefix_costs": {
+    "lower": {
+      "calls": 2,
+      "steps": 699873,
+      "input_bytes": 33551,
+      "stdout_bytes": 1171,
+      "write_ns": 882300,
+      "process_ns": 243452700,
+      "buffer": 46552
+    },
+    "apply": {
+      "calls": 20,
+      "steps": 94675,
+      "input_bytes": 4768,
+      "stdout_bytes": 8806,
+      "write_ns": 8734800,
+      "process_ns": 501727600,
+      "buffer": 3528
+    },
+    "direct": {
+      "calls": 20,
+      "steps": 22361,
+      "input_bytes": 2638,
+      "stdout_bytes": 6768,
+      "write_ns": 8430900,
+      "process_ns": 1337962900,
+      "buffer": 2632
+    }
+  },
+  "costs": {
+    "lower": {
+      "calls": 6,
+      "steps": 1608392,
+      "input_bytes": 38876,
+      "stdout_bytes": 3315,
+      "write_ns": 2870700,
+      "process_ns": 746819800,
+      "buffer": 139976
+    },
+    "apply": {
+      "calls": 20,
+      "steps": 76889,
+      "input_bytes": 3309,
+      "stdout_bytes": 8482,
+      "write_ns": 8161000,
+      "process_ns": 496872100,
+      "buffer": 3528
+    },
+    "direct": {
+      "calls": 20,
+      "steps": 12520,
+      "input_bytes": 1457,
+      "stdout_bytes": 6600,
+      "write_ns": 7365200,
+      "process_ns": 1449428800,
+      "buffer": 2632
+    },
+    "reject": {
+      "calls": 13,
+      "steps": 1370349,
+      "input_bytes": 50982,
+      "stdout_bytes": 4235,
+      "write_ns": 7274300,
+      "process_ns": 1387592600,
+      "buffer": 112728
+    }
+  }
+}

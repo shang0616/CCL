@@ -1,0 +1,110 @@
+"""B11. Separate generation from external controls. Audit reads stored traces only."""
+import json
+from zipfile import ZipFile,ZipInfo
+from record import CASES,FILES,PREV,EMIT,RESOLVE,old,options,phase,run,Replay,need,read,write,digest,check
+from compare import direct,wire,compare
+from protocol import inspect,origin,request,provider,ledger
+
+
+def generate(call):
+    blobs={}
+    for key,label,cells,_,_ in CASES['requests']:
+        data=bytes(run(call,'emit/'+key,EMIT,wire(label,cells)))
+        need(check(data,label,cells)==inspect(data)==direct(label,cells),key)
+        blobs[key]=data
+    for key,packet in CASES['invalid'].items():
+        need(run(call,'invalid/'+key,EMIT,packet)==[-1],'invalid',key)
+    need([i for i,(x,y) in enumerate(zip(blobs['before'],blobs['after'],strict=True)) if x!=y]==[76],
+         'only the slot moves')
+    return blobs
+
+
+def precheck(call):
+    one=bytes(run(call,'hand/a',EMIT,wire('root',['paper'])))
+    two=bytes(run(call,'hand/b',EMIT,wire('anchor',[7,'specimenx'])))
+    need(len(one)==118 and one[44]==68 and one[8]==78 and
+         check(one,'root',['paper'])==inspect(one)==(0,'paper',0),'single')
+    need(len(two)==136 and two[44]==76 and two[8]==86 and
+         check(two,'anchor',[7,'specimenx'])==inspect(two)==(8,'specimenx',1),'double')
+    wrong=one[:72]+b'\x01'+one[73:]
+    for reader in (inspect,lambda b:check(b,'root',['paper'])):
+        try:
+            reader(wrong)
+        except ValueError:
+            pass
+        else:
+            raise ValueError('wrong symbol accepted')
+    group=provider(ledger(),'base')
+    for key,data,want in [('absent',one,[2]),('index',wrong,[-1])]:
+        packet=request(0,'paper',origin('x_y/1'),data,[group])
+        need(run(call,'dry/'+key,RESOLVE,packet)==want,'dry reader',key)
+    n=len(CASES['requests'])
+    return dict(hand=[len(one),len(two)],generate=n+len(CASES['invalid']),
+                compare=2*n+len(CASES['controls'])+1,external=3*n)
+
+
+def stored(base):
+    replay=Replay(base/'generate')
+    blobs=generate(replay)
+    replay.end()
+    with ZipFile(base/'generate/objects.zip') as archive:
+        need(archive.namelist()==[k+'.obj' for k in blobs],'members')
+        for k,b in blobs.items():
+            need(archive.read(k+'.obj')==b,k,'byte handoff')
+    return blobs,replay.calls
+
+
+def audit(base,pre):
+    first=Replay(base/pre)
+    need(precheck(first)==read(base/pre/'plan.json'),'plan')
+    first.end()
+    objects,costs=stored(base)
+    replay=Replay(base/'compare')
+    result=compare(replay,objects)
+    replay.end()
+    need(result==read(base/'compare/results.json'),'comparison drift')
+    rows=list(result['cases'].values())
+    return dict(count=len(rows),matched=sum(r['receipt'][0]==0 for r in rows),
+        fixed=sum(r['fixed'] for r in rows),size=sum(r['size'] for r in rows),
+        gnu=sum(r['gnu'] for r in rows),invalid=len(CASES['invalid']),
+        controls=len(result['controls']),costs=dict(**first.calls,**costs,**replay.calls))
+
+
+def main():
+    args,base,history=options()
+    passed=[r['action'] for r in history if r['passed']]
+    stage=args.stage
+    parent=read(PREV/'index.json')
+    need(parent['decision']=='bounded_static_correspondence' and
+         all(digest(old.ROOT/p)==h for p,h in parent['sha256'].items()),'B10 history')
+    if stage=='precheck':
+        need(not passed,'precheck order')
+        with phase(args,base,history,4) as (folder,call):
+            write(folder/'plan.json',precheck(call))
+        return
+    order=['generate','compare','review','audit']
+    need(passed and passed[0].startswith('precheck-') and passed[1:]==order[:order.index(stage)],
+         'phase order')
+    pre=passed[0]
+    need(all(read(base/k/'sources.json')==old.sources(FILES) for k in passed),'drift')
+    if stage=='audit':
+        report=audit(base,pre)
+        need(report==read(base/'review/report.json'),'audit drift')
+        print(json.dumps(report))
+        return
+    plan=read(base/pre/'plan.json')
+    with phase(args,base,history,plan.get(stage,0)) as (folder,call):
+        if stage=='generate':
+            blobs=generate(call)
+            with ZipFile(folder/'objects.zip','x') as archive:
+                for key,data in blobs.items():
+                    archive.writestr(ZipInfo(key+'.obj'),data)
+        elif stage=='compare':
+            objects,_=stored(base)
+            write(folder/'results.json',compare(call,objects))
+        else:
+            write(folder/'report.json',audit(base,pre))
+
+
+if __name__=='__main__':
+    main()

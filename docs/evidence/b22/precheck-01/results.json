@@ -1,0 +1,86 @@
+{
+  "rows": {
+    "base": {
+      "words": 7205,
+      "reply": 7145,
+      "faults": {
+        "input": {
+          "index": 77,
+          "new": 11,
+          "gate": "input"
+        }
+      },
+      "stage": 1,
+      "start": 429,
+      "length": 233,
+      "edits": 7,
+      "receipt": 1,
+      "gate": "allow",
+      "image": "ee871daffb1a3a06152984188ef8d4b79456bb7d9124f8c4c437496e5c5613e2",
+      "size": 7127,
+      "calls": 5,
+      "pairs": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "hop": {
+      "words": 7262,
+      "reply": 7229,
+      "faults": {},
+      "stage": 1,
+      "start": 429,
+      "length": 233,
+      "edits": 9,
+      "receipt": 1,
+      "gate": "allow",
+      "image": "f679c95ff34ac002b55f710c93721ae1d5fba01288b404b50ca778e9ce1dbfce",
+      "size": 7207,
+      "calls": 5,
+      "pairs": 45,
+      "result": [
+        1,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        3,
+        0
+      ]
+    },
+    "absent": {
+      "words": 6972,
+      "reply": 1,
+      "faults": {},
+      "stage": -2
+    },
+    "badvm": {
+      "words": 7205,
+      "reply": 1,
+      "faults": {},
+      "stage": -4
+    }
+  },
+  "ns": {
+    "registry": 11446400,
+    "frame/base": 209100,
+    "permit/base": 1686100,
+    "fault/base/input": 1218300,
+    "frame/hop": 120500,
+    "permit/hop": 1195100,
+    "frame/absent": 172800,
+    "frame/badvm": 143400
+  }
+}

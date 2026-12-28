@@ -1,0 +1,105 @@
+{
+  "rows": {
+    "base": {
+      "table": [
+        2,
+        2,
+        7,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        3,
+        5,
+        0,
+        4,
+        0
+      ],
+      "source": "08c1cb116983d79379e727a6e52a40188e2834f31ecc0ec26828cfa6e7b56151",
+      "name": "mix"
+    },
+    "small": {
+      "table": [
+        2,
+        1,
+        4,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0
+      ],
+      "source": "dd63cfd261fcf96f304a870d8482dca7e84d0bcc4b36060b362c6119a146ba44",
+      "name": "peek",
+      "legacy": 1
+    },
+    "reject/shape": 0,
+    "use/clean": {
+      "result": 5,
+      "reads": [
+        0,
+        1
+      ],
+      "steps": 7
+    },
+    "use/fail": {
+      "result": "E_BOUNDS",
+      "reads": [
+        1
+      ],
+      "steps": 2
+    },
+    "use/overflow": {
+      "result": "E_OVERFLOW",
+      "reads": [
+        0,
+        1
+      ],
+      "steps": 6
+    },
+    "app": {
+      "table": [
+        2,
+        2,
+        7,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        3,
+        5,
+        0,
+        4,
+        0
+      ],
+      "source": "3e0a9368ae7dd4fa2a568bc077b8cf4f38d32586fa2ec02020f52d46a2d29221",
+      "name": "mix"
+    },
+    "link/app/silent": {
+      "bytes": 1208,
+      "image": "361954e69ae94a00f4fd05befdf41f053f91998ba97c7eb70c54040bfed0173d"
+    }
+  },
+  "ns": {
+    "reference/base": 302000,
+    "reference/small": 243400,
+    "oracle/clean": 68300,
+    "oracle/fail": 70300,
+    "oracle/overflow": 71900,
+    "reference/app": 72800,
+    "permit/app/silent": 140500
+  }
+}

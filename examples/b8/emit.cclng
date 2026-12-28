@@ -1,0 +1,108 @@
+#!ccl locale=en
+# B8 static data only. PC and branch displacements count bytes from zero.
+fn valid(d: Array<I64>) -> Bool:
+    if len(d) < 5 or len(d) > 14 or (len(d) - 2) % 3 != 0:
+        return false
+    if d[0] < 0 or d[0] > 1 or d[1] < 0 or d[1] > 1:
+        return false
+    var i = 2
+    while i < len(d):
+        if d[i] != 1 and d[i] != -1:
+            return false
+        if d[i + 1] < 0 or d[i + 1] > 2:
+            return false
+        if d[i + 1] != 2 and d[i + 2] != 0:
+            return false
+        if d[i + 2] < -2147483648 or d[i + 2] > 2147483647:
+            return false
+        i = i + 3
+    return true
+
+fn put32(mut buf: Array<I64>, pos: I64, value: I64):
+    var v = value
+    if v < 0:
+        v = v + 4294967296
+    var j = 0
+    while j < 4:
+        set(mut buf, pos + j, v % 256)
+        v = v / 256
+        j = j + 1
+
+fn main():
+    let d = read_ints()
+    if not valid(d):
+        print(-1)
+        return
+    # MOV EAX, r32. ECX and EDX remain available for later uses.
+    var buf = 0..64
+    set(mut buf, 0, 137)
+    set(mut buf, 1, 192 + 8 * (1 + d[1]))
+    var pc = 2
+    var patches = 0..4
+    var i = 2
+    while i < len(d):
+        let sign = d[i]
+        let source = d[i + 1]
+        let delta = sign * d[i + 2]
+        let start = pc
+        if source < 2:
+            var opcode = 1
+            if sign < 0:
+                opcode = 41
+            set(mut buf, pc, opcode)
+            set(mut buf, pc + 1, 192 + 8 * (1 + source))
+            pc = pc + 2
+        else:
+            if d[0] == 0:
+                var wide = 5
+                if sign < 0:
+                    wide = 45
+                set(mut buf, pc, wide)
+                put32(mut buf, pc + 1, d[i + 2])
+                pc = pc + 5
+            else:
+                if delta != 0:
+                    if delta >= -128 and delta <= 128:
+                        set(mut buf, pc, 131)
+                        if delta == 128:
+                            # SUB -128 can represent +128 in a signed byte.
+                            set(mut buf, pc + 1, 232)
+                            set(mut buf, pc + 2, 128)
+                        else:
+                            set(mut buf, pc + 1, 192)
+                            set(mut buf, pc + 2, (delta + 256) % 256)
+                        pc = pc + 3
+                    else:
+                        if delta == 2147483648:
+                            set(mut buf, pc, 45)
+                            put32(mut buf, pc + 1, -2147483648)
+                        else:
+                            set(mut buf, pc, 5)
+                            put32(mut buf, pc + 1, delta)
+                        pc = pc + 5
+        if pc > start:
+            set(mut buf, pc, 112)
+            set(mut patches, (i - 2) / 3, pc + 1)
+            pc = pc + 2
+        else:
+            set(mut patches, (i - 2) / 3, 0)
+        i = i + 3
+    # CDQE and RET. Then one distinct exit per retained arithmetic site.
+    set(mut buf, pc, 72)
+    set(mut buf, pc + 1, 152)
+    set(mut buf, pc + 2, 195)
+    pc = pc + 3
+    var j = 0
+    while j < (len(d) - 2) / 3:
+        let site = patches[j]
+        if site != 0:
+            set(mut buf, site, pc - site - 1)
+            set(mut buf, pc, 184)
+            put32(mut buf, pc + 1, 2147483649 + j)
+            set(mut buf, pc + 5, 195)
+            pc = pc + 6
+        j = j + 1
+    j = 0
+    while j < pc:
+        print(buf[j])
+        j = j + 1

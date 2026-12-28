@@ -1,0 +1,164 @@
+#!ccl locale=en
+# B16. Input is the requested name and complete source. Do not emit partial tables.
+fn letters(d: Array<I64>, start: I64) -> I64:
+    var p = start
+    while p < len(d) and d[p] >= 97 and d[p] <= 122:
+        p = p + 1
+    return p-start
+
+fn same(d: Array<I64>, x: I64, y: I64, n: I64) -> Bool:
+    var j = 0
+    while j < n:
+        if d[x+j] != d[y+j]:
+            return false
+        j = j+1
+    return true
+
+fn prefix(d: Array<I64>, p: I64, key: Array<I64>) -> Bool:
+    if p+len(key) > len(d):
+        return false
+    var j = 0
+    while j < len(key):
+        if d[p+j] != key[j]:
+            return false
+        j = j+1
+    return true
+
+fn locate(d: Array<I64>) -> I64:
+    if len(d) < 3 or d[0] < 1 or d[0] > 16 or len(d) <= 1+d[0] or len(d) > 32769+d[0]:
+        return -1
+    let n = d[0]
+    var p = 1
+    while p <= n:
+        if d[p] < 97 or d[p] > 122:
+            return -1
+        p = p+1
+    let head = [102,110,32]
+    var found = -2
+    while p < len(d):
+        if d[p] != 10 and (d[p] < 32 or d[p] > 126):
+            return -1
+        if (p == n+1 or d[p-1] == 10) and p+3+n < len(d) and prefix(d,p,head):
+            if same(d,p+3,1,n) and d[p+3+n] == 40:
+                if found >= 0:
+                    return -3
+                found = p+4+n
+        p = p+1
+    return found
+
+fn emit(mut t: Array<I64>, op: I64, value: I64) -> Bool:
+    let n = t[1]
+    if n >= 64:
+        return false
+    set(mut t,2+n*2,op)
+    set(mut t,3+n*2,value)
+    set(mut t,1,n+1)
+    return true
+
+# 40 and 91 on the stack delimit groups and pending array reads.
+fn lower(d: Array<I64>, mut t: Array<I64>) -> I64:
+    let a = locate(d)
+    if a < 0:
+        return a
+    let first = [58,32,65,114,114,97,121,60,73,54,52,62,44,32]
+    let last = [58,32,73,54,52,41,32,45,62,32,73,54,52,58,10,32,32,32,32,114,101,116,117,114,110,32]
+    let an = letters(d,a)
+    if an < 1 or an > 16 or not prefix(d,a+an,first):
+        return -4
+    let b = a+an+len(first)
+    let bn = letters(d,b)
+    if bn < 1 or bn > 16 or (an == bn and same(d,a,b,an)) or not prefix(d,b+bn,last):
+        return -4
+    var p = b+bn+len(last)
+    var stack = 0..64
+    var h = 0
+    var operand = true
+    while p < len(d) and d[p] != 10:
+        let c = d[p]
+        p = p+1
+        if c != 32:
+            if operand:
+                if c >= 48 and c <= 57:
+                    var v = c-48
+                    let start = p-1
+                    while p < len(d) and d[p] >= 48 and d[p] <= 57:
+                        if p-start >= 8 or c == 48:
+                            return -4
+                        v = v*10+d[p]-48
+                        p = p+1
+                    if not emit(mut t,0,v):
+                        return -5
+                    operand = false
+                else:
+                    var marker = c
+                    if c != 40:
+                        let x = p-1
+                        let n = letters(d,x)
+                        p = x+n
+                        if n == bn and same(d,x,b,bn):
+                            if not emit(mut t,1,0):
+                                return -5
+                            operand = false
+                        else:
+                            if n != an or not same(d,x,a,an):
+                                return -4
+                            while p < len(d) and d[p] == 32:
+                                p = p+1
+                            if p == len(d) or d[p] != 91:
+                                return -4
+                            marker = 91
+                            p = p+1
+                    if operand:
+                        if h == 64:
+                            return -5
+                        set(mut stack,h,marker)
+                        h = h+1
+            else:
+                var op = 0
+                if c == 43:
+                    op = 3
+                if c == 45:
+                    op = 4
+                if c == 42:
+                    op = 5
+                while h > 0 and stack[h-1] <= 5 and (op != 5 or stack[h-1] == 5):
+                    h = h-1
+                    if not emit(mut t,stack[h],0):
+                        return -5
+                if op != 0:
+                    if h == 64:
+                        return -5
+                    set(mut stack,h,op)
+                    h = h+1
+                    operand = true
+                else:
+                    if h == 0 or not ((c == 41 and stack[h-1] == 40) or (c == 93 and stack[h-1] == 91)):
+                        return -4
+                    h = h-1
+                    if c == 93 and not emit(mut t,2,0):
+                        return -5
+    if operand:
+        return -4
+    while p < len(d) and d[p] == 10:
+        p = p+1
+    if p < len(d) and d[p] == 32:
+        return -4
+    while h > 0:
+        h = h-1
+        if stack[h] > 5:
+            return -4
+        if not emit(mut t,stack[h],0):
+            return -5
+    return 1
+
+fn main():
+    let d = read_ints()
+    var t = 0..130
+    set(mut t,1,0)
+    let status = lower(d,mut t)
+    print(status)
+    if status == 1:
+        var j = 1
+        while j < 2+2*t[1]:
+            print(t[j])
+            j = j+1

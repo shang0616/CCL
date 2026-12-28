@@ -1,0 +1,3 @@
+{
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\ccl\\experiments\\b5\\budget.py\", line 62, in action\n    yield folder,account,meter\n  File \"D:\\ccl\\experiments\\b7\\run_probe.py\", line 141, in main\n    write(folder/'predictions.json',simulate())\n                                    ^^^^^^^^^^\n  File \"D:\\ccl\\experiments\\b7\\preflight.py\", line 40, in simulate\n    require(oracle.legal(img,8),name,'structural')\n  File \"D:\\ccl\\experiments\\b7\\workload.py\", line 21, in require\n    raise ValueError(*msg)\nValueError: ('case/branch/short-image', 'structural')\n"
+}

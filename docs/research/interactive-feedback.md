@@ -4,9 +4,11 @@
 
 **研究判断**　从三维建模借用的关键是缩短一次试改到下一次有依据的操作之间的距离。对智能体，最有价值的第一条消息有时是“原推导已失效，请暂停使用”。精确新值可以稍后到达。若系统快速回送旧值却隐藏了失效，操作者会据此做出更差的下一步选择。以下是可推翻的设计，未实现交互执行器。
 
+**已有局部证据。** [B13](bootstrap.md#b13-局部编辑时复用哪些结果)把[增量查询对依赖的显式核对](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation-in-detail.html)缩小为两个固定部件的输入比较。一次编辑中可以保留引用字节，目标偏移却要重新求。另一次编辑生成相同字节，来源版号仍须更新。此处 CCL 判断名字是否仍有效，独立程序从完整输出复算偏移。一次读入整条序列，尚未检验逐次到达、异步过期或首次反馈延迟。I1 保持候选。
+
 ## 一个必须能区分的例子
 
-令任务按开关 g 从 x、y 中选择一个整数。x 和 y 当前均为 7，分别由独立记录 A、B 提供。另有一个没有连接输入的模块。下面是手工预期，实际试验需另造题。
+令任务按开关 g 从 x、y 中选择一个整数。x 和 y 当前均为 7，分别由独立记录 A、B 提供。另有始终有效的无关断言 D 和一个未连接输入的模块。下面是手工预期，实际试验需另造题。
 
 |操作|当前允许反馈|不可推断|
 |---|---|---|
@@ -16,7 +18,9 @@
 |分支上假设 y 为 9|该假设下可以预览 9，反馈指向假设和分支|已观测到 9，或可以据此操作主状态|
 |恢复版本 2 的结构，登记新代次 4|若 B 在当前证据账中仍被撤回，结果仍为未知。只有重获有效支持并核验权限后才可为 4 出具肯定回执。迟到的版本 2 消息仅存历史|恢复结构能恢复已撤的证据或权限|
 
-这里假设只有被选路径能提供本次依据。若任务允许多条证明，撤根应重算独立支持，未失效的证明继续有效。仅看输出 7 无法区分两条路径。可在版本 2 的两个隔离副本中分别只把 x 或 y 改成 9，固定 g、其他输入和环境。若只改 y 才改变结果，只能报告当次条件下该干预的差异。下一步换 g 反驳永久依赖假设。
+全程检查 D 仍可用。表中读取指该语义下的逻辑取值，缓存命中可能省去物理读取，推测执行也可能多读。另核实际访存、权限、可观察故障和效果，不能以推测结果充当证明。另设“任一有效来源能证明值为 7”的任务，撤 B 后 A 仍可支持。把此规则套给选择器会擅自更换输入，反过来会[误删合法证明](fidelity.md#同一根集合下的不同修订)。
+
+可在版本 2 的两个隔离副本中分别只把 x 或 y 改成 9，固定 g、其他输入和环境。若只改 y 才改变结果，只能报告当次条件下该干预的差异。下一步换 g 反驳永久依赖假设。
 
 ## 反馈应该回答哪些问题
 
@@ -58,14 +62,16 @@
 |[B1](../evidence/b1/review.json) 的 91 帧|逐步取指、故障位置、坏检查器对照|两个执行器可一致重现错误判词。编辑使程序计数器重排时需先对齐逻辑位置|
 |[B2](../evidence/b2/review.json) 的生成与自汇编|暂存、成功交付、失败不交付、错误固定点与恢复|重建一致不能证明正确。拒绝半成品的边界可用于提交，不能据此删除已标注的局部观察|
 |[B2d 后续](../evidence/b2d/review.json) 的多层执行|强只读基线、临时表、分层成本与受限诊断|返回码 24 可被模仿，溢出层级仍未知。程序和输入合并有 600 词限制，没有运行中安全更新证据|
+|[B3](bootstrap.md#b3-只读共享与故障位置) 至 [B5](bootstrap.md#b5-单次调用内交接)|只读共享、原文与镜像绑定、验证后消费同一产物与失败拒绝|B3 的迟到回执只做了宿主模拟。B4 成本相同仍有不同映射。B5 进程故障可与成功同值。均未测主体连续纠错|
 
-这些历史结果不计入 I1。建议把“只改输入”和“同时改程序及输入”加入下一次已规划的自举边界评审，比较复制与只读共享如何影响身份核对、失效和失败归属。若简单快照足够，保留它。避免在单一负载上持续调缓存。
+这些历史结果不计入 I1。后续按同一序列比较只改输入、只改程序和两者同改，核对身份、失效范围和故障归属。若简单快照足够就保留它。
 
 ## 研究依据与借鉴限制
 
 - [Sketch-n-Sketch](https://arxiv.org/abs/1507.02988) 从直接操纵 SVG 结果反推程序更新，[It’s Alive!](https://www.microsoft.com/en-us/research/publication/its-alive-continuous-feedback-in-ui-programming/) 区分渲染和其他效果。这里借鉴的是候选修改和效果边界。反向映射可能多解，视觉投影不能变成唯一内部表示。
 - [Hazelnut Live](https://web.eecs.umich.edu/~comar/papers/2019-hazelnut-live-popl/) 让计算绕过缺口并保存相关环境。[部分求值研究](https://raspi.itu.dk/people/sestoft/pebook/preface.html)把已知输入用于特化，留下依赖其余输入的程序。缺失的语义与尚未提供的运行参数要分开处理。
 - [Acar 等的自调整计算实验](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/guyb/papers/ABBHT09.pdf)同时记录数据依赖和控制依赖。[Adapton](https://matthewhammer.org/adapton/adapton-pldi2014.pdf)研究按需求更新。[rustc 增量查询](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation.html)强调读取顺序。三者提示分别比较主动维护、查询时重算和全量退路。
+- [Nominal Adapton](https://arxiv.org/abs/1503.07792)提供按名称复用并核对从头求值的先例。[DBSP](https://arxiv.org/abs/2203.16684)研究用输入差分维护查询。若输出只含数值，7→7 的值差分为空，不能由此推出证明没有改变。要把来源和版本也列为待维护结果，另测所付成本。[Dataflow](https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/)区分事件与处理时间，进度估计不能决定证据有效期或授权。
 - [东北大学与 GraphScope 的 Ingress](https://faculty.neu.edu.cn/zhangyf/zh_CN/article/396076/content/1887.htm)及[原论文](https://www.vldb.org/pvldb/vol14/p1613-gong.pdf)比较不同中间信息留存策略。[Differential Dataflow](https://www.microsoft.com/en-us/research/wp-content/uploads/2013/01/differentialdataflow.pdf)研究偏序版本上的变化。图计算负载上的收益不能外推至 CCL，版本顺序也不能代替提交许可。
 - [Kitsune](https://www.cs.umd.edu/~mwh/papers/hayden14kitsune-journal.html)将更新点与状态变换显式化。[rr 的记录回放研究](https://arxiv.org/abs/1705.05937)及[工程说明](https://rr-project.org/)提供可逆调试参照。它们解决的问题分别是如何接续执行和如何重看过去，均不能自动撤销外部行动。
 - [Whyline](https://www.cs.cmu.edu/~NatProg/papers/Ko2008JavaWhyline.pdf)从已发生或未发生的行为提出调试问题。[Pearl 的因果推断综述](https://ftp.cs.ucla.edu/pub/stat_ser/r346-jmlr-reprint.pdf)区分关联、干预与反事实。由轨迹产生待测解释是可行的研究方向，自动给出正确修复会污染学习评价。

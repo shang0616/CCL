@@ -1,0 +1,354 @@
+{
+  "count": 12,
+  "matched": 10,
+  "fixed": 7,
+  "size": 1598,
+  "gnu": 5222,
+  "invalid": 10,
+  "interrupted": true,
+  "unrun": [
+    "withdraw-neighbor",
+    "conflict",
+    "other-mode",
+    "same-label",
+    "old-layout"
+  ],
+  "counterexample": {
+    "shared": [
+      4
+    ],
+    "isolated": [
+      0,
+      0,
+      0
+    ]
+  },
+  "reconstructed": {
+    "cases": {
+      "one": {
+        "declaration_words": 13,
+        "size": 118,
+        "gnu": 426,
+        "query": [
+          0,
+          "alpha",
+          0
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "declaration_words": 16,
+        "size": 126,
+        "gnu": 426,
+        "query": [
+          8,
+          "beta",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          16
+        ]
+      },
+      "after": {
+        "declaration_words": 16,
+        "size": 126,
+        "gnu": 426,
+        "query": [
+          0,
+          "beta",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          16
+        ]
+      },
+      "starts": {
+        "declaration_words": 13,
+        "size": 118,
+        "gnu": 426,
+        "query": [
+          0,
+          "alpha",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          16
+        ]
+      },
+      "eight": {
+        "declaration_words": 22,
+        "size": 126,
+        "gnu": 426,
+        "query": [
+          0,
+          "alphabet",
+          0
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "nine": {
+        "declaration_words": 23,
+        "size": 136,
+        "gnu": 436,
+        "query": [
+          0,
+          "alphabeta",
+          0
+        ],
+        "gnu_index": 11,
+        "fixed": false,
+        "receipt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "both": {
+        "declaration_words": 30,
+        "size": 152,
+        "gnu": 452,
+        "query": [
+          8,
+          "instancebeta",
+          0
+        ],
+        "gnu_index": 11,
+        "fixed": false,
+        "receipt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "sibling": {
+        "declaration_words": 27,
+        "size": 140,
+        "gnu": 440,
+        "query": [
+          0,
+          "instancealpha",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": false,
+        "receipt": [
+          0,
+          0,
+          16
+        ]
+      },
+      "edge": {
+        "declaration_words": 54,
+        "size": 176,
+        "gnu": 476,
+        "query": [
+          0,
+          "zzzzzzzzzzzzzzzzzzzzzzzz",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": false,
+        "receipt": [
+          2
+        ]
+      },
+      "grew": {
+        "declaration_words": 11,
+        "size": 126,
+        "gnu": 426,
+        "query": [
+          8,
+          "beta",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          0,
+          0,
+          32
+        ]
+      },
+      "version": {
+        "declaration_words": 20,
+        "size": 136,
+        "gnu": 436,
+        "query": [
+          0,
+          "alpha",
+          0
+        ],
+        "gnu_index": 11,
+        "fixed": false,
+        "receipt": [
+          0,
+          0,
+          0
+        ]
+      },
+      "short": {
+        "declaration_words": 7,
+        "size": 118,
+        "gnu": 426,
+        "query": [
+          0,
+          "zz",
+          1
+        ],
+        "gnu_index": 11,
+        "fixed": true,
+        "receipt": [
+          2
+        ]
+      }
+    },
+    "controls": {
+      "index": {
+        "full_object": false,
+        "reference": [
+          -1
+        ]
+      },
+      "target": {
+        "full_object": false,
+        "reference": [
+          1
+        ]
+      },
+      "wrong-slot": {
+        "full_object": false,
+        "reference": [
+          1
+        ]
+      },
+      "literal": {
+        "full_object": false,
+        "reference": [
+          0,
+          0,
+          16
+        ]
+      },
+      "export": {
+        "full_object": false,
+        "reference": [
+          0,
+          0,
+          0
+        ]
+      },
+      "order": {
+        "full_object": true,
+        "reference": [
+          0,
+          0,
+          0
+        ]
+      },
+      "evidence-order": {
+        "full_object": true,
+        "reference": [
+          0,
+          0,
+          0
+        ]
+      },
+      "withdraw-used": {
+        "full_object": true,
+        "reference": [
+          4
+        ]
+      }
+    }
+  },
+  "controls": 8,
+  "costs": {
+    "hand": {
+      "count": 2,
+      "wall_ns": 52238400,
+      "input_bytes": 112,
+      "steps": 13899
+    },
+    "dry": {
+      "count": 2,
+      "wall_ns": 165166400,
+      "input_bytes": 1444,
+      "steps": 5800
+    },
+    "emit": {
+      "count": 12,
+      "wall_ns": 285802700,
+      "input_bytes": 838,
+      "steps": 88361
+    },
+    "invalid": {
+      "count": 10,
+      "wall_ns": 236766300,
+      "input_bytes": 225,
+      "steps": 21189
+    },
+    "llvm": {
+      "count": 12,
+      "wall_ns": 429459000,
+      "input_bytes": 1598
+    },
+    "gnu": {
+      "count": 12,
+      "wall_ns": 475288800,
+      "input_bytes": 960
+    },
+    "readgnu": {
+      "count": 12,
+      "wall_ns": 474189500,
+      "input_bytes": 5222
+    },
+    "own": {
+      "count": 12,
+      "wall_ns": 1157649600,
+      "input_bytes": 9726,
+      "steps": 56332
+    },
+    "external": {
+      "count": 12,
+      "wall_ns": 1152513700,
+      "input_bytes": 18090,
+      "steps": 71752
+    },
+    "legacy": {
+      "count": 1,
+      "wall_ns": 59945300,
+      "input_bytes": 1429,
+      "steps": 5296
+    },
+    "control": {
+      "count": 8,
+      "wall_ns": 749269700,
+      "input_bytes": 5776,
+      "steps": 27863
+    }
+  }
+}

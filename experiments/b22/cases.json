@@ -1,0 +1,6 @@
+{
+  "pre":[["base","original","exact/clean"],["hop","relay","exact/clean"],["absent","missing","exact/clean"],["badvm","badvm","exact/clean"]],
+  "append":[["between","between","exact/real"],["badframe","badframe","exact/clean"],["badvm","badvm","exact/clean"]],
+  "stage":{"missing":-2,"duplicate":-2,"collision":-3,"badframe":-1,"badvm":-4},
+  "inject":{"base":["input"],"original":["offset","extent","plan","byte","receipt","input","frame","truncated"],"between":["replay_header"],"relay":["extra"],"opposite":["exchange"]}
+}

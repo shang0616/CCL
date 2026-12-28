@@ -1,0 +1,1003 @@
+{
+  "seed/T": {
+    "steps": 1377626,
+    "peak": 18352,
+    "fetch": 8956,
+    "input_bytes": 2128,
+    "stdout_bytes": 2017,
+    "head": [
+      0,
+      8956,
+      388,
+      0
+    ]
+  },
+  "seed/V": {
+    "steps": 703339,
+    "peak": 13224,
+    "fetch": 6611,
+    "input_bytes": 1850,
+    "stdout_bytes": 1945,
+    "head": [
+      0,
+      6611,
+      376,
+      0
+    ]
+  },
+  "seed/check": {
+    "steps": 182406,
+    "peak": 10824,
+    "fetch": 55,
+    "input_bytes": 1855,
+    "stdout_bytes": 344,
+    "head": [
+      0,
+      55,
+      1,
+      0
+    ]
+  },
+  "build/events": {
+    "steps": 202262,
+    "peak": 10888,
+    "fetch": 1670,
+    "input_bytes": 1207,
+    "stdout_bytes": 812,
+    "head": [
+      0,
+      1670,
+      112,
+      0
+    ]
+  },
+  "case/events/base/V": {
+    "steps": 417280,
+    "peak": 9296,
+    "fetch": 3818,
+    "input_bytes": 1431,
+    "stdout_bytes": 345,
+    "head": [
+      0,
+      3818,
+      1,
+      0
+    ]
+  },
+  "case/events/base/app": {
+    "steps": 19488,
+    "peak": 5280,
+    "fetch": 110,
+    "input_bytes": 274,
+    "stdout_bytes": 367,
+    "head": [
+      0,
+      110,
+      7,
+      0
+    ]
+  },
+  "case/events/base/B4": {
+    "steps": 37969,
+    "peak": 6424,
+    "fetch": 110,
+    "input_bytes": 606,
+    "stdout_bytes": 368,
+    "head": [
+      0,
+      110,
+      7,
+      0
+    ]
+  },
+  "case/events/rename/V": {
+    "steps": 417296,
+    "peak": 9296,
+    "fetch": 3818,
+    "input_bytes": 1447,
+    "stdout_bytes": 345,
+    "head": [
+      0,
+      3818,
+      1,
+      0
+    ]
+  },
+  "case/events/rename/app": {
+    "steps": 19488,
+    "peak": 5280,
+    "fetch": 110,
+    "input_bytes": 274,
+    "stdout_bytes": 367,
+    "head": [
+      0,
+      110,
+      7,
+      0
+    ]
+  },
+  "case/events/rename/B4": {
+    "steps": 37985,
+    "peak": 6424,
+    "fetch": 110,
+    "input_bytes": 622,
+    "stdout_bytes": 368,
+    "head": [
+      0,
+      110,
+      7,
+      0
+    ]
+  },
+  "case/events/duplicate/V": {
+    "steps": 66592,
+    "peak": 9296,
+    "fetch": 316,
+    "input_bytes": 1431,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      316,
+      0,
+      1
+    ]
+  },
+  "case/events/duplicate/B4": {
+    "steps": 13842,
+    "peak": 2136,
+    "fetch": 0,
+    "input_bytes": 606,
+    "stdout_bytes": 251,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/events/missing/V": {
+    "steps": 86444,
+    "peak": 9296,
+    "fetch": 514,
+    "input_bytes": 1431,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      514,
+      0,
+      1
+    ]
+  },
+  "case/events/missing/B4": {
+    "steps": 13589,
+    "peak": 2136,
+    "fetch": 0,
+    "input_bytes": 606,
+    "stdout_bytes": 251,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/events/retarget/V": {
+    "steps": 388767,
+    "peak": 9296,
+    "fetch": 3533,
+    "input_bytes": 1431,
+    "stdout_bytes": 341,
+    "head": [
+      7,
+      3533,
+      0,
+      1
+    ]
+  },
+  "case/events/retarget/B4": {
+    "steps": 25478,
+    "peak": 2136,
+    "fetch": 0,
+    "input_bytes": 606,
+    "stdout_bytes": 251,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/events/fault/V": {
+    "steps": 417280,
+    "peak": 9296,
+    "fetch": 3818,
+    "input_bytes": 1431,
+    "stdout_bytes": 345,
+    "head": [
+      0,
+      3818,
+      1,
+      0
+    ]
+  },
+  "case/events/fault/app": {
+    "steps": 9647,
+    "peak": 5232,
+    "fetch": 10,
+    "input_bytes": 259,
+    "stdout_bytes": 338,
+    "head": [
+      7,
+      10,
+      0,
+      91
+    ]
+  },
+  "case/events/fault/B4": {
+    "steps": 28128,
+    "peak": 6376,
+    "fetch": 10,
+    "input_bytes": 591,
+    "stdout_bytes": 340,
+    "head": [
+      7,
+      10,
+      0,
+      91
+    ]
+  },
+  "case/events/limit/V": {
+    "steps": 35190,
+    "peak": 9296,
+    "fetch": 1,
+    "input_bytes": 1427,
+    "stdout_bytes": 337,
+    "head": [
+      5,
+      1,
+      0,
+      0
+    ]
+  },
+  "case/events/limit/B4": {
+    "steps": 37969,
+    "peak": 6424,
+    "fetch": 110,
+    "input_bytes": 606,
+    "stdout_bytes": 368,
+    "head": [
+      0,
+      110,
+      7,
+      0
+    ]
+  },
+  "build/branch": {
+    "steps": 57328,
+    "peak": 9960,
+    "fetch": 246,
+    "input_bytes": 933,
+    "stdout_bytes": 423,
+    "head": [
+      0,
+      246,
+      20,
+      0
+    ]
+  },
+  "case/branch/base/V": {
+    "steps": 56196,
+    "peak": 7632,
+    "fetch": 278,
+    "input_bytes": 955,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      278,
+      1,
+      0
+    ]
+  },
+  "case/branch/base/app": {
+    "steps": 2700,
+    "peak": 4488,
+    "fetch": 3,
+    "input_bytes": 55,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/base/B4": {
+    "steps": 4378,
+    "peak": 4704,
+    "fetch": 3,
+    "input_bytes": 112,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/taken/V": {
+    "steps": 40128,
+    "peak": 7632,
+    "fetch": 116,
+    "input_bytes": 955,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      116,
+      0,
+      1
+    ]
+  },
+  "case/branch/taken/B4": {
+    "steps": 2698,
+    "peak": 416,
+    "fetch": 0,
+    "input_bytes": 112,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/hidden/V": {
+    "steps": 40128,
+    "peak": 7632,
+    "fetch": 116,
+    "input_bytes": 955,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      116,
+      0,
+      1
+    ]
+  },
+  "case/branch/hidden/B4": {
+    "steps": 2729,
+    "peak": 424,
+    "fetch": 0,
+    "input_bytes": 114,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/visible/V": {
+    "steps": 56196,
+    "peak": 7632,
+    "fetch": 278,
+    "input_bytes": 955,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      278,
+      1,
+      0
+    ]
+  },
+  "case/branch/visible/app": {
+    "steps": 2928,
+    "peak": 4496,
+    "fetch": 5,
+    "input_bytes": 57,
+    "stdout_bytes": 340,
+    "head": [
+      0,
+      5,
+      1,
+      0
+    ]
+  },
+  "case/branch/visible/B4": {
+    "steps": 4606,
+    "peak": 4712,
+    "fetch": 5,
+    "input_bytes": 114,
+    "stdout_bytes": 340,
+    "head": [
+      0,
+      5,
+      1,
+      0
+    ]
+  },
+  "case/branch/alias/V": {
+    "steps": 62520,
+    "peak": 7664,
+    "fetch": 340,
+    "input_bytes": 964,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      340,
+      1,
+      0
+    ]
+  },
+  "case/branch/alias/app": {
+    "steps": 2700,
+    "peak": 4488,
+    "fetch": 3,
+    "input_bytes": 55,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/alias/B4": {
+    "steps": 4710,
+    "peak": 4736,
+    "fetch": 3,
+    "input_bytes": 121,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/aliased-ref/V": {
+    "steps": 61627,
+    "peak": 7664,
+    "fetch": 331,
+    "input_bytes": 964,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      331,
+      1,
+      0
+    ]
+  },
+  "case/branch/aliased-ref/app": {
+    "steps": 2700,
+    "peak": 4488,
+    "fetch": 3,
+    "input_bytes": 55,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/aliased-ref/B4": {
+    "steps": 4671,
+    "peak": 4736,
+    "fetch": 3,
+    "input_bytes": 121,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "case/branch/label-used-twice/V": {
+    "steps": 57278,
+    "peak": 7664,
+    "fetch": 287,
+    "input_bytes": 964,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      287,
+      0,
+      1
+    ]
+  },
+  "case/branch/label-used-twice/B4": {
+    "steps": 3375,
+    "peak": 448,
+    "fetch": 0,
+    "input_bytes": 121,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/reserved/V": {
+    "steps": 32189,
+    "peak": 7632,
+    "fetch": 36,
+    "input_bytes": 956,
+    "stdout_bytes": 338,
+    "head": [
+      7,
+      36,
+      0,
+      1
+    ]
+  },
+  "case/branch/reserved/B4": {
+    "steps": 2438,
+    "peak": 416,
+    "fetch": 0,
+    "input_bytes": 113,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/dead/V": {
+    "steps": 43227,
+    "peak": 7632,
+    "fetch": 147,
+    "input_bytes": 955,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      147,
+      0,
+      1
+    ]
+  },
+  "case/branch/dead/B4": {
+    "steps": 2822,
+    "peak": 416,
+    "fetch": 0,
+    "input_bytes": 112,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/truncated-source/V": {
+    "steps": 29545,
+    "peak": 7600,
+    "fetch": 11,
+    "input_bytes": 947,
+    "stdout_bytes": 338,
+    "head": [
+      7,
+      11,
+      0,
+      1
+    ]
+  },
+  "case/branch/truncated-source/B4": {
+    "steps": 2227,
+    "peak": 384,
+    "fetch": 0,
+    "input_bytes": 104,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/extra-return/V": {
+    "steps": 56204,
+    "peak": 7664,
+    "fetch": 277,
+    "input_bytes": 963,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      277,
+      0,
+      1
+    ]
+  },
+  "case/branch/extra-return/B4": {
+    "steps": 3480,
+    "peak": 448,
+    "fetch": 0,
+    "input_bytes": 120,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/branch/limit/V": {
+    "steps": 28682,
+    "peak": 7632,
+    "fetch": 1,
+    "input_bytes": 951,
+    "stdout_bytes": 337,
+    "head": [
+      5,
+      1,
+      0,
+      0
+    ]
+  },
+  "case/branch/limit/B4": {
+    "steps": 4378,
+    "peak": 4704,
+    "fetch": 3,
+    "input_bytes": 112,
+    "stdout_bytes": 336,
+    "head": [
+      0,
+      3,
+      0,
+      0
+    ]
+  },
+  "build/memory": {
+    "steps": 62057,
+    "peak": 9992,
+    "fetch": 294,
+    "input_bytes": 940,
+    "stdout_bytes": 456,
+    "head": [
+      0,
+      294,
+      28,
+      0
+    ]
+  },
+  "case/memory/base/V": {
+    "steps": 57084,
+    "peak": 7728,
+    "fetch": 284,
+    "input_bytes": 979,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      284,
+      1,
+      0
+    ]
+  },
+  "case/memory/base/app": {
+    "steps": 3700,
+    "peak": 4552,
+    "fetch": 7,
+    "input_bytes": 72,
+    "stdout_bytes": 340,
+    "head": [
+      0,
+      7,
+      1,
+      0
+    ]
+  },
+  "case/memory/base/B4": {
+    "steps": 5429,
+    "peak": 4800,
+    "fetch": 7,
+    "input_bytes": 136,
+    "stdout_bytes": 340,
+    "head": [
+      0,
+      7,
+      1,
+      0
+    ]
+  },
+  "case/memory/short-image/V": {
+    "steps": 50728,
+    "peak": 7696,
+    "fetch": 220,
+    "input_bytes": 971,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      220,
+      0,
+      1
+    ]
+  },
+  "case/memory/short-image/B4": {
+    "steps": 3378,
+    "peak": 480,
+    "fetch": 0,
+    "input_bytes": 128,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/address/V": {
+    "steps": 36990,
+    "peak": 7728,
+    "fetch": 81,
+    "input_bytes": 979,
+    "stdout_bytes": 338,
+    "head": [
+      7,
+      81,
+      0,
+      1
+    ]
+  },
+  "case/memory/address/B4": {
+    "steps": 3229,
+    "peak": 512,
+    "fetch": 0,
+    "input_bytes": 136,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/operand/V": {
+    "steps": 48996,
+    "peak": 7728,
+    "fetch": 202,
+    "input_bytes": 979,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      202,
+      0,
+      1
+    ]
+  },
+  "case/memory/operand/B4": {
+    "steps": 3575,
+    "peak": 512,
+    "fetch": 0,
+    "input_bytes": 136,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/register/V": {
+    "steps": 48418,
+    "peak": 7728,
+    "fetch": 196,
+    "input_bytes": 979,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      196,
+      0,
+      1
+    ]
+  },
+  "case/memory/register/B4": {
+    "steps": 3573,
+    "peak": 512,
+    "fetch": 0,
+    "input_bytes": 136,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/opcode/V": {
+    "steps": 39336,
+    "peak": 7728,
+    "fetch": 104,
+    "input_bytes": 979,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      104,
+      0,
+      1
+    ]
+  },
+  "case/memory/opcode/B4": {
+    "steps": 3303,
+    "peak": 512,
+    "fetch": 0,
+    "input_bytes": 136,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/add-reserved/V": {
+    "steps": 47532,
+    "peak": 7728,
+    "fetch": 187,
+    "input_bytes": 979,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      187,
+      0,
+      1
+    ]
+  },
+  "case/memory/add-reserved/B4": {
+    "steps": 3559,
+    "peak": 512,
+    "fetch": 0,
+    "input_bytes": 136,
+    "stdout_bytes": 248,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/memory/overflow/V": {
+    "steps": 57104,
+    "peak": 7728,
+    "fetch": 284,
+    "input_bytes": 999,
+    "stdout_bytes": 343,
+    "head": [
+      0,
+      284,
+      1,
+      0
+    ]
+  },
+  "case/memory/overflow/app": {
+    "steps": 3478,
+    "peak": 4552,
+    "fetch": 5,
+    "input_bytes": 82,
+    "stdout_bytes": 336,
+    "head": [
+      4,
+      5,
+      0,
+      0
+    ]
+  },
+  "case/memory/overflow/B4": {
+    "steps": 5217,
+    "peak": 4800,
+    "fetch": 5,
+    "input_bytes": 156,
+    "stdout_bytes": 336,
+    "head": [
+      4,
+      5,
+      0,
+      0
+    ]
+  },
+  "build/edge": {
+    "steps": 317019,
+    "peak": 12168,
+    "fetch": 2787,
+    "input_bytes": 1493,
+    "stdout_bytes": 1531,
+    "head": [
+      0,
+      2787,
+      296,
+      0
+    ]
+  },
+  "case/edge/base/V": {
+    "steps": 314998,
+    "peak": 12048,
+    "fetch": 2702,
+    "input_bytes": 2068,
+    "stdout_bytes": 346,
+    "head": [
+      0,
+      2702,
+      1,
+      0
+    ]
+  },
+  "case/edge/base/app": {
+    "steps": 26505,
+    "peak": 6696,
+    "fetch": 74,
+    "input_bytes": 608,
+    "stdout_bytes": 339,
+    "head": [
+      0,
+      74,
+      0,
+      0
+    ]
+  },
+  "case/edge/base/B4": {
+    "steps": 44173,
+    "peak": 9120,
+    "fetch": 74,
+    "input_bytes": 1226,
+    "stdout_bytes": 339,
+    "head": [
+      0,
+      74,
+      0,
+      0
+    ]
+  },
+  "case/edge/near-end/V": {
+    "steps": 310185,
+    "peak": 12048,
+    "fetch": 2653,
+    "input_bytes": 2068,
+    "stdout_bytes": 342,
+    "head": [
+      7,
+      2653,
+      0,
+      1
+    ]
+  },
+  "case/edge/near-end/B4": {
+    "steps": 36697,
+    "peak": 4832,
+    "fetch": 0,
+    "input_bytes": 1226,
+    "stdout_bytes": 251,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  },
+  "case/edge/label-reserved/V": {
+    "steps": 48303,
+    "peak": 12048,
+    "fetch": 26,
+    "input_bytes": 2068,
+    "stdout_bytes": 339,
+    "head": [
+      7,
+      26,
+      0,
+      1
+    ]
+  },
+  "case/edge/label-reserved/B4": {
+    "steps": 28454,
+    "peak": 4832,
+    "fetch": 0,
+    "input_bytes": 1226,
+    "stdout_bytes": 251,
+    "head": [
+      9,
+      0,
+      0,
+      0
+    ]
+  }
+}

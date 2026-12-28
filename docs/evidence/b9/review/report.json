@@ -1,0 +1,310 @@
+{
+  "cases": {
+    "base": {
+      "offsets": {
+        "alpha": 0,
+        "beta": 16
+      },
+      "sizes": {
+        "alpha": 15,
+        "beta": 15
+      },
+      "padding": 2,
+      "table": 43,
+      "object": 132,
+      "assembler": 356,
+      "template": true,
+      "assembler_single_nop": true,
+      "ccl_ns": 26848800,
+      "as_ns": 38131800,
+      "llvm_ns": 36458700,
+      "control_llvm_ns": 38439700,
+      "sha256": "a7b2199900e2b64cc4fa42541f612abc8577263ec6deb680f5d4ba89eb3bae21"
+    },
+    "exchange": {
+      "offsets": {
+        "alpha": 0,
+        "beta": 16
+      },
+      "sizes": {
+        "alpha": 15,
+        "beta": 15
+      },
+      "padding": 2,
+      "table": 43,
+      "object": 132,
+      "assembler": 356,
+      "template": true,
+      "assembler_single_nop": true,
+      "ccl_ns": 28065000,
+      "as_ns": 38925100,
+      "llvm_ns": 34011700,
+      "control_llvm_ns": 39228000,
+      "sha256": "5785bbcecafebe9e812974fbfcfebe9d710e8c8aa4eddef3bda7164110d7f05a"
+    },
+    "reverse": {
+      "offsets": {
+        "beta": 0,
+        "alpha": 16
+      },
+      "sizes": {
+        "beta": 15,
+        "alpha": 15
+      },
+      "padding": 2,
+      "table": 43,
+      "object": 132,
+      "assembler": 356,
+      "template": true,
+      "assembler_single_nop": true,
+      "ccl_ns": 26525700,
+      "as_ns": 41011000,
+      "llvm_ns": 35882600,
+      "control_llvm_ns": 35680500,
+      "sha256": "b2f4bfe111da7ce541f4a7ec515ce1aab4937c02c2459a6fea10513cdbcf8523"
+    },
+    "aligned": {
+      "offsets": {
+        "alpha": 0,
+        "beta": 16
+      },
+      "sizes": {
+        "alpha": 16,
+        "beta": 15
+      },
+      "padding": 1,
+      "table": 44,
+      "object": 132,
+      "assembler": 356,
+      "template": true,
+      "assembler_single_nop": true,
+      "ccl_ns": 25081400,
+      "as_ns": 46376500,
+      "llvm_ns": 37516000,
+      "control_llvm_ns": 41631500,
+      "sha256": "3a11d2f88bb493023a5b66c7cb943da2ebe17396db533ff013e7d12a44aa45f5"
+    },
+    "moved": {
+      "offsets": {
+        "alpha": 0,
+        "beta": 32
+      },
+      "sizes": {
+        "alpha": 18,
+        "beta": 15
+      },
+      "padding": 15,
+      "table": 46,
+      "object": 148,
+      "assembler": 372,
+      "template": false,
+      "assembler_single_nop": false,
+      "ccl_ns": 26161800,
+      "as_ns": 37651600,
+      "llvm_ns": 35061500,
+      "control_llvm_ns": 35135300,
+      "sha256": "561470dd5ab17ae22b9eab82195fe6b8ec97745fdc0131736327b928366e64d4"
+    },
+    "eight": {
+      "offsets": {
+        "alphabet": 0,
+        "z": 16
+      },
+      "sizes": {
+        "alphabet": 15,
+        "z": 15
+      },
+      "padding": 2,
+      "table": 43,
+      "object": 132,
+      "assembler": 356,
+      "template": true,
+      "assembler_single_nop": true,
+      "ccl_ns": 22785300,
+      "as_ns": 43157700,
+      "llvm_ns": 39588600,
+      "control_llvm_ns": 36031200,
+      "sha256": "2c114ee7f270cd66620bb7c0f77301254a89d0e188aca1104e01a989ce70a006"
+    },
+    "nine": {
+      "offsets": {
+        "alphabeta": 0,
+        "z": 16
+      },
+      "sizes": {
+        "alphabeta": 15,
+        "z": 15
+      },
+      "padding": 2,
+      "table": 44,
+      "object": 142,
+      "assembler": 366,
+      "template": false,
+      "assembler_single_nop": true,
+      "ccl_ns": 25754400,
+      "as_ns": 37898700,
+      "llvm_ns": 34806300,
+      "control_llvm_ns": 35078600,
+      "sha256": "2e690f7840c6cae4e49c3f762e86856be69cc13a5a0a2a882d7ed3ab2e2b6310"
+    },
+    "prefix": {
+      "offsets": {
+        "instancebeta": 0,
+        "instancealpha": 16
+      },
+      "sizes": {
+        "instancebeta": 15,
+        "instancealpha": 15
+      },
+      "padding": 2,
+      "table": 59,
+      "object": 159,
+      "assembler": 383,
+      "template": false,
+      "assembler_single_nop": true,
+      "ccl_ns": 23671800,
+      "as_ns": 38430900,
+      "llvm_ns": 33784200,
+      "control_llvm_ns": 34730600,
+      "sha256": "b862250cf03aeef4a62924a9c014b20ab3984b5d0799f0a02db10e7251965078"
+    },
+    "long": {
+      "offsets": {
+        "zzzzzzzzzzzzzzzzzzzzzzzz": 0,
+        "aaaaaaaaaaaaaaaaaaaaaaaa": 64
+      },
+      "sizes": {
+        "zzzzzzzzzzzzzzzzzzzzzzzz": 49,
+        "aaaaaaaaaaaaaaaaaaaaaaaa": 37
+      },
+      "padding": 26,
+      "table": 138,
+      "object": 262,
+      "assembler": 486,
+      "template": false,
+      "assembler_single_nop": false,
+      "ccl_ns": 26746200,
+      "as_ns": 39513200,
+      "llvm_ns": 33353700,
+      "control_llvm_ns": 34640000,
+      "sha256": "6fcee245c2d6bf1c80cad808295fc55ca9e869b76ed881259c3205c1cdd30186"
+    },
+    "twin": {
+      "offsets": {
+        "alpha": 0,
+        "beta": 32
+      },
+      "sizes": {
+        "alpha": 18,
+        "beta": 15
+      },
+      "padding": 15,
+      "table": 46,
+      "object": 148,
+      "assembler": 372,
+      "template": false,
+      "assembler_single_nop": false,
+      "ccl_ns": 25626600,
+      "as_ns": 38012800,
+      "llvm_ns": 35472100,
+      "control_llvm_ns": 34056700,
+      "sha256": "561470dd5ab17ae22b9eab82195fe6b8ec97745fdc0131736327b928366e64d4"
+    },
+    "joined": {
+      "offsets": {
+        "computedleft": 0,
+        "computedright": 32
+      },
+      "sizes": {
+        "computedleft": 26,
+        "computedright": 15
+      },
+      "padding": 7,
+      "table": 70,
+      "object": 175,
+      "assembler": 399,
+      "template": false,
+      "assembler_single_nop": false,
+      "ccl_ns": 22528100,
+      "as_ns": 37996500,
+      "llvm_ns": 35486000,
+      "control_llvm_ns": 34731500,
+      "sha256": "ac8110cc074d7c609d069470c55a5c0709bb26f364308bf3fc89c833a346533c"
+    }
+  },
+  "steps": {
+    "fresh": 2274,
+    "object": 119302,
+    "input_fault": 1
+  },
+  "input_fault": "E_INPUT_EMPTY",
+  "interrupted": true,
+  "invalid": [],
+  "unrun": [
+    "missing",
+    "duplicate",
+    "short",
+    "extra",
+    "empty_name",
+    "long_name",
+    "alphabet",
+    "empty_body",
+    "long_body",
+    "high",
+    "negative"
+  ],
+  "controls": {
+    "swapped-entries": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c390616c7068610000001000000001000000020062657461000000000000000001000000020004000000",
+      "reason": "duplicate, unexpected or misplaced entry label"
+    },
+    "substituted-bodies": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089d029c870034898c3b801000080c39089c829d070034898c3b801000080c390616c7068610000000000000001000000020062657461000000001000000001000000020004000000",
+      "reason": "wrong leaf bytes for alpha"
+    },
+    "padding": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c30089d029c870034898c3b801000080c390616c7068610000000000000001000000020062657461000000001000000001000000020004000000",
+      "reason": "wrong alignment padding after alpha"
+    },
+    "truncated": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c390616c70686100000000000000010000000200626574610000000010000000010000000200040000",
+      "reason": "truncated object or excess data"
+    },
+    "wrong-section": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c390616c7068610000000000000002000000020062657461000000001000000001000000020004000000",
+      "reason": "invalid external .text label attributes"
+    },
+    "overstated-symbol-count": {
+      "case": "base",
+      "hex": "64860100000000005c00000003000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c390616c7068610000000000000001000000020062657461000000001000000001000000020004000000",
+      "reason": "invalid AMD64 file header or symbol table location"
+    },
+    "trailing": {
+      "case": "base",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c390616c706861000000000000000100000002006265746100000000100000000100000002000400000000",
+      "reason": "invalid COFF string table size"
+    },
+    "stale-offset": {
+      "case": "moved",
+      "hex": "64860100000000006c00000002000000000000002e746578740000000000000000000000300000003c0000000000000000000000000000002000506089c8058100000070034898c3b801000080c3909090909090909090909090909089d029c870034898c3b801000080c390616c7068610000000000000001000000020062657461000000001000000001000000020004000000",
+      "reason": "duplicate, unexpected or misplaced entry label"
+    },
+    "name-interior": {
+      "case": "prefix",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c3900000000005000000100000000100000002000000000012000000000000000100000002001f000000696e7374616e6365616c70686100696e7374616e63656265746100",
+      "reason": "invalid or shared string reference"
+    },
+    "shared-name": {
+      "case": "prefix",
+      "hex": "64860100000000005c00000002000000000000002e746578740000000000000000000000200000003c0000000000000000000000000000002000506089c829d070034898c3b801000080c39089d029c870034898c3b801000080c3900000000004000000100000000100000002000000000004000000000000000100000002001f000000696e7374616e6365616c70686100696e7374616e63656265746100",
+      "reason": "invalid or shared string reference"
+    }
+  },
+  "distinct": 10,
+  "template": 5
+}

@@ -1,0 +1,45 @@
+{
+  "hand": {
+    "flat/width": {
+      "status": "OK",
+      "value": [
+        2147483648
+      ],
+      "attempts": 23,
+      "template": [
+        "OK",
+        2147483648
+      ]
+    },
+    "flat/order": {
+      "status": "E_OVERFLOW",
+      "value": [],
+      "attempts": 8,
+      "template": [
+        "OUTSIDE",
+        0
+      ]
+    },
+    "nested/width": {
+      "status": "OK",
+      "value": [
+        2147483648
+      ],
+      "attempts": 23,
+      "template": [
+        "OK",
+        2147483648
+      ]
+    },
+    "nested/order": {
+      "status": "E_BOUNDS",
+      "value": [],
+      "attempts": 12,
+      "template": [
+        "OUTSIDE",
+        0
+      ]
+    }
+  },
+  "planned": 101
+}

@@ -1,0 +1,78 @@
+# A separately certified table, a helper and the whole source request.
+fn decimal(x: I64):
+    if x >= 10:
+        decimal(x/10)
+    print(48+x%10)
+
+fn main():
+    let f = read_ints()
+    if len(f) < 10 or f[0] < 5 or f[0] > 131 or f[0]+2 >= len(f):
+        print(-1)
+        return
+    let n = f[0]
+    let lib = n+2
+    let size = f[n+1]
+    if size < 1 or size > 4000 or lib+size >= len(f):
+        print(-1)
+        return
+    let bound = len(f)-lib-size
+    var d = 0..bound
+    var i = 0
+    while i < bound:
+        set(mut d,i,f[lib+size+i])
+        i = i+1
+    let start = locate(d)
+    if start < 0:
+        print(start)
+        return
+    var names = 0..8
+    var t = 0..2
+    let p = roles(d,start,mut names,mut t)
+    if p < 0 or f[1] != 2 or t[0] != f[2] or f[3] < 1 or f[3] > 64 or n != 3+2*f[3]:
+        print(-4)
+        return
+    i = 1
+    while i <= n:
+        if f[i] < 0 or f[i] > 99999999:
+            print(-4)
+            return
+        i = i+1
+    i = d[0]+1
+    while i < p:
+        print(d[i])
+        i = i+1
+    let call = [114,101,97,100,111,112,40,91]
+    i = 0
+    while i < len(call):
+        print(call[i])
+        i = i+1
+    i = 1
+    while i <= n:
+        if i > 1:
+            print(44)
+        decimal(f[i])
+        i = i+1
+    print(93)
+    var slot = 0
+    while slot <= t[0]:
+        print(44)
+        if slot == 1:
+            print(91)
+        i = 0
+        while i < names[2*slot+1]:
+            print(d[names[2*slot]+i])
+            i = i+1
+        slot = slot+1
+    print(93)
+    print(41)
+    i = p
+    while i < bound and d[i] != 10:
+        i = i+1
+    while i < bound:
+        print(d[i])
+        i = i+1
+    print(10)
+    i = 0
+    while i < size:
+        print(f[lib+i])
+        i = i+1

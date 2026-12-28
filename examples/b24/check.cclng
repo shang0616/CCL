@@ -1,0 +1,275 @@
+#!ccl locale=en
+# B24. Local translation check only. Never dispatch the supplied program.
+# A literal @ in a source pattern stands for the same bound name everywhere.
+fn fit(d: Array<I64>, start: I64, limit: I64, pattern: Array<I64>, name: I64, width: I64) -> I64:
+    if start < 0:
+        return -1
+    var p = start
+    var i = 0
+    while i < len(pattern):
+        if pattern[i] == 64:
+            if width < 1 or p+width > limit:
+                return -1
+            var j = 0
+            while j < width:
+                if d[p+j] != d[name+j]:
+                    return -1
+                j = j+1
+            p = p+width
+        else:
+            if p >= limit or d[p] != pattern[i]:
+                return -1
+            p = p+1
+        i = i+1
+    return p
+
+# Find declarations, including a second one with noncanonical spacing.
+fn findline(d: Array<I64>, start: I64, limit: I64, first: Array<I64>, second: Array<I64>) -> I64:
+    var found = -1
+    var p = start
+    while p < limit:
+        let line = p
+        while p < limit and d[p] == 32:
+            p = p+1
+        let at = fit(d,p,limit,first,0,0)
+        if at >= 0 and at < limit and d[at] == 32:
+            p = at
+            while p < limit and d[p] == 32:
+                p = p+1
+            let end = fit(d,p,limit,second,0,0)
+            if end >= 0 and (end == limit or d[end] == 32 or d[end] == 40 or d[end] == 61):
+                if found >= 0:
+                    return -1
+                found = line
+        while p < limit and d[p] != 10:
+            p = p+1
+        p = p+1
+    return found
+
+fn reserved(d: Array<I64>, name: I64, width: I64) -> Bool:
+    let words = [100,32,112,32,107,101,121,32,102,110,32,108,101,116,32,118,97,114,32,114,101,116,117,114,110,32,105,102,32,101,108,115,101,32,119,104,105,108,101,32,102,111,114,32,105,110,32,114,101,97,100,32,109,117,116,32,116,97,107,101,32,97,110,100,32,111,114,32,110,111,116,32,116,114,117,101,32,102,97,108,115,101,32,109,97,105,110,32,108,101,110,32,108,101,110,103,116,104,32,115,117,109,32,112,114,105,110,116,32,103,101,116,32,115,101,116,32,99,108,111,110,101,32,112,114,111,99,101,115,115,32]
+    var p = 0
+    while p < len(words):
+        var j = 0
+        while j < width and words[p] == d[name+j]:
+            p = p+1
+            j = j+1
+        if j == width and words[p] == 32:
+            return true
+        while words[p] != 32:
+            p = p+1
+        p = p+1
+    return false
+
+# Four source facts only: strict end test, start (2 for reverse),
+# absolute step and which operand is read first. No table is built.
+fn describe(d: Array<I64>, start: I64, bound: I64, mut facts: Array<I64>) -> Bool:
+    let head = [102,110,32,112,114,101,102,105,120,40,100,58,32,65,114,114,97,121,60,73,54,52,62,44,32,112,58,32,73,54,52,44,32,107,101,121,58,32,65,114,114,97,121,60,73,54,52,62,41,32,45,62,32,66,111,111,108,58,10,32,32,32,32,105,102,32,112,43,108,101,110,40,107,101,121,41,32,62]
+    let decl = [32,108,101,110,40,100,41,58,10,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10,32,32,32,32,118,97,114,32]
+    let assign = [32,61,32]
+    let descending = [108,101,110,40,107,101,121,41,10,32,32,32,32,119,104,105,108,101,32,64,32,62,32,48,58,10,32,32,32,32,32,32,32,32,64,32,61,32,64,45,49,10]
+    let ascending = [10,32,32,32,32,119,104,105,108,101,32,64,32,60,32,108,101,110,40,107,101,121,41,58,10]
+    let left = [32,32,32,32,32,32,32,32,105,102,32,100,91,112,43,64,93,32,33,61,32,107,101,121,91,64,93,58,10]
+    let right = [32,32,32,32,32,32,32,32,105,102,32,107,101,121,91,64,93,32,33,61,32,100,91,112,43,64,93,58,10]
+    let fail = [32,32,32,32,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let inc = [32,32,32,32,32,32,32,32,64,32,61,32,64,43]
+    let done = [32,32,32,32,114,101,116,117,114,110,32,116,114,117,101,10,10]
+    var p = fit(d,start,bound,head,0,0)
+    if p < 0 or p >= bound:
+        return false
+    set(mut facts,0,0)
+    if d[p] == 61:
+        set(mut facts,0,1)
+        p = p+1
+    let name = fit(d,p,bound,decl,0,0)
+    if name < 0:
+        return false
+    p = name
+    while p < bound and d[p] >= 97 and d[p] <= 122:
+        p = p+1
+    let width = p-name
+    if width < 1 or width > 12 or reserved(d,name,width):
+        return false
+    p = fit(d,p,bound,assign,0,0)
+    if p < 0 or p >= bound:
+        return false
+    set(mut facts,2,1)
+    if d[p] == 48 or d[p] == 49:
+        set(mut facts,1,d[p]-48)
+        p = fit(d,p+1,bound,ascending,name,width)
+    else:
+        set(mut facts,1,2)
+        p = fit(d,p,bound,descending,name,width)
+    let datafirst = fit(d,p,bound,left,name,width)
+    if datafirst < 0:
+        set(mut facts,3,1)
+        p = fit(d,p,bound,right,name,width)
+    else:
+        set(mut facts,3,0)
+        p = datafirst
+    p = fit(d,p,bound,fail,0,0)
+    if facts[1] != 2:
+        p = fit(d,p,bound,inc,name,width)
+        if p < 0 or p+1 >= bound or (d[p] != 49 and d[p] != 50) or d[p+1] != 10:
+            return false
+        set(mut facts,2,d[p]-48)
+        p = p+2
+    p = fit(d,p,bound,done,0,0)
+    if p < 0:
+        return false
+    while p < bound and d[p] == 10:
+        p = p+1
+    let nextfn = [102,110,32]
+    return p == bound or fit(d,p,bound,nextfn,0,0) >= 0
+
+fn literal(d: Array<I64>, line: I64, start: I64, mut words: Array<I64>) -> Bool:
+    let entry = [102,110,32,109,97,105,110,40,41,58,10]
+    let decl = [32,32,32,32,108,101,116,32,116,97,112,101,32,61,32,91]
+    let end = [93,10]
+    let pos = line-len(entry)
+    if pos < start or (pos > start and d[pos-1] != 10) or fit(d,pos,len(d),entry,0,0) != line:
+        return false
+    var p = fit(d,line,len(d),decl,0,0)
+    if p < 0:
+        return false
+    var i = 0
+    while i < 54:
+        if i > 0:
+            if p >= len(d) or d[p] != 44:
+                return false
+            p = p+1
+        if p >= len(d) or d[p] < 48 or d[p] > 57:
+            return false
+        var v = d[p]-48
+        p = p+1
+        if p < len(d) and d[p] >= 48 and d[p] <= 57:
+            if v == 0:
+                return false
+            v = v*10+d[p]-48
+            p = p+1
+        set(mut words,i,v)
+        i = i+1
+    return words[0] == 1 and words[1] == 26 and fit(d,p,len(d),end,0,0) >= 0
+
+# Proof cursor: remaining instructions, allowance, stopped for budget.
+# Consume producers backwards from their uses, checking every operand.
+fn consume(t: Array<I64>, mut state: Array<I64>, op: I64, arg: I64) -> Bool:
+    let n = state[0]
+    if 26-n >= state[1]:
+        set(mut state,2,1)
+        return false
+    set(mut state,0,n-1)
+    return t[2*n] == op and t[2*n+1] == arg
+
+fn dataread(t: Array<I64>, mut s: Array<I64>) -> Bool:
+    return consume(t,mut s,6,0) and consume(t,mut s,8,0) and consume(t,mut s,4,0) and consume(t,mut s,1,0)
+
+fn keyread(t: Array<I64>, mut s: Array<I64>) -> Bool:
+    return consume(t,mut s,7,0) and consume(t,mut s,4,0)
+
+fn compare(t: Array<I64>, mut s: Array<I64>, swapped: Bool) -> Bool:
+    if not consume(t,mut s,14,0) or not consume(t,mut s,13,0):
+        return false
+    if swapped:
+        return dataread(t,mut s) and keyread(t,mut s)
+    return keyread(t,mut s) and dataread(t,mut s)
+
+fn update(t: Array<I64>, mut s: Array<I64>, op: I64, delta: I64) -> Bool:
+    return consume(t,mut s,5,0) and consume(t,mut s,op,0) and consume(t,mut s,0,delta) and consume(t,mut s,4,0)
+
+fn check(t: Array<I64>, f: Array<I64>, mut s: Array<I64>) -> Bool:
+    # Fixed 26-op family: success at 25, loop test at 8.
+    if not consume(t,mut s,17,0) or not consume(t,mut s,16,8):
+        return false
+    let reverse = f[1] == 2
+    if reverse:
+        if not compare(t,mut s,f[3] == 1) or not update(t,mut s,9,1):
+            return false
+    else:
+        if not update(t,mut s,8,f[2]) or not compare(t,mut s,f[3] == 1):
+            return false
+    if not consume(t,mut s,15,25):
+        return false
+    if reverse:
+        if not consume(t,mut s,10,0) or not consume(t,mut s,0,0):
+            return false
+    else:
+        if not consume(t,mut s,12,0) or not consume(t,mut s,3,0):
+            return false
+    if not consume(t,mut s,4,0) or s[0] != 8 or not consume(t,mut s,5,0):
+        return false
+    if reverse:
+        if not consume(t,mut s,3,0):
+            return false
+    else:
+        if not consume(t,mut s,0,f[1]):
+            return false
+    if not consume(t,mut s,14,0) or not consume(t,mut s,10+f[0],0) or not consume(t,mut s,2,0):
+        return false
+    return consume(t,mut s,8,0) and consume(t,mut s,3,0) and consume(t,mut s,1,0) and s[0] == 0
+
+fn main():
+    let w = read_ints()
+    if len(w) < 5 or w[0] < 1 or w[0] > 16000 or w[1] < 1 or w[1] > 16000 or w[2] < 1 or w[2] > 2 or w[3] < 0 or w[3] > 26:
+        print(-1)
+        return
+    let n = w[0]+w[1]
+    if len(w) != 4+(n+3)/4:
+        print(-1)
+        return
+    var d = 0..n
+    var i = 4
+    var p = 0
+    while i < len(w):
+        var v = w[i]
+        if v < 0:
+            print(-1)
+            return
+        var k = 0
+        while k < 4 and p < n:
+            let byte = v%256
+            if byte != 10 and (byte < 32 or byte > 126):
+                print(-1)
+                return
+            set(mut d,p,byte)
+            v = v/256
+            k = k+1
+            p = p+1
+        if v != 0:
+            print(-1)
+            return
+        i = i+1
+    let fun = [102,110]
+    let matchname = [112,114,101,102,105,120]
+    let decl = [108,101,116]
+    let arrayname = [116,97,112,101]
+    let a = findline(d,0,w[0],fun,matchname)
+    var facts = 0..4
+    if a < 0 or not describe(d,a,w[0],mut facts):
+        print(-2)
+        return
+    let b = findline(d,w[0],n,decl,arrayname)
+    var words = 0..54
+    if b < 0 or not literal(d,b,w[0],mut words):
+        print(-3)
+        return
+    var state = [26,w[3],0]
+    let ok = check(words,facts,mut state)
+    var verdict = 0
+    var use = 0
+    if ok:
+        verdict = 1
+        use = 1
+        if facts[0] != 0 or facts[1] == 1 or facts[2] != 1:
+            use = 2
+        else:
+            if w[2] == 2 and (facts[1] == 2 or facts[3] == 1):
+                use = 3
+    else:
+        if state[2] == 1:
+            verdict = -4
+    print(verdict)
+    print(use)
+    print(a)
+    print(b-w[0])
+    print(26-state[0])

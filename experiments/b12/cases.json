@@ -1,0 +1,16 @@
+{
+  "requests": {
+    "base": [["alpha",[1,0,-1,1,0]],["beta",[1,1,-1,0,0]],"slot",[11,"beta"]],
+    "neighbor": [["alpha",[1,0,1,1,0]],["beta",[1,1,-1,0,0]],"slot",[11,"beta"]],
+    "literal": [["alpha",[1,0,-1,1,0]],["beta",[1,1,-1,0,0]],"slot",[12,"beta"]],
+    "wider": [["alpha",[1,0,1,2,129]],["beta",[1,1,-1,0,0]],"slot",[11,"beta"]],
+    "othermode": [["alpha",[0,0,1,2,129]],["beta",[1,1,-1,0,0]],"slot",[11,"beta"]],
+    "switch": [["alpha",[1,0,-1,1,0]],["beta",[1,1,-1,0,0]],"slot",["alpha",11]],
+    "permuted": [["beta",[1,1,-1,0,0]],["alpha",[1,0,-1,1,0]],"slot",[11,"beta"]],
+    "prefix": [["kernelone",[1,0,1,2,0,-1,1,0]],["kernel",[0,1,1,2,0]],"kernelref",["kernelone"]],
+    "edge": [["zzzzzzzzzzzzzzzzzzzzzzzz",[1,1,1,2,128,-1,2,-2147483648,1,2,2147483647,-1,2,129]],["aaaaaaaaaaaaaaaaaaaaaaaa",[0,0,-1,2,-2147483648,1,2,129,1,2,-128,1,2,0]],"mmmmmmmmmmmmmmmmmmmmmmmm",["zzzzzzzzzzzzzzzzzzzzzzzz",4294967295]],
+    "again": [["alpha",[1,0,-1,1,0]],["beta",[1,1,-1,0,0]],"slot",[11,"beta"]]
+  },
+  "invalid": ["duplicate", "export-collision", "foreign", "bad-mode", "bad-step", "trailing", "cut", "bad-literal", "no-reference", "two-references"],
+  "checks": ["clean","wrong-neighbor","wrong-literal","retarget","other-mode","repeat","mixed","absent","withdraw-definition","withdraw-reference","unrelated","restore","split","reorder"]
+}

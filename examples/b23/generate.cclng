@@ -1,0 +1,458 @@
+#!ccl locale=en
+# B23: one VM and a whole tool. No tape is supplied.
+# B22 routes the caller. B16 primitives and B18's expression/loop
+# emitter translate the definition at the same span, before removal.
+fn letters(d: Array<I64>, start: I64) -> I64:
+    var p = start
+    while p < len(d) and d[p] >= 97 and d[p] <= 122:
+        p = p + 1
+    return p-start
+
+fn same(d: Array<I64>, x: I64, y: I64, n: I64) -> Bool:
+    var j = 0
+    while j < n:
+        if d[x+j] != d[y+j]:
+            return false
+        j = j+1
+    return true
+
+fn emit(mut t: Array<I64>, op: I64, value: I64) -> Bool:
+    let n = t[1]
+    if n >= 64:
+        return false
+    set(mut t,2+n*2,op)
+    set(mut t,3+n*2,value)
+    set(mut t,1,n+1)
+    return true
+
+fn skip(d: Array<I64>, start: I64) -> I64:
+    var x = start
+    while x < len(d) and d[x] == 32:
+        x = x+1
+    return x
+
+# Left fold in the admitted forms. Array indices have their own fold.
+fn expr(d: Array<I64>, start: I64, local: I64, width: I64, inner: Bool, mut t: Array<I64>) -> I64:
+    let size = [108,101,110,40,100,41]
+    let other = [108,101,110,40,107,101,121,41]
+    let data = [100,91]
+    let pattern = [107,101,121,91]
+    let diff = [33,61]
+    let ge = [62,61]
+    var pos = start
+    var pending = 0
+    var more = true
+    while more:
+        pos = skip(d,pos)
+        if pos >= len(d):
+            return -1
+        let c = d[pos]
+        var tag = 0
+        var arg = 0
+        if c >= 48 and c <= 57:
+            arg = c-48
+            pos = pos+1
+        else:
+            if matches(d,pos,len(d),size):
+                tag = 2
+                pos = pos+len(size)
+            if tag == 0 and matches(d,pos,len(d),other):
+                tag = 3
+                pos = pos+len(other)
+            if tag == 0 and not inner and (matches(d,pos,len(d),data) or matches(d,pos,len(d),pattern)):
+                tag = 6
+                if c == 107:
+                    tag = 7
+                pos = expr(d,pos+2+2*(tag-6),local,width,true,mut t)
+                if pos < 0 or pos >= len(d) or d[pos] != 93:
+                    return -1
+                pos = pos+1
+            if tag == 0:
+                let n = letters(d,pos)
+                if n == 1 and c == 112:
+                    tag = 1
+                else:
+                    if width == 0 or n != width or not same(d,pos,local,n):
+                        return -1
+                    tag = 4
+                pos = pos+n
+        if not emit(mut t,tag,arg):
+            return -1
+        if pending != 0 and not emit(mut t,pending,0):
+            return -1
+        pos = skip(d,pos)
+        if pos == len(d):
+            return -1
+        let op = d[pos]
+        pending = 0
+        if op == 43:
+            pending = 8
+        if op == 45:
+            pending = 9
+        if op == 62:
+            pending = 10
+        if op == 60:
+            pending = 12
+        if matches(d,pos,len(d),ge):
+            pending = 11
+            pos = pos+1
+        if matches(d,pos,len(d),diff):
+            pending = 13
+            pos = pos+1
+        more = pending != 0
+        if more:
+            pos = pos+1
+    return pos
+
+fn build(d: Array<I64>, head: I64, stopat: I64, mut t: Array<I64>) -> Bool:
+    let signature = [100,58,32,65,114,114,97,121,60,73,54,52,62,44,32,112,58,32,73,54,52,44,32,107,101,121,58,32,65,114,114,97,121,60,73,54,52,62,41,32,45,62,32,66,111,111,108,58,10]
+    let guard = [32,32,32,32,105,102,32]
+    let fail = [58,10,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let decl = [32,32,32,32,118,97,114,32]
+    let assign = [32,61,32]
+    let loophead = [32,32,32,32,119,104,105,108,101,32]
+    let body = [58,10]
+    let check = [32,32,32,32,32,32,32,32,105,102,32]
+    let stop = [58,10,32,32,32,32,32,32,32,32,32,32,32,32,114,101,116,117,114,110,32,102,97,108,115,101,10]
+    let indent = [32,32,32,32,32,32,32,32]
+    let done = [32,32,32,32,114,101,116,117,114,110,32,116,114,117,101,10]
+    if head < 0 or not matches(d,head,len(d),signature):
+        return false
+    var pos = head+len(signature)
+    if not matches(d,pos,len(d),guard):
+        return false
+    pos = expr(d,pos+len(guard),0,0,false,mut t)
+    if pos < 0 or not matches(d,pos,len(d),fail) or not emit(mut t,14,0):
+        return false
+    pos = pos+len(fail)
+    if not matches(d,pos,len(d),decl):
+        return false
+    let local = pos+len(decl)
+    let width = letters(d,local)
+    if width == 0 or width > 12 or not matches(d,local+width,len(d),assign):
+        return false
+    pos = expr(d,local+width+len(assign),0,0,false,mut t)
+    if pos < 0 or d[pos] != 10 or not emit(mut t,5,0) or not matches(d,pos+1,len(d),loophead):
+        return false
+    let begin = t[1]
+    pos = expr(d,pos+1+len(loophead),local,width,false,mut t)
+    if pos < 0 or not matches(d,pos,len(d),body):
+        return false
+    let exitcell = 3+2*t[1]
+    if not emit(mut t,15,0):
+        return false
+    pos = pos+len(body)
+    var statements = 0
+    while statements < 2:
+        if matches(d,pos,len(d),check):
+            pos = expr(d,pos+len(check),local,width,false,mut t)
+            if pos < 0 or not matches(d,pos,len(d),stop) or not emit(mut t,14,0):
+                return false
+            pos = pos+len(stop)
+        else:
+            if not matches(d,pos,len(d),indent):
+                return false
+            pos = pos+len(indent)
+            if letters(d,pos) != width or not same(d,pos,local,width) or not matches(d,pos+width,len(d),assign):
+                return false
+            pos = expr(d,pos+width+len(assign),local,width,false,mut t)
+            if pos < 0 or d[pos] != 10 or not emit(mut t,5,0):
+                return false
+            pos = pos+1
+        statements = statements+1
+    if pos+len(done)+1 != stopat or not matches(d,pos,len(d),done) or not emit(mut t,16,begin):
+        return false
+    let target = t[1]
+    set(mut t,exitcell,target)
+    return emit(mut t,17,0)
+
+fn letter(c: I64) -> Bool:
+    return (c >= 97 and c <= 122) or (c >= 65 and c <= 90) or c == 95
+
+fn token(d: Array<I64>, p: I64, n: I64, word: Array<I64>) -> Bool:
+    if len(word) != n:
+        return false
+    var j = 0
+    while j < n:
+        if d[p+j] != word[j]:
+            return false
+        j = j+1
+    return true
+
+# Reserved nodes 0 (external) and 1 (entry). Intern forward references too.
+fn intern(d: Array<I64>, p: I64, n: I64, mut names: Array<I64>) -> I64:
+    let ext = [112,114,101,102,105,120]
+    let root = [109,97,105,110]
+    if token(d,p,n,ext):
+        return 0
+    if token(d,p,n,root):
+        return 1
+    var i = 2
+    while i < 24:
+        let base = names[i*2]
+        if base == 0:
+            set(mut names,i*2,p)
+            set(mut names,i*2+1,n)
+            return i
+        if names[i*2+1] == n:
+            var j = 0
+            while j < n and d[base+j] == d[p+j]:
+                j = j+1
+            if j == n:
+                return i
+        i = i+1
+    return -1
+
+fn matches(d: Array<I64>, p: I64, end: I64, key: Array<I64>) -> Bool:
+    if p+len(key) > end:
+        return false
+    var j = 0
+    while j < len(key):
+        if d[p+j] != key[j]:
+            return false
+        j = j+1
+    return true
+
+fn send(key: Array<I64>):
+    var j = 0
+    while j < len(key):
+        print(key[j])
+        j = j+1
+
+fn separate(d: Array<I64>, body: I64, mut span: Array<I64>) -> Bool:
+    let header = [102,110,32,112,114,101,102,105,120,40]
+    var first = -1
+    var p = body
+    while p < len(d):
+        if matches(d,p,len(d),header):
+            if first >= 0:
+                return false
+            first = p
+        while p < len(d) and d[p] != 10:
+            p = p+1
+        p = p+1
+    if first < 0:
+        return false
+    p = first
+    while p+1 < len(d) and (d[p] != 10 or d[p+1] != 10):
+        p = p+1
+    if p+1 >= len(d):
+        return false
+    set(mut span,0,first)
+    set(mut span,1,p+2)
+    return true
+
+fn route(d: Array<I64>, body: I64, cut: I64, stop: I64, mut edits: Array<I64>) -> I64:
+    let lengthkey = [108,101,110]
+    let writekey = [115,101,116]
+    let showkey = [112,114,105,110,116]
+    let inputkey = [114,101,97,100,95,105,110,116,115]
+    let param = [116,97,112,101]
+    var names = 0..48
+    var defined = 0..24
+    var collision = 0..24
+    var live = 0..24
+    # S0 ranges contain their indices. Clear every flag and dictionary sentinel.
+    var slot = 0
+    while slot < 24:
+        set(mut names,slot*2,0)
+        set(mut defined,slot,0)
+        set(mut collision,slot,0)
+        set(mut live,slot,0)
+        slot = slot+1
+    # For every site: offset, definition/call, owner, target.
+    var sites = 0..640
+    var end = 0
+    var owner = -1
+    var p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if p < len(d) and d[p] == 35:
+            while p < len(d) and d[p] != 10:
+                p = p+1
+        else:
+            if p < len(d) and letter(d[p]):
+                let begin = p
+                p = p+1
+                while p < len(d) and (letter(d[p]) or (d[p] >= 48 and d[p] <= 57)):
+                    p = p+1
+                let size = p-begin
+                if owner >= 0 and token(d,begin,size,param):
+                    set(mut collision,owner,1)
+                if p < len(d) and d[p] == 40:
+                    let decl = begin >= body+3 and d[begin-3] == 102 and d[begin-2] == 110 and d[begin-1] == 32
+                    let builtin = token(d,begin,size,lengthkey) or token(d,begin,size,writekey) or token(d,begin,size,showkey) or token(d,begin,size,inputkey)
+                    if not builtin:
+                        let target = intern(d,begin,size,mut names)
+                        if end >= 640 or target < 0:
+                            return -3
+                        var kind = 2
+                        if decl:
+                            if target == 0 or defined[target] == 1:
+                                return -3
+                            kind = 1
+                            owner = target
+                            set(mut defined,target,1)
+                        else:
+                            if target == 1 or owner < 0:
+                                return -3
+                        # Keep absolute indexes until we export the witness.
+                        set(mut sites,end,p+1)
+                        set(mut sites,end+1,kind)
+                        set(mut sites,end+2,owner)
+                        set(mut sites,end+3,target)
+                        end = end+4
+            else:
+                p = p+1
+    var i = 1
+    while i < 24:
+        if (i == 1 or names[i*2] != 0) and defined[i] == 0:
+            return -3
+        i = i+1
+    set(mut live,0,1)
+    var changed = true
+    while changed:
+        changed = false
+        i = 0
+        while i < end:
+            let src = sites[i+2]
+            if sites[i+1] == 2 and live[sites[i+3]] == 1 and live[src] == 0:
+                set(mut live,src,1)
+                changed = true
+            i = i+4
+    if live[1] == 0:
+        return -3
+    i = 1
+    while i < 24:
+        if live[i] == 1 and collision[i] == 1:
+            return -3
+        i = i+1
+    set(mut live,1,0)
+    var count = 0
+    i = 0
+    while i < end:
+        if live[sites[i+3]] == 1:
+            set(mut edits,count*2,sites[i])
+            set(mut edits,count*2+1,sites[i+1])
+            count = count+1
+        i = i+4
+    return count
+
+fn render(d: Array<I64>, vm: I64, body: I64, cut: I64, stop: I64, edits: Array<I64>, count: I64, tape: Array<I64>):
+    let entry = [102,110,32,109,97,105,110,40,41,58,10]
+    let result = [32,32,32,32,112,114,105,110,116,40,115,116,97,116,117,115,41,10]
+    let dispatch = [102,110,32,100,105,115,112,97,116,99,104,40]
+    let prefix = [102,110,32,112,114,101,102,105,120,40]
+    let marker = [32,32,32,32,112,114,105,110,116,40,45,50,48,41,10]
+    let literal = [32,32,32,32,108,101,116,32,116,97,112,101,32,61,32,91]
+    let formal = [116,97,112,101,58,32,65,114,114,97,121,60,73,54,52,62,44,32]
+    let actual = [116,97,112,101,44]
+    var insert = -1
+    var mark = -1
+    var rename = -1
+    var p = vm
+    while p < body:
+        if matches(d,p,body,dispatch):
+            if rename >= 0:
+                print(-4)
+                return
+            rename = p
+        while p < body and d[p] != 10:
+            p = p+1
+        p = p+1
+    p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if matches(d,p,len(d),entry):
+            if insert >= 0:
+                print(-4)
+                return
+            insert = p+len(entry)
+        if matches(d,p,len(d),result):
+            if mark >= 0:
+                print(-4)
+                return
+            mark = p
+        while p < len(d) and d[p] != 10:
+            p = p+1
+        p = p+1
+    if rename < 0 or insert < 0 or mark <= insert:
+        print(-4)
+        return
+    # The certificate uses coordinates in the original for removal and in the remainder for edits.
+    print(1)
+    print(cut-body)
+    print(stop-cut)
+    print(count)
+    var j = 0
+    while j < count*2:
+        var index = edits[j]-body
+        if edits[j] >= stop:
+            index = index-(stop-cut)
+        print(index)
+        print(edits[j+1])
+        j = j+2
+    j = 0
+    p = body
+    while p < len(d):
+        if p == cut:
+            p = stop
+        if p == insert:
+            send(literal)
+            var k = 0
+            while k < 2+2*tape[1]:
+                if k > 0:
+                    print(44)
+                if tape[k] >= 10:
+                    print(48+tape[k]/10)
+                print(48+tape[k]%10)
+                k = k+1
+            print(93)
+            print(10)
+        if p == mark:
+            send(marker)
+        if j < count*2 and p == edits[j]:
+            if edits[j+1] == 1:
+                send(formal)
+            else:
+                send(actual)
+            j = j+2
+        if p < len(d):
+            print(d[p])
+            p = p+1
+    print(10)
+    p = vm
+    while p < body:
+        if p == rename:
+            send(prefix)
+            p = p+len(dispatch)
+        else:
+            print(d[p])
+            p = p+1
+
+fn main():
+    let d = read_ints()
+    let vm = 1
+    if len(d) <= vm or d[0] <= 0 or d[0] >= len(d)-vm:
+        print(-1)
+        return
+    let body = vm+d[0]
+    var span = 0..2
+    if not separate(d,body,mut span):
+        print(-2)
+        return
+    var tape = 0..130
+    set(mut tape,0,1)
+    set(mut tape,1,0)
+    # separate checked the ten bytes of the line-anchored header.
+    if not build(d,span[0]+10,span[1],mut tape) or tape[1] != 26:
+        print(-5)
+        return
+    var edits = 0..320
+    let count = route(d,body,span[0],span[1],mut edits)
+    if count <= 0:
+        print(-3)
+        return
+    render(d,vm,body,span[0],span[1],edits,count,tape)

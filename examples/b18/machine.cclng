@@ -1,0 +1,68 @@
+# Only a table approved against the input source can enter this interpreter.
+# No prefix operation or fallback exists in the instruction set.
+fn dispatch(tape: Array<I64>, d: Array<I64>, p: I64, key: Array<I64>) -> Bool:
+    print(-10)
+    print(p)
+    print(len(key))
+    var pc = 0
+    var fuel = 4096
+    var cell = 0
+    var stack = 0..8
+    var h = 0
+    while fuel > 0 and pc >= 0 and pc < tape[1]:
+        fuel = fuel-1
+        let op = tape[2+2*pc]
+        let arg = tape[3+2*pc]
+        pc = pc+1
+        if op < 5:
+            var v = arg
+            if op == 1:
+                v = p
+            if op == 2:
+                v = len(d)
+            if op == 3:
+                v = len(key)
+            if op == 4:
+                v = cell
+            set(mut stack,h,v)
+            h = h+1
+        if op == 5:
+            h = h-1
+            cell = stack[h]
+        if op == 6 or op == 7:
+            let idx = stack[h-1]
+            if op == 6:
+                print(idx)
+                set(mut stack,h-1,d[idx])
+            else:
+                print(-100-idx)
+                set(mut stack,h-1,key[idx])
+        if op >= 8 and op <= 13:
+            let x = stack[h-2]
+            let y = stack[h-1]
+            h = h-1
+            var value = 0
+            if op == 8:
+                value = x+y
+            if op == 9:
+                value = x-y
+            if (op == 10 and x > y) or (op == 11 and x >= y) or (op == 12 and x < y) or (op == 13 and x != y):
+                value = 1
+            set(mut stack,h-1,value)
+        if op == 14:
+            h = h-1
+            if stack[h] != 0:
+                print(-12)
+                return false
+        if op == 15:
+            h = h-1
+            if stack[h] == 0:
+                pc = arg
+        if op == 16:
+            pc = arg
+        if op == 17:
+            print(-11)
+            return true
+    # Whole transcript is ineligible on exhaustion, including in untraced mode.
+    print(-9)
+    return false

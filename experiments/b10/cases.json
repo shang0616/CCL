@@ -1,0 +1,71 @@
+{
+ "queries": {
+  "a": [
+   0,
+   "alpha",
+   0
+  ],
+  "b": [
+   8,
+   "beta",
+   1
+  ],
+  "nine": [
+   0,
+   "alphabeta",
+   1
+  ],
+  "long": [
+   8,
+   "instancealpha",
+   0
+  ],
+  "retarget": [
+   0,
+   "beta",
+   0
+  ],
+  "shift": [
+   8,
+   "alpha",
+   0
+  ]
+ },
+ "changes": [
+  "index",
+  "auxiliary",
+  "kind",
+  "addend",
+  "cut"
+ ],
+ "cases": [
+  ["first","a",["base"],"x_y/1"],
+  ["second","b",["base"],"y_x/1"],
+  ["changed-offset","b",["moved"],"y_x/1"],
+  ["reversed-body","a",["reverse"],"x_y/1"],
+  ["reordered-symbols","a",["base~"],"x_y/1"],
+  ["ninth","nine",["nine"],"self/1"],
+  ["shared-prefix","long",["prefix"],"y_x/1"],
+  ["reordered-long","long",["prefix~"],"y_x/1"],
+  ["second-owner","a",["prefix","base"],"x_y/1"],
+  ["first-owner","a",["base","prefix"],"x_y/1"],
+  ["no-provider","a",[],"x_y/1"],
+  ["other-name","a",["eight"],"x_y/1"],
+  ["two-different","a",["exchange","base"],"x_y/1"],
+  ["two-identical","a",["base","base"],"x_y/1"],
+  ["same-label","a",["exchange"],"x_y/1"],
+  ["other-request","a",["exchange"],"y_x/1"],
+  ["mode-ok","a",["moved"],"k129/1"],
+  ["other-mode","a",["twin"],"k129/1"],
+  ["mode-restored","a",["twin"],"k129/0"],
+  ["mode-unknown","a",["moved?"],"k129/1"],
+  ["withheld","a",["base?"],"x_y/1"],
+  ["other-symbol","retarget",["base"],"x_y/1"],
+  ["other-slot","shift",["base"],"x_y/1"],
+  ["index","a",["base"],"x_y/1"],
+  ["auxiliary","a",["base"],"x_y/1"],
+  ["kind","a",["base"],"x_y/1"],
+  ["addend","a",["base"],"x_y/1"],
+  ["cut","a",["base"],"x_y/1"]
+ ]
+}

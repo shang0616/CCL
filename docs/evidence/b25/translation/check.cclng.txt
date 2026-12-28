@@ -1,0 +1,194 @@
+#!ccl locale=en
+# Independent checker. Parse an expression by splitting at the last weakest
+# top-level operator. Walk right before left, consuming the actual tape backwards.
+fn equal(d: Array<I64>, a: I64, b: I64, n: I64) -> Bool:
+    var k = n
+    while k > 0:
+        k = k-1
+        if d[a+k] != d[b+k]:
+            return false
+    return true
+
+fn after(d: Array<I64>, p: I64, word: Array<I64>) -> I64:
+    if p < 0 or p+len(word) > len(d):
+        return -1
+    var k = 0
+    while k < len(word):
+        if d[p+k] != word[k]:
+            return -1
+        k = k+1
+    return p+k
+
+fn alpha(c: I64) -> Bool:
+    return c >= 97 and c <= 122
+
+fn seek(d: Array<I64>, base: I64) -> I64:
+    let head = [102,110,32]
+    let n = d[base]
+    var i = base+1
+    while i <= base+n:
+        if not alpha(d[i]):
+            return -1
+        i = i+1
+    var pos = -2
+    while i < len(d):
+        let j = after(d,i,head)
+        if j >= 0 and j+n < len(d) and d[j+n] == 40 and equal(d,j,base+1,n):
+            if pos >= 0:
+                return -3
+            pos = j+n+1
+        while i < len(d) and d[i] != 10:
+            i = i+1
+        i = i+1
+    return pos
+
+# The table carries no names. Bind by declaration order, including unused formals.
+fn signature(d: Array<I64>, start: I64, mut ids: Array<I64>) -> I64:
+    let array = [58,32,65,114,114,97,121,60,73,54,52,62]
+    let arg = [44,32]
+    let scalar = [58,32,73,54,52]
+    let end = [41,32,45,62,32,73,54,52,58,10,32,32,32,32,114,101,116,117,114,110,32]
+    var p = start
+    var s = 0
+    while s < 4:
+        if s > 0:
+            p = after(d,p,arg)
+            if p < 0:
+                return -4
+        let name = p
+        while p < len(d) and alpha(d[p]):
+            p = p+1
+        let width = p-name
+        if width < 1 or width > 16:
+            return -4
+        var prev = 0
+        while prev < s:
+            if ids[4+prev] == width and equal(d,ids[prev],name,width):
+                return -4
+            prev = prev+1
+        set(mut ids,s,name)
+        set(mut ids,s+4,width)
+        if s == 0:
+            p = after(d,p,array)
+        else:
+            p = after(d,p,scalar)
+            let body = after(d,p,end)
+            if body >= 0:
+                set(mut ids,8,s)
+                return body
+        s = s+1
+    return -4
+
+fn pop(d: Array<I64>, mut cur: Array<I64>, op: I64, value: I64) -> Bool:
+    let n = cur[0]
+    if n < 1 or d[2*n+2] != op or d[2*n+3] != value:
+        return false
+    set(mut cur,0,n-1)
+    return true
+
+fn term(d: Array<I64>, lo: I64, hi: I64, level: I64, ids: Array<I64>, mut cur: Array<I64>) -> Bool:
+    if level > 32:
+        set(mut cur,1,-5)
+        return false
+    var l = lo
+    var r = hi
+    while l < r and d[l] == 32:
+        l = l+1
+    while l < r and d[r-1] == 32:
+        r = r-1
+    if l >= r:
+        return false
+    var i = l
+    var depth = 0
+    var cut = -1
+    var kind = 0
+    while i < r:
+        let c = d[i]
+        if c == 40 or c == 91:
+            depth = depth+1
+        if c == 41 or c == 93:
+            depth = depth-1
+            if depth < 0:
+                return false
+        if depth == 0:
+            if c == 43 or c == 45:
+                cut = i
+                kind = 3
+                if c == 45:
+                    kind = 4
+            if c == 42 and (kind == 0 or kind == 5):
+                cut = i
+                kind = 5
+        i = i+1
+    if depth != 0:
+        return false
+    if cut >= 0:
+        if not pop(d,mut cur,kind,0):
+            return false
+        if not term(d,cut+1,r,level+1,ids,mut cur):
+            return false
+        return term(d,l,cut,level+1,ids,mut cur)
+    if d[l] == 40 and d[r-1] == 41:
+        return term(d,l+1,r-1,level+1,ids,mut cur)
+    if d[l] >= 48 and d[l] <= 57:
+        if r-l > 8 or (d[l] == 48 and r-l != 1):
+            return false
+        var v = 0
+        i = l
+        while i < r:
+            if d[i] < 48 or d[i] > 57:
+                return false
+            v = 10*v+d[i]-48
+            i = i+1
+        return pop(d,mut cur,0,v)
+    i = l
+    while i < r and alpha(d[i]):
+        i = i+1
+    var slot = 0
+    while slot <= ids[8]:
+        if i-l == ids[slot+4] and equal(d,l,ids[slot],i-l):
+            if slot > 0:
+                return i == r and pop(d,mut cur,1,slot-1)
+            while i < r and d[i] == 32:
+                i = i+1
+            if i >= r or d[i] != 91 or d[r-1] != 93 or not pop(d,mut cur,2,0):
+                return false
+            return term(d,i+1,r-1,level+1,ids,mut cur)
+        slot = slot+1
+    return false
+
+fn main():
+    let d = read_ints()
+    if len(d) < 7 or d[0] < 3 or d[0] > 131 or d[0]+2 >= len(d):
+        print(-1)
+        return
+    let base = d[0]+1
+    if d[base] < 1 or d[base] > 16 or base+d[base]+1 >= len(d):
+        print(-1)
+        return
+    let start = seek(d,base)
+    if start < 0:
+        print(start)
+        return
+    var ids = 0..9
+    let body = signature(d,start,mut ids)
+    if body < 0:
+        print(-4)
+        return
+    if d[1] != 2 or d[2] != ids[8] or d[3] < 1 or d[3] > 64 or d[0] != 3+2*d[3]:
+        print(0)
+        return
+    var end = body
+    while end < len(d) and d[end] != 10:
+        end = end+1
+    var next = end
+    while next < len(d) and d[next] == 10:
+        next = next+1
+    if next < len(d) and d[next] == 32:
+        print(-4)
+        return
+    var cur = [d[3],0]
+    if term(d,body,end,1,ids,mut cur) and cur[0] == 0:
+        print(1)
+    else:
+        print(cur[1])

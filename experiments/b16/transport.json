@@ -1,0 +1,7 @@
+{
+  "parent":"b16.word-lowering@1",
+  "status":"Separate follow-up after zero-call run and interrupted 43-call supplement. Neither passes retrospectively.",
+  "eligibility":"Replay the first 42 calls without executing them. Require the recorded driver input to match the entire original logical frame and E_INPUT_ELEMENTS at line 10001 with no output. No duplicate data calls.",
+  "change":"Input only. When a source frame exceeds 10000 integers, prefix the original frame length and group four bytes in little-endian order per nonnegative I64, padding the last high bytes with zeros. CCL reconstructs the full frame before unchanged lowering. Independently reverse the physical encoding and verify all original elements. No change to other cases, targets, grammar, reference, data or scoring.",
+  "gate":"One supplemental pass with 59 S0 calls in the remaining B16 budget, 2 packed source calls and 57 unchanged calls. Report the earlier prefix, failure, follow-up and combined coverage separately. No retry on further failure. Preserve the original failure even if all checks agree. No runtime quota changes."
+}

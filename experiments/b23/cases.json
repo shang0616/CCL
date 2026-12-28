@@ -1,0 +1,28 @@
+{
+  "pre":[
+    ["base","original","exact","clean","any","allow"],
+    ["back","original","reverse","clean","any","allow"],
+    ["bad","original","skip","fake","any","coverage"],
+    ["syntax","original","unsupported","clean","any","-5"]
+  ],
+  "main":[
+    ["original","original","exact","real","any","allow"],
+    ["backward","original","reverse","real","any","allow"],
+    ["alias","original","rename","real","any","allow"],
+    ["operands","original","swapped","real","any","allow"],
+    ["combined","combined","mixed","real","any","allow"],
+    ["hop","relay","long","type","forward","allow"],
+    ["edge","comments","reverse","fake","any","allow"],
+    ["pinned","original","reverse","real","forward","order"],
+    ["wrongfirst","original","swapped","real","forward","order"],
+    ["skip","original","skip","fake","any","coverage"],
+    ["stride","original","stride","middle","any","coverage"],
+    ["strict","original","strict","clean","any","coverage"],
+    ["hang","original","stalled","clean","any","translation"],
+    ["syntax","original","unsupported","clean","any","-5"],
+    ["extra","original","tail","clean","any","-5"],
+    ["missing","missing","exact","clean","any","-2"],
+    ["restore","original","exact","real","any","allow"]
+  ],
+  "inject":{"base":["tape"],"original":["tape","offset","plan","image","input","frame","truncated"],"alias":["exchange"],"backward":["replay"],"pinned":["contract"]}
+}

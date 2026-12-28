@@ -1,0 +1,3 @@
+{
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\ccl\\experiments\\b5\\budget.py\", line 62, in action\n    yield folder,account,meter\n  File \"D:\\ccl\\experiments\\b19\\probe.py\", line 181, in main\n    execute(folder,args.ccl.resolve(strict=True),account,meter,stage=='precheck',count)\n  File \"D:\\ccl\\experiments\\b19\\probe.py\", line 86, in execute\n    write(folder/'results.json',run(call,pre))\n                                ^^^^^^^^^^^^^\n  File \"D:\\ccl\\experiments\\b19\\protocol.py\", line 142, in run\n    for test,task,kind,arg in C[group+'_faults']:\n                              ~^^^^^^^^^^^^^^^^^\nKeyError: 'main_faults'\n"
+}
