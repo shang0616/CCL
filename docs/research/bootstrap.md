@@ -77,7 +77,19 @@
 
 ## 哪些依赖需要优先撤去
 
-[旧组织器](../../experiments/reuse/series.py)用 Python 组织实验，[前一版](../../examples/chuzhi/main.rs)将调度移入 CCL，依赖 Rust 构建。[当前入口](../../tools/core.ps1)从 14 份输入构建，同一个程序按文件名选择 CCL 或初知。当前核心从源码到运行均不用 Rust、Cargo、Python 或旧编译器镜像。
+先确定复现的是哪一条路径。原生包和兼容入口共享部分计算语义，初始依赖与档案格式各自独立。
+
+|操作|需要什么|不能据此推断什么|
+|---|---|---|
+|[Root 重建](#缩减首个镜像)与 [Renew 换代](#旧编译器能否构建改过的编译器)|Windows x64、可信初始镜像、指定源码、私有 NTFS 目录及调用者分步启动|没有验证零二进制起点或完整兼容前端。|
+|[Witness 比对](#恢复时能否沿用一整套结果)|可信比对器、独立留存的参考和静止的待查副本|相同不代表最新。它不校验 `w` 任务，不切换版本。|
+|初始镜像的[来源复核](../evidence/suite/v05/result.json)|历史 S0 解释器执行 CCL 发射代码，外部工具核对原始字节|此项独立核验另计成本，原生包日常重建无需重跑。|
+|[兼容入口](../../tools/core.ps1)从仓库构建|Windows PowerShell、MinGW-w64 g++、GNU 链接器，专项检查另用 PowerShell 7|舍去 Python 与 Rust 后仍有 C++ 引导职责。|
+|[完整仓库检查](../../README.md#本地检索与检查)|Python、Git 和完整历史|治理通过不等于语言、智能或自举目标全部验收。|
+
+### 兼容入口的职责
+
+[旧组织器](../../experiments/reuse/series.py)用 Python 组织实验，[前一版](../../examples/chuzhi/main.rs)将调度移入 CCL，依赖 Rust 构建。仓库根两个启动命令从 14 份输入构建，同一个程序按文件名选择 CCL 或初知。下表只描述这条兼容路径。
 
 |职责|已验证边界|尚未撤除的依赖|
 |---|---|---|
@@ -88,7 +100,7 @@
 
 ### 直接运行与接续
 
-[合同与字段](../../experiments/live/contract.json) · [当前索引](../evidence/seed/index.json) · [跨版本接续](../evidence/seed/resume02.json) · [认知判断](knowledge.md#晚到的观察改变什么)。在根目录执行 `tools/core.ps1 -Check` 后使用新目录。
+[合同与字段](../../experiments/live/contract.json) · [兼容入口索引](../evidence/seed/index.json) · [跨版本接续](../evidence/seed/resume02.json) · [认知判断](knowledge.md#晚到的观察改变什么)。在根目录执行 `tools/core.ps1 -Check` 后使用新目录。
 
 ```powershell
 $app = '.\target\seed\chuzhi.exe'
@@ -106,6 +118,17 @@ $d = (New-Item -ItemType Directory "target/session-$([guid]::NewGuid())").FullNa
 **兼容范围**　[15 次隔离调用](../evidence/seed/proof03.json)与[原版](../evidence/live/proof01.json)对照，除一次性确认码外标准输出一致，队列四段与原记录一致。另用旧版档案副本实际恢复、查询和续写。[外部差分](../evidence/seed/diff05.json)用旧程序作对照，121 份规范化 IR 一致，22 份诊断码一致，含 16 份未单独指定语言。28 次运行对照中 22 次成功、2 次除零、4 次静态拒绝。保留旧版 85 项回归原判，不能把对照数当成新版本完整验收。Windows 字符分类、清单语法子集、浮点格式、诊断细节未证普遍等价。外来 IR 仅检查，不执行。
 
 **排除项**　[首次对照](../evidence/seed/diff01.json)误放参数，双方全报 E_CLI，已排除。[首次净构建](../evidence/seed/clean01.log)误将 GCC 搜索前缀置空，[第二次](../evidence/seed/clean02.log)命令行继承了不兼容的 PowerShell 模块路径。分别改为移除该环境变量和隔离系统模块路径。[边界回归](../evidence/seed/check03.json)发现原对照禁用了项目发现，漏掉越过仓库边界读取清单的问题。已改为在最近的仓库根停止，显式指定仍可跨越。[路径核查失败](../evidence/seed/entry02.json)来自测试器误删转义字符，保留原输出并改为只剔除真实回车。全部旧批次与[入口副本](../history/README.md#入口复现)保留。
+
+### 早期原生入口复现
+
+仅在复核 Forge 和 Cell 时使用。先从可信完整检出恢复[早期编译器](../../forge/使用说明.txt)，再在单独目录运行[会话示例](../../cell/使用说明.txt)。Windows 命令脚本在此负责重定向与调用。新试验优先使用 [Root](../../README.md#首次运行建议用-root-1)。
+
+```powershell
+$d = (New-Item -ItemType Directory -Path "target/native-$([guid]::NewGuid())").FullName
+pwsh -NoProfile -File .\forge\recover.ps1 -Out "$d\forge.exe"
+if ($LASTEXITCODE -eq 0) { .\forge\rebuild.cmd "$d\forge.exe" "$d\out" }
+if ($LASTEXITCODE -eq 0) { .\cell\build.cmd "$d\forge.exe" "$d\ready" }
+```
 
 ### 原生子集如何重建自身
 

@@ -1,33 +1,67 @@
 # CCL · 初知 CHUZHI
 
-CCL 为 AI 与未来 AGI 研究机器可直接构造和改造的计算语言。初知研究智能如何形成认识、主动探索、学习并持续改进。两者用同一次操作的预测、后果与失败相互检验。
+**CCL** 研究面向 AI 与未来 AGI 的机器原生计算语言。**初知** 研究智能如何从经历中学习、发现认识缺口并验证自己的判断。两者共用一条研究路线，让计算结果和真实失败推动下一次修改。
 
-**第二代研究方向已生效，架构未定。** Windows x64 上，[原生试验包](docs/research/bootstrap.md#独立试验包的重建边界)已能重建工具、编译新程序、处理模拟观察和接续中文指认。原来的桌面命令和兼容前端仍用 C++。Rust 前端、解释器和 C/GCC 子集保留作对照。
+[第二代技术规范 v2.3](SPEC.md) · [当前进度与下一问](docs/planning/current.md) · [研究导航](docs/research/reading-guide.md) · [需求与反证条件](docs/traceability/requirements.md)
 
-- 从[当前清单](docs/planning/current.md)恢复进度，按[阅读指南](docs/research/reading-guide.md)定位证据。
-- [唯一长期规范](SPEC.md) · [需求和反证条件](docs/traceability/requirements.md) · [候选与停止条件](docs/planning/m0.md)
-- [架构取舍](docs/research/machine-native.md) · [自举能力与代价](docs/research/bootstrap.md) · [初知如何学习](docs/research/knowledge.md)
-- [旧版、过程记录与复现](docs/history/README.md) · [实现审计](docs/audit/generation-2.md)
+## 当前能做什么
 
-### 无外部开发工具的本地试验
+在 **Windows x64** 上，从一个 **54,272 字节**的可信初始程序和配套源码出发，CCL 已能重建受限工具链、编译新程序、处理模拟观察，并跨进程恢复明确登记的中文约定。原生包的重建与运行无需 Python、Rust、C++、GCC 或 LLVM。首次生成镜像和外部核验的依赖见[自举记录](docs/research/bootstrap.md#缩减首个镜像)。
 
-核对 [CCL Root 1 源包](docs/evidence/root/b01/CCL-Root-1.zip)的来源和下列 SHA-256，解压到全新、私有、无链接或并发写者的本地 NTFS 目录。在解压根目录依次运行 `base.exe`、`lift.exe`、`start.exe`、`build.exe`。**每一步退出码为 0 才继续。** 构建器不会自行启动产物。详见[操作方法](root/使用说明.txt)和[净重建范围](docs/research/bootstrap.md#缩减首个镜像)。压缩包与唯一初始程序 `base.exe` 的摘要依次为
+|想验证的问题|试验包与操作|实际结果|
+|---|---|---|
+|能否从一个程序重建工具链？|[Root 1](docs/evidence/root/b01/CCL-Root-1.zip) · [操作](root/使用说明.txt)|[连续两代重建](docs/research/bootstrap.md#缩减首个镜像)，两个目录的 47 个文件逐项相同，含 15 个程序。|
+|旧编译器能否构建改过的编译器？|[Renew 1](docs/evidence/root/v02/CCL-Renew-1.zip) · [操作](root/换代.txt)|[开发者修改了缓冲区复用方式](docs/research/bootstrap.md#旧编译器能否构建改过的编译器)。两份编译器镜像改变，其余 13 个程序相同。镜像与源码版本错配时自检拒绝继续。|
+|恢复后还能信任哪些内容？|[Witness 1](docs/evidence/witness/v03/CCL-Witness-1.zip) · [操作](witness/使用说明.txt)|[28 对快照](docs/research/bootstrap.md#恢复时能否沿用一整套结果)覆盖缺件、改动、登记截短和分叉。两边一起退回同一旧版时仍会报告相同。|
 
-```text
-1ae576ed04eadeef7c5d7a09e5e9d6f7094bbdee8836e39da99728c77bb7b1ae
-87527c50b0ce187b3095e52fd99d45f724b50a2f88a9c3445e2561e10634ede0
+自举覆盖能编译自身的整数、布尔和向量子集。完整语言自举、无种子引导、初知自主习得语言和自主修改编译器仍未验证。第二代架构保持开放。
+
+## 首次运行建议用 Root 1
+
+在 GitHub 打开上表中的 ZIP，选择 **Download raw file**。先核对来源及下方 SHA-256。每个包单独解压到全新的私有本地 NTFS 目录，避免链接与并发写入。仅使用可信源码和模拟数据，原生程序没有沙箱。
+
+**在 Root 解压目录逐步运行。每步退出码为 0 才继续。** PowerShell 中可用 `$LASTEXITCODE` 查看上一条命令的退出码。若出错，保留目录，停用本次生成的所有文件。三个包的 `start.exe` 职责不同，切勿混用。
+
+|顺序|程序|应看到的文件或结果|
+|---|---|---|
+|1|`.\base.exe`|从源码核对自身，生成 `mirror.exe` 和 `lift.exe`。|
+|2|`.\lift.exe`|生成构建器 `start.exe`。|
+|3|`.\start.exe`|生成 11 个程序，包括 `build.exe`、`compile.exe` 和 `keep.exe`。|
+|4|`.\build.exe`|再次核对自身和整套工具。|
+
+### 编译并核对第一个程序
+
+另建空目录，只复制 `compile.exe` 和包内的 [`suite/sample.cclng`](suite/sample.cclng)，将后者命名为 `program.cclng`。在该目录运行 `.\compile.exe`。成功后会新建 `program.exe`，已存在的同名文件不会被覆盖。
+
+确认编译成功后，可在 PowerShell 运行下面的示例。它把七个整数逐行送入程序。
+
+```powershell
+3, 1, 2, 3, -2, 0, 1 | .\program.exe
 ```
 
-在另一新目录放入 `compile.exe` 和可信的 `program.cclng`，运行编译器即可生成 `program.exe`。可用[样例](suite/sample.cclng)试编。中文交互用 UTF-8 双向管道。`turn.exe` 只使用内存，`keep.exe` 还会在 `p` 目录保存明确登记的约定。见[使用及故障处置](suite/使用说明.txt)。仅用于本地可信输入和模拟事件，不具备沙箱，不读取原来的 JSON 档案。
+预期依次输出两行 `3` 和 `1`。最长连续严格递增段有两段，长度都为 3。程序返回第一段 `1, 2, 3` 的起点，索引从 0 开始。见[实测输入输出](docs/evidence/suite/v02/result.json)中的 `task-5`。
 
-两个可选试验须在各自的新目录单独解压，文件名不能混用。
+### 初知的中文约定与模拟任务
 
-- [编译器换代](docs/evidence/root/v02/CCL-Renew-1.zip)只提供旧镜像。按[换代方法](root/换代.txt)生成和复核改过的编译器。包 SHA-256 为 `5f60df87e30489a258d06e7369c0a67174ac260eb8d57bbcad037d4502b7485b`。复制前核对 `old/start.exe` 为 `cff34188320c422aaf5ea671c304076bb23dfe93adda4c1dd0b0a5d3e481bd5c`。
-- [离线恢复比对](docs/evidence/witness/v03/CCL-Witness-1.zip)只比较独立保留的快照和待查副本，[比对结果](witness/使用说明.txt)不能证明两份相同的副本都是最新版。包 SHA-256 为 `4bce7094bc581d274b6f8fb88e069ece7c5e72d27ffbd19fefdce77a881eecc9`。
+- `turn.exe` 只在内存中工作。`keep.exe` 把明确登记、更正和撤回的记录写入 `p`。登记会当场保存，修改原文另需本次预览的确认码。原文和确认码不跨会话。两者使用 UTF-8 双向字节流，详见[中文交互说明](suite/使用说明.txt)。
+- `view.exe` 读取任务，`observe.exe` 还可提交模拟观察。任务记录位于 `w`，与中文约定分开。见[任务协议](native/使用说明.txt)和[初知能力边界](docs/research/knowledge.md#无异常时怎样发现不一致)。
+- Witness 只比对列出的程序和 `p` 登记槽。退出码为 0 表示回执完整，仍须读四行结果。首行 0 仅说明指定内容相同，不涵盖 `w`、源码或历史最新性。
 
-### 兼容入口与中文指认台
+### 下载校验
 
-Windows x64 上双击 `启动初知.cmd` 打开中文指认台，`启动CCL.cmd` 接收本地源文件。源码入口用 Windows PowerShell 和 MinGW-w64 g++（实测 14.2.0）离线构建，按输入和产物哈希复用，失败即停。下列 `-Check` 另需 PowerShell 7。核心构建、回归、运行和接续均无需 Rust、Cargo 或 Python。
+在下载目录可用 `Get-FileHash .\CCL-Root-1.zip -Algorithm SHA256` 核对摘要。下方的 `Root/`、`Renew/` 分别代表各自的解压根目录。换代时另核对生成的 `old/start.exe`，再决定是否复制。
+
+```text
+1ae576ed04eadeef7c5d7a09e5e9d6f7094bbdee8836e39da99728c77bb7b1ae  CCL-Root-1.zip
+87527c50b0ce187b3095e52fd99d45f724b50a2f88a9c3445e2561e10634ede0  Root/base.exe
+5f60df87e30489a258d06e7369c0a67174ac260eb8d57bbcad037d4502b7485b  CCL-Renew-1.zip
+cff34188320c422aaf5ea671c304076bb23dfe93adda4c1dd0b0a5d3e481bd5c  Renew/old/start.exe
+4bce7094bc581d274b6f8fb88e069ece7c5e72d27ffbd19fefdce77a881eecc9  CCL-Witness-1.zip
+```
+
+## 兼容入口与中文指认台
+
+仓库根的 `启动初知.cmd` 和 `启动CCL.cmd` 仍使用 [C++ 兼容入口](docs/research/bootstrap.md#直接运行与接续)。构建需要 Windows PowerShell 和 MinGW-w64 g++，`-Check` 另需 PowerShell 7。兼容入口的 JSON 档案与原生 `p` 目录不互通。仅在完整检出根目录使用以下命令。
 
 ```powershell
 powershell.exe -NoProfile -File .\tools\core.ps1 -Rebuild -Check
@@ -36,33 +70,18 @@ powershell.exe -NoProfile -File .\tools\core.ps1 -Rebuild -Check
 .\target\seed\chuzhi.exe --state .\target\words.json
 ```
 
-`-Rebuild` 从源码重建两个程序。`ccl.exe rebuild` 仅重建和核验 CCL 控制流布局。程序可单独复制到 Windows x64 上运行，保留原文件名以选择入口。见[职责、接续与复现](docs/research/bootstrap.md#直接运行与接续)。
+`-Rebuild` 从源码重建两个程序。`ccl.exe rebuild` 只重建和核对控制流布局。早期 [Forge 与 Cell 复现方法](docs/research/bootstrap.md#早期原生入口复现)保留作对照。
 
-中文交互依次试「原文 |XX」「把青羽 X 改为 Y」「记住 第2个」。只有逐字确认才修改内存副本，原文和许可不跨会话。可选 `--state` 以本地明文存储明确登记的约定。与上一代独立入口同格式，勿与旧 Tk、Python 指认台或其他模式混用档案。
+## 本地检索与检查
 
-### 从已有回执恢复原生编译器
-
-在可信检出根目录，用 PowerShell 7 取回记录中的起始镜像。输出文件和目录须为新路径。后续重建仅需要 Windows x64、给定镜像与包内源码。见[运行示例](forge/使用说明.txt)。
+完整 Git 检出使用 Python 3.12 和 Git 做外部核验。以下命令依次定位 N13、检查现行文档与归档、运行治理回归。
 
 ```powershell
-$d = (New-Item -ItemType Directory -Path "target/native-$([guid]::NewGuid())").FullName
-pwsh -NoProfile -File .\forge\recover.ps1 -Out "$d\forge.exe"
-if ($LASTEXITCODE -eq 0) { .\forge\rebuild.cmd "$d\forge.exe" "$d\out" }
+python -B -X utf8 tools/traceability.py --lookup N13
+python -B -X utf8 tools/document_check.py --require-tracked
+python -B -X utf8 -m unittest discover -s tests -p test_governance.py
 ```
 
-### 在新目录试用原生会话
+修改现行输入后用 `python -B -X utf8 tools/traceability.py --write` 更新三份派生文件。历史验收复核用 `python -B -X utf8 tools/check_v1.py`。原 Rust 测试仅在已有锁定工具链及依赖时执行 `cargo test --locked --offline`，发布配置追加 `--release`。
 
-从上述起始镜像运行 `.\cell\build.cmd "$d\forge.exe" "$d\ready"`，用 [Cell 示例](cell/使用说明.txt)测试接续、撤回和重试。仅限专用本地试验目录，不能识别整段历史退回。[版本核验及中断实测](docs/research/bootstrap.md#谁决定发布与恢复)记录了 CCL 与 Windows 各自承担的职责。
-
-### 本地检索与检查
-
-以下外部治理工具在完整检出根目录使用 Python 3.12 和 Git。第一条只查已生成的索引。第二条包含需求追踪、文档链接与归档完整性检查，发布前追加 `--require-tracked`。第三条单独复核历史验收。第四条验证治理工具及反例。
-
-```sh
-python -B -X utf8 tools/traceability.py --lookup B27
-python -B tools/document_check.py
-python -B tools/check_v1.py
-python -B -m unittest discover -s tests -p test_governance.py
-```
-
-变更现行输入后用 `python -B tools/traceability.py --write` 更新三份派生文件。仅复核历史 Rust 工程时，在已有锁定工具链和依赖的环境运行 `cargo test --locked --offline`，发布配置追加 `--release`。
+[架构取舍](docs/research/machine-native.md) · [候选与停止条件](docs/planning/m0.md) · [自举证据](docs/research/bootstrap.md) · [历史与复现](docs/history/README.md) · [实现审计](docs/audit/generation-2.md)
