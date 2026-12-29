@@ -1,0 +1,78 @@
+# This is the lift recipe in a separate directory. Input 5 is the observer.
+fn main():
+    var a = 0..69002
+    let n = slotio(0,5,mut a,0)
+    ensure(n>8 and n<=69000)
+    var src = 0..n+2
+    for i in 0..n:
+        set(mut src,i,a[i])
+    set(mut src,n,10)
+    set(mut src,n+1,0)
+    var w = 0..540000
+    let total = assemble(src,n,mut w,2)
+    # slotio's sole "op == 1" branch must target ExitProcess(9).
+    # Refuse to specialize if the branch shape or uniqueness changes.
+    let entry = w[1025]
+    var found = 0
+    for p in entry..entry+128:
+        let at = 10000+p
+        if w[at]==72 and w[at+1]==131 and w[at+2]==125 and w[at+3]==40 and w[at+4]==1 and w[at+5]==15 and w[at+6]==132:
+            found = found+1
+            let dest = w[19]-p-11
+            patch(mut w,p+7,dest,4)
+    ensure(found==1)
+    let names = total-2048
+    for j in names..total:
+        set(mut w,10000+j,0)
+    for side in 0..2:
+        let letter = 114+side*2  # r and t
+        for j in 0..65:
+            let addr = names+(side*65+j)*8
+            patch(mut w,addr,letter,1)
+            patch(mut w,addr+1,6058076,3)  # backslash p backslash
+            patch(mut w,addr+4,48,1)
+            patch(mut w,addr+5,48+j/10,1)
+            patch(mut w,addr+6,48+j%10,1)
+        let where = names+1040+24*side
+        for j in 0..15:
+            patch(mut w,where+48*j,letter,1)
+            patch(mut w,where+48*j+1,92,1)
+        patch(mut w,where+2,33888247150240098,7)  # base.exe
+        patch(mut w,where+9,101,1)
+        patch(mut w,where+50,13073671915727213,7)  # mirror.exe
+        patch(mut w,where+57,6649957,3)
+        patch(mut w,where+98,33888247401048428,7)  # lift.exe
+        patch(mut w,where+105,101,1)
+        patch(mut w,where+146,28480050317849715,7)  # start.exe
+        patch(mut w,where+153,25976,2)
+        patch(mut w,where+194,28479981498234210,7)  # build.exe
+        patch(mut w,where+201,25976,2)
+        patch(mut w,where+242,33888247451314550,7)  # view.exe
+        patch(mut w,where+249,101,1)
+        patch(mut w,where+290,28559206348186223,7)  # observe.exe
+        patch(mut w,where+297,1702389038,4)
+        patch(mut w,where+338,28479985709903718,7)  # forge.exe
+        patch(mut w,where+345,25976,2)
+        patch(mut w,where+386,28480071508190578,7)  # relay.exe
+        patch(mut w,where+393,25976,2)
+        patch(mut w,where+434,33888247250904420,7)  # desk.exe
+        patch(mut w,where+441,101,1)
+        patch(mut w,where+482,32760384627895913,7)  # inspect.exe
+        patch(mut w,where+489,1702389038,4)
+        patch(mut w,where+530,33888247300583274,7)  # join.exe
+        patch(mut w,where+537,101,1)
+        patch(mut w,where+578,33888247301174644,7)  # turn.exe
+        patch(mut w,where+585,101,1)
+        patch(mut w,where+626,33888247333873003,7)  # keep.exe
+        patch(mut w,where+633,101,1)
+        patch(mut w,where+674,28548172761362275,7)  # compile.exe
+        patch(mut w,where+681,1702389038,4)
+    ensure(total<=131072)
+    var bytes = 0..total
+    if slotio(2,16,mut bytes,0)<0:
+        for j in 0..total:
+            set(mut bytes,j,w[10000+j])
+        ensure(slotio(1,16,mut bytes,total)==total)
+    ensure(slotio(0,16,mut bytes,0)==total)
+    for i in 0..total:
+        ensure(bytes[i]==w[10000+i])

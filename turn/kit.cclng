@@ -1,0 +1,58 @@
+# New closed builder profile. Reuse Direct compilation and its entire file ABI.
+fn bundle(a: Array<I64>, n: I64, mut w: Array<I64>) -> I64:
+    let total = assemble(a,n,mut w,1)
+    let base = total-2048
+    for i in base..total:
+        set(mut w,10000+i,0)
+    patch(mut w,base+0,27967613291360102,7)  # forge\compiler.cclng
+    patch(mut w,base+7,32199663644863855,7)
+    patch(mut w,base+14,113723962516270,6)
+    patch(mut w,base+64,26007257107161454,7)  # native\port.cclng
+    patch(mut w,base+71,27975073867657072,7)
+    patch(mut w,base+78,6778476,3)
+    patch(mut w,base+128,26007257107161454,7)  # native\make.cclng
+    patch(mut w,base+135,27975073615536493,7)
+    patch(mut w,base+142,6778476,3)
+    patch(mut w,base+192,32777938125616500,7)  # turn\stream.cclng
+    patch(mut w,base+199,27975073749099890,7)
+    patch(mut w,base+206,6778476,3)
+    patch(mut w,base+256,29672917288777076,7)  # turn\kit.cclng
+    patch(mut w,base+263,29113334404165236,7)
+    patch(mut w,base+320,33040721404654964,7)  # turn\build.cclng
+    patch(mut w,base+327,30508575115996265,7)
+    patch(mut w,base+334,26478,2)
+    patch(mut w,base+384,28548202775017573,7)  # examples\sensebook\main.cclng
+    patch(mut w,base+391,28555890633432179,7)
+    patch(mut w,base+398,27423316447817570,7)
+    patch(mut w,base+405,31081421559721577,7)
+    patch(mut w,base+412,103,1)
+    patch(mut w,base+448,28548202775017573,7)  # examples\chuzhi\desk.cclng
+    patch(mut w,base+455,29408042259012723,7)
+    patch(mut w,base+462,13065992295177321,7)
+    patch(mut w,base+469,444234228579,5)
+    patch(mut w,base+512,28539320800540020,7)  # turn\desk.cclng
+    patch(mut w,base+519,31081421559720819,7)
+    patch(mut w,base+526,103,1)
+    patch(mut w,base+960,28480050317849715,7)  # start.exe
+    patch(mut w,base+967,25976,2)
+    patch(mut w,base+1024,28479981498234210,7)  # build.exe
+    patch(mut w,base+1031,25976,2)
+    patch(mut w,base+1088,33888247301174644,7)  # turn.exe
+    patch(mut w,base+1095,101,1)
+    patch(mut w,base+1152,28479985709903718,7)  # forge.exe
+    patch(mut w,base+1159,25976,2)
+    return total
+
+# Only the one-time cross compiler takes raw input and emits the builder.
+fn main():
+    let src = read_ints()
+    let n = len(src)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,src[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = bundle(a,n,mut w)
+    for j in 0..total:
+        print(w[10000+j])

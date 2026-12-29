@@ -1,0 +1,79 @@
+# Late bindings for our two closed build roles. No caller-supplied path.
+# Retain the original first 15 imports, shift the existing nine file names.
+fn kitimage(a: Array<I64>, n: I64, mut w: Array<I64>) -> I64:
+    let total = assemble(a,n,mut w,1)
+    let base = total-2048
+    for j in 0..576:
+        let k = base+1535-j
+        let v = w[10000+k]
+        set(mut w,10320+k,v)
+    for i in 960..1280:
+        set(mut w,10000+base+i,0)
+    patch(mut w,base+960,32777938125616500,7)  # turn\stream.cclng
+    patch(mut w,base+967,27975073749099890,7)
+    patch(mut w,base+974,6778476,3)
+    patch(mut w,base+1024,28539320800540020,7)  # turn\desk.cclng
+    patch(mut w,base+1031,31081421559720819,7)
+    patch(mut w,base+1038,103,1)
+    patch(mut w,base+1088,31626788206114163,7)  # suite\profile.cclng
+    patch(mut w,base+1095,13059365227884402,7)
+    patch(mut w,base+1102,444234228579,5)
+    patch(mut w,base+1152,32752688112956787,7)  # suite\target.cclng
+    patch(mut w,base+1159,27917100146717281,7)
+    patch(mut w,base+1166,1735289955,4)
+    patch(mut w,base+1216,27686138532164979,7)  # suite\build.cclng
+    patch(mut w,base+1223,27975073598826869,7)
+    patch(mut w,base+1230,6778476,3)
+    patch(mut w,base+1856,33888247301174644,7)  # turn.exe
+    patch(mut w,base+1863,101,1)
+    patch(mut w,base+1920,33888247333873003,7)  # keep.exe
+    patch(mut w,base+1927,101,1)
+    patch(mut w,base+1984,28548172761362275,7)  # compile.exe
+    patch(mut w,base+1991,1702389038,4)
+    # Specialize only the two bounds of slotio in the new image. Require
+    # the original comparison forms, operands and branch kinds exactly once.
+    let first = w[1025]
+    var high = 0
+    var low = 0
+    for p in first..first+480:
+        let i = p+10000
+        if w[i]==72 and w[i+1]==61 and w[i+2]==23 and w[i+3]==0 and w[i+4]==0 and w[i+5]==0 and w[i+6]==15 and w[i+7]==135:
+            high = high+1
+            patch(mut w,p+2,31,1)
+        if w[i]==72 and w[i+1]==131 and w[i+2]==125 and w[i+3]==32 and w[i+4]==16 and w[i+5]==15 and w[i+6]==130:
+            low = low+1
+            patch(mut w,p+4,21,1)
+    ensure(high==1 and low==1)
+    return total
+
+fn independent(a: Array<I64>, n: I64, mut w: Array<I64>) -> I64:
+    let total = assemble(a,n,mut w,1)
+    let base = total-2048
+    for i in base..total:
+        set(mut w,10000+i,0)
+    patch(mut w,base+0,30787916450984560,7)  # program.cclng
+    patch(mut w,base+7,113723962516270,6)
+    patch(mut w,base+1024,30787916450984560,7)  # program.exe
+    patch(mut w,base+1031,1702389038,4)
+    return total
+
+# The following entry is used only in compile.exe.
+fn main():
+    var source = 0..69000
+    let n = slotio(0,0,mut source,0)
+    ensure(n>0 and slotio(2,16,mut source,0)<0)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,source[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = assemble(a,n,mut w,0)
+    ensure(total>0 and total<=131072)
+    var data = 0..total
+    for i in 0..total:
+        set(mut data,i,w[10000+i])
+    ensure(slotio(1,16,mut data,total)==total)
+    ensure(slotio(0,16,mut data,0)==total)
+    for j in 0..total:
+        ensure(data[j]==w[10000+j])

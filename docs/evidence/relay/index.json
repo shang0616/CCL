@@ -1,0 +1,54 @@
+{
+  "id": "relay.s0@1",
+  "scope": "PUBLIC_PROBE_ONLY",
+  "goals": [
+    "N06",
+    "N07",
+    "N13",
+    "N17"
+  ],
+  "s0": "458f4fd2f024aaa2cb0bec11457162c626a2fd3ed95a9bc17ecdeae21087ebb8",
+  "runtime_python": false,
+  "rust_bootstrap": true,
+  "independent_build": false,
+  "autonomous_discovery": false,
+  "formal_freeze": false,
+  "observed": {
+    "calls": 121,
+    "cpu_s": 21.3125,
+    "wall_s": 21.938882899997868,
+    "bench_peak_bytes": 16818176,
+    "direct_peak_bytes": null,
+    "bytes_excluding_index": 360978
+  },
+  "runtime": "ccl.exe run examples/relay/main.cclng --no-project --input examples/relay/start.ints --steps 1500000",
+  "review": "python -B -X utf8 experiments/relay/audit.py",
+  "trial": [
+    "python -B -X utf8 experiments/relay/record.py pre-02 --trial local01",
+    "python -B -X utf8 experiments/relay/record.py public-01 --trial local01",
+    "python -B -X utf8 experiments/relay/record.py audit-01 --trial local01"
+  ],
+  "note": "每次另用新 trial 名。Windows x64，必要时追加 --exe 指定同字节的 S0。pre-01 保存开发失败。direct-01 为外部终端直接重定向四次，计入子进程时间和调用数，未测该组进程峰值。Python 试验台和复核不进入直接运行。总墙钟为各次实测求和，不含外部审阅。",
+  "sha256": {
+    "docs/evidence/relay/audit-01/result.json": "d671971a4cd0b9ce9224552b44f37a2a01c1b479c000553c32f17318abd7d2bb",
+    "docs/evidence/relay/direct-01/1.ints": "7d549db60add4375a7d16a99299e4088cad694f6a57df600ff52ace0ea902253",
+    "docs/evidence/relay/direct-01/2.ints": "a0fc4d1d897ac33caae84551b4ac0421ddf90456521409d9fa8119776644668a",
+    "docs/evidence/relay/direct-01/3.ints": "d07a7f6e6f1a50389037dcd9b4c53b67b1694ce48fe68666a4af3adb9a1368cc",
+    "docs/evidence/relay/direct-01/4.ints": "0be7144c9cc025746ab0a813d6d68a0f3ddc9f65b4d72e90fb6c2125ad456fba",
+    "docs/evidence/relay/direct-01/direct.json": "14a91f042bc9458b7537b3bcf5cd12281263c0135b6420dace4311390102c663",
+    "docs/evidence/relay/pre-01/calls.jsonl": "e8886bcb09a9549ab130c7a9c2bb63acc0995117bed6d6ba47f23985fab71c7a",
+    "docs/evidence/relay/pre-01/failure.txt": "22bf90bd62b20da96ca4b3a1267c600e84815ad45500155b81faf30d28393d18",
+    "docs/evidence/relay/pre-01/snapshot.json": "b953ed8271782bc65f398d6ab852fd4695fd97a0e75c5ce88022072d26627b42",
+    "docs/evidence/relay/pre-02/calls.jsonl": "9fb9bba52d6aa7a2631a32ea317f861c0f595c0073f8948cdd7fc5619884cee6",
+    "docs/evidence/relay/pre-02/result.json": "a8e0574abea0d3ec9fbe988e1c86302fdb722d1e59ed6559ce1bf19521d0b299",
+    "docs/evidence/relay/public-01/calls.jsonl": "e7db2af303fafb34888a2736b5f7f6eceb9ac2516d925ad66cd864d178704028",
+    "docs/evidence/relay/public-01/result.json": "8440a690234688d5058f46d673b459f78a048ac62b74f287f210eadee96513ea",
+    "docs/evidence/relay/usage.jsonl": "351a7184a32718a2b6eee6b92c07dac0db871ca992b2f2e3bed32bdbe46f34aa",
+    "examples/relay/main.cclng": "c14afac216cc67494904bdbd9b8574f7a1c458e3dad1a03e3a74263e5c4690cd",
+    "examples/relay/start.ints": "5598ca8baebbc7b0e43cb1eb118ce3b62e44c4e4eecc0f47825b7836f0e417c7",
+    "experiments/relay/audit.py": "e084a4ceb8897a1930137bf43562640ff247a6c984297e5589666112c1558398",
+    "experiments/relay/contract.json": "1dbb885701519f65e5db23c4bc8e7f263d15ce54a0f25400e480f33cb5d20ca0",
+    "experiments/relay/record.py": "2527799f4c8729301fc6e5ed78762d9d19d012452bc90cdaf5bff36acd61cb85"
+  },
+  "base": "f68ae70201a8528ec2fb3965f3f68657f6d125e0e46f57b67215b1ef5fbfb1c2"
+}

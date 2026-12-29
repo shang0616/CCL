@@ -1,0 +1,290 @@
+{
+  "zip": "114D34A2194FB9CFAF83D73DE21E0146623768BD098B9CF22EC719FF24C0ACCF",
+  "files": {
+    "forge.exe": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+    "examples/chuzhi/desk.cclng": "691181B4D4F8C121540A5F2C870EA332B503ED018E5D43CF05AC05776A295FDE",
+    "examples/chuzhi/live.cclng": "0DEDF65B20674FB80A76915883847301BFC4A6F93B07FD9B4831FF8FA7B7EC5F",
+    "examples/relay/main.cclng": "C14AFAC216CC67494904BDBD9B8574F7A1C458E3DAD1A03E3A74263E5C4690CD",
+    "examples/relay/start.ints": "5598CA8BAEBBC7B0E43CB1EB118CE3B62E44C4E4EECC0F47825B7836F0E417C7",
+    "examples/sensebook/main.cclng": "4824023A1B9060AABC7F64513CECD7891A04F1E5EE84B32F1AE15A9BFF63F5DC",
+    "forge/接续.txt": "676B766FD2AA1E9DFD4AB91A3F4E8B3E4A29024313C520EB9F08325EAE21E478",
+    "forge/使用说明.txt": "57FE79580AD8FB95B0C6193BC176D77556F96EEC4F94B78A7A8C3606C4BF25A0",
+    "forge/advance.cut": "F8FCE6D278C24E01B7D58D20D9E27F3EF75AF84313B0B9E24DF3E9DB97D5BFC8",
+    "forge/batch.cclng": "A4B2EAE0CD0FFAF2A6350BAC490F8CDE90BD5C10FC0E41A54D85AC4154C19F37",
+    "forge/compiler.cclng": "54C67B52EB74CBA352BDFB43E3DD1FDB3BB0948C9445D3DDDB54F358377733EC",
+    "forge/handoff.cclng": "004FDC09E10A94B87E2BFA3F08AFE60475DAFB3AAD8C83F553044D7DFE8694FB",
+    "forge/handoff.cmd": "25D35AE03FB054C093EFF873F372672B47565332057D3DC1992574E9A54EBD22",
+    "forge/inspect.cclng": "D46EA427648D970DEA0EFC5718B26B5B2F209DE62951F24345EAAA86CE756851",
+    "forge/join.cclng": "988E9126161FA5F7DF8085EA3DE950303C158320252D99A2D2CF831AB5B3D0AC",
+    "forge/main.cut": "EA71B20ED69F9D00305D61F5FCD0E00BE3800BE2C73A16166F1FCB51E3CD2843",
+    "forge/observe.cclng": "27C0105FAB40A3321C075A3DAE7E5B69A31553D0B5D8792890EF17781C89FDC2",
+    "forge/rebuild.cmd": "E5353510547CE7E1C1A00F494BBA7603F7A927D2DEC81074C39AE7FEF2F57427",
+    "forge/view.cclng": "318AA6A7A099A118F0051BF0CCC7A9B0509FCDBD667FD2F944B28D38A4E690A9",
+    "forge/demo/late.ints": "E787D0A80161CD7FA5B12AF0A8BCA638581614A60A86353A0E134217161BA431",
+    "forge/demo/open.ints": "7D47AEB94ABC1E606E73C044B19D729FA5D9337243A4C6C80A9A3B62F1DC884A"
+  },
+  "inputs": {
+    "forge.exe": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+    "join.exe": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814",
+    "inspect.exe": "E19E68B86E6D63F8175E53187CA36DFC9202F18C50A90CCC00F729CD47778953",
+    "view.cclng": "62D064193C1DEFC3DF7CF53E558AE395ABF72A3F0C43D5CE03E2CA50360869F8",
+    "observe.cclng": "FB2484D0351EA59E79AE955352608CE210ACB3D056C156864BABA88C356C8530"
+  },
+  "images": {
+    "view": {
+      "source": "2525367AA27CDB43E543C3160FD070CAE0A3C338C8160714BC44DA9AC143A58F",
+      "layout": [
+        4286,
+        560,
+        15
+      ],
+      "hash": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F"
+    },
+    "observe": {
+      "source": "4CD0DD7800E38D04864877E8516DCEE9933A7AA3008CE31E0A07A25D39DB7A5A",
+      "layout": [
+        4286,
+        560,
+        15
+      ],
+      "hash": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45"
+    }
+  },
+  "calls": {
+    "build": {
+      "image": "CCD79A7568EA9240CCD6FE124807B9D3E4DBC3A4CF92954299AC3029F4A91D02",
+      "stdin": "",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 98
+    },
+    "open": {
+      "image": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F",
+      "stdin": "0 0 0 0 12 0 1 9 1 1 4 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n1\n1\n9\n1\n7\n1\n7\n0\n-1\n0\n15\n420\n1\n1\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n851944543\n",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 21,
+      "expected": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543"
+    },
+    "open-again": {
+      "image": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 0 0 12 0 1 9 1 1 4 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n1\n9\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n15\n420\n1\n1\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n851944543\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 16,
+      "expected": 9
+    },
+    "before-write": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n1\n9\n1\n7\n1\n7\n2\n17\n1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 20,
+      "expected": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263"
+    },
+    "lost-before": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n1\n9\n1\n7\n1\n7\n2\n17\n1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263"
+    },
+    "lost-after": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n9\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": 9
+    },
+    "wrong-root": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 2 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": 3
+    },
+    "no-grant": {
+      "image": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n1\n4\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n15\n420\n1\n1\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n851944543\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 14,
+      "expected": 4
+    },
+    "lost-grant": {
+      "image": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n4\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 14,
+      "expected": 4
+    },
+    "other-branch": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 7",
+      "exit": 0,
+      "stdout": "1\n2\n1\n9\n1\n7\n1\n7\n1\n7\n1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n7\n748631253\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": "1 2 1 9 1 7 1 7 1 7 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 7 748631253"
+    },
+    "losing-writer": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 7",
+      "exit": 0,
+      "stdout": "1\n2\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": 3
+    },
+    "same-revision": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 2 1 9 1 7 1 7 1 7 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 7 748631253 11 2 2 9 1 2 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n2\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n26\n420\n1\n2\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n748631263\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": 3
+    },
+    "future-base": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n1\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n15\n420\n1\n1\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n851944543\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 15,
+      "expected": 3
+    },
+    "corroborate": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 11 2 2 9 1 2 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n3\n1\n9\n1\n7\n1\n7\n2\n17\n3\n37\n420\n1\n3\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n764492186\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 16,
+      "expected": "1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186"
+    },
+    "withdraw": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186 1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186 5 3 3 9 1 1",
+      "exit": 0,
+      "stdout": "1\n4\n1\n9\n1\n7\n1\n7\n2\n17\n2\n48\n420\n1\n4\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n3\n9\n1\n1\n0\n0\n0\n0\n0\n0\n0\n558928306\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 19,
+      "expected": "1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306"
+    },
+    "no-resurrection": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n4\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n48\n420\n1\n4\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n3\n9\n1\n1\n0\n0\n0\n0\n0\n0\n0\n558928306\n",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 18,
+      "expected": 3
+    },
+    "repeat-withdraw": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306 1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186 5 3 3 9 1 1",
+      "exit": 0,
+      "stdout": "1\n4\n9\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n48\n420\n1\n4\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n3\n9\n1\n1\n0\n0\n0\n0\n0\n0\n0\n558928306\n",
+      "stderr": "",
+      "cpu_ms": 31.25,
+      "elapsed_ms": 19,
+      "expected": 9
+    },
+    "same-id-wrong-op": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306 1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186 5 3 4 9 1 1",
+      "exit": 0,
+      "stdout": "1\n4\n3\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n48\n420\n1\n4\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n3\n9\n1\n1\n0\n0\n0\n0\n0\n0\n0\n558928306\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 17,
+      "expected": 3
+    },
+    "changed-display": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 2 1 9 1 7 1 7 2 66 2 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 11 2 2 9 1 2 1 2 3 4 5 17",
+      "exit": 0,
+      "stdout": "1\n3\n1\n9\n1\n7\n1\n7\n2\n17\n3\n37\n420\n1\n3\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n764492186\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 17,
+      "expected": "1 3 1 9 1 7 1 7 2 17 3 37 420 1 3 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 764492186"
+    },
+    "query": {
+      "image": "0FBEDF2CFA23642EDA2885EAE5E05951EA23454A7A542DA629A94527E96F036F",
+      "stdin": "1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306 1 4 1 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306 4 4 0 9 1",
+      "exit": 0,
+      "stdout": "1\n4\n0\n9\n1\n7\n1\n7\n2\n17\n2\n48\n420\n1\n4\n1\n9\n1\n1\n4\n1\n2\n3\n4\n5\n17\n2\n9\n1\n1\n0\n1\n2\n3\n4\n5\n17\n2\n9\n1\n2\n0\n1\n2\n3\n4\n5\n17\n3\n9\n1\n1\n0\n0\n0\n0\n0\n0\n0\n558928306\n",
+      "stderr": "",
+      "cpu_ms": 0.0,
+      "elapsed_ms": 18,
+      "expected": "1 4 0 9 1 7 1 7 2 17 2 48 420 1 4 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 2 9 1 2 0 1 2 3 4 5 17 3 9 1 1 0 0 0 0 0 0 0 558928306"
+    },
+    "wrong-history": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 0 1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 11 2 2 9 1 2 1 2 3 4 5 17",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 16,
+      "expected": "invalid"
+    },
+    "wrong-base": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 748631263 1 2 1 9 1 7 1 7 2 17 1 26 420 1 2 1 9 1 1 4 1 2 3 4 5 17 2 9 1 1 0 1 2 3 4 5 17 0 11 2 2 9 1 2 1 2 3 4 5 17",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 16,
+      "expected": "invalid"
+    },
+    "trailing": {
+      "image": "ADB60717AC0C33373A45C79D2DF83A6F98778C489B0A795926F40DF052A34D45",
+      "stdin": "1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 1 1 1 9 1 7 1 7 0 -1 0 15 420 1 1 1 9 1 1 4 1 2 3 4 5 17 851944543 11 1 2 9 1 1 1 2 3 4 5 17 11 1 2 9 1 1 1 2 3 4 5 17",
+      "exit": 2,
+      "stdout": "",
+      "stderr": "",
+      "cpu_ms": 15.625,
+      "elapsed_ms": 31,
+      "expected": "invalid"
+    }
+  },
+  "passed": true,
+  "environment": [
+    "SystemRoot",
+    "PATH="
+  ],
+  "wall_ms": 696
+}

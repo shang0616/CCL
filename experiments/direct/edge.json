@@ -1,0 +1,10 @@
+{
+  "part":"direct.win64@1",
+  "budget":"shared with initial build and verify, including failed attempts, no further baseline tuning",
+  "checks":[
+    "Read-only review of three extended images by a separately compiled CCL decoder and GNU objdump. Compare instruction boundaries and direct targets. Reject altered file profiles. A different valid fuel limit is a known counterexample to semantic verification. Mutated bytes never run.",
+    "Use the new native compiler and joiner to rebuild the bootstrap from current source including the file primitives. No outside compiler. Compare the result against the closed builder. Exercise queue, desk, replay, local rejection, competing move and exact log ceiling. Generate a synthetic valid prefix without claiming those actions were executed.",
+    "Recompute a damaged event checksum. Transition legality must still be checked. The stamp alone is not evidence of provenance. Confirm no write on invalid input. Read costs include file system and process start."
+  ],
+  "stop":"Preserve failures. No increase to original limits, no execution of modified binaries, no extending the legacy compiler. External observers only measure or verify isolated copies."
+}

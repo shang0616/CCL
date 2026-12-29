@@ -1,0 +1,116 @@
+
+# Batch continuation. No packet contains a grant or a proposed conclusion.
+fn require(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn stamp(h: Array<I64>, end: I64) -> I64:
+    var total = 0
+    for i in 0..end:
+        total = add_word(total,h[i])
+    return total
+
+fn resume(d: Array<I64>, at: I64, mut h: Array<I64>) -> I64:
+    let size = d[at]
+    if size==0:
+        return 0
+    require(size>=15 and size<=3524 and at+size<len(d))
+    let count = d[at+3]
+    require(count>=1 and count<=320 and size==4+count*11)
+    for i in 0..size-1:
+        let x = d[at+1+i]
+        require(x>=-1 and x<=999999)
+        set(mut h,i,x)
+    require(h[0]==420 and h[1]==1 and stamp(h,size-1)==d[at+size])
+    var s = 0..4
+    for j in 0..count:
+        let q = 3+11*j
+        let op = h[q]
+        require(op>=1 and op<=4)
+        var width = 12
+        if op==2:
+            width = 11
+            require(h[q+4]==0)
+        if op>=3:
+            width = 5
+            for k in 4..11:
+                require(h[q+k]==0)
+        require(packet(h,q,width))
+        resolve(h,j,h[q+1],h[q+2],mut s)
+        # Validate that this transition could ever have been accepted.
+        # This does not authenticate the provenance of a supplied file.
+        require(decide(h,q,s,1)==1)
+    return count
+
+fn dispatch(d: Array<I64>, pos: I64, mut h: Array<I64>, n: I64) -> I64:
+    let width = d[pos]
+    if d[pos+1]!=n:
+        reject(n,3)
+        return n
+    let p = 3+11*n
+    for k in 0..11:
+        var word = 0
+        if k+1<width:
+            word = d[pos+k+2]
+        if d[pos+2]==2 and k>=4:
+            word = 0
+            if k>4 and k<width:
+                word = d[pos+k+1]
+        set(mut h,p+k,word)
+    if not packet(h,p,width):
+        reject(n,5)
+        return n
+    let id = h[p+1]
+    let epoch = h[p+2]
+    var s = 0..4
+    resolve(h,n,id,epoch,mut s)
+    let code = decide(h,p,s,grant())
+    if code>2:
+        reject(n,code)
+        return n
+    var now = n
+    if code==1:
+        if n>=320:
+            reject(n,8)
+            return n
+        now = n+1
+        resolve(h,now,id,epoch,mut s)
+    print(now)
+    print(code)
+    print(id)
+    print(epoch)
+    answer(h,s)
+    return now
+
+fn main():
+    let d = read_ints()
+    require(d[0]>=0 and d[0]<=320)
+    let at = 1+10*d[0]
+    require(at<len(d))
+    var h = 0..3535
+    var count = resume(d,at,mut h)
+    let begin = at+1+d[at]
+    var pos = begin
+    var turns = 0
+    while pos<len(d):
+        let width = d[pos]
+        require(width>=4 and width<=12 and pos+width<len(d))
+        turns = turns+1
+        require(turns<=320)
+        pos = pos+1+width
+    print(turns)
+    pos = begin
+    while pos<len(d):
+        count = dispatch(d,pos,mut h,count)
+        pos = pos+1+d[pos]
+    if count==0:
+        print(0)
+        return
+    let end = 3+count*11
+    set(mut h,0,420)
+    set(mut h,1,1)
+    set(mut h,2,count)
+    print(end+1)
+    for i in 0..end:
+        print(h[i])
+    print(stamp(h,end))

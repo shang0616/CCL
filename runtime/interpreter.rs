@@ -76,6 +76,16 @@ pub fn execute(program: &Program, limits: Limits) -> Outcome {
 }
 
 pub fn execute_with_input(program: &Program, limits: Limits, input: Option<PathBuf>) -> Outcome {
+    run_bound(program, limits, BoundInput::new(input))
+}
+
+/// Host-owned byte snapshot. Only read_ints can observe it. No path or
+/// general IO capability is provided to the program.
+pub fn execute_with_snapshot(program: &Program, limits: Limits, bytes: Vec<u8>) -> Outcome {
+    run_bound(program, limits, BoundInput::from_bytes(bytes))
+}
+
+fn run_bound(program: &Program, limits: Limits, input: BoundInput) -> Outcome {
     if limits.depth > MAX_CALL_DEPTH {
         return Outcome {
             output: vec![],
@@ -104,7 +114,7 @@ pub fn execute_with_input(program: &Program, limits: Limits, input: Option<PathB
         stats: Stats::default(),
         output: vec![],
         output_size: 0,
-        input: BoundInput::new(input),
+        input,
     };
     let fault = e.user_call(program.entry, vec![], 0, Span::default()).err();
     Outcome {

@@ -1,0 +1,6 @@
+calls=24 passed=False ms=1090 details=D:\ccl\target\seed-dev\check03\result.json
+Exception: D:\ccl\seed\check.ps1:30
+Line |
+  30 |  … 1].exit -ne $expected){throw "exit mismatch $case $($stderr.Result)"}
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | exit mismatch repo-boundary 

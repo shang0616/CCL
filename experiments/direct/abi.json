@@ -1,0 +1,76 @@
+{
+  "id": "direct.win64@1",
+  "family": "isolated_local_native_profile",
+  "target": "Windows x64, trusted local NTFS",
+  "source": "native/port.cclng",
+  "symbol": "slotio(op:I64,id:I64,mut bytes:Array<I64>,n:I64)->I64",
+  "args": "counted I64 vector, bytes in [0,255], max file 131072 bytes. A slot is a fixed name relative to the private working directory. File and directory operations are not available to ordinary targets.",
+  "builder": {
+    "in_order": [
+      "forge\\compiler.cclng",
+      "native\\port.cclng",
+      "native\\make.cclng",
+      "examples\\relay\\main.cclng",
+      "examples\\chuzhi\\live.cclng",
+      "forge\\view.cclng",
+      "forge\\observe.cclng",
+      "forge\\batch.cclng",
+      "forge\\handoff.cclng",
+      "native\\session.cclng",
+      "cell\\gate.cclng",
+      "examples\\sensebook\\main.cclng",
+      "examples\\chuzhi\\desk.cclng",
+      "forge\\inspect.cclng",
+      "forge\\join.cclng",
+      "start.exe",
+      "build.exe",
+      "view.exe",
+      "observe.exe",
+      "forge.exe",
+      "relay.exe",
+      "desk.exe",
+      "inspect.exe",
+      "join.exe"
+    ],
+    "publish_ids": [
+      16,
+      23
+    ],
+    "approval": "CCL compares its own reconstruction with start.exe first, then publishes or compares and reads back each product. An earlier product can survive a later failure."
+  },
+  "session": {
+    "slots": "w/000 .. w/240",
+    "publish_ids": [
+      1,
+      240
+    ],
+    "genesis": "0\n0\n",
+    "record": "14 little-endian u32, each stored value plus one: 421, ordinal, 11 event words, cumulative fold. Start at zero. Update (257*x+word+2) mod 1000000007 over each ordinal and its eleven fields. Not authentication.",
+    "request": "one decimal I64 per line. -1 alone reads without anchor. Otherwise prior receipt, optionally followed by one length-prefixed packet. Old display fields have no authority. w/000 required. Compare the entire replayed common prefix.",
+    "codes": {
+      "0": "answer",
+      "1": "new",
+      "2": "duplicate",
+      "3": "stale",
+      "4": "unauthorized",
+      "5": "invalid packet",
+      "6": "invalid order",
+      "7": "same root different observation",
+      "9": "direct successor already committed",
+      "10": "no anchor",
+      "11": "equal",
+      "12": "extended",
+      "13": "rollback relative to witness",
+      "14": "different prefix"
+    }
+  },
+  "operations": {
+    "0": "read all or fail, return bytes read. Reject empty or oversized file.",
+    "1": "CREATE_NEW PID-based sibling, write and flush, close, move without replacement, return n. May leave temporary file or committed event on failure.",
+    "2": "1 if named ordinary file exists. Directories and reparse points rejected."
+  },
+  "errors": "probe or read may return -1 on missing file. Other I/O failure exits 9. Invalid history and append past 240 exit 2. Nonzero or lost receipt calls for independent readback, never an automatic rollback.",
+  "checks": "experiments/direct/verify.ps1, edge.ps1, cold.ps1",
+  "positive": "v01/open,first,corroborate,withdraw",
+  "negative": "v01/fork-write,rollback-write,denied; v05/impossible,full; v06/occupied-temp,broken-pipe"
+}

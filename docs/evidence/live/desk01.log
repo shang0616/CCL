@@ -1,0 +1,4 @@
+已停止。embedded.cclng:119:23: error[E_BORROW]: read overlaps an active mutable argument / 读取与已有可变参数冲突；先计算读取结果
+          set(mut h,p+j,h[j])
+                        ^
+exit=1 elapsed_ms=62

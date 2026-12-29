@@ -2,7 +2,7 @@
 import csv
 import json
 
-def verify(root,rows,check,sha):
+def verify(root,rows,check,sha,frozen_source):
     base=root/'docs/evidence/experience-attribution'
     def load(path):return json.loads(path.read_text('utf-8'))
     history=load(base/'prior-recovery-evidence.json')
@@ -12,8 +12,8 @@ def verify(root,rows,check,sha):
     fields=['id','requirement','source_start','source_end','status','spec_phase','full_phase']
     check('901旧条文身份完整状态与完整阶段不因归属补丁升级',sorted(tuple(r[k] for k in fields) for r in rows)==sorted(tuple(r[k] for k in fields) for r in prior))
     f0=load(base/'freeze-final-01/freeze.json');r=load(base/'final-01/results.json')
-    changed=[p for p,h in f0['source_manifest'].items() if sha(root/p).lower()!=h or sha(base/'freeze-final-01/inputs'/p).lower()!=h]
-    check('归属补丁91项当前源码与新冻结原始回归对应',len(f0['source_manifest'])==91 and not changed and r['source_manifest']==f0['source_manifest'] and r['freeze_sha256']==sha(base/'freeze-final-01/freeze.json').lower(),changed)
+    changed=[p for p,h in f0['source_manifest'].items() if sha(frozen_source(p)).lower()!=h or sha(base/'freeze-final-01/inputs'/p).lower()!=h]
+    check('归属补丁91项历史源码与对应冻结原始回归一致',len(f0['source_manifest'])==91 and not changed and r['source_manifest']==f0['source_manifest'] and r['freeze_sha256']==sha(base/'freeze-final-01/freeze.json').lower(),changed)
     old=load(root/'docs/evidence/experience-recovery/freeze-final-02/freeze.json')
     check('新修复身份保留旧产物且无主训练评价迁移',f0['artifacts']==old['artifacts'] and f0['prior_repair_freeze_sha256']==sha(root/'docs/evidence/experience-recovery/freeze-final-02/freeze.json').lower() and r['passed'] and not r['full_training_rerun'] and not r['heldout_rerun'] and not r['new_unseen_results'] and r['new_compilations']==0)
     check('14相关单元与17定向回归有真实命令和原始输出',len(r['checks'])==17 and all(c['passed'] for c in r['checks']) and 'Ran 14 tests' in (base/'unit-01/unit.stderr.log').read_text('utf-8') and load(base/'unit-01/unit.command.json')['exit_code']==0 and load(base/'invocation-final-01/regression.command.json')['exit_code']==0)

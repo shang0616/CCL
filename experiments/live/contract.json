@@ -1,0 +1,14 @@
+{
+  "id": "live.s0@1",
+  "scope": "local_public_engineering",
+  "question": "Can the executable ingest late raw observations, revise and recover both analytic tasks and explicit word conventions without a Python controller?",
+  "prior": "Known six-slot domains, permutation probe, two synthetic trusted ports, equality of full payloads, explicit epochs, six meanings, fixed grammar and confirmation. No learning of this protocol.",
+  "information": "The first session sees only the task. Next sessions supply raw observations separately. Host supplies authorization per process, never the correct output or revised judgment. Engine retains accepted events only. No physical device actions.",
+  "input": "One line per request. revision op task epoch. op 1 appends domain implementation and six readings. op 2 appends root and six readings. op 3/4 withdraw/restore a root. op 0 reads an existing revision of a task. New epochs strictly increase per task. Late evidence is accepted for the current epoch only.",
+  "output": "revision code task epoch base action probe status value active_mask. code 0 read, 1 committed, 2 duplicate, 3 stale revision, 4 permission, 5 bad packet, 6 wrong scope, 7 root collision, 8 capacity. -1 absent field. status 0 unresolved, 1 supported, 2 revised, 3 conflicting observations. A source is a simulated port, not real-world authentication.",
+  "state": "CCL issues complete versioned history on accept. Single local writer, sync then same-directory publication. Corrupt, truncated and unsupported states stop, no implicit reset. Verbatim earlier copies can be replayed in isolation. No authenticity or power-loss guarantee. Chinese explicit conventions only, no text or pending approvals persisted.",
+  "controls": ["same start, divergent late data", "self-check versus full definition and independent observation", "independent prefix replay", "same value but conflicting sources", "scope, permission, duplicate, withdrawal, restoration and unrelated retention", "cross-process continuation", "Chinese ambiguous, corrective, denied and confirmed cases", "file and memory S0 differential including faults", "standalone empty PATH"],
+  "limits": {"steps_per_turn": 2000000, "payload_bytes": 8000000, "output_bytes": 65536, "events": 320, "desk_events": 256, "line_bytes": 4096, "working_session_file_bytes": 131072, "evidence_mib": 12, "public_processes": 100, "public_wall_seconds": 240},
+  "stop": "Do not endorse on missed or unauthorized revision, changed historical results, independent divergence, stale publication or Python dependency. Record development failures separately. Compiles and engineering regressions outside the bounded public comparison.",
+  "formal_freeze": false
+}

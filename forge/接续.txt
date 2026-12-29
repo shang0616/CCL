@@ -1,0 +1,16 @@
+在包根目录按“使用说明.txt”完成重建后，用新的目录构建有前版检查的入口。
+.\forge\handoff.cmd .\out .\conditional
+
+验证晚到回执及重复投递（PowerShell）
+$h = Get-Content .\forge\demo\open.ints | .\out\view.exe
+if ($LASTEXITCODE) { throw 'open' }
+$q = Get-Content .\forge\demo\late.ints
+$next = @($h) + @($h) + @($q) | .\conditional\observe.exe
+if ($LASTEXITCODE) { throw 'propose' }
+@($next) + @($h) + @($q) | .\conditional\observe.exe
+
+输入依次是可信当前头、请求者所见的前版、一个带长度的请求。两份头均为完整批处理输出。
+输出一条回执和提议的头。只有代码 1 可提请提交。代码 9 表示所要求的直接后继已经存在，
+不能据此断定是哪位调用者写入。其他旧版冲突返回 3，观察权限不足返回 4。
+系统不会自行发布。实际提交者还必须原子核对当前头仍然匹配，并在写入后核实结果。
+本地受控模拟专用，不用于保存真实档案。

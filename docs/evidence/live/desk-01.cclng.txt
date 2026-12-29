@@ -1,0 +1,124 @@
+# Linked against sensebook. Scope IDs are opaque session-local name keys.
+# Only the host can authorize applying a previous preview.
+fn same_scope(h: Array<I64>, p: I64, q: I64) -> Bool:
+    return h[p+1]==h[q+1] and h[p+2]==h[q+2] and h[p+3]==h[q+3]
+
+fn row(h: Array<I64>, p: I64) -> Bool:
+    let kind = h[p]
+    if h[p+3]<1 or h[p+3]>999 or h[p+4]<0 or h[p+5]<0 or h[p+4]>96 or h[p+5]>96:
+        return false
+    let z = h[p+6]
+    if kind==0:
+        return z>=0 and z<h[p+4]+h[p+5]
+    if kind==1:
+        return z>=0 and z<6
+    if (kind!=2 and kind!=3) or z<1 or z>=p/7:
+        return false
+    return h[7*z]<2 and same_scope(h,p,7*z)
+
+fn append(mut h: Array<I64>, kind: I64, z: I64) -> Bool:
+    if h[6]>=256:
+        return false
+    let p = 7+h[6]*7
+    set(mut h,p,kind)
+    for j in 1..6:
+        set(mut h,p+j,h[j])
+    if kind!=0:
+        set(mut h,p+4,0)
+        set(mut h,p+5,0)
+    set(mut h,p+6,z)
+    set(mut h,6,h[6]+1)
+    return true
+
+fn edit(d: Array<I64>):
+    var n = 0
+    for k in 2..len(d):
+        if d[k]==88:
+            if n==d[1]:
+                print(k-2)
+                for i in 2..len(d):
+                    if i==k:
+                        print(89)
+                    else:
+                        print(d[i])
+                return
+            n = n+1
+    print(-1)
+
+fn main():
+    let d = read_ints()
+    if d[0]==6 and len(d)>2:
+        edit(d)
+        return
+    if len(d)<10 or d[0]!=5 or d[6]<0 or d[6]>256 or len(d)!=10+d[6]*7:
+        print(900)
+        return
+    let end = 7+7*d[6]
+    var h = 0..1799
+    var valid = 0..256
+    for i in 0..end:
+        set(mut h,i,d[i])
+    for i in 0..d[6]:
+        let p = 7+7*i
+        if not row(h,p):
+            print(900)
+            return
+        set(mut valid,i,0)
+        if same_scope(h,p,0):
+            if h[p]<2:
+                set(mut valid,i,1)
+            else:
+                set(mut valid,h[p+6]-1,h[p]-2)
+    let mode = d[end]
+    let kind = d[end+1]
+    let z = d[end+2]
+    if mode>=1 and mode<=3:
+        if (kind==0 and (z<0 or z>=d[4]+d[5])) or (kind==1 and (z<0 or z>=6)) or kind<0 or kind>1:
+            print(1)
+            return
+        if mode==1:
+            var point = z
+            if kind==1:
+                point = locate(z,d[4],d[5])
+            if point<0:
+                print(1)
+                return
+            print(0)
+            print(0)
+            print(0)
+            print(point)
+            return
+        if kind==0:
+            var found = false
+            for k in 0..6:
+                if locate(k,d[4],d[5])==z:
+                    found = true
+            if not found:
+                print(2)
+                return
+        if mode==3:
+            for k in 0..d[6]:
+                if valid[k]==1:
+                    if not append(mut h,2,k+1):
+                        print(4)
+                        return
+        if not append(mut h,kind,z):
+            print(4)
+            return
+    else:
+        if mode==4 or mode==5:
+            if z<1 or z>d[6] or h[7*z]>=2 or not same_scope(h,7*z,0):
+                print(3)
+                return
+            if not append(mut h,mode-2,z):
+                print(4)
+                return
+        else:
+            if mode!=0:
+                print(900)
+                return
+    print(0)
+    print(h[6]-d[6])
+    for k in end..7+7*h[6]:
+        print(h[k])
+    review(h)

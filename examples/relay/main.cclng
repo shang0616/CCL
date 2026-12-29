@@ -1,0 +1,179 @@
+#!ccl locale=en
+# A pure, bounded experiment queue. Only the device receives the implementation id.
+fn pos(i: I64, action: I64) -> I64:
+    if action == 6:
+        return 5-i
+    return (i+action)%6
+
+fn device(x: Array<I64>, domain: I64, impl: I64, action: I64) -> I64:
+    var high = 0
+    var yes = 0
+    var no = 0
+    for i in 0..6:
+        if (impl!=1 or i<3) and (impl!=2 or i%2==0) and (impl!=3 or i!=0):
+            let v = x[pos(i,action)]
+            if v>high:
+                high = v
+            if v>0:
+                yes = 1
+            if v<0 and impl!=4:
+                no = 2
+    if domain==2:
+        return yes+no
+    if impl==4 and high>7:
+        return 7
+    return high
+
+# On the second probe, prefer moving positions the first probe left unchanged.
+fn choose(x: Array<I64>, policy: I64, attempt: I64, tried: I64, recent: I64) -> I64:
+    if policy==5:
+        return 7
+    if policy==4 or policy==0:
+        return attempt+1
+    if policy==1:
+        if attempt==0:
+            return 6
+        return 3
+    if policy==3 and attempt==0 and recent>0:
+        return recent
+    var best = 0
+    var top = -1
+    for a in 1..7:
+        if a!=tried:
+            var score = 0
+            for i in 0..6:
+                if x[i]==x[pos(i,tried)] and x[i]!=x[pos(i,a)]:
+                    score = score+1
+            if score>top:
+                best = a
+                top = score
+    return best
+
+# Detect incidental damage only. No claim of authenticity or freshness.
+fn add_word(check: I64, v: I64) -> I64:
+    return (check*257+v+2)%1000000007
+
+fn advance(d: Array<I64>) -> Bool:
+    if len(d)<5 or (d[0]!=311 and d[0]!=312) or d[1]!=1:
+        return false
+    let policy = d[2]
+    let limit = d[3]
+    let n = d[4]
+    if policy<0 or policy>5 or limit<0 or limit>192 or n<1 or n>32:
+        return false
+    let head = 5+8*n
+    var prior = 0
+    if d[0]==311:
+        if len(d)!=head:
+            return false
+    else:
+        if len(d)<head+3:
+            return false
+        prior = d[head]
+        if prior<1 or prior>6*n or len(d)!=head+3+5*prior:
+            return false
+        var stamp = 0
+        let stop = len(d)-1
+        for i in 0..stop:
+            if d[i]< -1 or d[i]>312:
+                return false
+            stamp = add_word(stamp,d[i])
+        if stamp!=d[stop]:
+            return false
+    for j in 0..n:
+        let p = 5+j*8
+        if d[p]<1 or d[p]>2 or d[p+1]<0 or d[p+1]>4:
+            return false
+        for k in 0..6:
+            let v = d[p+2+k]
+            if (d[p]==1 and (v<1 or v>64)) or (d[p]==2 and (v< -1 or v>1)):
+                return false
+
+    var trace = 0..960
+    var x = 0..6
+    var count = 0
+    var job = 0
+    var recent = 0
+    var attempt = 0
+    var tried = 0
+    var base = 0
+    var mismatch = false
+    while job<n and (limit==0 or count<prior+limit):
+        let p = 5+8*job
+        if attempt==0:
+            for k in 0..6:
+                set(mut x,k,d[p+2+k])
+            base = device(x,d[p],d[p+1],0)
+            tried = 0
+            mismatch = false
+        let action = choose(x,policy,attempt,tried,recent)
+        var seen = 0
+        if action==7:
+            seen = device(x,d[p],0,0)
+        else:
+            seen = device(x,d[p],d[p+1],action)
+        if seen!=base:
+            mismatch = true
+            recent = action
+        tried = action
+        attempt = attempt+1
+        var decision = 0
+        if policy==5 or (policy==4 and attempt==6) or (policy<4 and (mismatch or attempt==2)):
+            decision = 2
+            if mismatch:
+                decision = 1
+            else:
+                if policy==5:
+                    decision = 3
+        let offset = 5*count
+        set(mut trace,offset,job+1)
+        set(mut trace,offset+1,action)
+        set(mut trace,offset+2,base)
+        set(mut trace,offset+3,seen)
+        set(mut trace,offset+4,decision)
+        if count<prior:
+            for k in 0..5:
+                if trace[offset+k]!=d[head+1+offset+k]:
+                    return false
+        count = count+1
+        if decision!=0:
+            job = job+1
+            attempt = 0
+
+    var done = 0
+    var next_limit = limit
+    if job==n:
+        done = 1
+        next_limit = 0
+    if d[0]==312:
+        if count<prior or (limit==0 and (prior!=count or d[len(d)-2]!=1)):
+            return false
+        if limit!=0 and (d[len(d)-2]!=0 or prior%limit!=0 or prior==count):
+            return false
+    var checksum = 0
+    let end = head+2+5*count
+    for j in 0..end:
+        var word = 0
+        if j<head:
+            word = d[j]
+            if j==0:
+                word = 312
+            if j==3:
+                word = next_limit
+        else:
+            if j==head:
+                word = count
+            else:
+                if j==end-1:
+                    word = done
+                else:
+                    word = trace[j-head-1]
+        checksum = add_word(checksum,word)
+        print(word)
+    print(checksum)
+    return true
+
+fn main():
+    let d = read_ints()
+    if not advance(d):
+        print(900)

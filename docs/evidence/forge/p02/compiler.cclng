@@ -1,0 +1,1013 @@
+#bytes
+# Forge 1. CCL compiler for a bounded integer and vector profile.
+# Native stdin/stdout: raw source bytes -> PE32+ image. S0 receives seven bytes
+# per word after a negative byte count, and prints the output byte values.
+# w[0..10] pc, token cursor, functions, locals, result, main, mode, depth,
+#           expression depth, counter. w[10..20] exits. w[20..32] helpers.
+# w[32..544] bindings, w[1024..3072] signatures. Image begins at w[10000].
+fn ensure(ok: Bool):
+    if not ok:
+        # End compilation before publication, including on the first S0 pass.
+        let stop = 1 / 0
+
+fn bump(mut w: Array<I64>, i: I64, n: I64):
+    let next = w[i]+n
+    set(mut w,i,next)
+
+fn patch(mut w: Array<I64>, p: I64, value: I64, count: I64):
+    var x = value
+    for j in 0..count:
+        var v = x%256
+        if v<0:
+            v = v+256
+        set(mut w,10000+p+j,v)
+        x = (x-v)/256
+
+fn raw(mut w: Array<I64>, x: I64, n: I64):
+    let p = w[0]
+    ensure(p+n<=524288)
+    patch(mut w,p,x,n)
+    set(mut w,0,p+n)
+
+fn byte(mut w: Array<I64>, x: I64):
+    let p = w[0]
+    ensure(p<524288 and x>=0 and x<=255)
+    set(mut w,10000+p,x)
+    set(mut w,0,p+1)
+
+# Relocations name the displacement field, relative to its end.
+fn hole(mut w: Array<I64>, kind: I64) -> I64:
+    if kind!=232 and kind!=233:
+        byte(mut w,15)
+    byte(mut w,kind)
+    let p = w[0]
+    raw(mut w,0,4)
+    return p
+
+fn fix(mut w: Array<I64>, p: I64):
+    let displacement = w[0]-p-4
+    patch(mut w,p,displacement,4)
+
+fn go(mut w: Array<I64>, kind: I64, dest: I64):
+    let p = hole(mut w,kind)
+    patch(mut w,p,dest-p-4,4)
+
+fn failif(mut w: Array<I64>, cond: I64, fault: I64):
+    let dest = w[10+fault]
+    go(mut w,cond,dest)
+
+fn api(mut w: Array<I64>, target: I64):
+    raw(mut w,5631,2)  # ff 15; call qword [rip+IAT]
+    let distance = 1048576+128+target*8-3584-w[0]-4
+    raw(mut w,distance,4)
+
+# Two sections, RX code and RW data. Image base is never used as an operand.
+# All multibyte fields are little endian. Data RVA is 1 MiB.
+fn finish(mut w: Array<I64>):
+    let end = w[0]
+    let data = ((end+511)/512)*512
+    for i in end..data+512:
+        set(mut w,10000+i,0)
+    patch(mut w,0,23117,2)
+    patch(mut w,60,128,4)
+    patch(mut w,128,17744,4)
+    patch(mut w,132,34404,2)
+    patch(mut w,134,2,2)
+    patch(mut w,148,240,2)
+    patch(mut w,150,34,2)
+    let oh = 152
+    patch(mut w,oh,523,2)
+    patch(mut w,oh+2,1,1)
+    patch(mut w,oh+4,data-512,4)
+    patch(mut w,oh+8,512,4)
+    patch(mut w,oh+12,33554432-512,4)
+    patch(mut w,oh+16,4096,4)
+    patch(mut w,oh+20,4096,4)
+    patch(mut w,oh+24,5368709120,8)
+    patch(mut w,oh+32,4096,4)
+    patch(mut w,oh+36,512,4)
+    patch(mut w,oh+40,6,2)
+    patch(mut w,oh+48,6,2)
+    patch(mut w,oh+56,34603008,4)
+    patch(mut w,oh+60,512,4)
+    patch(mut w,oh+68,3,2)
+    patch(mut w,oh+70,352,2)
+    patch(mut w,oh+72,4194304,8)
+    patch(mut w,oh+80,2097152,8)
+    patch(mut w,oh+88,1048576,8)
+    patch(mut w,oh+96,4096,8)
+    patch(mut w,oh+108,16,4)
+    patch(mut w,oh+120,1048576,4)
+    patch(mut w,oh+124,40,4)
+    patch(mut w,oh+152,1048576+400,4)
+    patch(mut w,oh+156,12,4)
+    patch(mut w,oh+208,1048576+128,4)
+    patch(mut w,oh+212,48,4)
+    let code = oh+240
+    patch(mut w,code+0,500236121134,5)  # .text
+    patch(mut w,code+8,end-512,4)
+    patch(mut w,code+12,4096,4)
+    patch(mut w,code+16,data-512,4)
+    patch(mut w,code+20,512,4)
+    patch(mut w,code+36,1610612768,4)
+    let rw = code+40
+    patch(mut w,rw+0,418564367406,5)  # .data
+    patch(mut w,rw+8,33554432,4)
+    patch(mut w,rw+12,1048576,4)
+    patch(mut w,rw+16,512,4)
+    patch(mut w,rw+20,data,4)
+    patch(mut w,rw+36,3221225536,4)
+    patch(mut w,data,1048576+64,4)
+    patch(mut w,data+12,1048576+192,4)
+    patch(mut w,data+16,1048576+128,4)
+    for i in 0..5:
+        let dest = 1048576+224+32*i
+        patch(mut w,data+64+8*i,dest,8)
+        patch(mut w,data+128+8*i,dest,8)
+    patch(mut w,data+192+0,14439084362712395,7)  # KERNEL32.dll
+    patch(mut w,data+192+7,465674972722,5)  # KERNEL32.dll
+    patch(mut w,data+226+0,20376649102288199,7)  # GetStdHandle
+    patch(mut w,data+226+7,435610218081,5)  # GetStdHandle
+    patch(mut w,data+258+0,30515048537482578,7)  # ReadFile
+    patch(mut w,data+258+7,101,1)  # ReadFile
+    patch(mut w,data+290+0,29632274113327703,7)  # WriteFile
+    patch(mut w,data+290+7,25964,2)  # WriteFile
+    patch(mut w,data+322+0,31369412290902085,7)  # ExitProcess
+    patch(mut w,data+322+7,1936942435,4)  # ExitProcess
+    patch(mut w,data+354+0,32777959030154567,7)  # GetLastError
+    patch(mut w,data+354+7,491496043077,5)  # GetLastError
+    # Position independent code needs no absolute fixups.
+    patch(mut w,data+400,4096,4)
+    patch(mut w,data+404,12,4)
+    for i in 0..data+512:
+        print(w[10000+i])
+
+# Win64 call area, separate from the internal stack ABI.
+# rbx restores the ABI stack on faults. r14 addresses data, r15 the region.
+fn start(mut w: Array<I64>):
+    raw(mut w,64045762998993736,7)  # 48 83 ec 38 48 89 e3; sub rsp,56 / mov rbx,rsp
+    raw(mut w,3509580,3)  # 4c 8d 35; lea r14,[rip+data]
+    let base = 1048576-3584-w[0]-4
+    raw(mut w,base,4)
+    raw(mut w,70368756665677,7)  # 4d 8d be 00 00 40 00; lea r15,[r14+4MiB]
+    raw(mut w,6553600048193,6)  # 41 bc 00 e1 f5 05; mov r12d,100000000
+    raw(mut w,4242753,6)  # 41 bd 40 00 00 00; mov r13d,64
+    let skip = hole(mut w,233)
+    for i in 0..10:
+        let dest = w[0]
+        set(mut w,10+i,dest)
+        raw(mut w,3118238024,4)  # 48 89 dc b9; restore rsp / mov ecx,code
+        raw(mut w,i,4)
+        api(mut w,3)
+        raw(mut w,204,1)  # cc; ExitProcess does not return
+    fix(mut w,skip)
+    raw(mut w,1099511625401,5)  # b9 f6 ff ff ff; STD_INPUT_HANDLE
+    api(mut w,0)
+    raw(mut w,1096051755336,5)  # 48 89 c6 31 ff; mov rsi,rax / xor edi,edi
+    let readmore = w[0]
+    raw(mut w,15829320,3)  # 48 89 f1; rcx = stdin
+    raw(mut w,17593235967305,7)  # 49 8d 94 3e 00 10 00; rdx = raw + received
+    raw(mut w,0,1)  # 00
+    raw(mut w,18295882076239937,7)  # 41 b8 01 00 02 00 41; r8d = 131073-edi
+    raw(mut w,63529,2)  # 29 f8
+    raw(mut w,8599276877,7)  # 4d 8d 8e 00 02 00 00; r9 = &transferred
+    raw(mut w,138047440712,7)  # 48 c7 44 24 20 00 00; synchronous
+    raw(mut w,0,2)  # 00 00
+    api(mut w,1)
+    raw(mut w,49285,2)  # 85 c0; test eax,eax
+    let good = hole(mut w,133)
+    api(mut w,4)
+    raw(mut w,7207043,3)  # 83 f8 6d; EOF on a closed pipe
+    failif(mut w,133,9)
+    let done = hole(mut w,233)
+    fix(mut w,good)
+    raw(mut w,8598752065,7)  # 41 8b 86 00 02 00 00; transferred
+    raw(mut w,49285,2)  # 85 c0
+    let eof = hole(mut w,132)
+    raw(mut w,562954240116481,7)  # 01 c7 81 ff 00 00 02; bounded input
+    raw(mut w,0,1)  # 00
+    failif(mut w,135,1)
+    go(mut w,233,readmore)
+    fix(mut w,done)
+    fix(mut w,eof)
+    raw(mut w,68731440457,7)  # 49 8d b6 00 10 00 00; rsi = raw
+    raw(mut w,16187720,3)  # 48 01 f7; rdi = end
+    raw(mut w,4398055329101,7)  # 4d 8d 86 00 00 04 00; r8 = input vector base
+    raw(mut w,13185349,3)  # 45 31 c9; r9 = count
+
+# Skip horizontal space without looking beyond the redirected stream.
+fn spaces(mut w: Array<I64>):
+    let again = w[0]
+    raw(mut w,16660808,3)  # 48 39 fe; cmp rsi,rdi
+    let end = hole(mut w,131)
+    raw(mut w,540804746,4)  # 8a 06 3c 20; space
+    let advance = hole(mut w,132)
+    raw(mut w,2364,2)  # 3c 09; tab
+    let other = hole(mut w,133)
+    fix(mut w,advance)
+    raw(mut w,13041480,3)  # 48 ff c6; inc rsi
+    go(mut w,233,again)
+    fix(mut w,end)
+    fix(mut w,other)
+
+fn parseints(mut w: Array<I64>):
+    let next = w[0]
+    raw(mut w,16660808,3)  # 48 39 fe; cmp rsi,rdi
+    let done = hole(mut w,131)
+    raw(mut w,167788511553,7)  # 41 81 f9 10 27 00 00; at most 10000
+    failif(mut w,131,1)
+    spaces(mut w)
+    raw(mut w,16660808,3)  # 48 39 fe
+    failif(mut w,131,1)
+    raw(mut w,12732372748480837,7)  # 45 31 d2 8a 06 3c 2d; sign
+    let plus = hole(mut w,133)
+    raw(mut w,12779329,3)  # 41 ff c2
+    let advance = hole(mut w,233)
+    fix(mut w,plus)
+    raw(mut w,11068,2)  # 3c 2b
+    let plain = hole(mut w,133)
+    fix(mut w,advance)
+    raw(mut w,13041480,3)  # 48 ff c6
+    fix(mut w,plain)
+    raw(mut w,3375485489,4)  # 31 d2 31 c9; accumulator in rdx, digit count in ecx
+    let digit = w[0]
+    raw(mut w,16660808,3)  # 48 39 fe
+    let end = hole(mut w,131)
+    raw(mut w,36926997137896975,7)  # 0f b6 06 83 e8 30 83
+    raw(mut w,2552,2)  # f8 09
+    let trail = hole(mut w,135)
+    raw(mut w,181562184,4)  # 48 6b d2 0a; imul rdx,10
+    failif(mut w,128,1)
+    raw(mut w,12724552,3)  # 48 29 c2; subtract digit to allow INT64_MIN
+    failif(mut w,128,1)
+    raw(mut w,854686482943,5)  # ff c1 48 ff c6
+    go(mut w,233,digit)
+    fix(mut w,end)
+    fix(mut w,trail)
+    raw(mut w,51589,2)  # 85 c9
+    failif(mut w,132,1)
+    raw(mut w,13796677,3)  # 45 85 d2
+    let neg = hole(mut w,133)
+    raw(mut w,14350152,3)  # 48 f7 da
+    failif(mut w,128,1)
+    fix(mut w,neg)
+    raw(mut w,71856421130766667,7)  # 4b 89 54 c8 08 49 ff; vector[++count] = rdx
+    raw(mut w,193,1)  # c1
+    spaces(mut w)
+    raw(mut w,16660808,3)  # 48 39 fe
+    let final = hole(mut w,131)
+    raw(mut w,867968,3)  # 80 3e 0d; CR requires LF
+    let lf = hole(mut w,133)
+    raw(mut w,279521987592008,6)  # 48 ff c6 48 39 fe
+    failif(mut w,131,1)
+    fix(mut w,lf)
+    raw(mut w,671360,3)  # 80 3e 0a
+    failif(mut w,133,1)
+    raw(mut w,13041480,3)  # 48 ff c6
+    go(mut w,233,next)
+    fix(mut w,final)
+    fix(mut w,done)
+
+fn streams(mut w: Array<I64>):
+    if w[6]==1:
+        let top = w[0]
+        raw(mut w,16660808,3)  # 48 39 fe
+        let stop = hole(mut w,131)
+        raw(mut w,56370351802070543,7)  # 0f b6 06 4b 89 44 c8; widen one byte
+        raw(mut w,8,1)  # 08
+        raw(mut w,213302198599496,6)  # 48 ff c6 49 ff c1
+        go(mut w,233,top)
+        fix(mut w,stop)
+    else:
+        parseints(mut w)
+    raw(mut w,559437,3)  # 4d 89 08; store input length
+    raw(mut w,65329,2)  # 31 ff; output length
+    let p = hole(mut w,232)
+    set(mut w,21,p)
+    # Only main's normal return reaches the writer.
+    raw(mut w,1099511625145,5)  # b9 f5 ff ff ff
+    api(mut w,0)
+    raw(mut w,1018742344008,5)  # 48 89 c6 31 ed; rsi = stdout, ebp = offset
+    let again = w[0]
+    raw(mut w,64825,2)  # 39 fd; cmp ebp,edi
+    failif(mut w,131,0)
+    raw(mut w,15829320,3)  # 48 89 f1
+    raw(mut w,9007200036228425,7)  # 49 8d 94 2e 00 00 20; rdx = output + offset
+    raw(mut w,0,1)  # 00
+    raw(mut w,255263898110273,6)  # 41 89 f8 41 29 e8; remaining
+    raw(mut w,8599276877,7)  # 4d 8d 8e 00 02 00 00
+    raw(mut w,138047440712,7)  # 48 c7 44 24 20 00 00
+    raw(mut w,0,2)  # 00 00
+    api(mut w,2)
+    raw(mut w,49285,2)  # 85 c0
+    failif(mut w,132,9)
+    raw(mut w,8598752065,7)  # 41 8b 86 00 02 00 00
+    raw(mut w,49285,2)  # 85 c0
+    failif(mut w,132,9)
+    raw(mut w,50433,2)  # 01 c5
+    go(mut w,233,again)
+
+fn output(mut w: Array<I64>):
+    let addr = w[0]
+    set(mut w,22,addr)
+    raw(mut w,68719542145,6)  # 81 ff 00 00 10 00
+    failif(mut w,131,7)
+    if w[6]==1:
+        raw(mut w,16727368,6)  # 48 3d ff 00 00 00
+        failif(mut w,135,7)
+        raw(mut w,9007200303614017,7)  # 41 88 84 3e 00 00 20; output[edi++] = al / ret
+        raw(mut w,3284664064,4)  # 00 ff c7 c3
+    else:
+        # Build the signed string backwards in a 32 byte scratch area.
+        raw(mut w,9672494413,7)  # 4d 8d 86 40 02 00 00; r8 = scratch end
+        raw(mut w,18516872265828685,7)  # 4d 89 c1 49 ff c8 41; r9 = end / LF
+        raw(mut w,655558,3)  # c6 00 0a
+        raw(mut w,211678683892041,6)  # 49 89 c2 48 85 c0; r10 = original
+        let pos = hole(mut w,137)
+        raw(mut w,14219080,3)  # 48 f7 d8; MIN becomes its unsigned magnitude
+        fix(mut w,pos)
+        raw(mut w,2745,5)  # b9 0a 00 00 00
+        let digit = w[0]
+        raw(mut w,54747922206085681,7)  # 31 d2 48 f7 f1 80 c2; unsigned divide by 10
+        raw(mut w,48,1)  # 30
+        raw(mut w,20284375728455497,7)  # 49 ff c8 41 88 10 48
+        raw(mut w,49285,2)  # 85 c0
+        go(mut w,133,digit)
+        raw(mut w,13796685,3)  # 4d 85 d2
+        let unsigned = hole(mut w,137)
+        raw(mut w,12667225459195721,7)  # 49 ff c8 41 c6 00 2d
+        fix(mut w,unsigned)
+        let copy = w[0]
+        raw(mut w,68719542145,6)  # 81 ff 00 00 10 00
+        failif(mut w,131,7)
+        raw(mut w,17597169297033793,7)  # 41 8a 00 41 88 84 3e
+        raw(mut w,2097152,4)  # 00 00 20 00
+        raw(mut w,16129564984592383,7)  # ff c7 49 ff c0 4d 39
+        raw(mut w,200,1)  # c8
+        go(mut w,130,copy)
+        raw(mut w,195,1)  # c3
+    # Construct the range 0..n, clipping negative lengths to zero.
+    let make = w[0]
+    set(mut w,23,make)
+    raw(mut w,12617032,3)  # 48 85 c0
+    let zero = hole(mut w,137)
+    raw(mut w,49201,2)  # 31 c0
+    fix(mut w,zero)
+    raw(mut w,206158380360,6)  # 48 3d ff ff 2f 00; 3*2^20 - 1
+    failif(mut w,135,6)
+    raw(mut w,37703945545,5)  # 49 8d 54 c7 08; rdx = next region
+    raw(mut w,492581218585929,7)  # 49 8d 8e 00 00 c0 01; heap ends at 28 MiB
+    raw(mut w,13252936,3)  # 48 39 ca
+    failif(mut w,135,6)
+    raw(mut w,864111003977,5)  # 49 89 07 31 c9; store length
+    let fill = w[0]
+    raw(mut w,12663112,3)  # 48 39 c1
+    let done = hole(mut w,131)
+    raw(mut w,71855321736055113,7)  # 49 89 4c cf 08 48 ff
+    raw(mut w,193,1)  # c1
+    go(mut w,233,fill)
+    fix(mut w,done)
+    raw(mut w,55124605110094156,7)  # 4c 89 f8 49 89 d7 c3; return old r15 / advance
+
+# Tokens: newline 10, indent 1, dedent 2, integer 3, EOF 0.
+# 4..9 are == != <= >= -> .. . Names use exact base-128 digits or an
+# interned byte slice beyond nine bytes. Keywords have separate positive IDs.
+fn keyword(v: I64) -> I64:
+    if v==13166:  # fn
+        return 256
+    if v==1945842:  # var
+        return 257
+    if v==1782516:  # let
+        return 258
+    if v==13542:  # if
+        return 259
+    if v==213596645:  # else
+        return 260
+    if v==1685490:  # for
+        return 261
+    if v==13550:  # in
+        return 262
+    if v==32163657317:  # while
+        return 263
+    if v==1800948:  # mut
+        return 264
+    if v==3944367356270:  # return
+        return 265
+    if v==1202996:  # I64
+        return 266
+    if v==140244972:  # Bool
+        return 267
+    if v==17689260281:  # Array
+        return 268
+    if v==245152485:  # true
+        return 269
+    if v==27585624549:  # false
+        return 270
+    if v==1603428:  # and
+        return 271
+    if v==14322:  # or
+        return 272
+    if v==1816564:  # not
+        return 273
+    if v==8271853737828137587:  # read_ints
+        return 274
+    if v==1782510:  # len
+        return 275
+    if v==30305580916:  # print
+        return 276
+    if v==1897204:  # set
+        return 277
+    return 0-v
+
+fn alpha(c: I64) -> Bool:
+    return (c>=65 and c<=90) or (c>=97 and c<=122) or c==95
+
+fn number(c: I64) -> Bool:
+    return c>=48 and c<=57
+
+fn scan(a: Array<I64>, mut t: Array<I64>):
+    let n = len(a)-1
+    var indent = 0
+    var i = 0
+    var j = 0
+    var names = 0
+    while i<n:
+        let bol = i
+        while a[i]==32:
+            i = i+1
+        if a[i]==9:
+            ensure(false)
+        if a[i]!=35 and a[i]!=10 and a[i]!=13:
+            let pad = i-bol
+            ensure(pad%4==0 and pad<=indent+4 and pad<=128)
+            if pad>indent:
+                set(mut t,j,1)
+                j = j+1
+            while pad<indent:
+                set(mut t,j,2)
+                j = j+1
+                indent = indent-4
+            indent = pad
+            while a[i]!=10 and a[i]!=13 and a[i]!=35:
+                let c = a[i]
+                i = i+1
+                if c!=32 and c!=9:
+                    var kind = c
+                    if alpha(c):
+                        let b = i-1
+                        var v = c
+                        while alpha(a[i]) or number(a[i]):
+                            if i-b<9:
+                                v = v*128+a[i]
+                            i = i+1
+                        if i-b<=9:
+                            kind = keyword(v)
+                        else:
+                            let size = i-b
+                            ensure(size<=64)
+                            var k = 0
+                            while k<names:
+                                let at = t[150000+k*2]
+                                var equal = t[150001+k*2]==size
+                                var x = 0
+                                while equal and x<size:
+                                    equal = a[at+x]==a[b+x]
+                                    x = x+1
+                                if equal:
+                                    kind = -9000000000000000000-k
+                                k = k+1
+                            if kind>=0:
+                                ensure(names<2048)
+                                set(mut t,150000+names*2,b)
+                                set(mut t,150001+names*2,size)
+                                kind = -9000000000000000000-names
+                                names = names+1
+                    else:
+                        if number(c):
+                            kind = 3
+                            var value = 48-c
+                            while number(a[i]):
+                                value = value*10-(a[i]-48)
+                                i = i+1
+                            set(mut t,75000+j,value)
+                        else:
+                            ensure(c>=33 and c<127)
+                            if a[i]==61 and (c==61 or c==33 or c==60 or c==62):
+                                kind = 4
+                                if c==33:
+                                    kind = 5
+                                if c==60:
+                                    kind = 6
+                                if c==62:
+                                    kind = 7
+                                i = i+1
+                            if c==45 and a[i]==62:
+                                kind = 8
+                                i = i+1
+                            if c==46 and a[i]==46:
+                                kind = 9
+                                i = i+1
+                    set(mut t,j,kind)
+                    j = j+1
+            set(mut t,j,10)
+            j = j+1
+        if a[i]==35:
+            while a[i]!=10:
+                i = i+1
+        if a[i]==13:
+            i = i+1
+        ensure(a[i]==10 and j<74000)
+        i = i+1
+    while indent>0:
+        set(mut t,j,2)
+        j = j+1
+        indent = indent-4
+    set(mut t,j,0)
+
+fn poptok(t: Array<I64>, mut w: Array<I64>) -> I64:
+    let j = w[1]
+    set(mut w,1,j+1)
+    return t[j]
+
+fn expect(t: Array<I64>, mut w: Array<I64>, k: I64):
+    let actual = poptok(t,mut w)
+    ensure(actual==k)
+
+# Type codes 0 Unit, 1 I64, 2 Bool, 3 read array, 4 mutable array.
+fn datatype(t: Array<I64>, mut w: Array<I64>) -> I64:
+    let k = poptok(t,mut w)
+    if k==266:
+        return 1
+    if k==267:
+        return 2
+    expect(t,mut w,60)
+    expect(t,mut w,266)
+    expect(t,mut w,62)
+    ensure(k==268)
+    return 3
+
+fn findslot(w: Array<I64>, id: I64) -> I64:
+    for i in 0..w[3]:
+        let p = 32+4*i
+        if id==w[p]:
+            return p
+    return 0
+
+fn bind(mut w: Array<I64>, id: I64, ty: I64, change: I64, disp: I64) -> I64:
+    let n = w[3]
+    ensure(n<128 and (id==0 or (id<0 and findslot(w,id)==0)))
+    let p = 32+4*n
+    var d = disp
+    if d==0:
+        d = -16-8*n
+    set(mut w,p,id)
+    set(mut w,p+1,ty)
+    set(mut w,p+2,change)
+    set(mut w,p+3,d)
+    set(mut w,3,n+1)
+    return d
+
+fn lookup(w: Array<I64>, id: I64) -> I64:
+    for i in 0..w[2]:
+        let p = 1024+16*i
+        if w[p]==id:
+            return p
+    return 0
+
+fn priority(op: I64) -> I64:
+    if op==272:
+        return 2
+    if op==271:
+        return 3
+    if (op>=4 and op<=7) or op==60 or op==62:
+        return 4
+    if op==43 or op==45:
+        return 5
+    if op==42 or op==47 or op==37:
+        return 6
+    return 0
+
+# Machine expression stack. All arithmetic operands are checked signed I64.
+fn binary(mut w: Array<I64>, op: I64):
+    raw(mut w,22617,2)  # 59 58; right in rcx, left in rax
+    if op==43 or op==45 or op==42:
+        if op==43:
+            raw(mut w,13107528,3)  # 48 01 c8
+        if op==45:
+            raw(mut w,13117768,3)  # 48 29 c8
+        if op==42:
+            raw(mut w,3249475400,4)  # 48 0f af c1
+        failif(mut w,128,3)
+    else:
+        if op==47 or op==37:
+            raw(mut w,13206856,3)  # 48 85 c9
+            failif(mut w,132,2)
+            raw(mut w,4294542152,4)  # 48 83 f9 ff
+            let ordinary = hole(mut w,133)
+            raw(mut w,14219080,3)  # 48 f7 d8
+            failif(mut w,128,3)
+            raw(mut w,14219080,3)  # 48 f7 d8
+            fix(mut w,ordinary)
+            raw(mut w,1073595586888,5)  # 48 99 48 f7 f9; cqo / idiv rcx
+            if op==37:
+                raw(mut w,13666632,3)  # 48 89 d0
+        else:
+            raw(mut w,264780104,4)  # 48 39 c8 0f; signed comparison
+            if op==4:
+                byte(mut w,148)
+            if op==5:
+                byte(mut w,149)
+            if op==6:
+                byte(mut w,158)
+            if op==7:
+                byte(mut w,157)
+            if op==60:
+                byte(mut w,156)
+            if op==62:
+                byte(mut w,159)
+            raw(mut w,3233157056,4)  # c0 0f b6 c0; setcc al / movzx eax,al
+    byte(mut w,80)
+
+fn loadslot(mut w: Array<I64>, disp: I64):
+    raw(mut w,46591,2)  # ff b5; push [rbp+disp]
+    raw(mut w,disp,4)
+
+fn store(mut w: Array<I64>, disp: I64):
+    raw(mut w,34191,2)  # 8f 85; pop [rbp+disp]
+    raw(mut w,disp,4)
+
+fn imm(mut w: Array<I64>, x: I64):
+    if x>=-2147483648 and x<=2147483647:
+        byte(mut w,104)
+        raw(mut w,x,4)
+    else:
+        raw(mut w,47176,2)  # 48 b8; movabs rax, x
+        raw(mut w,x,8)
+        byte(mut w,80)
+
+fn arrayarg(t: Array<I64>, mut w: Array<I64>, mode: I64) -> I64:
+    if mode==4:
+        expect(t,mut w,264)
+    let id = poptok(t,mut w)
+    let p = findslot(w,id)
+    ensure(id<0 and p>0 and w[p+1]>=mode and (mode!=4 or w[p+2]==1))
+    let loc = w[p+3]
+    loadslot(mut w,loc)
+    return p
+
+fn checkedindex(mut w: Array<I64>):
+    raw(mut w,35354335321,5)  # 59 58 48 3b 08; cmp index,[array]
+    failif(mut w,131,4)
+
+fn callhelper(mut w: Array<I64>, idx: I64):
+    let target = w[idx]
+    go(mut w,232,target)
+
+fn expr(t: Array<I64>, mut w: Array<I64>, level: I64) -> I64:
+    bump(mut w,8,1)
+    ensure(w[8]<=48)
+    let k = poptok(t,mut w)
+    var ty = 1
+    if k==3 or (k==45 and t[w[1]]==3):
+        var x = t[75000+w[1]-1]
+        if k==45:
+            x = t[75000+w[1]]
+            bump(mut w,1,1)
+        else:
+            x = 0-x
+        imm(mut w,x)
+    else:
+        if k==269 or k==270:
+            ty = 2
+            var v = 0
+            if k==269:
+                v = 1
+            imm(mut w,v)
+        else:
+            if k==45 or k==273:
+                ty = expr(t,mut w,7)
+                if k==45:
+                    ensure(ty==1)
+                    raw(mut w,3640084568,4)  # 58 48 f7 d8; neg
+                    failif(mut w,128,3)
+                    byte(mut w,80)
+                else:
+                    ensure(ty==2)
+                    raw(mut w,343629923160,5)  # 58 83 f0 01 50; boolean not
+            else:
+                if k==40:
+                    ty = expr(t,mut w,1)
+                    expect(t,mut w,41)
+                else:
+                    if t[w[1]]==40:
+                        bump(mut w,1,1)
+                        if k==275:
+                            arrayarg(t,mut w,3)
+                            raw(mut w,3211096,3)  # 58 ff 30; push [rax]
+                        else:
+                            let sig = lookup(w,k)
+                            ensure(sig>0)
+                            let n = w[sig+2]
+                            ty = w[sig+3]
+                            var offset = 0
+                            for j in 0..n:
+                                if j!=0:
+                                    expect(t,mut w,44)
+                                let mode = w[sig+4+j]
+                                if mode>=3:
+                                    let ref = arrayarg(t,mut w,mode)
+                                    # Reject overlapping writable parameters.
+                                    for q in 0..j:
+                                        let older = 4000+(w[8]-1)*12+q
+                                        if w[older]==ref:
+                                            ensure(mode==3 and w[sig+4+q]==3)
+                                    offset = ref
+                                else:
+                                    ensure(expr(t,mut w,1)==mode)
+                                    offset = 0
+                                let saved = 4000+(w[8]-1)*12+j
+                                set(mut w,saved,offset)
+                            let entry = w[sig+1]
+                            go(mut w,232,entry)
+                            raw(mut w,12878664,3)  # 48 83 c4; discard arguments
+                            byte(mut w,8*n)
+                            byte(mut w,80)
+                        expect(t,mut w,41)
+                    else:
+                        let p = findslot(w,k)
+                        ensure(k<0 and p>0)
+                        let slot = w[p+3]
+                        loadslot(mut w,slot)
+                        ty = w[p+1]
+                        if ty>=3:
+                            expect(t,mut w,91)
+                            ensure(expr(t,mut w,1)==1)
+                            expect(t,mut w,93)
+                            checkedindex(mut w)
+                            raw(mut w,147354879,4)  # ff 74 c8 08; push element
+                            ty = 1
+    var prev = 0
+    while priority(t[w[1]])>=level:
+        let op = poptok(t,mut w)
+        let rank = priority(op)
+        ensure(ty!=0 and (prev!=4 or rank!=4))
+        prev = rank
+        if rank<=3:
+            ensure(ty==2)
+            raw(mut w,346827343960,5)  # 58 48 85 c0 50; preserve boolean across shortcut
+            let skip = hole(mut w,135-rank)
+            byte(mut w,88)
+            ensure(expr(t,mut w,rank+1)==2)
+            fix(mut w,skip)
+        else:
+            ensure(ty==1 or op==4 or op==5)
+            ensure(expr(t,mut w,rank+1)==ty)
+            binary(mut w,op)
+            if rank==4:
+                ty = 2
+    bump(mut w,8,-1)
+    return ty
+
+fn fuel(mut w: Array<I64>):
+    raw(mut w,13434697,3)  # 49 ff cc; dec r12
+    failif(mut w,136,8)
+
+fn leave(mut w: Array<I64>):
+    raw(mut w,55731263578671948,7)  # 4c 8b 7d f8 49 ff c5; discard region / restore depth / leave / ret
+    raw(mut w,50121,2)  # c9 c3
+
+fn cond(t: Array<I64>, mut w: Array<I64>) -> I64:
+    ensure(expr(t,mut w,1)==2)
+    raw(mut w,3229960280,4)  # 58 48 85 c0
+    return hole(mut w,132)
+
+fn statement(t: Array<I64>, mut w: Array<I64>, k: I64):
+    if k==258 or k==257:
+        let name = poptok(t,mut w)
+        ensure(name<0)
+        expect(t,mut w,61)
+        var ty = 0
+        var change = 0
+        if k==257:
+            change = 1
+        let pos = w[1]
+        if t[pos]==274:
+            bump(mut w,1,1)
+            expect(t,mut w,40)
+            expect(t,mut w,41)
+            ensure(change==0)
+            raw(mut w,4398055329097,7)  # 49 8d 86 00 00 04 00; lea rax,[r14+256KiB]
+            raw(mut w,3703624,4)  # 48 83 38 00
+            failif(mut w,132,1)
+            byte(mut w,80)
+            ty = 3
+        else:
+            if t[pos]==3 and t[pos+1]==9:
+                ensure(t[pos+75000]==0)
+                bump(mut w,1,2)
+                ensure(expr(t,mut w,1)==1)
+                byte(mut w,88)
+                callhelper(mut w,23)
+                byte(mut w,80)
+                ty = 3+change
+            else:
+                ty = expr(t,mut w,1)
+                ensure(ty==1 or ty==2)
+        let disp = bind(mut w,name,ty,change,0)
+        store(mut w,disp)
+        return
+    if k==277:
+        expect(t,mut w,40)
+        arrayarg(t,mut w,4)
+        expect(t,mut w,44)
+        ensure(expr(t,mut w,1)==1)
+        expect(t,mut w,44)
+        ensure(expr(t,mut w,1)==1)
+        expect(t,mut w,41)
+        byte(mut w,90)
+        checkedindex(mut w)
+        raw(mut w,37720721736,5)  # 48 89 54 c8 08; store element
+        return
+    if k==276:
+        expect(t,mut w,40)
+        ensure(expr(t,mut w,1)==1)
+        expect(t,mut w,41)
+        byte(mut w,88)
+        callhelper(mut w,22)
+        return
+    if k<0 and t[w[1]]==61:
+        let p = findslot(w,k)
+        ensure(p>0 and w[p+2]==1 and w[p+1]<=2)
+        let expected = w[p+1]
+        let disp = w[p+3]
+        bump(mut w,1,1)
+        ensure(expr(t,mut w,1)==expected)
+        store(mut w,disp)
+        return
+    ensure(k<0 and t[w[1]]==40)
+    bump(mut w,1,-1)
+    expr(t,mut w,1)
+    byte(mut w,88)
+
+fn suite(t: Array<I64>, mut w: Array<I64>) -> Bool:
+    expect(t,mut w,58)
+    expect(t,mut w,10)
+    expect(t,mut w,1)
+    let startslot = w[3]
+    var terminal = false
+    while t[w[1]]!=2:
+        ensure(not terminal)
+        let k = poptok(t,mut w)
+        if k==259:
+            let no = cond(t,mut w)
+            let a = suite(t,mut w)
+            if t[w[1]]==260:
+                bump(mut w,1,1)
+                let join = hole(mut w,233)
+                fix(mut w,no)
+                let b = suite(t,mut w)
+                terminal = a and b
+                fix(mut w,join)
+            else:
+                fix(mut w,no)
+        else:
+            if k==263:
+                let head = w[0]
+                fuel(mut w)
+                let end = cond(t,mut w)
+                suite(t,mut w)
+                go(mut w,233,head)
+                fix(mut w,end)
+            else:
+                if k==261:
+                    let n = w[3]
+                    let name = poptok(t,mut w)
+                    ensure(name<0)
+                    expect(t,mut w,262)
+                    ensure(expr(t,mut w,1)==1)
+                    expect(t,mut w,9)
+                    ensure(expr(t,mut w,1)==1)
+                    let ix = bind(mut w,name,1,0,0)
+                    let last = bind(mut w,0,1,0,0)
+                    store(mut w,last)
+                    store(mut w,ix)
+                    let head = w[0]
+                    fuel(mut w)
+                    loadslot(mut w,ix)
+                    loadslot(mut w,last)
+                    raw(mut w,859954501721,5)  # 59 58 48 39 c8
+                    let end = hole(mut w,141)
+                    suite(t,mut w)
+                    raw(mut w,8781640,3)  # 48 ff 85; increment hidden loop index
+                    raw(mut w,ix,4)
+                    go(mut w,233,head)
+                    fix(mut w,end)
+                    set(mut w,3,n)
+                else:
+                    if k==265:
+                        let ret = w[4]
+                        if ret!=0:
+                            ensure(expr(t,mut w,1)==ret)
+                            byte(mut w,88)
+                        leave(mut w)
+                        terminal = true
+                    else:
+                        statement(t,mut w,k)
+                    expect(t,mut w,10)
+    expect(t,mut w,2)
+    set(mut w,3,startslot)
+    return terminal
+
+fn function(t: Array<I64>, mut w: Array<I64>):
+    expect(t,mut w,256)
+    let id = poptok(t,mut w)
+    ensure(id<0 and lookup(w,id)==0 and w[2]<128)
+    let sig = 1024+w[2]*16
+    let address = w[0]
+    set(mut w,sig,id)
+    set(mut w,sig+1,address)
+    set(mut w,3,0)
+    bump(mut w,2,1)
+    expect(t,mut w,40)
+    var count = 0
+    if t[w[1]]!=41:
+        var more = true
+        while more:
+            ensure(count<12)
+            var change = 0
+            if t[w[1]]==264:
+                bump(mut w,1,1)
+                change = 1
+            let arg = poptok(t,mut w)
+            ensure(arg<0)
+            expect(t,mut w,58)
+            let ty = datatype(t,mut w)
+            ensure(ty==3 or change==0)
+            bind(mut w,arg,ty+change,change,0)
+            set(mut w,sig+4+count,ty+change)
+            count = count+1
+            more = t[w[1]]==44
+            if more:
+                bump(mut w,1,1)
+    expect(t,mut w,41)
+    for i in 0..count:
+        set(mut w,35+4*i,16+8*(count-1-i))
+    set(mut w,sig+2,count)
+    var ret = 0
+    if t[w[1]]==8:
+        bump(mut w,1,1)
+        ret = datatype(t,mut w)
+        ensure(ret<3)
+    set(mut w,sig+3,ret)
+    set(mut w,4,ret)
+    if id==-230192366:
+        ensure(count==0 and ret==0)
+        set(mut w,5,address)
+    fuel(mut w)
+    raw(mut w,13500233,3)  # 49 ff cd; dec r13
+    failif(mut w,136,5)
+    raw(mut w,95940535470165,6)  # 55 48 89 e5 41 57; save frame and region
+    raw(mut w,17195368776,7)  # 48 81 ec 00 04 00 00; 128 local slots
+    let ends = suite(t,mut w)
+    if not ends:
+        ensure(ret==0)
+        leave(mut w)
+
+fn main():
+    let input = read_ints()
+    var n = len(input)
+    if input[0]<0:
+        n = 0-input[0]
+        ensure(len(input)==1+(n+6)/7)
+    ensure(n>=8 and n<=69000)
+    var a = 0..n+2
+    if input[0]<0:
+        var word = 0
+        for i in 0..n:
+            if i%7==0:
+                word = input[1+i/7]
+            set(mut a,i,word%256)
+            word = word/256
+    else:
+        for i in 0..n:
+            set(mut a,i,input[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var t = 0..155000
+    scan(a,mut t)
+    var w = 0..540000
+    for i in 0..10512:
+        set(mut w,i,0)
+    if a[0]==35 and a[1]==98 and a[2]==121 and a[3]==116 and a[4]==101 and a[5]==115 and (a[6]==10 or a[6]==13):
+        set(mut w,6,1)
+    set(mut w,0,512)
+    start(mut w)
+    streams(mut w)
+    output(mut w)
+    while t[w[1]]!=0:
+        function(t,mut w)
+    ensure(w[5]>0)
+    let callfield = w[21]
+    let relative = w[5]-callfield-4
+    patch(mut w,callfield,relative,4)
+    finish(mut w)

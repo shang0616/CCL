@@ -1,0 +1,13 @@
+{
+  "id":"direct.win64@1",
+  "parent":"docs/evidence/cell/index.json",
+  "scope":"isolated_local_native_profile",
+  "problem":"Remove command interpreters and external compilers from both repeated builds and state publication. Compare against a previously retained prefix, including the Cell rollback blind spot.",
+  "bounds":"Trusted source kit on a private Windows x64 NTFS directory with no links, aliases, outside writers or real records. Only operator-selected executables. Inputs never specify a path. Explicit initial w/000, no implicit reset. No deletion, overwrite, process launch or network by the native tools.",
+  "trusted":"Windows loader, kernel file operations, CPU, supplied initial native CCL compiler, cooperative caller retaining an independent receipt, and a finite source and effect map. First generation cross-compiled from Forge; no claim of a machine starting without any seed.",
+  "roles":"Builder may read a fixed list of inputs, generate only the named products and recheck every file. Session reads only the local world, appends one checked successor and has no compiler outputs. Permission to enter observations depends on executable selected. Verifiers and boot evidence remain separate.",
+  "semantics":"Read snapshot bytes, query existence or stage one new bounded file and move without replacement. Nonzero exit or receipt loss requires reread. No guarantee of power-loss durability. Status distinguishes unknown freshness, same history, extension, rollback and fork relative to supplied history. A witness is not proof this is the globally newest head. Reject stale requests; never append on denial. Caller-supplied inputs are data only.",
+  "checks":["two fresh builds and byte comparison including builder","no child invocation, native Windows imports only, empty PATH","failure on damaged source or occupied output","prior exact queue, compiler, desk and validation binaries","actual event and withdrawal, competing updates, independent anchor after truncation and equal-count fork","compare content to Cell and independently recompute the local records"],
+  "limits":{"builds":12,"processes":200,"input_bytes":131072,"events":240,"wall_s":420,"evidence_mib":16,"scratch_mib":80},
+  "stop":"Stop the affected path on unexpected effects, wrong published state, unsafe input, inconsistent generation, time or process limit. Preserve failed attempts. No global launcher change, training, historical rewrite, real external actions, autonomous modification or git publication."
+}

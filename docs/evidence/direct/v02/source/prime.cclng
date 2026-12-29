@@ -1,0 +1,13 @@
+# Cross-generation entry only. The normal build reads the modules itself.
+fn main():
+    let src = read_ints()
+    let n = len(src)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,src[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = assemble(a,n,mut w,1)
+    for j in 0..total:
+        print(w[10000+j])

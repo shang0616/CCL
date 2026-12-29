@@ -1,0 +1,29 @@
+CCL 与初知 · Windows x64 · seed.windows.x64@1
+
+解压后进入目录，双击 chuzhi.exe 打开中文指认台，输入“退出”结束。
+若使用 PowerShell，可直接运行下面的任一行。
+
+.\chuzhi.exe --demo
+.\chuzhi.exe --state .\words.json
+.\ccl.exe rebuild
+.\ccl.exe run .\relay.cclng --no-project --input .\start.ints --steps 1500000
+
+中文指认台可逐行试用
+原文 |XX
+把青羽 X 改为 Y
+记住 第2个
+查看
+
+只有按当次提示逐字确认才修改内存副本，明确登记的约定可保存到 --state 指定的明文文件。
+使用新的专用文件名，不要混用中文、实时和队列三种档案。
+
+在可写目录中执行以下两条可体验迟到的回执。首条要求 events.json 尚不存在。
+'0 1 9 1 1 4 1 2 3 4 5 17' | .\chuzhi.exe --live --state .\events.json
+'1 2 9 1 1 1 2 3 4 5 17' | .\chuzhi.exe --live --observe --state .\events.json
+末三项从 0 -1 0 变为 2 17 1。--observe 只用于可信本地模拟回执。协议见 contract.json。
+
+两个程序内容相同，按文件名选择入口，请保留原名。Windows x64 系统组件之外无需安装开发工具。
+rebuild 只重建并检验 CCL 的控制流布局。若要从源文件构建程序，请另解压源包，在其根目录运行
+powershell.exe -NoProfile -File .\tools\core.ps1 -Rebuild -Check
+这一步需要 MinGW-w64 g++（验证版本 14.2.0）和 PowerShell 7（仅 -Check）。产物位于 target\seed。
+本批没有完整自托管，不支持将任意外来 IR 直接执行。

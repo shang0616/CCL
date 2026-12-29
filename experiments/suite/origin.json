@@ -1,0 +1,9 @@
+{
+  "id":"suite.origin@1",
+  "objective":"Derive every byte of the supplied builder directly by interpreting its CCL emitter, with no Forge, Direct, Turn or Suite image running. Compare only after generation.",
+  "inputs":"Trusted public sources in the worktree. Separate transcript of the older C++ S0 interpreter, pinned by the p04 identity. Concatenate ASCII source slices independently of join.exe, encode seven little-endian bytes per S0 input integer, transport output as decimal bytes.",
+  "authority":"External comparison only. One clean working directory per trial. No profile, no child compiler or execution of output. PATH empty. Delete nothing. No change to the regular toolchain.",
+  "hazards":"Two frontends and execution paths still share the CCL compiler logic, manually assigned roles, platform and source. Equality cannot rule out a common source error. Compare the previously published image and ordinary rebuild separately. Check a changed source and corrupt image by offline equality only.",
+  "limits":{"runs":3,"steps_per_run":40000000,"live_bytes":16000000,"output_bytes":4194304,"per_call_ms":15000,"additional_wall_ms":60000},
+  "stop":"Within remaining Suite limits. Stop on timeout, incorrect seed or mismatch. Keep raw bytes, failed attempts and counterexamples. Only a diagnosed adapter defect may be repaired in a fresh trial."
+}

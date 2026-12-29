@@ -1,0 +1,9 @@
+{
+  "parent":"forge.win64@1",
+  "profile":"420 conditional successor 1",
+  "problem":"Two independently valid histories can end at the same revision and disagree. Lost stdout after a successful write can also induce a duplicate submission.",
+  "prior":"A trusted caller supplies the actual current head and selects an allowed entry. The client supplies its base and exactly one framed request. Both heads use complete batch output or 0 0. No client field grants permission. No direct file effect.",
+  "outcome":"One batch receipt and the proposed head. Only code 1 is eligible for external compare-and-swap against the entire trusted head. Code 9 means identical immediate transition already present, not proof of who initiated it. It is not a second receipt for a fact. Code 3 refuses stale or divergent bases. Code 4 denies observations under view. All non-appends preserve the current canonical history. Prefix displays are never authoritative.",
+  "counterexamples":"Same revision with different roots, same value with different roots, duplicate after lost response, withdrawal after response, invalid head, forged display, denial after grant. Counts, checksums and matching answers alone are insufficient. Compare with full replay.",
+  "limits":"Parent budget, reserve up to 55 more child invocations and 75 s. At most 10000 words including both display prefixes. Stop on a false append or mismatched state. Remain pure. No real storage integration or default switch."
+}

@@ -1,0 +1,304 @@
+#cut step
+# Appended to the trusted Forge checker by join.exe. The file dialect changes
+# import slots and the set of admissible instructions, not the original checker.
+fn buildernames(a: Array<I64>, b: I64):
+    # forge\compiler.cclng
+    check(ascii(a,b+2048,8)==57913023284064751)
+    check(ascii(a,b+2056,8)==61857763109410659)
+    check(ascii(a,b+2064,4)==209401703)
+    check(a[b+2068]==0)
+    # native\port.cclng
+    check(ascii(a,b+2112,8)==62355119552425584)
+    check(ascii(a,b+2120,8)==62992820418967150)
+    check(ascii(a,b+2128,1)==103)
+    check(a[b+2129]==0)
+    # native\make.cclng
+    check(ascii(a,b+2176,8)==62355119552425581)
+    check(ascii(a,b+2184,8)==55080219349415534)
+    check(ascii(a,b+2192,1)==103)
+    check(a[b+2193]==0)
+    # examples\relay\main.cclng
+    check(ascii(a,b+2240,8)==57389073267634931)
+    check(ascii(a,b+2248,8)==52296272547049069)
+    check(ascii(a,b+2256,8)==55071732494038638)
+    check(ascii(a,b+2264,1)==103)
+    check(a[b+2265]==0)
+    # examples\chuzhi\live.cclng
+    check(ascii(a,b+2304,8)==57389073267634931)
+    check(ascii(a,b+2312,8)==52230407396668636)
+    check(ascii(a,b+2320,8)==61264471512379884)
+    check(ascii(a,b+2328,2)==14183)
+    check(a[b+2330]==0)
+    # forge\view.cclng
+    check(ascii(a,b+2368,8)==57913023284067177)
+    check(ascii(a,b+2376,8)==57382920162850663)
+    check(a[b+2384]==0)
+    # forge\observe.cclng
+    check(ascii(a,b+2432,8)==57913023284066274)
+    check(ascii(a,b+2440,8)==65187396239208931)
+    check(ascii(a,b+2448,3)==1783655)
+    check(a[b+2451]==0)
+    # forge\batch.cclng
+    check(ascii(a,b+2496,8)==57913023284064609)
+    check(ascii(a,b+2504,8)==65741187171546734)
+    check(ascii(a,b+2512,1)==103)
+    check(a[b+2513]==0)
+    # forge\handoff.cclng
+    check(ascii(a,b+2560,8)==57913023284065377)
+    check(ascii(a,b+2568,8)==62368141053506019)
+    check(ascii(a,b+2576,3)==1783655)
+    check(a[b+2579]==0)
+    # native\session.cclng
+    check(ascii(a,b+2624,8)==62355119552425587)
+    check(ascii(a,b+2632,8)==57367700434556771)
+    check(ascii(a,b+2640,4)==209401703)
+    check(a[b+2644]==0)
+    # cell\gate.cclng
+    check(ascii(a,b+2688,8)==56179988123742452)
+    check(ascii(a,b+2696,7)==445810030098279)
+    check(a[b+2703]==0)
+    # examples\sensebook\main.cclng
+    check(ascii(a,b+2752,8)==57389073267634931)
+    check(ascii(a,b+2760,8)==52300671167852911)
+    check(ascii(a,b+2768,8)==62961226367006510)
+    check(ascii(a,b+2776,5)==26784511847)
+    check(a[b+2781]==0)
+    # examples\chuzhi\desk.cclng
+    check(ascii(a,b+2816,8)==57389073267634931)
+    check(ascii(a,b+2824,8)==52230407396668636)
+    check(ascii(a,b+2832,8)==56743178230362604)
+    check(ascii(a,b+2840,2)==14183)
+    check(a[b+2842]==0)
+    # forge\inspect.cclng
+    check(ascii(a,b+2880,8)==57913023284065518)
+    check(ascii(a,b+2888,8)==65235323005415907)
+    check(ascii(a,b+2896,3)==1783655)
+    check(a[b+2899]==0)
+    # forge\join.cclng
+    check(ascii(a,b+2944,8)==57913023284065647)
+    check(ascii(a,b+2952,8)==59595137557935975)
+    check(a[b+2960]==0)
+    # start.exe
+    check(ascii(a,b+3008,8)==65252781779038968)
+    check(ascii(a,b+3016,1)==101)
+    check(a[b+3017]==0)
+    # build.exe
+    check(ascii(a,b+3072,8)==55687303851127544)
+    check(ascii(a,b+3080,1)==101)
+    check(a[b+3081]==0)
+    # view.exe
+    check(ascii(a,b+3136,8)==66893391762914405)
+    check(a[b+3144]==0)
+    # observe.exe
+    check(ascii(a,b+3200,8)==62922432110768814)
+    check(ascii(a,b+3208,3)==1670245)
+    check(a[b+3211]==0)
+    # forge.exe
+    check(ascii(a,b+3264,8)==57913023283311352)
+    check(ascii(a,b+3272,1)==101)
+    check(a[b+3273]==0)
+    # relay.exe
+    check(ascii(a,b+3328,8)==64624234532156152)
+    check(ascii(a,b+3336,1)==101)
+    check(a[b+3337]==0)
+    # desk.exe
+    check(ascii(a,b+3392,8)==56743178230398053)
+    check(a[b+3400]==0)
+    # inspect.exe
+    check(ascii(a,b+3456,8)==59597511873591854)
+    check(ascii(a,b+3464,3)==1670245)
+    check(a[b+3467]==0)
+    # join.exe
+    check(ascii(a,b+3520,8)==60164515623959653)
+    check(a[b+3528]==0)
+
+fn filemap(a: Array<I64>, b: I64, va: I64):
+    check(field(a,b)==va+256 and field(a,b+12)==va+400 and field(a,b+16)==va+128)
+    for i in 20..40:
+        check(a[b+i]==0)
+    for i in 0..13:
+        var dest = 0
+        if i<12:
+            dest = va+1024+32*i
+        for j in 1..3:
+            let p = b+128*j+8*i
+            check(field(a,p)==dest and field(a,p+4)==0)
+    # KERNEL32.dll
+    check(ascii(a,b+400,8)==42527550298331570)
+    check(ascii(a,b+408,4)==98121324)
+    check(a[b+412]==0)
+    # GetStdHandle
+    check(ascii(a,b+1026,8)==40417657645245537)
+    check(ascii(a,b+1034,4)==232339045)
+    check(a[b+1038]==0)
+    # ReadFile
+    check(ascii(a,b+1058,8)==46609458764871269)
+    check(a[b+1066]==0)
+    # WriteFile
+    check(ascii(a,b+1090,8)==49481662373934316)
+    check(ascii(a,b+1098,1)==101)
+    check(a[b+1099]==0)
+    # ExitProcess
+    check(ascii(a,b+1122,8)==39374951448098787)
+    check(ascii(a,b+1130,3)==1669619)
+    check(a[b+1133]==0)
+    # GetLastError
+    check(ascii(a,b+1154,8)==40417655726602821)
+    check(ascii(a,b+1162,4)==240957426)
+    check(a[b+1166]==0)
+    # CreateFileA
+    check(ascii(a,b+1186,8)==38222520798241641)
+    check(ascii(a,b+1194,3)==1782465)
+    check(a[b+1197]==0)
+    # GetFileSizeEx
+    check(ascii(a,b+1218,8)==40417654132650707)
+    check(ascii(a,b+1226,5)==28443239160)
+    check(a[b+1231]==0)
+    # CloseHandle
+    check(ascii(a,b+1250,8)==38196480916467950)
+    check(ascii(a,b+1258,3)==1652325)
+    check(a[b+1261]==0)
+    # FlushFileBuffers
+    check(ascii(a,b+1282,8)==39885536941421804)
+    check(ascii(a,b+1290,8)==57152264050669939)
+    check(a[b+1298]==0)
+    # MoveFileExA
+    check(ascii(a,b+1314,8)==43839411285816933)
+    check(ascii(a,b+1322,3)==1145921)
+    check(a[b+1325]==0)
+    # GetCurrentProcessId
+    check(ascii(a,b+1346,8)==40417653352610149)
+    check(ascii(a,b+1354,8)==62437447886762739)
+    check(ascii(a,b+1362,3)==1893604)
+    check(a[b+1365]==0)
+    # GetFileAttributesA
+    check(ascii(a,b+1378,8)==40417654132650689)
+    check(ascii(a,b+1386,8)==65816313395509861)
+    check(ascii(a,b+1394,2)==14785)
+    check(a[b+1396]==0)
+    # p0000000000.tmp
+    check(ascii(a,b+1600,8)==63263163269519408)
+    check(ascii(a,b+1608,7)==212768483260144)
+    check(a[b+1615]==0)
+    if a[b+2048]==119:
+        for i in 0..241:
+            let p = b+2048+8*i
+            check(a[p]==119 and a[p+1]==92 and a[p+5]==0)
+            check(a[p+2]==48+i/100 and a[p+3]==48+i/10%10 and a[p+4]==48+i%10)
+    else:
+        buildernames(a,b)
+
+fn step(a: Array<I64>, pos: I64, va: I64, mut edges: Array<I64>, mut counts: Array<I64>) -> I64:
+    var p = pos
+    var prefix = 0
+    if a[p]>=64 and a[p]<=79:
+        prefix = a[p]
+        p = p+1
+    let op = a[p]
+    p = p+1
+    if op==232 or op==233 or (op==15 and a[p]>=128 and a[p]<=143):
+        check(prefix==0)
+        if op==15:
+            p = p+1
+        let dest = p+4+displacement(a,p)
+        set(mut edges,pos,dest)
+        check(dest>=512 and dest!=pos)
+        let n = counts[1]+1
+        set(mut counts,1,n)
+        return p+4
+    if (op==255 and a[p]==21) or (op==141 and a[p]==53):
+        let addr = p+5-512+4096+displacement(a,p+1)
+        if op==255:
+            check(prefix==0 and addr>=va+128 and addr<va+224 and addr%8==0)
+            let n = counts[2]+1
+            set(mut counts,2,n)
+        else:
+            check(prefix==76 and addr==va)
+            let n = counts[3]+1
+            set(mut counts,3,n)
+        return p+5
+    if (op>=80 and op<=90) or (prefix==65 and op==92) or (op>=93 and op<=95) or op==153 or op==195 or op==201 or op==204:
+        return p
+    if op>=184 and op<=191:
+        if prefix>=72:
+            return p+8
+        return p+4
+    if op==106 or op==60:
+        return p+1
+    if op==104 or op==61 or op==169:
+        return p+4
+    if op==15:
+        let ext = a[p]
+        check(ext==175 or ext==182 or (ext>=144 and ext<=159))
+        return operand(a,p+1)
+    let ext = (a[p]/8)%8
+    if op==255:
+        check(ext==0 or ext==1 or ext==6)
+    if op==247:
+        check(ext==3 or ext==6 or ext==7)
+    if op==143 or op==198 or op==199:
+        check(ext==0)
+    let end = operand(a,p)
+    if op==193 or op==107 or op==128 or op==131 or op==198:
+        return end+1
+    if op==129 or op==199:
+        return end+4
+    check(op==1 or op==41 or op==49 or op==57 or op==59 or op==133 or op==136 or op==137 or op==138 or op==139 or op==141 or op==143 or op==247 or op==255)
+    return end
+
+fn emit(n: I64):
+    var v = n
+    for k in 0..4:
+        print(v%256)
+        v = v/256
+
+fn main():
+    let a = read_ints()
+    check(len(a)>=1536 and len(a)%512==0)
+    let pe = field(a,60)
+    check(word(a,0)==23117 and pe==128 and field(a,pe)==17744)
+    check(word(a,pe+4)==34404 and word(a,pe+6)==2 and word(a,pe+20)==240)
+    let o = pe+24
+    check(word(a,o)==523 and field(a,o+16)==4096)
+    check(field(a,o+32)==4096 and field(a,o+36)==512 and field(a,o+60)==512)
+    let rx = o+240
+    let rw = rx+40
+    check(field(a,rx+12)==4096 and field(a,rx+20)==512 and field(a,rx+36)==1610612768)
+    let size = field(a,rx+8)
+    let base = field(a,rw+20)
+    let va = field(a,rw+12)
+    check(size>0 and base==len(a)-4096 and base==512+field(a,rx+16))
+    check(size<=base-512 and size>base-1024)
+    check(va==4096*(2+(size-1)/4096) and field(a,o+56)==va+33554432)
+    check(field(a,rw+8)==33554432 and field(a,rw+16)==4096 and field(a,rw+36)==3221225536)
+    check(field(a,o+108)==16 and field(a,o+120)==va and field(a,o+124)==40)
+    check(field(a,o+208)==va+128 and field(a,o+212)==104)
+    check(field(a,o+152)==va+448 and field(a,o+156)==12)
+    for i in 0..16:
+        if i!=1 and i!=5 and i!=12:
+            check(field(a,o+112+i*8)==0 and field(a,o+116+i*8)==0)
+    check(field(a,base+448)==4096 and field(a,base+452)==12 and field(a,base+456)==0)
+    filemap(a,base,va)
+    let end = 512+size
+    var edges = 0..end
+    var counts = 0..4
+    for i in 0..4:
+        set(mut counts,i,0)
+    var p = 512
+    while p<end:
+        set(mut edges,p,0)
+        let current = p
+        p = step(a,p,va,mut edges,mut counts)
+        emit(current)
+        emit(edges[current])
+        let total = counts[0]+1
+        set(mut counts,0,total)
+    check(p==end and counts[2]>0 and counts[3]==1)
+    # Unvisited vector entries retain their own index. A self-edge is
+    # deliberately outside this profile, so each target must differ from it.
+    for i in 512..end:
+        let dest = edges[i]
+        if dest!=0 and dest!=i:
+            check(dest<end and edges[dest]!=dest)
+    for i in 0..3:
+        emit(counts[i])

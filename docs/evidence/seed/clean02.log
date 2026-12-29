@@ -1,0 +1,20 @@
+calls=35 passed=True ms=1703 details=D:\ccl\target\seed-dev\clean02\restore1\target\seed\check-5fe63f8d-eab1-4493-9fd9-4a7bb553c287\result.json
+D:\ccl\target\seed-dev\clean02\restore1\seed\build.ps1 : The term 'Get-FileHash' is not recognized as the name of a cmd
+let, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that
+ the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [build.ps1], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,build.ps1
+ 
+Core build failed. Refusing to start an older executable.
+At D:\ccl\target\seed-dev\clean02\restore1\tools\core.ps1:9 char:28
++ ... DE -ne 0) { throw 'Core build failed. Refusing to start an older exec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Core build fail...der executable.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Core build failed. Refusing to start an older executable.
+ 
+passed=False ms=23506
+Exception: D:\ccl\experiments\seed\clean.ps1:52
+Line |
+  52 |  … STEXITCODE -or !$demo.Contains('预览  |XY')){throw 'application entry'}
+     |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~
+     | application entry

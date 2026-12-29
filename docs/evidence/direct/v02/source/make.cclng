@@ -1,0 +1,93 @@
+# The input slots are the explicit source manifest in port.cclng.
+# Import whole modules or ranges bounded by unique top-level declarations.
+fn boundary(src: Array<I64>, n: I64, symbol: I64) -> I64:
+    var found = -1
+    for i in 0..n-4:
+        if (i==0 or src[i-1]==10) and src[i]==102 and src[i+1]==110 and src[i+2]==32:
+            var k = i+3
+            var key = 0
+            while k<n and src[k]!=40 and k<i+12:
+                key = key*128+src[k]
+                k = k+1
+            if key==symbol and k<n and src[k]==40:
+                ensure(found<0)
+                found = i
+    ensure(found>=0)
+    return found
+
+fn part(mut buf: Array<I64>, at: I64, id: I64, left: I64, right: I64) -> I64:
+    var bytes = 0..69000
+    let n = slotio(0,id,mut bytes,0)
+    ensure(n>0 and bytes[n-1]==10)
+    var begin = 0
+    var end = n
+    if left>0:
+        begin = boundary(bytes,n,left)
+    if right>0:
+        end = boundary(bytes,n,right)
+    ensure(end>begin and at+end-begin<=len(buf))
+    for i in begin..end:
+        set(mut buf,at+i-begin,bytes[i])
+    return at+end-begin
+
+fn compose(mut buf: Array<I64>, id: I64) -> I64:
+    let main_id = 230192366
+    let advance_id = 430078366036453
+    let snapshot_id = 65226392961955828
+    var end = 0
+    if id==16:
+        end = part(mut buf,0,0,0,main_id)
+        end = part(mut buf,end,1,0,0)
+        return part(mut buf,end,2,0,0)
+    if id==17 or id==18:
+        end = part(mut buf,0,3,0,advance_id)
+        end = part(mut buf,end,4,0,main_id)
+        end = part(mut buf,end,id-12,0,0)
+        end = part(mut buf,end,7,0,main_id)
+        end = part(mut buf,end,8,0,main_id)
+        end = part(mut buf,end,10,snapshot_id,main_id)
+        return part(mut buf,end,9,0,0)
+    if id==19:
+        return part(mut buf,0,0,0,0)
+    if id==20:
+        return part(mut buf,0,3,0,0)
+    if id==21:
+        end = part(mut buf,0,11,0,main_id)
+        return part(mut buf,end,12,0,0)
+    ensure(id==22 or id==23)
+    return part(mut buf,0,id-9,0,0)
+
+fn compare(src: Array<I64>, n: I64, id: I64):
+    var actual = 0..131072
+    ensure(slotio(0,id,mut actual,0)==n)
+    for j in 0..n:
+        ensure(src[j]==actual[j])
+
+fn construct(id: I64):
+    var source = 0..69000
+    let n = compose(mut source,id)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,source[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    var role = 0
+    if id<=18:
+        role = 2
+        if id==16:
+            role = 1
+    let total = assemble(a,n,mut w,role)
+    ensure(total<=131072)
+    var product = 0..total
+    for j in 0..total:
+        set(mut product,j,w[10000+j])
+    if id==16:
+        compare(product,total,15)
+    if slotio(2,id,mut product,0)<0:
+        ensure(slotio(1,id,mut product,total)==total)
+    compare(product,total,id)
+
+fn main():
+    for id in 16..24:
+        construct(id)

@@ -1,0 +1,104 @@
+{
+  "passed": false,
+  "archive": "BC413881847B56434F3E8E08D59754562A853D3ED0CF17BB6E0B237816AE3AEA",
+  "calls": {
+    "init": {
+      "start_ms": 121,
+      "args": [
+        "/d",
+        "/a",
+        "/c",
+        "call",
+        ".\\kit with spaces\\ready\\step.cmd",
+        "init",
+        "world"
+      ],
+      "image": "CCD79A7568EA9240CCD6FE124807B9D3E4DBC3A4CF92954299AC3029F4A91D02",
+      "upper": 1,
+      "data": "",
+      "frame": "",
+      "end_ms": 167,
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "direct_cpu_ms": 15.625
+    },
+    "existing": {
+      "start_ms": 176,
+      "args": [
+        "/d",
+        "/a",
+        "/c",
+        "call",
+        ".\\kit with spaces\\ready\\step.cmd",
+        "init",
+        "world"
+      ],
+      "image": "CCD79A7568EA9240CCD6FE124807B9D3E4DBC3A4CF92954299AC3029F4A91D02",
+      "upper": 1,
+      "data": "",
+      "frame": "",
+      "end_ms": 203,
+      "stdout": "",
+      "stderr": "",
+      "exit": 2,
+      "direct_cpu_ms": 0.0
+    },
+    "initial": {
+      "start_ms": 205,
+      "args": [
+        "/d",
+        "/a",
+        "/c",
+        "call",
+        ".\\kit with spaces\\ready\\step.cmd",
+        "status",
+        "world"
+      ],
+      "image": "CCD79A7568EA9240CCD6FE124807B9D3E4DBC3A4CF92954299AC3029F4A91D02",
+      "upper": 3,
+      "data": "",
+      "frame": "",
+      "end_ms": 259,
+      "stdout": "0\n0\n",
+      "stderr": "",
+      "exit": 0,
+      "direct_cpu_ms": 15.625
+    },
+    "open": {
+      "start_ms": 269,
+      "args": [
+        "/d",
+        "/a",
+        "/c",
+        "call",
+        ".\\kit with spaces\\ready\\step.cmd",
+        "view",
+        "world",
+        "open.ints"
+      ],
+      "image": "CCD79A7568EA9240CCD6FE124807B9D3E4DBC3A4CF92954299AC3029F4A91D02",
+      "upper": 8,
+      "data": "",
+      "frame": "0 0 12 0 1 9 1 1 4 1 2 3 4 5 17",
+      "end_ms": 299,
+      "stdout": "",
+      "stderr": "A subdirectory or file attempt-22676-18964 already exists.\r\nrejected before publication, leave the directory for inspection \r\n",
+      "exit": 2,
+      "direct_cpu_ms": 0.0
+    }
+  },
+  "milestones": {},
+  "snapshots": {
+    "v0": "0\n0\n"
+  },
+  "environment": [
+    "SystemRoot",
+    "PATH="
+  ],
+  "max_children": 13,
+  "platform": "Microsoft Windows NT 10.0.26300.0",
+  "failure": "open exit got [2] expected [0] at Assert-Same, D:\\ccl\\experiments\\cell\\verify.ps1: line 18\r\nat Complete-Action, D:\\ccl\\experiments\\cell\\verify.ps1: line 78\r\nat Test-Step, D:\\ccl\\experiments\\cell\\verify.ps1: line 104\r\nat <ScriptBlock>, D:\\ccl\\experiments\\cell\\verify.ps1: line 168",
+  "scratch_bytes": 189670.0,
+  "wall_ms": 314
+}

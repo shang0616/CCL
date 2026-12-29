@@ -1,0 +1,6 @@
+passed=False calls=4 upper=13 wall_ms=314
+Exception: D:\ccl\experiments\cell\verify.ps1:18
+Line |
+  18 |  …  [string]$expected){throw "$what got [$actual] expected [$expected]"}
+     |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | open exit got [2] expected [0]

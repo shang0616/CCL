@@ -1,0 +1,443 @@
+#cut edit
+# State: same row format as desk, 64 entries. Copy at 500, length 740,
+# pending index plus one at 741, single-use challenge at 742, keys from 760.
+fn scalar(x: I64):
+    if x<128:
+        print(x)
+        return
+    if x<2048:
+        print(192+x/64)
+    else:
+        if x<65536:
+            print(224+x/4096)
+        else:
+            print(240+x/262144)
+            print(128+x/4096%64)
+        print(128+x/64%64)
+    print(128+x%64)
+
+fn phrase(chars: I64):
+    var v = chars
+    while v>0:
+        scalar(v%65536)
+        v = v/65536
+
+fn decimal(x: I64):
+    if x>=10:
+        decimal(x/10)
+    print(48+x%10)
+
+fn decode(raw: Array<I64>, size: I64, mut line: Array<I64>) -> I64:
+    var n = size+8
+    if size>0 and raw[n-1]==13:
+        n = n-1
+    var p = 8
+    var j = 0
+    while p<n:
+        if j>=400:
+            return -1
+        var x = raw[p]
+        p = p+1
+        if x>=128:
+            if x<194 or x>244:
+                return -1
+            var width = 1
+            if x>=224:
+                width = 2
+            if x>=240:
+                width = 3
+            if p+width>n:
+                return -1
+            x = x%32
+            if width>1:
+                x = x%16
+            if width>2:
+                x = x%8
+            for k in 0..width:
+                if raw[p]<128 or raw[p]>191:
+                    return -1
+                x = x*64+raw[p]-128
+                p = p+1
+            if (width==2 and x<2048) or (width==3 and x<65536) or x>1114111 or (x>=55296 and x<=57343):
+                return -1
+        if x<32 or (x>=127 and x<160) or (x>=8203 and x<=8207) or (x>=8232 and x<=8238) or (x>=8288 and x<=8303) or x==65279:
+            return -1
+        set(mut line,j,x)
+        j = j+1
+    return j
+
+fn at(a: Array<I64>, i: I64, n: I64) -> I64:
+    if i<0 or n<1 or n>3:
+        return 0
+    var v = 0
+    for j in i..i+n:
+        if a[j]>=65536:
+            return 0
+        v = v*65536+a[j]
+    return v
+
+fn ordinal(a: Array<I64>, start: I64, n: I64) -> I64:
+    if start>=n or n-start>3 or a[start]==48:
+        return 0
+    var x = 0
+    for j in start..n:
+        if a[j]<48 or a[j]>57:
+            return 0
+        x = x*10+a[j]-48
+    return x
+
+fn key(a: Array<I64>, p: I64, n: I64, mut h: Array<I64>) -> I64:
+    if p>=n or n-p>16:
+        return 0
+    for j in p..n:
+        let c = a[j]
+        if not ((c>=19968 and c<=40959) or (c>=65 and c<=90) or (c>=97 and c<=122) or (c>=48 and c<=57) or c==183):
+            return 0
+    let m = h[759]
+    for i in 0..m:
+        let t = 760+17*i
+        var found = h[t]==n-p
+        for j in p..n:
+            if a[j]!=h[t+1+j-p]:
+                found = false
+        if found:
+            return i+1
+    if m>=256:
+        return 0
+    let t = 760+17*m
+    set(mut h,t,n-p)
+    for j in p..n:
+        set(mut h,t+1+j-p,a[j])
+    set(mut h,759,m+1)
+    return m+1
+
+fn show(h: Array<I64>, pos: I64):
+    var count = 0
+    for i in 500..500+h[740]:
+        if h[i]==88:
+            count = count+1
+        if pos==count and h[i]==88:
+            print(89)
+        else:
+            scalar(h[i])
+
+fn preview(mut h: Array<I64>, raw: Array<I64>, pos: I64):
+    if pos<0 or pos>=h[4]+h[5]:
+        phrase(101126733655201)  # 没有对应位置
+        phrase(140111753600660)
+        return
+    set(mut h,741,pos+1)
+    phrase(139750578308)  # 预览 
+    show(h,pos+1)
+    phrase(153538511372320)  #  确认 
+    phrase(32)
+    for i in 0..16:
+        var x = raw[i/2]
+        if i%2==0:
+            x = x/16
+        else:
+            x = x%16
+        if x>=10:
+            x = x+39
+        print(48+x)
+        set(mut h,742+i,48+x)
+
+fn active(h: Array<I64>, mut valid: Array<I64>):
+    for i in 0..h[6]:
+        set(mut valid,i,0)
+        let p = 7+7*i
+        if same_scope(h,p,0):
+            if h[p]<2:
+                set(mut valid,i,1)
+            else:
+                set(mut valid,h[p+6]-1,h[p]-2)
+
+fn explain(mut h: Array<I64>, raw: Array<I64>, listing: Bool):
+    var valid = 0..64
+    active(h,mut valid)
+    phrase(1668173725)  # 依据
+    var count = 0
+    for i in 0..h[6]:
+        if valid[i]==1:
+            print(35)
+            decimal(i+1)
+            count = count+1
+    if count==0:
+        phrase(26080)  # 无
+    if listing:
+        return
+    print(32)
+    var pos = -2
+    var countok = 0
+    for k in 0..6:
+        var ok = true
+        for j in 0..h[6]:
+            if valid[j]==1:
+                let q = 7+7*j
+                if (h[q]==1 and h[q+6]!=k) or (h[q]==0 and locate(k,h[q+4],h[q+5])!=h[q+6]):
+                    ok = false
+        if ok:
+            let hit = locate(k,h[4],h[5])
+            if countok==0:
+                pos = hit
+            if pos!=hit:
+                pos = -1
+            countok = countok+1
+    if pos==-2:
+        phrase(89826614202269)  # 依据冲突
+        phrase(31361)
+        return
+    if pos==-1:
+        phrase(118091854466765)  # 仍有歧义
+        phrase(20041)
+        return
+    preview(mut h,raw,pos)
+
+fn interpret(a: Array<I64>, p: I64, n: I64) -> I64:
+    if n-p==4 or n-p==5:
+        var k = 0
+        if a[p]==21491:
+            k = 3
+        else:
+            if a[p]!=24038:
+                return -1
+        if a[p+1]!=36793:
+            return -1
+        let suffix = at(a,p+2,n-p-2)
+        if suffix==1728090065:
+            return k
+        if suffix==135430226595370:
+            return k+1
+        if suffix==1728076054:
+            return k+2
+    return -1
+
+fn change(mut h: Array<I64>, mode: I64, kind: I64, z: I64) -> Bool:
+    if h[6]>=64:
+        return false
+    if mode>=4:
+        if z<1 or z>h[6] or h[z*7]>=2 or not same_scope(h,z*7,0):
+            return false
+        return append(mut h,mode-2,z)
+    if kind==0:
+        var possible = false
+        for k in 0..6:
+            if locate(k,h[4],h[5])==z:
+                possible = true
+        if not possible:
+            return false
+    if mode==3:
+        var flags = 0..64
+        active(h,mut flags)
+        let n = h[6]
+        var need = 1
+        for i in 0..n:
+            need = need+flags[i]
+        if n+need>64:
+            return false
+        for i in 0..n:
+            if flags[i]==1 and not append(mut h,2,i+1):
+                return false
+    return append(mut h,kind,z)
+
+fn skip(a: Array<I64>, p: I64, n: I64) -> I64:
+    var j = p
+    while j<n and a[j]==32:
+        j = j+1
+    return j
+
+fn reply(mut h: Array<I64>, raw: Array<I64>, a: Array<I64>, n: I64):
+    let old = h[741]
+    set(mut h,741,0)
+    if n<=0:
+        set(mut h,2,0)
+        phrase(157863222207968)  # 无效输入
+        phrase(20837)
+        return
+    let word = at(a,0,n)
+    var start = 0
+    if n>=2:
+        start = at(a,0,2)
+    if word==1743091467:
+        set(mut h,741,old)
+        phrase(139142321055)  # 原文 
+        show(h,-1)
+        return
+    if word==1406561672:
+        set(mut h,2,0)
+        phrase(120432289537522)  # 已取消
+        return
+    if start==2020510628:
+        var exact = old>0 and n==19 and a[2]==32
+        if exact:
+            for j in 0..16:
+                if a[3+j]!=h[742+j]:
+                    exact = false
+        if not exact:
+            phrase(98069331081326)  # 确认失效
+            phrase(25928)
+            return
+        var x = 0
+        var seen = 0
+        for j in 500..500+h[740]:
+            if h[j]==88:
+                seen = seen+1
+                if seen==old:
+                    x = j
+        if x==0:
+            phrase(98069331081326)  # 确认失效
+            phrase(25928)
+            return
+        set(mut h,x,89)
+        var side = 4
+        if old>h[4]:
+            side = 5
+        let remaining = h[side]-1
+        set(mut h,side,remaining)
+        set(mut h,2,0)
+        phrase(111296828562930)  # 已修改 
+        phrase(32)
+        show(h,-1)
+        return
+    set(mut h,2,0)
+    if n>=3 and at(a,0,3)==91944068251680:
+        var left = 0
+        var right = 0
+        var split = 0
+        for i in 3..n:
+            if a[i]==124 or a[i]==26611:
+                split = split+1
+            if a[i]==88:
+                if split==0:
+                    left = left+1
+                else:
+                    right = right+1
+        if split!=1 or left+right<1 or left+right>96 or n>243:
+            phrase(112014450447263)  # 原文无效
+            phrase(25928)
+            return
+        for i in 3..n:
+            set(mut h,i+497,a[i])
+        set(mut h,740,n-3)
+        set(mut h,4,left)
+        set(mut h,5,right)
+        phrase(89496640904690)  # 已载入
+        return
+    if n>4 and at(a,0,3)==153882434817722 and a[3]==32:
+        let person = key(a,4,n,mut h)
+        if person>0:
+            set(mut h,1,person)
+            phrase(109273934159346)  # 已切换说话人
+            phrase(86563117435892)
+            return
+    if n>5 and at(a,0,3)==139252966519368 and a[3]==26412 and a[4]==32:
+        let version = ordinal(a,5,n)
+        if version>0:
+            set(mut h,3,version)
+            phrase(109273934159346)  # 已切换版本
+            phrase(1730966088)
+            return
+    if h[740]==0:
+        phrase(157768397392887)  # 请先载入
+        phrase(20837)
+        return
+    if a[0]==25226 and a[n-1]==89:
+        var i = n-2
+        while i>0 and a[i]==32:
+            i = i-1
+        if i>2 and a[i-1]==25913 and (a[i]==20026 or a[i]==25104):
+            i = i-2
+            while i>0 and a[i]==32:
+                i = i-1
+            if i>1 and a[i]==88:
+                i = i-1
+                while i>0 and a[i]==32:
+                    i = i-1
+                let alias = key(a,1,i+1,mut h)
+                if alias>0:
+                    set(mut h,2,alias)
+                    explain(mut h,raw,false)
+                    return
+    phrase(85819486861038)  # 目标不明
+    phrase(26126)
+
+fn respond(mut h: Array<I64>, raw: Array<I64>, a: Array<I64>, n: I64):
+    if n<2 or h[2]==0:
+        reply(mut h,raw,a,n)
+        return
+    let op = at(a,0,2)
+    let word = at(a,0,n)
+    if word==1401312242:
+        set(mut h,741,0)
+        explain(mut h,raw,true)
+        return
+    var mode = 1
+    if op==2343587663:
+        mode = 2
+    if op==1727294307:
+        mode = 3
+    if op==1688491742:
+        mode = 4
+    if op==1617058061:
+        mode = 5
+    var p = 0
+    if mode>1 or op==1730964257:
+        p = skip(a,2,n)
+    var kind = 1
+    var z = interpret(a,p,n)
+    if mode>=4:
+        if p<n and a[p]==35:
+            p = p+1
+        z = ordinal(a,p,n)
+    else:
+        if z<0:
+            kind = 0
+            if p<n and a[p]==31532:
+                p = p+1
+            var end = n
+            if end>p and a[end-1]==88:
+                end = end-1
+            if end>p and a[end-1]==20010:
+                z = ordinal(a,p,end-1)-1
+    if z<0 or (mode>=4 and z<1):
+        reply(mut h,raw,a,n)
+        return
+    set(mut h,741,0)
+    if mode==1:
+        if kind==1:
+            z = locate(z,h[4],h[5])
+        preview(mut h,raw,z)
+        return
+    if not change(mut h,mode,kind,z):
+        phrase(130272781492946)  # 拒绝登记
+        phrase(35760)
+        return
+    phrase(153590018301426)  # 已登记 
+    phrase(32)
+    explain(mut h,raw,false)
+
+fn main():
+    var h = 0..5112
+    for i in 0..5112:
+        set(mut h,i,0)
+    set(mut h,1,1)
+    set(mut h,3,1)
+    set(mut h,759,1)
+    set(mut h,760,2)
+    set(mut h,761,35775)
+    set(mut h,762,23458)
+    var raw = 0..1608
+    var line = 0..402
+    phrase(2129288241)  # 就绪
+    print(10)
+    for j in 0..128:
+        let count = nextline(mut raw)
+        if count<0:
+            return
+        let n = decode(raw,count,mut line)
+        if n==2 and at(line,0,n)==2415940090:
+            return
+        respond(mut h,raw,line,n)
+        print(10)
+    var empty = 0..0
+    let flushed = nextline(mut empty)

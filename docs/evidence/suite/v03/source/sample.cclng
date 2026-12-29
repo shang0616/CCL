@@ -1,0 +1,14 @@
+# Return the longest contiguous strictly increasing run and its first start.
+fn main():
+    let a = read_ints()
+    var start = 0
+    var best = 0
+    var first = -1
+    for i in 0..len(a):
+        if i>0 and a[i]<=a[i-1]:
+            start = i
+        if i+1-start>best:
+            best = i+1-start
+            first = start
+    print(best)
+    print(first)

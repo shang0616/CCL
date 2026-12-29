@@ -1,0 +1,190 @@
+# Private session log. Only explicit additions to the scope ledger survive.
+# One file per command including all withdrawals in an atomic correction.
+fn require(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn initialize(mut h: Array<I64>):
+    for i in 0..5112:
+        set(mut h,i,0)
+    set(mut h,1,1)
+    set(mut h,3,1)
+    set(mut h,759,1)
+    set(mut h,760,2)
+    set(mut h,761,35775)
+    set(mut h,762,23458)
+
+fn reset(mut h: Array<I64>):
+    for i in 1..6:
+        set(mut h,i,0)
+    set(mut h,1,1)
+    set(mut h,3,1)
+    for i in 500..759:
+        set(mut h,i,0)
+
+fn storekey(h: Array<I64>, x: I64, mut d: Array<I64>, at: I64):
+    require(x>0 and x<=h[759])
+    let start = 760+(x-1)*17
+    let size = h[start]
+    for j in 0..17:
+        var code = 0
+        if j<=size:
+            code = h[start+j]
+        set(mut d,at+j,code)
+
+fn loadkey(d: Array<I64>, p: I64, mut h: Array<I64>) -> I64:
+    let width = d[p]
+    require(width>=1 and width<=16)
+    for j in width+1..17:
+        require(d[p+j]==0)
+    let id = key(d,p+1,p+1+width,mut h)
+    require(id>0)
+    return id
+
+fn fold(d: Array<I64>) -> I64:
+    var v = 0
+    for i in 0..45:
+        v = (v*257+d[i]+2)%1000000007
+    return v
+
+fn encode(d: Array<I64>, mut b: Array<I64>):
+    for i in 0..46:
+        var x = d[i]
+        require(x>=0 and x<1000000007)
+        for j in 0..4:
+            set(mut b,i*4+j,x%256)
+            x = x/256
+
+fn replay(b: Array<I64>, seq: I64, prior: I64, mut h: Array<I64>) -> I64:
+    var d = 0..46
+    for i in 0..46:
+        var value = 0
+        for j in 0..4:
+            value = value*256+b[i*4+3-j]
+        set(mut d,i,value)
+    require(d[0]==422 and d[1]==seq and d[2]==h[6] and d[3]>d[2] and d[3]<=64)
+    require(d[44]==prior and d[45]==fold(d))
+    let person = loadkey(d,4,mut h)
+    let alias = loadkey(d,21,mut h)
+    set(mut h,1,person)
+    set(mut h,2,alias)
+    set(mut h,3,d[38])
+    set(mut h,4,d[42])
+    set(mut h,5,d[43])
+    let mode = d[39]
+    let kind = d[40]
+    let z = d[41]
+    require(d[38]>=1 and d[38]<=999 and mode>=2 and mode<=5)
+    if mode>=4:
+        require(kind==mode-2)
+    else:
+        require(kind<=1)
+    if kind==0:
+        require(d[42]+d[43]<=96 and z<d[42]+d[43])
+    else:
+        require(d[42]==0 and d[43]==0)
+        if kind==1:
+            require(z<6)
+    require(change(mut h,mode,kind,z))
+    require(h[6]==d[3])
+    for j in d[2]..d[3]:
+        require(row(h,7+j*7))
+    return d[45]
+
+fn mark():
+    var b = 0..5
+    require(slotio(0,0,mut b,0)==5)
+    require(b[0]==67 and b[1]==67 and b[2]==76 and b[3]==49 and b[4]==10)
+
+# The first two entries hold count and last fold. All comparisons use original
+# bytes, including the fields whose checksums could happen to be equal.
+fn remember(mut log: Array<I64>, seq: I64, code: I64, b: Array<I64>):
+    set(mut log,0,seq)
+    set(mut log,1,code)
+    for i in 0..184:
+        set(mut log,2+184*(seq-1)+i,b[i])
+
+fn restore(mut log: Array<I64>, mut h: Array<I64>):
+    mark()
+    set(mut log,0,0)
+    set(mut log,1,0)
+    var b = 0..184
+    for i in 1..65:
+        if slotio(2,i,mut b,0)>0:
+            require(i==log[0]+1)
+            require(slotio(0,i,mut b,0)==184)
+            let code = replay(b,i,log[1],mut h)
+            remember(mut log,i,code,b)
+    reset(mut h)
+
+fn current(log: Array<I64>):
+    mark()
+    var b = 0..184
+    for i in 1..65:
+        if i>log[0]:
+            require(slotio(2,i,mut b,0)<0)
+        else:
+            require(slotio(0,i,mut b,0)==184)
+            for j in 0..184:
+                require(b[j]==log[2+184*(i-1)+j])
+
+fn commit(h: Array<I64>, prior: I64, op: I64, mut log: Array<I64>):
+    let seq = log[0]+1
+    let q = h[6]*7
+    require(seq<=64 and h[6]<=64 and h[6]>prior)
+    var d = 0..46
+    set(mut d,0,422)
+    set(mut d,1,seq)
+    set(mut d,2,prior)
+    set(mut d,3,h[6])
+    storekey(h,h[1],mut d,4)
+    storekey(h,h[2],mut d,21)
+    set(mut d,38,h[3])
+    var mode = 2
+    if op==1727294307:
+        mode = 3
+    if op==1688491742:
+        mode = 4
+    if op==1617058061:
+        mode = 5
+    require(mode==3 or h[6]==prior+1)
+    require(row(h,q) and same_scope(h,q,0))
+    set(mut d,39,mode)
+    set(mut d,40,h[q])
+    set(mut d,41,h[q+6])
+    set(mut d,42,h[q+4])
+    set(mut d,43,h[q+5])
+    set(mut d,44,log[1])
+    let code = fold(d)
+    set(mut d,45,code)
+    var b = 0..184
+    encode(d,mut b)
+    require(slotio(1,seq,mut b,184)==184)
+    remember(mut log,seq,code,b)
+    current(log)
+
+fn main():
+    var h = 0..5112
+    var log = 0..11778
+    initialize(mut h)
+    restore(mut log,mut h)
+    var raw = 0..1608
+    var line = 0..402
+    phrase(2129288241)
+    print(10)
+    for turn in 0..128:
+        let count = nextline(mut raw)
+        if count<0:
+            return
+        let n = decode(raw,count,mut line)
+        if n==2 and at(line,0,n)==2415940090:
+            return
+        current(log)
+        let was = h[6]
+        respond(mut h,raw,line,n)
+        if h[6]!=was:
+            require(n>=2)
+            commit(h,was,at(line,0,2),mut log)
+        print(10)
+    var empty = 0..0
+    let flushed = nextline(mut empty)

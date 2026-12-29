@@ -1,0 +1,51 @@
+{
+  "run": "b01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "calls": {
+    "original": {
+      "exe": "start.exe",
+      "image": "5B9A9CC02F42AA76B50788011097121EEF47228AA1E32262CE4C8AFE000401BF",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 77,
+      "cpu_ms": 46.875,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "prime": {
+      "exe": "join.exe",
+      "image": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 15.625,
+      "stdin_sha": "D97846D69D9F78A63506AECDACCE319DAC34939229162E0DC24BA0269BBFE9AF",
+      "stdout_sha": "93340C2A1E66DDEE49CD94178915FFF64C1D91CA4D8A4D70B32B8FD5C47C3C27",
+      "size": 54022,
+      "stderr": ""
+    },
+    "bridge": {
+      "exe": "forge.exe",
+      "image": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 20,
+      "cpu_ms": 0.0,
+      "stdin_sha": "93340C2A1E66DDEE49CD94178915FFF64C1D91CA4D8A4D70B32B8FD5C47C3C27",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": ""
+    }
+  },
+  "dialogues": {},
+  "ok": false,
+  "origin": "B56FA4A070FFA8AC07E92B7F6538401F780E28AB1A46749E7872E5F235AAB5B4",
+  "failure": "bridge exit 2 at Confirm-Condition, D:\\ccl\\experiments\\direct\\audit.ps1: line 7\r\nat Invoke-Native, D:\\ccl\\experiments\\direct\\audit.ps1: line 82\r\nat <ScriptBlock>, D:\\ccl\\experiments\\suite\\build.ps1: line 21\r\nat <ScriptBlock>, <No file>: line 2",
+  "wall_ms": 290,
+  "scratch_bytes": 408944.0
+}

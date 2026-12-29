@@ -1,0 +1,10 @@
+{
+  "parent":"forge.win64@1",
+  "profile":"420 events, batch transport 1",
+  "question":"Can the native CCL program resume and choose the revision path itself, with no per-query orchestration?",
+  "visibility":"Input = last output followed by width and packet for each request. Initial prefix is 0 0. No grant in a packet. External owner chooses one of two executables. Local simulation only.",
+  "output":"Count followed by ten words per reply, length followed by canonical committed history. Receipts are display only, never evidence. Preserve earlier files separately.",
+  "failure":"More than 320 requests, malformed framing or invalid committed history abort with nonzero exit and no stdout. Well-framed stale, denied, redundant and conflicting inputs use the live contract and do not append. Validate restored history by replay of each legal transition, not just checksum.",
+  "checks":["same value replacement from another root", "late divergent sources", "historical and current scope", "restore from an older checkpoint", "denied mutation after grant", "irrelevant edit", "tamper including an impossible history with recomputed checksum", "queue and desk controls"],
+  "limit":"Within parent budget. The process has only redirected data streams. No database, in-place files, external effects or live deployment."
+}

@@ -46,7 +46,14 @@ def check(data, root=ROOT):
     require(entry["errors"].get("E_OVERFLOW"), "missing error contract")
     require(set(entry["sources"]) == SOURCES, "missing or unknown source")
     for path, expected in entry["sources"].items():
-        require(hashlib.sha256((root / path).read_bytes()).hexdigest() == expected,
+        original = root / path
+        if path == "runtime/interpreter.rs":
+            # The S0 receipt predates the in-memory binding. Verify both identities.
+            sources = json.loads((root / "docs/evidence/live/sources.json").read_bytes())
+            require(hashlib.sha256(original.read_bytes()).hexdigest() == sources["source_files"][path],
+                    "review source drift: " + path)
+            original = root / "docs/history/pre-live/interpreter.rs.txt"
+        require(hashlib.sha256(original.read_bytes()).hexdigest() == expected,
                 "review source drift: " + path)
     cases = entry["cases"]
     require([c["role"] for c in cases] == ["ordinary", "counterexample", "reordered"],

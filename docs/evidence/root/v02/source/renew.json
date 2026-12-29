@@ -1,0 +1,8 @@
+{
+  "id":"root.renew@1",
+  "question":"Can an operator replace the file compiler from changed CCL source when the old compiler deliberately refuses to boot against mismatched source, using only a known Root 1 executable? Does a shared work arena retain stale bytes?",
+  "change":"Manual bounded source edit only. Hoist exactly the 69000-element assembly buffer and the 540000-element emitter workspace out of two emitfile calls. Preserve explicit length and the checked input copy, both output comparisons, role checks and effect order. Count removed region allocations from the ABI, not timing or RSS estimates.",
+  "method":"Separate maintenance directory. The original base.exe regenerates its own mirror, compiles a one-use lifting tool using the old emitter plus a new entry, and that tool compiles the proposed CCL source stored in its fixed slot 5. Operator transports the resulting file alone as candidate/base.exe. No execution or alteration of the original installation, defaults or personal profiles. Never execute a failed result.",
+  "falsifiers":"Old binary paired with new source and reverse must fail before publication. A changed lift or application, inability to recompile the new compiler in an empty directory, or any undeclared initial PE invalidates the transition. Compare the alternate compiler against a separate pure-Forge translation using only the previously rebuilt CCL compiler. Retain original generation as recovery.",
+  "limits":"Use the remaining root.win64@1 envelope including prior attempts. Allow at most 24 more processes, 60000 ms in aggregate, 10 MiB scratch and 3 MiB evidence. Isolate trials, record failures and stop on disagreement or resource exhaustion. Do not install either version or enable autonomous modification."
+}

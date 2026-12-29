@@ -1,0 +1,100 @@
+
+# Separate append check. Only the small grant constant is shared with proposer.
+# stdin: slot, proposed output, immutable current snapshot, client's base, packet.
+# stdout: zero for no write, otherwise exactly one permitted successor slot.
+fn require(ok: Bool):
+    if not ok:
+        let stop = 1/0
+
+fn snapshot(a: Array<I64>, p: I64) -> I64:
+    require(p<len(a) and a[p]>=0 and a[p]<=1)
+    let size = p+1+a[p]*10
+    require(size<len(a))
+    let words = a[size]
+    if words==0:
+        return size
+    require(words>=15 and words<=2644 and size+words<len(a))
+    require(a[size+1]==420 and a[size+2]==1 and a[size+3]*11+4==words)
+    var total = 0
+    for i in size+1..size+words:
+        require(a[i]>=-1 and a[i]<=999999)
+        total = (total*257+2+a[i])%1000000007
+    require(total==a[size+words])
+    return size
+
+fn same(a: Array<I64>, x: I64, y: I64, n: I64):
+    for i in 0..n:
+        require(a[x+i]==a[y+i])
+
+fn transition(a: Array<I64>, first: I64, q: I64, packet: I64):
+    let op = a[q]
+    let id = a[q+1]
+    let epoch = a[q+2]
+    let root = a[q+3]
+    require(op>=1 and op<=4 and id>0 and epoch>0)
+    require(id==a[4] and epoch==a[5])
+    if op!=1:
+        require(grant()==1 and (root==1 or root==2))
+    # Compute the newest scope and the last applicable operation for this root.
+    var latest = 0
+    var domain = 0
+    var last = 0
+    var k = first
+    while k<q:
+        if a[k+1]==id:
+            if a[k]==1:
+                latest = a[k+2]
+                domain = a[k+3]
+                last = 0
+            else:
+                if a[k+3]==root:
+                    last = a[k]
+        k = k+11
+    let width = a[packet]
+    let fields = packet+2
+    if op==1:
+        require(epoch>latest and width==12)
+        require(a[q+4]>=0 and a[q+4]<=4)
+        domain = root
+        same(a,fields,q,11)
+    else:
+        require(epoch==latest)
+        if op==2:
+            require(last==0 and width==11 and a[q+4]==0)
+            same(a,fields,q,4)
+            same(a,fields+4,q+5,6)
+        else:
+            require(width==5)
+            require((op==3 and (last==2 or last==4)) or (op==4 and last==3))
+            same(a,fields,q,4)
+            for j in 4..11:
+                require(a[q+j]==0)
+            return
+    for j in 5..11:
+        let value = a[q+j]
+        require((domain==1 and value>=1 and value<=64) or (domain==2 and value>=-1 and value<=1))
+
+fn main():
+    let a = read_ints()
+    let n = a[0]
+    require(n>=0 and n<=240 and a[1]==1)
+    let after = snapshot(a,1)
+    let before = snapshot(a,after+1+a[after])
+    let base = snapshot(a,before+1+a[before])
+    let packet = base+1+a[base]
+    require(packet<len(a) and a[packet]>=4 and a[packet]<=12 and packet+1+a[packet]==len(a))
+    if n==0:
+        require(a[before]==0)
+    else:
+        require(a[before]==4+n*11)
+    if a[3]!=1:
+        require(a[3]>=0 and a[3]<=9 and a[2]==n and a[after]==a[before])
+        same(a,after,before,1+a[after])
+        print(0)
+        return
+    require(n<240 and a[2]==n+1 and a[after]==4+11*(n+1))
+    require(a[base]==a[before] and a[packet+1]==n)
+    same(a,before,base,a[base]+1)
+    same(a,before+4,after+4,n*11)
+    transition(a,after+4,after+4+n*11,packet)
+    print(n+1)

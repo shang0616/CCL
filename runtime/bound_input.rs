@@ -11,6 +11,15 @@ pub struct BoundInput {
 }
 
 impl BoundInput {
+    /// Same lazy validation as the file port. The caller transfers ownership
+    /// and cannot change the bytes between two reads in one execution.
+    pub(crate) fn from_bytes(bytes: Vec<u8>) -> Self {
+        Self {
+            path: None,
+            snapshot: Some(Rc::new(bytes)),
+        }
+    }
+
     pub fn new(path: Option<PathBuf>) -> Self {
         Self {
             path,
@@ -32,6 +41,14 @@ impl BoundInput {
 
     pub fn snapshot(&mut self, span: Span) -> Result<Rc<Vec<u8>>, Diagnostic> {
         if let Some(bytes) = &self.snapshot {
+            if bytes.len() > MAX_INPUT_BYTES {
+                return Err(self.error(
+                    "E_INPUT_BYTES",
+                    "输入超过1048576字节上限 / input byte limit",
+                    span,
+                    None,
+                ));
+            }
             return Ok(Rc::clone(bytes));
         }
         let path = self.path.as_ref().ok_or_else(|| {

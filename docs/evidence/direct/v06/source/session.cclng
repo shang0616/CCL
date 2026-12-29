@@ -1,0 +1,132 @@
+# One durable operation, no client path. Slot zero is the required local
+# genesis marker. Each next slot contains just the 11-word event and context.
+fn unpack(a: Array<I64>, at: I64) -> I64:
+    var value = 0
+    for i in 0..4:
+        value = value*256+a[4*at+3-i]
+    return value-1
+
+fn pack(mut a: Array<I64>, at: I64, value: I64):
+    var x = value+1
+    require(x>=0 and x<=1000000008)
+    for j in 0..4:
+        set(mut a,4*at+j,x%256)
+        x = x/256
+
+fn loadlog(mut h: Array<I64>) -> I64:
+    var bytes = 0..56
+    require(slotio(0,0,mut bytes,0)==4)
+    require(bytes[0]==48 and bytes[1]==10 and bytes[2]==48 and bytes[3]==10)
+    var d = 0..2650
+    var n = 0
+    var rolling = 0
+    for i in 1..241:
+        if slotio(2,i,mut bytes,0)==1:
+            require(i==n+1)
+            require(slotio(0,i,mut bytes,0)==56)
+            require(unpack(bytes,0)==421 and unpack(bytes,1)==i)
+            rolling = add_word(rolling,i)
+            for j in 0..11:
+                let value = unpack(bytes,j+2)
+                require(value>=-1 and value<=999999)
+                rolling = add_word(rolling,value)
+                set(mut d,4+n*11+j,value)
+            require(unpack(bytes,13)==rolling)
+            n = i
+    set(mut h,3533,rolling)
+    if n==0:
+        return 0
+    let end = 4+n*11
+    set(mut d,0,end)
+    set(mut d,1,420)
+    set(mut d,2,1)
+    set(mut d,3,n)
+    var total = 0
+    for j in 1..end:
+        total = add_word(total,d[j])
+    set(mut d,end,total)
+    return resume(d,0,mut h)
+
+# Independently check one proposed row against the original request, prior
+# rows and the owner's compiled-in grant, before the file primitive is called.
+fn publish(h: Array<I64>, base: Array<I64>, n: I64, d: Array<I64>, p: I64):
+    require(n<240 and d[p+1]==n)
+    var checkrow = 0..2700
+    set(mut checkrow,4,d[p+3])
+    set(mut checkrow,5,d[p+4])
+    for k in 0..11*(n+1):
+        if k<n*11:
+            require(h[3+k]==base[3+k])
+        set(mut checkrow,10+k,h[3+k])
+    for k in 0..1+d[p]:
+        set(mut checkrow,2670+k,d[p+k])
+    transition(checkrow,10,10+11*n,2670)
+    var bytes = 0..56
+    pack(mut bytes,0,421)
+    pack(mut bytes,1,n+1)
+    var total = add_word(h[3533],n+1)
+    for i in 0..11:
+        let x = h[3+n*11+i]
+        pack(mut bytes,2+i,x)
+        total = add_word(total,x)
+    pack(mut bytes,13,total)
+    require(slotio(1,n+1,mut bytes,56)==56)
+    var actual = 0..56
+    require(slotio(0,n+1,mut actual,0)==56)
+    for i in 0..56:
+        require(bytes[i]==actual[i])
+
+fn relation(h: Array<I64>, n: I64, older: Array<I64>, m: I64) -> I64:
+    var common = n
+    if m<n:
+        common = m
+    for i in 3..3+common*11:
+        if h[i]!=older[i]:
+            return 14
+    if n<m:
+        return 13
+    if n>m:
+        return 12
+    return 11
+
+fn canonical(mut h: Array<I64>, n: I64):
+    if n==0:
+        print(0)
+        return
+    set(mut h,0,420)
+    set(mut h,1,1)
+    set(mut h,2,n)
+    let end = 3+11*n
+    print(end+1)
+    for k in 0..end:
+        print(h[k])
+    print(stamp(h,end))
+
+fn main():
+    let d = read_ints()
+    var head = 0..3535
+    let n = loadlog(mut head)
+    print(1)
+    if len(d)==1 and d[0]==-1:
+        reject(n,10)
+        canonical(mut head,n)
+        return
+    let at = history(d,0)
+    var base = 0..3535
+    let m = resume(d,at,mut base)
+    let p = at+1+d[at]
+    let compared = relation(head,n,base,m)
+    if p==len(d):
+        reject(n,compared)
+        canonical(mut head,n)
+        return
+    require(p<len(d) and d[p]>=4 and d[p]<=12 and p+1+d[p]==len(d))
+    if compared>=13:
+        reject(n,compared)
+        canonical(mut head,n)
+        return
+    let now = propose(d,p,mut head,n,base,m)
+    if now>n:
+        require(now==n+1 and compared==11)
+        publish(head,base,n,d,p)
+    canonical(mut head,now)

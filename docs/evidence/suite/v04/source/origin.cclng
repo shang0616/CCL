@@ -1,0 +1,20 @@
+# The S0 read_ints interface transports 7-byte groups. Never run the output.
+fn main():
+    let input = read_ints()
+    let n = 0-input[0]
+    ensure(n>=8 and n<=69000 and len(input)==1+(n+6)/7)
+    var a = 0..n+2
+    var word = 0
+    for i in 0..n:
+        if i%7==0:
+            word = input[1+i/7]
+            ensure(word>=0 and word<72057594037927936)
+        set(mut a,i,word%256)
+        word = word/256
+    ensure(word==0)
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = kitimage(a,n,mut w)
+    for j in 0..total:
+        print(w[10000+j])

@@ -1,0 +1,28 @@
+初知 · CCL 独立本地会话试验 | Windows x64、NTFS
+
+仅在可信、专用、没有链接和其他写入程序的本地试验目录使用。不要指向真实档案。
+解压后可以直接使用 ready 目录。其下 step.cmd 接受 init、status、view 和 observe。
+调用者选择工作目录、提供输入文件并决定是否允许模拟观察。请求本身没有文件或授权字段。
+
+从包根目录在 cmd.exe /d /a 中运行，每次先确认上一行的退出码为 0。
+ready\step.cmd init trial
+ready\step.cmd view trial forge\demo\open.ints > first.ints
+copy /b first.ints+forge\demo\late.ints request.ints
+ready\step.cmd observe trial request.ints > second.ints
+ready\step.cmd observe trial request.ints
+ready\step.cmd status trial
+
+试验应使用新的目录和文件名。重复投递的答复第三项为 9，末状态只有两条提交。
+非零退出时不要使用部分回复。先用 status 读取实际头，再核对原请求。
+status 返回无历史显示区的头。可将其与下一条带长度的请求按字节拼接。
+每份请求均为逐行十进制整数。状态及效果见 cell/contract.json 和 forge/接续.txt。
+view 允许读取和新建任务，observe 另允许模拟观察、撤回及恢复。
+
+从包内 38,400 字节可信编译器重新构建全部程序（输出目录须不存在）
+cell\build.cmd forge.exe rebuilt
+可用 rebuilt 替代 ready。构建和会话均只用本包程序、Windows 命令与系统组件。
+校验初始镜像和包的来源。编译失败时不要使用残留文件。不要运行不可信源码。
+
+试验保留每代完整检查点和每次尝试的明文中间文件。最多 240 代，限小型模拟数据。
+只读取已经发布的 v序号 目录。不得编辑目录或把它们用于同步共享、真实生产存储。
+该机制没有验证断电持久性、抵抗恶意篡改或回滚。删除最近的整个版本可能无法识别。

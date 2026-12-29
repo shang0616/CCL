@@ -1,0 +1,2037 @@
+{
+  "reference": "A07CA475101FC525F657C26359EB63EFCAF95408D1CA0FAE08A4611637D4361A",
+  "candidate": "9561A24E34B2CA4E1CBAF6487CEE3B2B583EF3B403A1AB3D954A066A64A7C655",
+  "elapsed_ms": 21153,
+  "all": 143,
+  "run": 28,
+  "failures": 0,
+  "rows": [
+    {
+      "path": "examples/active-observation/agent-en.cclng",
+      "source": "650E23E810F343C236D7D699D82F920EA457A4472563CE39EE5882FD59E24195",
+      "prior": "7E5D3DED3D2E04F5FFC182B4F6CFFCBAB3CDD8A7886569959891BF0BCE5B0BB6",
+      "candidate": "7E5D3DED3D2E04F5FFC182B4F6CFFCBAB3CDD8A7886569959891BF0BCE5B0BB6",
+      "match": true
+    },
+    {
+      "path": "examples/active-observation/agent.cclng",
+      "source": "1DBF5A5257816B4FFBC986376D94619C116724D75D81530E97D71387CBC2EBDC",
+      "prior": "7E5D3DED3D2E04F5FFC182B4F6CFFCBAB3CDD8A7886569959891BF0BCE5B0BB6",
+      "candidate": "7E5D3DED3D2E04F5FFC182B4F6CFFCBAB3CDD8A7886569959891BF0BCE5B0BB6",
+      "match": true
+    },
+    {
+      "path": "examples/anchors/main.cclng",
+      "source": "0B18470A75F1C842BF56F8DEDCDFBCD9CD178E0DC47F0894C89B6997DBB9B090",
+      "prior": "C04607FECEB1E0B756B99B0B81977AA8DA6012FD8EE90BA41A1898BA869582F0",
+      "candidate": "C04607FECEB1E0B756B99B0B81977AA8DA6012FD8EE90BA41A1898BA869582F0",
+      "match": true
+    },
+    {
+      "path": "examples/applicability/learn.cclng",
+      "source": "2DBCB15B77223C0CFF23C26C9F18689F5C09A5D0171A6FDF8B363FEEB5D69518",
+      "prior": "F31FCB1DFBBB56E50C6BE0404E468EAE64AB31B1354E048350638B2B91A766E5",
+      "candidate": "F31FCB1DFBBB56E50C6BE0404E468EAE64AB31B1354E048350638B2B91A766E5",
+      "match": true
+    },
+    {
+      "path": "examples/arguments/main.cclng",
+      "source": "BBB0A859E386982875CF29BCEB9CC5F9B8AC39604E2807665D60A4E12B2B40D4",
+      "prior": "F8704149283B05EA024A862A682E067CA9F83C481884F650BBB1842E851FA757",
+      "candidate": "F8704149283B05EA024A862A682E067CA9F83C481884F650BBB1842E851FA757",
+      "match": true
+    },
+    {
+      "path": "examples/assumptioncheck/main.cclng",
+      "source": "C86E19FE037B8B10CE8F8E34E650D580F966FA594E94952E94493DF503278303",
+      "prior": "FDAFB378FB3BA0E437C2043E55E82BC4D0BEE481ECE4577927D4553205960E5C",
+      "candidate": "FDAFB378FB3BA0E437C2043E55E82BC4D0BEE481ECE4577927D4553205960E5C",
+      "match": true
+    },
+    {
+      "path": "examples/b1/seed.cclng",
+      "source": "E6BA6EBDFDD0AEF3E84E95CF6D0B5D81B3189180B35F17A42D92296956D96EDB",
+      "prior": "99D1C13B18EB2D8DC26FFF066E22C5BEE8F98E631C3D9C5E2FA078B4DBD14447",
+      "candidate": "99D1C13B18EB2D8DC26FFF066E22C5BEE8F98E631C3D9C5E2FA078B4DBD14447",
+      "match": true
+    },
+    {
+      "path": "examples/b10/resolve.cclng",
+      "source": "690F6DBC25C0466D7284E687C678CED0D3D28F19366F7DBF3C7C1B9C29FC8931",
+      "prior": "E2E54CDF6E4A393A3A7D03DA435A6A4B05AF0474CC777137438E60167A4D9994",
+      "candidate": "E2E54CDF6E4A393A3A7D03DA435A6A4B05AF0474CC777137438E60167A4D9994",
+      "match": true
+    },
+    {
+      "path": "examples/b11/emit.cclng",
+      "source": "1DD81A66A2281B1ABBEB07B12C7380A6189E0465DEEA4C369F75D424E6361E59",
+      "prior": "B4B514B870D0002E7AD7B44D337940C7E570A8A64A18F95438A6BA2FAF6DAB20",
+      "candidate": "B4B514B870D0002E7AD7B44D337940C7E570A8A64A18F95438A6BA2FAF6DAB20",
+      "match": true
+    },
+    {
+      "path": "examples/b11/resolve.cclng",
+      "source": "322513E9D76E1F5412585982BD03AECB8A8CA91ED22EB73A3430476550952F82",
+      "prior": "0C56044B5365725B3C8541EF520D1EC400CE3B8DCAEAA88CA2459137C580832A",
+      "candidate": "0C56044B5365725B3C8541EF520D1EC400CE3B8DCAEAA88CA2459137C580832A",
+      "match": true
+    },
+    {
+      "path": "examples/b12/pair.cclng",
+      "source": "9DB8F2880AD14B2FDCE27CE0F8DF2043A51316A7343925D03229957F9697A28F",
+      "prior": "4E59A113D45BB0FC50002329F02461EA79AF429B49248F60C80EAD023C307B47",
+      "candidate": "4E59A113D45BB0FC50002329F02461EA79AF429B49248F60C80EAD023C307B47",
+      "match": true
+    },
+    {
+      "path": "examples/b13/edits.cclng",
+      "source": "5395ADD7DD78613C4EBAE94BECD2501E297AF3589FB1BCECC1A312ECC24B07D3",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b14/check.cclng",
+      "source": "919A6A9BDA51006352FC62ACF1493A1B94D775C6D0B4A87921D552177BFCE250",
+      "prior": "B2051EDD452AC1D2BB75E4DAC79F0EF948A3CE46D8301C29DEE47B7DAC230FBD",
+      "candidate": "B2051EDD452AC1D2BB75E4DAC79F0EF948A3CE46D8301C29DEE47B7DAC230FBD",
+      "match": true
+    },
+    {
+      "path": "examples/b15/objects.cclng",
+      "source": "FCD141D4E49C3BA51EE26C46EFA170A606C5E64FCA44821DE37D199D4B8E06F4",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b16/apply.cclng",
+      "source": "4B474D0CD1D4ECC78EB47A7AA1BAF2D5A8F17DAEB018EE55C9275988CC193855",
+      "prior": "14709D3D20AA1235198FFB8046CB57382732A2A755D5E35FCA4437DE449ABDE4",
+      "candidate": "14709D3D20AA1235198FFB8046CB57382732A2A755D5E35FCA4437DE449ABDE4",
+      "match": true
+    },
+    {
+      "path": "examples/b16/lower.cclng",
+      "source": "044F164A8FCC21B7F513C001A5F60728A1F48798765F59220225F6B06B594B8F",
+      "prior": "CFFC030FADBCBD74388C26CE4B3F545851E987084F463259FA919CBC8D0EE058",
+      "candidate": "CFFC030FADBCBD74388C26CE4B3F545851E987084F463259FA919CBC8D0EE058",
+      "match": true
+    },
+    {
+      "path": "examples/b16/unpack.cclng",
+      "source": "354A07562E6DE45CD72218BDDA32206EE3042932598D28FDC8821E525B4210BE",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b17/derive.cclng",
+      "source": "5A8003A0B26F7973DE140C67744A6747F7D753558F0C2FF27203D4C122AC69E6",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b17/execute.cclng",
+      "source": "DFE7924207998403F810350B63E4065D2E2D5DA0D5C4618E755CB288E56D7AEE",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b18/build.cclng",
+      "source": "B52BADFC32152EB93D6116F419850D50EE39B14AA9AB5EF261C4C24980FAA909",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b18/compact.cclng",
+      "source": "2611DDBB1C266B22899B91A9098013AD00F5665872FACE15CEFFECFA0CC76801",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b18/machine.cclng",
+      "source": "52C1DDC8DAAE0CC49E7B0B3D9B13F09472F9D85456C55ADAFFB6FD897A3F1EB9",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b19/select.cclng",
+      "source": "185AAE5389C9931FA3512756B7DE50F38F300AC10FF5B7C6963D007F1AF73360",
+      "prior": "77C0F092BEE73123B510BD0583254DB5EF088CE8CC454A20C73E4ECBDD943F86",
+      "candidate": "77C0F092BEE73123B510BD0583254DB5EF088CE8CC454A20C73E4ECBDD943F86",
+      "match": true
+    },
+    {
+      "path": "examples/b2/machine.cclng",
+      "source": "AE2AF5C06631681CF3BA79FF08B6940FF5058C0C4E3B226AA42A8FC89E9C2637",
+      "prior": "857D07669A9067666C3E427462A1FECFB6BC4DB19A7670B5AC161CACB0AA0EF7",
+      "candidate": "857D07669A9067666C3E427462A1FECFB6BC4DB19A7670B5AC161CACB0AA0EF7",
+      "match": true
+    },
+    {
+      "path": "examples/b2/seed.cclng",
+      "source": "968A01A91BE3EAAF8DB0CC233CE509284CD04031E3168613AFB7E268F9D4ADFF",
+      "prior": "0C45D5691928D3F4F741C2A6DCC26E86674558F759821F2C4D504E0AC9DF3CF6",
+      "candidate": "0C45D5691928D3F4F741C2A6DCC26E86674558F759821F2C4D504E0AC9DF3CF6",
+      "match": true
+    },
+    {
+      "path": "examples/b20/thread.cclng",
+      "source": "0B4F36B6DE41DA5534DFA6097703BC591770F5F9CD5DDD71B98452B34C31A87F",
+      "prior": "A58E90230A6487F09CB20AD38BC1650BEA2BB16080919F640A2D4C7AE877EB51",
+      "candidate": "A58E90230A6487F09CB20AD38BC1650BEA2BB16080919F640A2D4C7AE877EB51",
+      "match": true
+    },
+    {
+      "path": "examples/b21/assemble.cclng",
+      "source": "9136C26EB676501073FC727DB615AC3FB7520355AC98D89C18E3270EAFEA0604",
+      "prior": "E444EC207DD48788C22D8B8920A024BB289687145FA36167137647AAF2AEA6A9",
+      "candidate": "E444EC207DD48788C22D8B8920A024BB289687145FA36167137647AAF2AEA6A9",
+      "match": true
+    },
+    {
+      "path": "examples/b21/separate.cclng",
+      "source": "838A4C0890DFE99AC0B738EEE01ABF216668B1B747200A531F9F09B58CDD83D1",
+      "prior": "31FA5BC29D7FFECFDABBAE943A84572C707E81A01CA0C540EDB9F99446F16634",
+      "candidate": "31FA5BC29D7FFECFDABBAE943A84572C707E81A01CA0C540EDB9F99446F16634",
+      "match": true
+    },
+    {
+      "path": "examples/b22/generate.cclng",
+      "source": "9A54B74DA39D8727AD9DE58881F5DB293BDF6A5DF353866214D0A340CCBDD737",
+      "prior": "FA1B23636203813D063D85E90824DBA68BBE77DEF7E5F5831EDE94E36BB70767",
+      "candidate": "FA1B23636203813D063D85E90824DBA68BBE77DEF7E5F5831EDE94E36BB70767",
+      "match": true
+    },
+    {
+      "path": "examples/b23/generate.cclng",
+      "source": "FB517132508324F77A186BC5FEC497DF14FC7CF1652D6AA6DAC4D8745845BBF1",
+      "prior": "3BF21C33B20617463395DC43C1C6C63B1FEE3E1D6F2E6A25AD84138DB140FBD6",
+      "candidate": "3BF21C33B20617463395DC43C1C6C63B1FEE3E1D6F2E6A25AD84138DB140FBD6",
+      "match": true
+    },
+    {
+      "path": "examples/b24/check.cclng",
+      "source": "14EF5790F942DA980B8FEE35FE15E435A105969F322F4823DD832F6501FD4717",
+      "prior": "540F77D5464A527F9062B7A2292F07DA7725A67B10016AC9C73DB3439EAD454E",
+      "candidate": "540F77D5464A527F9062B7A2292F07DA7725A67B10016AC9C73DB3439EAD454E",
+      "match": true
+    },
+    {
+      "path": "examples/b25/apply.cclng",
+      "source": "ACDB0AE294D82D8C105046458E9727E247F0AFC6235CB10E993203191FB5EEEB",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b25/check.cclng",
+      "source": "BF09AFA146D6230F385C6014734AFF1BB13BDEB0C79285F6BB54C688A2EF12F9",
+      "prior": "F566E2DFA41233F991D7D698A93AF8B6924EAD5A97011E3B7B4F6D54C6631556",
+      "candidate": "F566E2DFA41233F991D7D698A93AF8B6924EAD5A97011E3B7B4F6D54C6631556",
+      "match": true
+    },
+    {
+      "path": "examples/b25/header.cclng",
+      "source": "1903084B354398750E19648DC94F6247162C7ABEDC825A45F75D421EB87EFDEA",
+      "prior": "reject:E_ENTRY",
+      "candidate": "reject:E_ENTRY",
+      "match": true
+    },
+    {
+      "path": "examples/b25/link.cclng",
+      "source": "75BCD63ACA7117029AB71062C296EDD74128F522694BDB87F1CF145F12AF3B2D",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b25/lower.cclng",
+      "source": "3DB1FB72ADCF0E6135F025818EBA6B078E2BA4B2DA9928B2866A6CCE196C76E8",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b25/reader.cclng",
+      "source": "900640B1D43785B32EB7D0DE015F0CFB24572B54D80C8E30D1A71786729090EB",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b2d/machine.cclng",
+      "source": "D99F3905C4A5ED1FAE30A0538A566E3A8E5F2FCECA1D3CDC660D019DF5D886FA",
+      "prior": "4797A48243CFE0F5D9D4030A8C3B6C678D107918577F171426B0D03759C3B6DC",
+      "candidate": "4797A48243CFE0F5D9D4030A8C3B6C678D107918577F171426B0D03759C3B6DC",
+      "match": true
+    },
+    {
+      "path": "examples/b3/bound.cclng",
+      "source": "143997BFCD3A63DEF2FFB0CA95860E7A6A0FDF9128F6A2BAC97855ADD7222EAC",
+      "prior": "B818C7CD2180A35C8B9ACED891DFB81BD75729078DCA526815C7854933A695F1",
+      "candidate": "B818C7CD2180A35C8B9ACED891DFB81BD75729078DCA526815C7854933A695F1",
+      "match": true
+    },
+    {
+      "path": "examples/b4/verify_run.cclng",
+      "source": "FC9CAA067F044429FB427449796DBDFBFF5A4DE41A1F9CBFFF4F0E4793C800E8",
+      "prior": "D1EBF8DE4BF85A6899845AD4C8D77BAA34C46759FA25844D88873AEAFD02B372",
+      "candidate": "D1EBF8DE4BF85A6899845AD4C8D77BAA34C46759FA25844D88873AEAFD02B372",
+      "match": true
+    },
+    {
+      "path": "examples/b5/chain.cclng",
+      "source": "DCAFB6DEC4FF7207AA65FC38A28D91C614447F02E5C88E542411B6150BF37425",
+      "prior": "6A9D1BB632F886261E606DBF407379ABFF64DF66052DB793A330B1DC72E08566",
+      "candidate": "6A9D1BB632F886261E606DBF407379ABFF64DF66052DB793A330B1DC72E08566",
+      "match": true
+    },
+    {
+      "path": "examples/b6b/window.cclng",
+      "source": "DC17E3DC71D47ACB338D9B005AC357909D6C8E01DEDB35ADDEDB3382A1E1BB19",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/b8/direct.cclng",
+      "source": "4E86B7F335432A89031F6D69FD10A81817F97B103A91971EE6FBCD0B82053681",
+      "prior": "6C4573C01A7BA171711D22D13B38FEB413160281B47864E33B2E3578CAF3F176",
+      "candidate": "6C4573C01A7BA171711D22D13B38FEB413160281B47864E33B2E3578CAF3F176",
+      "match": true
+    },
+    {
+      "path": "examples/b8/emit.cclng",
+      "source": "A693985F989A6841209DDC88F03098B29699458ACB591C65FCB8DF655C72DADE",
+      "prior": "BF3B723E2C491A7593304CEB8CCE10886CDB7E85C9B7C613C78D1AB70E8B09E7",
+      "candidate": "BF3B723E2C491A7593304CEB8CCE10886CDB7E85C9B7C613C78D1AB70E8B09E7",
+      "match": true
+    },
+    {
+      "path": "examples/b9/coff.cclng",
+      "source": "4F0578FAD7D711F6C2491B33418BA72EBD805637C63720AB30E07FEEBB0D6D32",
+      "prior": "AF05ECCD1D219C31E4B3916425A982058B2F4A68B32F720B7D641B454809708F",
+      "candidate": "AF05ECCD1D219C31E4B3916425A982058B2F4A68B32F720B7D641B454809708F",
+      "match": true
+    },
+    {
+      "path": "examples/bindings/main.cclng",
+      "source": "70B6E7F29E5A88F90CF62E610DC88C43F62F04C4BA7510DAABC7A996CD700D9B",
+      "prior": "7932A3F616BBBF6CBB6F9AD2766C8E749FAD4E2FF8894507C246C25D436FD262",
+      "candidate": "7932A3F616BBBF6CBB6F9AD2766C8E749FAD4E2FF8894507C246C25D436FD262",
+      "match": true
+    },
+    {
+      "path": "examples/blindspot/probe.cclng",
+      "source": "BAC5867DDDBA5E778976F35B318AB7874D4FDE951413AE8E1E0F3913435E5D8D",
+      "prior": "E89E47146E6FC4C0314E7E772A2424076D3F7120619A1ABF0942F1CDD6F52387",
+      "candidate": "E89E47146E6FC4C0314E7E772A2424076D3F7120619A1ABF0942F1CDD6F52387",
+      "match": true
+    },
+    {
+      "path": "examples/bound-input/statistics-en.cclng",
+      "source": "D07092160837795F0226AEA34B380F5EBE0B1A29822681D6ED133573C0720D7C",
+      "prior": "351E37085A74F90178FCD46663D4DF3C34833BDE90F19865E1DC51BDA5D605BE",
+      "candidate": "351E37085A74F90178FCD46663D4DF3C34833BDE90F19865E1DC51BDA5D605BE",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/bound-input/statistics-zh.cclng",
+      "source": "C121690FF92BDFF4DC4AA204FDCC3D23E9E9F7C805765AD86536CA72A91870BC",
+      "prior": "351E37085A74F90178FCD46663D4DF3C34833BDE90F19865E1DC51BDA5D605BE",
+      "candidate": "351E37085A74F90178FCD46663D4DF3C34833BDE90F19865E1DC51BDA5D605BE",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/boundary/main.cclng",
+      "source": "FC4B1DE2D1A68FC6B991658D61EC5575BBFDA1FD60D1AECE0BB4EE9D61122EAB",
+      "prior": "CA0EB67A21F22254E639EDB8F97B22C790F9F7652107BC0537EC3412CFB31F88",
+      "candidate": "CA0EB67A21F22254E639EDB8F97B22C790F9F7652107BC0537EC3412CFB31F88",
+      "match": true
+    },
+    {
+      "path": "examples/challenge/find.cclng",
+      "source": "FF284A8A2C8EB5120793D0C931DF3C2ECD22095B38C1655FE8BCFEE2A078CEAA",
+      "prior": "EDEA31BE1D13E95CB620A646C4143E4D19DB6040ED584D1BBF07837B12C24E1F",
+      "candidate": "EDEA31BE1D13E95CB620A646C4143E4D19DB6040ED584D1BBF07837B12C24E1F",
+      "match": true
+    },
+    {
+      "path": "examples/checkpoints/inspect.cclng",
+      "source": "C628333A23236B91DD43F3400FDB93EF34EE8ED84CC14004089CF1BDD541D4F7",
+      "prior": "231536654BBF437F3595444E54AA114D4D69F1941E114C170282A2387D6A74C1",
+      "candidate": "231536654BBF437F3595444E54AA114D4D69F1941E114C170282A2387D6A74C1",
+      "match": true
+    },
+    {
+      "path": "examples/chuzhi/desk.cclng",
+      "source": "691181B4D4F8C121540A5F2C870EA332B503ED018E5D43CF05AC05776A295FDE",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/chuzhi/live.cclng",
+      "source": "0DEDF65B20674FB80A76915883847301BFC4A6F93B07FD9B4831FF8FA7B7EC5F",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/clarify/main.cclng",
+      "source": "B9B3BF1D8787E384D730A4963A0EF8E3E32F803471EDBFD4DDF1DF97A4EC2031",
+      "prior": "997CF5B94487520FC4B19FF74C432D5C0AF03421F01C369DF8097C9A66D8B8CF",
+      "candidate": "997CF5B94487520FC4B19FF74C432D5C0AF03421F01C369DF8097C9A66D8B8CF",
+      "match": true
+    },
+    {
+      "path": "examples/composition/join.cclng",
+      "source": "4B0028937CEF56EB022F3EC262EADE9DF9C507560D94D3C257A0710EF813EAFE",
+      "prior": "82CD31436478818F4C704B1F313A56226197FD122B5D4C10A4A9547188C2B444",
+      "candidate": "82CD31436478818F4C704B1F313A56226197FD122B5D4C10A4A9547188C2B444",
+      "match": true
+    },
+    {
+      "path": "examples/continuity/learn.cclng",
+      "source": "7D645D1762FF8FCEAD5F698E0D49A1B9B01DC6164A647458868C019328F76AAC",
+      "prior": "23955E66AC4B668C66BC977FE578832D5C527EBD5767C6D3145A2D994ED40B35",
+      "candidate": "23955E66AC4B668C66BC977FE578832D5C527EBD5767C6D3145A2D994ED40B35",
+      "match": true
+    },
+    {
+      "path": "examples/crosswords/main.cclng",
+      "source": "92AA7215106408C651322A931DC8A73C00DE6028153A2C5AD8E4A6A4E124F795",
+      "prior": "9F12A3511C792425E1CF089AF61E9A5CAA22A7CCB608E5912DBB5A1FCECEC159",
+      "candidate": "9F12A3511C792425E1CF089AF61E9A5CAA22A7CCB608E5912DBB5A1FCECEC159",
+      "match": true
+    },
+    {
+      "path": "examples/d0/quantity.cclng",
+      "source": "3C1871A595C7E464D88C7D2B9717C3CB38A7F51D66471F9F23C1C41468A0655C",
+      "prior": "C8DB5F9FC27C567B671722C924AE31EBA5AA705B87C0DA1B8D667AAAE17835D8",
+      "candidate": "C8DB5F9FC27C567B671722C924AE31EBA5AA705B87C0DA1B8D667AAAE17835D8",
+      "match": true
+    },
+    {
+      "path": "examples/d13/统计.cclng",
+      "source": "C89874D9C374FCAB410321F0BD956D9F8EB173AF4F942B786975D4C548A4EDE9",
+      "prior": "reject:E_LOCALE_MISSING",
+      "candidate": "reject:E_LOCALE_MISSING",
+      "match": true
+    },
+    {
+      "path": "examples/d13/statistics.cclng",
+      "source": "624D92336980A341F611AE473BD6B16936F53DE6B3671AC56B71F2787A66C70C",
+      "prior": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "candidate": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "match": true
+    },
+    {
+      "path": "examples/dependency/learn.cclng",
+      "source": "4F0CFE71DBE95B608A713A4552C9B7FF68D57B978EBFF0E3DDD2EE23C87FB8C9",
+      "prior": "7AD9547846915AC8A6E0D81971BD8237B9B366D0767B313C8EC4D5597458AF5B",
+      "candidate": "7AD9547846915AC8A6E0D81971BD8237B9B366D0767B313C8EC4D5597458AF5B",
+      "match": true
+    },
+    {
+      "path": "examples/e1/lineage.cclng",
+      "source": "6D9FCD05B463EA2F99A74336FF32BF17A03EAA227563E0BC2F02DA0FEE1E1452",
+      "prior": "31712D5C1AD152D4E2FAC8AF330E8FF8036460AFAF03C97EB92FF734D409BB69",
+      "candidate": "31712D5C1AD152D4E2FAC8AF330E8FF8036460AFAF03C97EB92FF734D409BB69",
+      "match": true
+    },
+    {
+      "path": "examples/en/alias-error.ccl",
+      "source": "821A372E004D42728689ED6B3F20B4A6B524D85852C27438339272A417F5A7D0",
+      "prior": "reject:E_ALIAS_AMBIGUOUS",
+      "candidate": "reject:E_ALIAS_AMBIGUOUS",
+      "match": true,
+      "priorRun": "reject:E_ALIAS_AMBIGUOUS",
+      "newRun": "reject:E_ALIAS_AMBIGUOUS"
+    },
+    {
+      "path": "examples/en/borrow-error.ccl",
+      "source": "FCC4968EBE7B8FCA081775BD2F1CC91115F1C23763B01DE0C5F4380639172D7C",
+      "prior": "reject:E_BORROW",
+      "candidate": "reject:E_BORROW",
+      "match": true,
+      "priorRun": "reject:E_BORROW",
+      "newRun": "reject:E_BORROW"
+    },
+    {
+      "path": "examples/en/consumption.ccl",
+      "source": "5FE385FD44388230FFDAF807237BF5432A05B93B901E8D33B0E11E8EA82F190A",
+      "prior": "8DABE9F05C15D28FF9447ACD5E865D84CD705FA87547782814F52FF8EAB2E450",
+      "candidate": "8DABE9F05C15D28FF9447ACD5E865D84CD705FA87547782814F52FF8EAB2E450",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/fault.ccl",
+      "source": "F4278C54BBA9146A5C7D06A319A992DFC37BB78EB5A5D1CA752B4C6C1CF94C87",
+      "prior": "ABDAAAB06D887817465E56F24DB77857AC7BBD13E84E4149590F18C0B802D64E",
+      "candidate": "ABDAAAB06D887817465E56F24DB77857AC7BBD13E84E4149590F18C0B802D64E",
+      "match": true,
+      "priorRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      },
+      "newRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      }
+    },
+    {
+      "path": "examples/en/gcd.ccl",
+      "source": "3832DC0ADF7AD4371C6B36EC49D589E8BC1880EF0C663BF7A04DCDC756BC880C",
+      "prior": "DBE8613C341D3A09D066C463E1EEB41FAC0A7FD996A91D81EEC195FB3E028DF8",
+      "candidate": "DBE8613C341D3A09D066C463E1EEB41FAC0A7FD996A91D81EEC195FB3E028DF8",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/mutation.ccl",
+      "source": "3F959FEE6CC4079065E57FA00486B5EA6FFB7EE29FB9E898719693697698EA3B",
+      "prior": "DE268F29D402FB69EA7BE4758DD5F646979D97EDF10657A8BE5DED1E44FD2D41",
+      "candidate": "DE268F29D402FB69EA7BE4758DD5F646979D97EDF10657A8BE5DED1E44FD2D41",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/new-data.ccl",
+      "source": "F1FF130CD855B2B23C527C9D81DE276AA27D0DDB00C1F2D98122B4F565411E27",
+      "prior": "9F5834DF16E90563C0554030548D6DD0CFA35AC414A50FD82417126D4AEDB8F9",
+      "candidate": "9F5834DF16E90563C0554030548D6DD0CFA35AC414A50FD82417126D4AEDB8F9",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/pipeline.ccl",
+      "source": "114CB292FCA00341867C36F31AFBB31FC8622DEC6AFF0199F054E7211A5D9B46",
+      "prior": "175A81F70F3674691479EE1A9511C3ED34C84BD1D041D3708C611B95F78669C3",
+      "candidate": "175A81F70F3674691479EE1A9511C3ED34C84BD1D041D3708C611B95F78669C3",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/ranges.ccl",
+      "source": "BBF692A68808A5143220718667DAA6BAEC9D5B617461C1FFA0F7374CB48DCED6",
+      "prior": "F0F65E5672A81E7C5D8CB1778CA600FFC8ABD5AE0BC3B7CDC43FA1BE159E7007",
+      "candidate": "F0F65E5672A81E7C5D8CB1778CA600FFC8ABD5AE0BC3B7CDC43FA1BE159E7007",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/repair.ccl",
+      "source": "3AC74659DE25D93412C9EC2D79651ED44A75C6EE564484FEFDE5B2874D110C31",
+      "prior": "8B8ED7F00B2500598EAB85335AF93C152C6D9A153B5F59A96074DF687FA9B863",
+      "candidate": "8B8ED7F00B2500598EAB85335AF93C152C6D9A153B5F59A96074DF687FA9B863",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/reuse.ccl",
+      "source": "97D99DB5D2E9F6C4F285AE8449981786ACFBEE6B3A96CFDC15355F4E88C4922F",
+      "prior": "3798E72ED3D82C5913D0665DE12CBC159279296E006EB586E6336D91D74B40F1",
+      "candidate": "3798E72ED3D82C5913D0665DE12CBC159279296E006EB586E6336D91D74B40F1",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/statistics.ccl",
+      "source": "7D1D52E8AF849DB69C64B4CD9D7D58693590864FDC85E04DBE1F4E7B65535758",
+      "prior": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "candidate": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/evidence-mini/evidence-en.cclng",
+      "source": "1EB3BC9F8420787AA61BB4F98B97BB0F02FDF0BF82CA3169DE67A7F8F6DA7F1B",
+      "prior": "62324D3527342DF723552E05B52ABE6C58403D8BB4A01C2FF7AF72082E582E5F",
+      "candidate": "62324D3527342DF723552E05B52ABE6C58403D8BB4A01C2FF7AF72082E582E5F",
+      "match": true
+    },
+    {
+      "path": "examples/evidence-mini/evidence.cclng",
+      "source": "2D86F739DB4049D7EA3DF86CFCC0A145D8E40F11C78A175EB9BF342C26EF0777",
+      "prior": "62324D3527342DF723552E05B52ABE6C58403D8BB4A01C2FF7AF72082E582E5F",
+      "candidate": "62324D3527342DF723552E05B52ABE6C58403D8BB4A01C2FF7AF72082E582E5F",
+      "match": true
+    },
+    {
+      "path": "examples/experience-learning/learner-en.cclng",
+      "source": "9EF907E962576506E7E68303329EF9AF95A735EB5DFD6744EFA1159FDD05AB0F",
+      "prior": "7BA157C666F7AE52D4E2C429F64C2FB3E7740815A384724D874185A851E59B3F",
+      "candidate": "7BA157C666F7AE52D4E2C429F64C2FB3E7740815A384724D874185A851E59B3F",
+      "match": true
+    },
+    {
+      "path": "examples/experience-learning/learner.cclng",
+      "source": "FEB850B848CC847B8A552DAA4E45B0DC50831557690AFEE197D4739AD9EBE5CD",
+      "prior": "7BA157C666F7AE52D4E2C429F64C2FB3E7740815A384724D874185A851E59B3F",
+      "candidate": "7BA157C666F7AE52D4E2C429F64C2FB3E7740815A384724D874185A851E59B3F",
+      "match": true
+    },
+    {
+      "path": "examples/gap/seek.cclng",
+      "source": "C03F41CD86E59AEABCC552C8FEBD055A62E9BE00A4935E4E2920623E53BABFD0",
+      "prior": "76696F9E0CAF0D584229DC881E69E462B2B914BC4A6ACFF0276767E6A873233E",
+      "candidate": "76696F9E0CAF0D584229DC881E69E462B2B914BC4A6ACFF0276767E6A873233E",
+      "match": true
+    },
+    {
+      "path": "examples/handover/act.cclng",
+      "source": "42B3A2468E3E37B0A828024AA2A42948828E10761EA4615DEB6C49FDAC5E081A",
+      "prior": "842072F006A3BED30E6ED9357CE0C62CAD45AE9BB0ED92D8B1BB72DEF7B74AA0",
+      "candidate": "842072F006A3BED30E6ED9357CE0C62CAD45AE9BB0ED92D8B1BB72DEF7B74AA0",
+      "match": true
+    },
+    {
+      "path": "examples/intent/choose.cclng",
+      "source": "84B6653113AB5A7482407CB273D825EA46DBEDC420B9A76F5DE19C0BCDE7DC49",
+      "prior": "3BA0902DA301EB3A4890E81F262304EA422097A5F8E91E74FC35A18B78192C75",
+      "candidate": "3BA0902DA301EB3A4890E81F262304EA422097A5F8E91E74FC35A18B78192C75",
+      "match": true
+    },
+    {
+      "path": "examples/joinsteps/main.cclng",
+      "source": "7A21F3C710CEA374E610CE95C9F411C809948A46A1FEF9DDCF1CB70010E2E4A5",
+      "prior": "75C26B43B6E96CA6CB1FA5540BB85BEBEC0FA3CA3706D10830842B8FF209A3E9",
+      "candidate": "75C26B43B6E96CA6CB1FA5540BB85BEBEC0FA3CA3706D10830842B8FF209A3E9",
+      "match": true
+    },
+    {
+      "path": "examples/jointref/main.cclng",
+      "source": "1B90E0112EB14D9375A8F142F25DD0AD59BA525134246D6117DA30EF40518198",
+      "prior": "C77392AE4AA653508A24EC607C2576654977B4E5679D5503DFF84AAF84AFFCA8",
+      "candidate": "C77392AE4AA653508A24EC607C2576654977B4E5679D5503DFF84AAF84AFFCA8",
+      "match": true
+    },
+    {
+      "path": "examples/landmark/main.cclng",
+      "source": "8CF2CEEFEFBA1D71F81D768D61D2BCE46D9D6AD138887D892D8A7EFC25E99B4E",
+      "prior": "BE54F98019D5B4963A5301017733D000B3B27F10BFDEC5D505ACC241B1352EE1",
+      "candidate": "BE54F98019D5B4963A5301017733D000B3B27F10BFDEC5D505ACC241B1352EE1",
+      "match": true
+    },
+    {
+      "path": "examples/laws/main.cclng",
+      "source": "5695EBA4E85EC0840EF52C87556CAC40613945C53DBAE458F5B3C0AEA1A693D9",
+      "prior": "A486790A206B048CD5E0A7153E6DBFFD75852DF0BBB5F97BE8FF0D307B532F57",
+      "candidate": "A486790A206B048CD5E0A7153E6DBFFD75852DF0BBB5F97BE8FF0D307B532F57",
+      "match": true
+    },
+    {
+      "path": "examples/localize/locate.cclng",
+      "source": "838A358B2131BC91C5B7157D8A85964A8CE78D07EE138EF97D6EBB003AF18B4C",
+      "prior": "6F3C1778F1C6F0764CA507F6623CA5CBDFCF0BC9A50556323E98252AF696287C",
+      "candidate": "6F3C1778F1C6F0764CA507F6623CA5CBDFCF0BC9A50556323E98252AF696287C",
+      "match": true
+    },
+    {
+      "path": "examples/localroles/main.cclng",
+      "source": "012BCB5438E43576F2231465A58C2EFE69ECC8F09EEB33168CE312A54C5CA75D",
+      "prior": "521F2BF4F4499406F9CD35E68A4D7E97E63129DD963BCB52E712608FAED21042",
+      "candidate": "521F2BF4F4499406F9CD35E68A4D7E97E63129DD963BCB52E712608FAED21042",
+      "match": true
+    },
+    {
+      "path": "examples/locate/main.cclng",
+      "source": "C2FEAE156537A3C528228D1E7A44CFB078B9B25E2689BEE453B70C601A1700C2",
+      "prior": "280738CF3198C28E4BB952A43E3B773B9306BBDCC3F9FF0A9AC4E6DFCED12C7D",
+      "candidate": "280738CF3198C28E4BB952A43E3B773B9306BBDCC3F9FF0A9AC4E6DFCED12C7D",
+      "match": true
+    },
+    {
+      "path": "examples/meanings/main.cclng",
+      "source": "2629F1E03AFCCB1CDAB6DB764E2E2B13D3C3D810F5263F6C645CA75E80E9FC6C",
+      "prior": "532308F67FE07F3CF6DDC5298A12F0F6A0C099097A655FD74A0275192635015E",
+      "candidate": "532308F67FE07F3CF6DDC5298A12F0F6A0C099097A655FD74A0275192635015E",
+      "match": true
+    },
+    {
+      "path": "examples/phrases/main.cclng",
+      "source": "49F24673DBA734CBBAC7BAD7CBA4B5824504A6A2B134F07D5143572CE7F19881",
+      "prior": "2D670EE84803B31DBDB00B520B174F8724DEB0CB440228BA153A4B38CF04A70D",
+      "candidate": "2D670EE84803B31DBDB00B520B174F8724DEB0CB440228BA153A4B38CF04A70D",
+      "match": true
+    },
+    {
+      "path": "examples/quantities/infer.cclng",
+      "source": "00BB7BD2FEE5DA6D86558FDEFD24681D7AEC916D7CB8A3684E6AE1418811D9EF",
+      "prior": "0A4D0CF84B49AD5B61C598B2991B43AB472AD3EDD093E0B767C20D53B59AB9DB",
+      "candidate": "0A4D0CF84B49AD5B61C598B2991B43AB472AD3EDD093E0B767C20D53B59AB9DB",
+      "match": true
+    },
+    {
+      "path": "examples/readback/main.cclng",
+      "source": "0E5D9140719072A534A48750E35E7D7C49B11277194FD4B4AB10E961ADC7A6B0",
+      "prior": "DA031BBBF06701D5F0F2564A327BFD9CEC1560D326FBAB44C0E1B76927DC260C",
+      "candidate": "DA031BBBF06701D5F0F2564A327BFD9CEC1560D326FBAB44C0E1B76927DC260C",
+      "match": true
+    },
+    {
+      "path": "examples/receipt-learning/choose.cclng",
+      "source": "95374A8A6B0D40579A0E6B8795D19E888630643B9D9319661E15781A3EB892EE",
+      "prior": "648F2394C2FA9CCF58B5591C65B63206E1C78F88FD9A4EA24F6726F0A773C847",
+      "candidate": "648F2394C2FA9CCF58B5591C65B63206E1C78F88FD9A4EA24F6726F0A773C847",
+      "match": true
+    },
+    {
+      "path": "examples/recheck/schedule.cclng",
+      "source": "BF55B8D5CCE4B05C2E0A26270507E7EB6B580E81518CF417BF02F00E570E521B",
+      "prior": "1A9EAA953CFFB726AEF4223064E09A77EE36F9AD4632DEB9ABE6E84276EEEBE0",
+      "candidate": "1A9EAA953CFFB726AEF4223064E09A77EE36F9AD4632DEB9ABE6E84276EEEBE0",
+      "match": true
+    },
+    {
+      "path": "examples/reconcile/main.cclng",
+      "source": "987E4F679647EF6164215090F8FC79172C5635080986577E18E2F84A787A3BC9",
+      "prior": "035E8D082D9DCB40C4DEFE3E3976B6233C5D4E17FF73A57705519244CC9B390E",
+      "candidate": "035E8D082D9DCB40C4DEFE3E3976B6233C5D4E17FF73A57705519244CC9B390E",
+      "match": true
+    },
+    {
+      "path": "examples/referents/main.cclng",
+      "source": "E3AC30B576CD49C3CD61CBB71689602970ED902FBEA3A15C11A1DF2EB1DF29E3",
+      "prior": "AB775C8731C82E062B10E8CBF77A303684E1345D5FFFCEF902EE43673440726D",
+      "candidate": "AB775C8731C82E062B10E8CBF77A303684E1345D5FFFCEF902EE43673440726D",
+      "match": true
+    },
+    {
+      "path": "examples/refine/main.cclng",
+      "source": "32FCAB6BCCF84600250C20A43D08E9DDEDA613C5EDF32E4AA18306C71803FBF8",
+      "prior": "1F909D2129AD751022DC9616A751B599D0A186AF022666AF6A21169A6EBB132B",
+      "candidate": "1F909D2129AD751022DC9616A751B599D0A186AF022666AF6A21169A6EBB132B",
+      "match": true
+    },
+    {
+      "path": "examples/relations/main.cclng",
+      "source": "D3DBAEDB34C0A070F10D37895EEDB5E086FC68BFDB59BC142FE7366463E8D41B",
+      "prior": "D13180D94E3AF30339E8E9C02FDCE9525FB799E0F60C1EFB8476D06244DC46ED",
+      "candidate": "D13180D94E3AF30339E8E9C02FDCE9525FB799E0F60C1EFB8476D06244DC46ED",
+      "match": true
+    },
+    {
+      "path": "examples/relay/main.cclng",
+      "source": "C14AFAC216CC67494904BDBD9B8574F7A1C458E3DAD1A03E3A74263E5C4690CD",
+      "prior": "B6F91E714F4CB9F20402550FE6299CBABE5C914A2B47B4A66FF6E52D6277676D",
+      "candidate": "B6F91E714F4CB9F20402550FE6299CBABE5C914A2B47B4A66FF6E52D6277676D",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 10595,
+        "output": [
+          "312",
+          "1",
+          "3",
+          "2",
+          "4",
+          "1",
+          "1",
+          "4",
+          "4",
+          "4",
+          "4",
+          "4",
+          "9",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "2",
+          "4",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "1",
+          "0",
+          "8",
+          "2",
+          "1",
+          "3",
+          "4",
+          "5",
+          "2",
+          "1",
+          "1",
+          "4",
+          "4",
+          "0",
+          "1",
+          "2",
+          "4",
+          "4",
+          "2",
+          "0",
+          "955348597"
+        ],
+        "peak": 8024,
+        "events": [
+          "allocate:1:296",
+          "allocate:2:7680",
+          "allocate:3:48",
+          "release:3",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 10595,
+        "output": [
+          "312",
+          "1",
+          "3",
+          "2",
+          "4",
+          "1",
+          "1",
+          "4",
+          "4",
+          "4",
+          "4",
+          "4",
+          "9",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "2",
+          "4",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "1",
+          "0",
+          "8",
+          "2",
+          "1",
+          "3",
+          "4",
+          "5",
+          "2",
+          "1",
+          "1",
+          "4",
+          "4",
+          "0",
+          "1",
+          "2",
+          "4",
+          "4",
+          "2",
+          "0",
+          "955348597"
+        ],
+        "peak": 8024,
+        "events": [
+          "allocate:1:296",
+          "allocate:2:7680",
+          "allocate:3:48",
+          "release:3",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/reopen/main.cclng",
+      "source": "A9C97D63E91A56A766E01B5A144199B5594CBD552B77579856D5C8DFDC573B5E",
+      "prior": "16D4DD02EDF457A7516E2D1FDD318EB4C57DA92FA1189816BB03D176988B30D1",
+      "candidate": "16D4DD02EDF457A7516E2D1FDD318EB4C57DA92FA1189816BB03D176988B30D1",
+      "match": true
+    },
+    {
+      "path": "examples/repairplans/main.cclng",
+      "source": "083AE8A8922FA46B9DDFC2EA5C41C396B1ACD7410C86AECB96EC2B186BF0F007",
+      "prior": "461E45E6C0180E4EB3BAB8445D942B33C4A38779B528928FE30D249F483AA433",
+      "candidate": "461E45E6C0180E4EB3BAB8445D942B33C4A38779B528928FE30D249F483AA433",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/ask.cclng",
+      "source": "C47D8A3AAFDE2EF58CF52C509F994019F804487B0055412C03C9BCF403D43A34",
+      "prior": "D1FEABFF8AF99928BE2790FE6697DA15510BE52C958269C819C65C356FB814D7",
+      "candidate": "D1FEABFF8AF99928BE2790FE6697DA15510BE52C958269C819C65C356FB814D7",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/use.cclng",
+      "source": "F9462B7729D40591B63A00FFAA15050CDC794BE963E2D7D4440A377F2D09B45B",
+      "prior": "932AC6C2EF67BB023C5319BBC77E3D38D2CF3E86F79CC57211D60375524EB46F",
+      "candidate": "932AC6C2EF67BB023C5319BBC77E3D38D2CF3E86F79CC57211D60375524EB46F",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/watch.cclng",
+      "source": "AF829EC9DD0D1988F92099D9BE1CDA27AC9AA823A72469C021885FBA53B38BC6",
+      "prior": "9602E6D437D33314700BD98C8A01967A749F76B52749479132613F92003152CF",
+      "candidate": "9602E6D437D33314700BD98C8A01967A749F76B52749479132613F92003152CF",
+      "match": true
+    },
+    {
+      "path": "examples/revision/revise.cclng",
+      "source": "397B7FAE9B18F02B5F1E516A3BD9BD69757CDD2B2461EFD573EBEBE054AF7FCE",
+      "prior": "0FB4286ADD7FDF7C0BECA88F9AF4AB557867F41B5E43B68E561092AA1E0B348C",
+      "candidate": "0FB4286ADD7FDF7C0BECA88F9AF4AB557867F41B5E43B68E561092AA1E0B348C",
+      "match": true
+    },
+    {
+      "path": "examples/rolelab/main.cclng",
+      "source": "9150106BFA936C7696084232D3D71A71BAFCE8E9C7EF57C19BE6B9C47C169113",
+      "prior": "FCFE9DB41260E7BCEE8FA3469084CF4B573775B9952AAC4EA2996315CAD558AB",
+      "candidate": "FCFE9DB41260E7BCEE8FA3469084CF4B573775B9952AAC4EA2996315CAD558AB",
+      "match": true
+    },
+    {
+      "path": "examples/scenematch/main.cclng",
+      "source": "C29A0ECF9651D05ED0868C66A29C6F63D3B1804CB26992D00A89B054F4F6A694",
+      "prior": "BF8B9ED205C6D2E0FCFE2E1317A3AEE540F1754DD5E2CB0CEE5EB44B6895EC28",
+      "candidate": "BF8B9ED205C6D2E0FCFE2E1317A3AEE540F1754DD5E2CB0CEE5EB44B6895EC28",
+      "match": true
+    },
+    {
+      "path": "examples/scope/reuse.cclng",
+      "source": "E64D738C8015394434B1F0BE73B5721F7F2B80069A5029D17AA83BD7EB035508",
+      "prior": "3283C3C5D1C5F8150B70F924360A3978E6468FF8887E6EF3E4BE68638ECE0E35",
+      "candidate": "3283C3C5D1C5F8150B70F924360A3978E6468FF8887E6EF3E4BE68638ECE0E35",
+      "match": true
+    },
+    {
+      "path": "examples/scopeprobe/main.cclng",
+      "source": "620178F17104CCCBC3A85783AB619AB0DF20161792714A3F918BF34206D451AF",
+      "prior": "81BC296E1919542241886A2FB002D030AE0F6D1BF2D2495275EC74A11A1934FE",
+      "candidate": "81BC296E1919542241886A2FB002D030AE0F6D1BF2D2495275EC74A11A1934FE",
+      "match": true
+    },
+    {
+      "path": "examples/segments/main.cclng",
+      "source": "02BACAB784EA8D2E1F345841301AF2357419321CF6BCBCBB2F00B8318123A77C",
+      "prior": "5E18F23A75267957074FD8D1D9F50B736EB4DD676D4C3ACF744637477AB24E0F",
+      "candidate": "5E18F23A75267957074FD8D1D9F50B736EB4DD676D4C3ACF744637477AB24E0F",
+      "match": true
+    },
+    {
+      "path": "examples/sensebook/main.cclng",
+      "source": "4824023A1B9060AABC7F64513CECD7891A04F1E5EE84B32F1AE15A9BFF63F5DC",
+      "prior": "920FFE753FF58F05D3175E766032C425D02A1650CDD90C64D5185EA626BED366",
+      "candidate": "920FFE753FF58F05D3175E766032C425D02A1650CDD90C64D5185EA626BED366",
+      "match": true
+    },
+    {
+      "path": "examples/sharing/share.cclng",
+      "source": "EB51203907FDA72E88A0097DB64E07FE4220E4912D38092A492F6336913BC7C9",
+      "prior": "EA1F3E7FFD1D2E6E0D25E785B50E375DA59D3AEA8A28E189ACA85AA929E268DB",
+      "candidate": "EA1F3E7FFD1D2E6E0D25E785B50E375DA59D3AEA8A28E189ACA85AA929E268DB",
+      "match": true
+    },
+    {
+      "path": "examples/start/01-run.cclng",
+      "source": "FF85A2A7B0620C66440092265B0F9A0FD153FCAD1A3BD791416AA1B9B4A68582",
+      "prior": "6675F11F8D96D09D00E9B121DACC991147946A616F3F3988CE7062C184D745B6",
+      "candidate": "6675F11F8D96D09D00E9B121DACC991147946A616F3F3988CE7062C184D745B6",
+      "match": true
+    },
+    {
+      "path": "examples/start/02-array.cclng",
+      "source": "81A3DE8F3D45F783C1C7194912EC18E86A5CA1E218A823F7738933A4A190B3F9",
+      "prior": "A024B6933D33B5CB56A9DAB916371A3B3D6153AA92BDCC318447D0228EFD14E6",
+      "candidate": "A024B6933D33B5CB56A9DAB916371A3B3D6153AA92BDCC318447D0228EFD14E6",
+      "match": true
+    },
+    {
+      "path": "examples/start/03-read.cclng",
+      "source": "8F2FC1428EF869F82B6841D25F91CA3070ED5F910786A27AB580BBD57AAD6644",
+      "prior": "9C624FB926D8E6AA32972E548BBE36C9545E0F06572DDE75225F8E0BBC8AB153",
+      "candidate": "9C624FB926D8E6AA32972E548BBE36C9545E0F06572DDE75225F8E0BBC8AB153",
+      "match": true
+    },
+    {
+      "path": "examples/start/04-repeat.cclng",
+      "source": "ED530A3F4A968714099572B967808F38E8A69CA4BD9CF825971E0B08A6F26AE6",
+      "prior": "721C11A81DEA5F05A518AAC51D1254A3277419C3063AFCB533F89CD2AA80D12A",
+      "candidate": "721C11A81DEA5F05A518AAC51D1254A3277419C3063AFCB533F89CD2AA80D12A",
+      "match": true
+    },
+    {
+      "path": "examples/start/05-functions.cclng",
+      "source": "C180933188B251C358E114DAA2CAFB6D984801174090EE5384345E659F9DA9A6",
+      "prior": "44452FB2FF695FBE34F7CA35E0395BD2F75272569F35CDC74E0F251062C76442",
+      "candidate": "44452FB2FF695FBE34F7CA35E0395BD2F75272569F35CDC74E0F251062C76442",
+      "match": true
+    },
+    {
+      "path": "examples/start/06-change.cclng",
+      "source": "877D779167B60DAFD75C27061C2A77CA5EC4DEB8B15F88EBB3C9595567B5EA04",
+      "prior": "842AF9841FDA6911B14A106D9C8417D556D45E546ECE6EE016EF223B4CEB6262",
+      "candidate": "842AF9841FDA6911B14A106D9C8417D556D45E546ECE6EE016EF223B4CEB6262",
+      "match": true
+    },
+    {
+      "path": "examples/start/ownership/consume.cclng",
+      "source": "9727AAFDD854254059BC092A51618CCB628F3265B2B66E1749A2657D35171C9D",
+      "prior": "reject:E_MOVED",
+      "candidate": "reject:E_MOVED",
+      "match": true
+    },
+    {
+      "path": "examples/stockdesk/main.cclng",
+      "source": "1E1D7337F5AED15B932CF36F152810F4C0D5C691E02AD23BAF972A113B85123F",
+      "prior": "621C7F97F246A1353AECB0C3F95017A643CA68C7F526D05060172CC8F2943F8C",
+      "candidate": "621C7F97F246A1353AECB0C3F95017A643CA68C7F526D05060172CC8F2943F8C",
+      "match": true
+    },
+    {
+      "path": "examples/streamsteps/main.cclng",
+      "source": "3B582A359C00A11C4D0F2A9ADB64F74F373C47A6834798A0A336B7A9B985EB1E",
+      "prior": "E63993C57A4802028786FDB73F9BD6E2C28820A3DD80898E35E55ABCE98D7EFD",
+      "candidate": "E63993C57A4802028786FDB73F9BD6E2C28820A3DD80898E35E55ABCE98D7EFD",
+      "match": true
+    },
+    {
+      "path": "examples/unseen/main.cclng",
+      "source": "E072EB0D0274A652769E7936D08DE00271FEEC561F3DE8BF09D3735BB3631E14",
+      "prior": "78DE60BFB7A85CC3ADE29C4B88C34C01518AB1CC5AD80AF150144FECB7A8CA6A",
+      "candidate": "78DE60BFB7A85CC3ADE29C4B88C34C01518AB1CC5AD80AF150144FECB7A8CA6A",
+      "match": true
+    },
+    {
+      "path": "examples/use-policy/use.cclng",
+      "source": "64C1AE2F3D5BA00E39776214074B488C44D5D06F4981BB9B00307E146421192C",
+      "prior": "55E6F93652040BE45DD52124D3300B74424AAB54F2A412C88B049940DA7922E2",
+      "candidate": "55E6F93652040BE45DD52124D3300B74424AAB54F2A412C88B049940DA7922E2",
+      "match": true
+    },
+    {
+      "path": "examples/vetoes/main.cclng",
+      "source": "214389914280E4F2954262121F2050E5A4AA3E2786B0BBBB37A2F2F9AB53A81B",
+      "prior": "95D68321B915ADDC39D0ADB88987217AEBC363DBCCFCB17FDDF8EC24A12E73C5",
+      "candidate": "95D68321B915ADDC39D0ADB88987217AEBC363DBCCFCB17FDDF8EC24A12E73C5",
+      "match": true
+    },
+    {
+      "path": "examples/wait-value/plan.cclng",
+      "source": "77D7011C2F6EC152367B47B8041E085C86D8AAE80E3AE0EAADA5FB5B0ED18941",
+      "prior": "DA55DE5773C3653806DFC39B76D8B989A66EC079E0C227E156A92E937C645D98",
+      "candidate": "DA55DE5773C3653806DFC39B76D8B989A66EC079E0C227E156A92E937C645D98",
+      "match": true
+    },
+    {
+      "path": "examples/wiring/connect.cclng",
+      "source": "3354D8474A2F9F9DA6C02A4869925755F4DBC09C391B09F37BDF1C40ED05DA3D",
+      "prior": "5ABAC0FC7F407CE24F3E81E4F682971C044E07ECF69308ADB61AE6C843749A6A",
+      "candidate": "5ABAC0FC7F407CE24F3E81E4F682971C044E07ECF69308ADB61AE6C843749A6A",
+      "match": true
+    },
+    {
+      "path": "examples/withdrawals/main.cclng",
+      "source": "E5D32C05C069D86E273AC71E06ED1DD98209841942A740DA01A8A271E5EE8EF1",
+      "prior": "5BEC64C64E4289912B32608784EF39C382AC60CA5929997D44F5BD3A6A0BC508",
+      "candidate": "5BEC64C64E4289912B32608784EF39C382AC60CA5929997D44F5BD3A6A0BC508",
+      "match": true
+    },
+    {
+      "path": "examples/witnesses/main.cclng",
+      "source": "E0479A18E088FF486B1845615D9BAEC11E7880D7C0992B03DE63C451498D25CB",
+      "prior": "F53F6A4E492241144E7F96F5F358973ACC7EE2643C94080963675C345291F560",
+      "candidate": "F53F6A4E492241144E7F96F5F358973ACC7EE2643C94080963675C345291F560",
+      "match": true
+    },
+    {
+      "path": "examples/witnessreuse/main.cclng",
+      "source": "702605720B36347B62208F462B35EC6BA997C056769967F2840C81FE1A7AF8C0",
+      "prior": "B3C9DAE76C88C91E1F1E49F03E189E0BB4553EED545204A554E53EB75191D79C",
+      "candidate": "B3C9DAE76C88C91E1F1E49F03E189E0BB4553EED545204A554E53EB75191D79C",
+      "match": true
+    },
+    {
+      "path": "examples/zh-CN/alias-error.ccl",
+      "source": "F9E9172A9B5E70DC7C3B7944427BF4F1FA307DF307D563C1B8117D35185FEEC3",
+      "prior": "reject:E_ALIAS_AMBIGUOUS",
+      "candidate": "reject:E_ALIAS_AMBIGUOUS",
+      "match": true,
+      "priorRun": "reject:E_ALIAS_AMBIGUOUS",
+      "newRun": "reject:E_ALIAS_AMBIGUOUS"
+    },
+    {
+      "path": "examples/zh-CN/borrow-error.ccl",
+      "source": "AFE08823B1BC4E48B68341BCA2121FE7CD25AB7629C2CBEA899BF1C05CF05920",
+      "prior": "reject:E_BORROW",
+      "candidate": "reject:E_BORROW",
+      "match": true,
+      "priorRun": "reject:E_BORROW",
+      "newRun": "reject:E_BORROW"
+    },
+    {
+      "path": "examples/zh-CN/consumption.ccl",
+      "source": "D288A06B497BD33C29F8732DABADC0596E3F93F3D4F08C413C14DAD91254B0E9",
+      "prior": "8DABE9F05C15D28FF9447ACD5E865D84CD705FA87547782814F52FF8EAB2E450",
+      "candidate": "8DABE9F05C15D28FF9447ACD5E865D84CD705FA87547782814F52FF8EAB2E450",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/fault.ccl",
+      "source": "67C4966D248B05B2201A1ED945EB1FC08CB87396E5871EA4E66BD8A86B065D1F",
+      "prior": "ABDAAAB06D887817465E56F24DB77857AC7BBD13E84E4149590F18C0B802D64E",
+      "candidate": "ABDAAAB06D887817465E56F24DB77857AC7BBD13E84E4149590F18C0B802D64E",
+      "match": true,
+      "priorRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      },
+      "newRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      }
+    },
+    {
+      "path": "examples/zh-CN/gcd.ccl",
+      "source": "110B31EA55BAD0DBE9D4421E6C08A229352031CE8BA8E2B981AEB6DC9C18E121",
+      "prior": "DBE8613C341D3A09D066C463E1EEB41FAC0A7FD996A91D81EEC195FB3E028DF8",
+      "candidate": "DBE8613C341D3A09D066C463E1EEB41FAC0A7FD996A91D81EEC195FB3E028DF8",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/mutation.ccl",
+      "source": "1309F3F1A99EA884E59308B812D219F1F6614CF6297CA56C9D3478F1D96C389D",
+      "prior": "DE268F29D402FB69EA7BE4758DD5F646979D97EDF10657A8BE5DED1E44FD2D41",
+      "candidate": "DE268F29D402FB69EA7BE4758DD5F646979D97EDF10657A8BE5DED1E44FD2D41",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/new-data.ccl",
+      "source": "C493C1F32CDBD857CB19982C068587CF482D16D461D27A56771298760500AEF2",
+      "prior": "9F5834DF16E90563C0554030548D6DD0CFA35AC414A50FD82417126D4AEDB8F9",
+      "candidate": "9F5834DF16E90563C0554030548D6DD0CFA35AC414A50FD82417126D4AEDB8F9",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/pipeline.ccl",
+      "source": "AE52B6C6E27B4266AF0494CFCFB820FD2EA0488E298AC8A95C79DC060CB22148",
+      "prior": "175A81F70F3674691479EE1A9511C3ED34C84BD1D041D3708C611B95F78669C3",
+      "candidate": "175A81F70F3674691479EE1A9511C3ED34C84BD1D041D3708C611B95F78669C3",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/ranges.ccl",
+      "source": "1369675039D013D9334151C615847AECEBD98E84DC8E4C65E0FFC60505F9CD67",
+      "prior": "F0F65E5672A81E7C5D8CB1778CA600FFC8ABD5AE0BC3B7CDC43FA1BE159E7007",
+      "candidate": "F0F65E5672A81E7C5D8CB1778CA600FFC8ABD5AE0BC3B7CDC43FA1BE159E7007",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/repair.ccl",
+      "source": "78137B5635EDC7984E7ADE37C6F924ECB7AB8435C6EFE48042B9C8BAEC11BA11",
+      "prior": "8B8ED7F00B2500598EAB85335AF93C152C6D9A153B5F59A96074DF687FA9B863",
+      "candidate": "8B8ED7F00B2500598EAB85335AF93C152C6D9A153B5F59A96074DF687FA9B863",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/reuse.ccl",
+      "source": "1213C38817EDDDE8250229F46987A15ABB45C17623213FB478ED2FECBA101984",
+      "prior": "3798E72ED3D82C5913D0665DE12CBC159279296E006EB586E6336D91D74B40F1",
+      "candidate": "3798E72ED3D82C5913D0665DE12CBC159279296E006EB586E6336D91D74B40F1",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/statistics.ccl",
+      "source": "C89874D9C374FCAB410321F0BD956D9F8EB173AF4F942B786975D4C548A4EDE9",
+      "prior": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "candidate": "862A2C10876C2F49288FC965325AC7383C830F29B8DBB759B6A8C2EA19A32615",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "seed/layout.cclng",
+      "source": "2079D6A5D7F2E426E382F4E3593ACA4DB6C52B3E1B90AC12C5DE96913E59A72B",
+      "prior": "55CEA96448E0E077FFABECE6203416A4597738516641CDF41482F3CEBD46B926",
+      "candidate": "55CEA96448E0E077FFABECE6203416A4597738516641CDF41482F3CEBD46B926",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 88,
+        "output": [
+          "-1"
+        ],
+        "peak": 72,
+        "events": [
+          "allocate:1:48",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 88,
+        "output": [
+          "-1"
+        ],
+        "peak": 72,
+        "events": [
+          "allocate:1:48",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    }
+  ]
+}

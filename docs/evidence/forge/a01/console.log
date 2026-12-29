@@ -1,0 +1,6 @@
+passed=False images=1 edits=0 wall_ms=590
+Exception: D:\ccl\experiments\forge\review.ps1:74
+Line |
+  74 |  … r -join ',') -or ($all -match '\(bad\)')){throw "layout count $name"}
+     |                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | layout count desk.exe

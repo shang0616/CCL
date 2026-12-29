@@ -1,0 +1,7 @@
+{
+  "part":"turn.win64@1",
+  "goal":"Remove the external process driver from repeated construction of the memory-only dialogue. No change of application semantics.",
+  "limit":"Within original 96 processes, 180 s, 8 MiB evidence, 24 MiB scratch. Fail if compile, import review, digest, refusal, source comparison, schedule or resulting binary disagrees. Preserve failures.",
+  "basis":"t02 tests trusted CCL byte streams. Preserve source and challenge behaviour. Compare the exact interactive executable using a separate fixed-slot builder against that result, including the host-free build path. No installation, automatic launches, state migration or writes outside fresh kits.",
+  "controls":"First use native CCL tools. Rebuild in a fresh kit using only one supplied executable and declared modules. Check outputs again without replacement. A compiler change requires a fresh explicit bootstrap and cannot silently overwrite the current compiler."
+}

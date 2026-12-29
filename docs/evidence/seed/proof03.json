@@ -1,0 +1,254 @@
+{
+  "platform": "Microsoft Windows NT 10.0.26300.0",
+  "arch": "X64",
+  "supervisor": "7.7.0",
+  "environment": [
+    "SystemRoot",
+    "PATH="
+  ],
+  "images": {
+    "ccl.exe": "9561a24e34b2ca4e1cbaf6487cee3b2b583ef3b403a1ab3d954a066a64a7c655",
+    "chuzhi.exe": "9561a24e34b2ca4e1cbaf6487cee3b2b583ef3b403a1ab3d954a066a64a7c655"
+  },
+  "calls": [
+    {
+      "case": "first",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "a.json"
+      ],
+      "stdin": "0 1 9 1 1 4 1 2 3 4 5 17",
+      "stdout": "1 1 9 1 7 1 7 0 -1 0\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 91,
+      "cpu_ms": 31.25
+    },
+    {
+      "case": "repeat-denied",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "a.json"
+      ],
+      "stdin": "1 0 9 1\n1 2 9 1 1 1 2 3 4 5 17\n1 0 9 1",
+      "stdout": "1 0 9 1 7 1 7 0 -1 0\n1 4 -1 -1 -1 -1 -1 -1 -1 -1\n1 0 9 1 7 1 7 0 -1 0\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 44,
+      "cpu_ms": 31.25
+    },
+    {
+      "case": "late-A",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "a.json",
+        "--observe"
+      ],
+      "stdin": "1 2 9 1 1 1 2 3 4 5 17",
+      "stdout": "2 1 9 1 7 1 7 2 17 1\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 85,
+      "cpu_ms": 15.625
+    },
+    {
+      "case": "late-B",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "b.json",
+        "--observe"
+      ],
+      "stdin": "1 2 9 1 1 1 2 3 4 5 7",
+      "stdout": "2 1 9 1 7 1 7 1 7 1\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 50,
+      "cpu_ms": 46.875
+    },
+    {
+      "case": "revise",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "a.json",
+        "--observe"
+      ],
+      "stdin": "2 2 9 1 1 1 2 3 4 5 17\n2 2 9 1 1 1 2 3 4 5 6\n2 2 9 1 2 2 2 3 4 5 17\n3 3 9 1 2\n4 3 9 1 1\n5 4 9 1 1\n5 4 9 1 2\n6 1 9 2 1 0 1 2 3 4 5 17\n7 4 9 1 2\n7 0 9 1",
+      "stdout": "2 2 9 1 7 1 7 2 17 1\n2 7 -1 -1 -1 -1 -1 -1 -1 -1\n3 1 9 1 7 1 7 3 -1 3\n4 1 9 1 7 1 7 2 17 1\n5 1 9 1 7 1 7 0 -1 0\n6 1 9 1 7 1 7 2 17 1\n6 3 -1 -1 -1 -1 -1 -1 -1 -1\n7 1 9 2 17 1 17 0 -1 0\n7 6 -1 -1 -1 -1 -1 -1 -1 -1\n7 0 9 1 7 1 7 2 17 1\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 59,
+      "cpu_ms": 31.25
+    },
+    {
+      "case": "replay",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--observe",
+        "--state",
+        "copy.json"
+      ],
+      "stdin": "0 1 9 1 1 4 1 2 3 4 5 17\n1 2 9 1 1 1 2 3 4 5 17\n2 2 9 1 1 1 2 3 4 5 17\n2 2 9 1 1 1 2 3 4 5 6\n2 2 9 1 2 2 2 3 4 5 17\n3 3 9 1 2\n4 3 9 1 1\n5 4 9 1 1\n5 4 9 1 2\n6 1 9 2 1 0 1 2 3 4 5 17\n7 4 9 1 2\n7 0 9 1",
+      "stdout": "1 1 9 1 7 1 7 0 -1 0\n2 1 9 1 7 1 7 2 17 1\n2 2 9 1 7 1 7 2 17 1\n2 7 -1 -1 -1 -1 -1 -1 -1 -1\n3 1 9 1 7 1 7 3 -1 3\n4 1 9 1 7 1 7 2 17 1\n5 1 9 1 7 1 7 0 -1 0\n6 1 9 1 7 1 7 2 17 1\n6 3 -1 -1 -1 -1 -1 -1 -1 -1\n7 1 9 2 17 1 17 0 -1 0\n7 6 -1 -1 -1 -1 -1 -1 -1 -1\n7 0 9 1 7 1 7 2 17 1\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 68,
+      "cpu_ms": 62.5
+    },
+    {
+      "case": "truncated",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--live",
+        "--state",
+        "bad.json"
+      ],
+      "stdin": "",
+      "stdout": "",
+      "stderr": "seed:1 [E_IR] \r\n",
+      "exit": 1,
+      "wall_ms": 46,
+      "cpu_ms": 15.625
+    },
+    {
+      "case": "teach",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--state",
+        "desk.json"
+      ],
+      "stdin": "原文 |XX\n把青羽 X 改为 Y\n记住 第2个",
+      "stdout": "初知 · 本地指认实验台\n原文 X甲X|X乙X   →   把青羽 X 改为 Y   →   第2个\n记住 第2个 / 记住 右边最外 / 更正 左边最近 / 撤回 #1 / 恢复 #1\n说话人 小林 / 约定版本 2 / 历史 / 查看 / 取消 / 帮助 / 退出\n只有逐字确认才会改变内存副本。仅指定 --state 文件时保存明确登记的约定。\n已载入内存副本。\n仍有歧义。左边最近、左边第二个、左边最外、右边最近、右边第二个、右边最外。请指明从左第几个 X，或明确约定。\n已登记 #1。依据 [1]。右边第二个、右边最外。从左第 2 个 X。\n预览  |XY\n同意请输入「确认 53a7d80ce159db0c」，也可取消。\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 50,
+      "cpu_ms": 31.25
+    },
+    {
+      "case": "desk-resume",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--state",
+        "desk.json"
+      ],
+      "stdin": "确认 53a7d80ce159db0c\n查看\n原文 |XXX\n把青羽 X 改为 Y\n记住 右边最外\n历史",
+      "stdout": "初知 · 本地指认实验台\n原文 X甲X|X乙X   →   把青羽 X 改为 Y   →   第2个\n记住 第2个 / 记住 右边最外 / 更正 左边最近 / 撤回 #1 / 恢复 #1\n说话人 小林 / 约定版本 2 / 历史 / 查看 / 取消 / 帮助 / 退出\n只有逐字确认才会改变内存副本。仅指定 --state 文件时保存明确登记的约定。\n确认码不匹配或已失效。\n访客，约定版本 1，原文  \n已载入内存副本。\n依据 [1]。仍有歧义。右边第二个、右边最外。请指明从左第几个 X，或明确约定。\n已登记 #2。依据 [1, 2]。右边最外。从左第 3 个 X。\n预览  |XXY\n同意请输入「确认 cd720b21af29706d」，也可取消。\n#1 左0右2时第2个 有效\n#2 右边最外 有效\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 49,
+      "cpu_ms": 31.25
+    },
+    {
+      "case": "desk-revise",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--state",
+        "desk.json"
+      ],
+      "stdin": "原文 柳XXXX\n把青羽 X 改为 Y\n撤回 #2\n恢复 #2\n更正 右边最近\n历史",
+      "stdout": "初知 · 本地指认实验台\n原文 X甲X|X乙X   →   把青羽 X 改为 Y   →   第2个\n记住 第2个 / 记住 右边最外 / 更正 左边最近 / 撤回 #1 / 恢复 #1\n说话人 小林 / 约定版本 2 / 历史 / 查看 / 取消 / 帮助 / 退出\n只有逐字确认才会改变内存副本。仅指定 --state 文件时保存明确登记的约定。\n已载入内存副本。\n依据 [1, 2]。右边最外。从左第 4 个 X。\n预览  柳XXXY\n同意请输入「确认 27504d72cbdd5c1f」，也可取消。\n已登记 #3。依据 [1]。仍有歧义。右边第二个、右边最外。请指明从左第几个 X，或明确约定。\n已登记 #4。依据 [1, 2]。右边最外。从左第 4 个 X。\n预览  柳XXXY\n同意请输入「确认 35cdf69f8d36f08b」，也可取消。\n已登记 #7。依据 [7]。右边最近。从左第 1 个 X。\n预览  柳YXXX\n同意请输入「确认 8ada3589d69ed888」，也可取消。\n#1 左0右2时第2个 已撤回\n#2 右边最外 已撤回\n#7 右边最近 有效\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 47,
+      "cpu_ms": 78.125
+    },
+    {
+      "case": "relay-1",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--relay",
+        "start.ints",
+        "--state",
+        "queue.ints"
+      ],
+      "stdin": "",
+      "stdout": "312\n1\n3\n2\n4\n1\n1\n4\n4\n4\n4\n4\n9\n2\n2\n1\n1\n1\n1\n1\n-1\n2\n4\n1\n1\n1\n1\n1\n-1\n1\n0\n8\n2\n1\n3\n4\n5\n2\n1\n1\n4\n4\n0\n1\n2\n4\n4\n2\n0\n955348597\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 46,
+      "cpu_ms": 15.625
+    },
+    {
+      "case": "relay-2",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--relay",
+        "-",
+        "--state",
+        "queue.ints"
+      ],
+      "stdin": "",
+      "stdout": "312\n1\n3\n2\n4\n1\n1\n4\n4\n4\n4\n4\n9\n2\n2\n1\n1\n1\n1\n1\n-1\n2\n4\n1\n1\n1\n1\n1\n-1\n1\n0\n8\n2\n1\n3\n4\n5\n4\n1\n1\n4\n4\n0\n1\n2\n4\n4\n2\n2\n1\n1\n3\n1\n3\n1\n1\n1\n0\n0\n448967076\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 41,
+      "cpu_ms": 15.625
+    },
+    {
+      "case": "relay-3",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--relay",
+        "-",
+        "--state",
+        "queue.ints"
+      ],
+      "stdin": "",
+      "stdout": "312\n1\n3\n2\n4\n1\n1\n4\n4\n4\n4\n4\n9\n2\n2\n1\n1\n1\n1\n1\n-1\n2\n4\n1\n1\n1\n1\n1\n-1\n1\n0\n8\n2\n1\n3\n4\n5\n6\n1\n1\n4\n4\n0\n1\n2\n4\n4\n2\n2\n1\n1\n3\n1\n3\n1\n1\n1\n0\n3\n2\n1\n1\n2\n4\n1\n8\n8\n0\n0\n701921531\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 40,
+      "cpu_ms": 15.625
+    },
+    {
+      "case": "relay-4",
+      "exe": "chuzhi.exe",
+      "args": [
+        "--relay",
+        "-",
+        "--state",
+        "queue.ints"
+      ],
+      "stdin": "",
+      "stdout": "312\n1\n3\n0\n4\n1\n1\n4\n4\n4\n4\n4\n9\n2\n2\n1\n1\n1\n1\n1\n-1\n2\n4\n1\n1\n1\n1\n1\n-1\n1\n0\n8\n2\n1\n3\n4\n5\n7\n1\n1\n4\n4\n0\n1\n2\n4\n4\n2\n2\n1\n1\n3\n1\n3\n1\n1\n1\n0\n3\n2\n1\n1\n2\n4\n1\n8\n8\n0\n4\n2\n8\n8\n2\n1\n306788313\n",
+      "stderr": "",
+      "exit": 0,
+      "wall_ms": 38,
+      "cpu_ms": 62.5
+    },
+    {
+      "case": "direct-ccl",
+      "exe": "ccl.exe",
+      "args": [
+        "run",
+        "main.cclng",
+        "--input",
+        "start.ints",
+        "--steps",
+        "1500000",
+        "--no-project"
+      ],
+      "stdin": "",
+      "stdout": "312\n1\n3\n2\n4\n1\n1\n4\n4\n4\n4\n4\n9\n2\n2\n1\n1\n1\n1\n1\n-1\n2\n4\n1\n1\n1\n1\n1\n-1\n1\n0\n8\n2\n1\n3\n4\n5\n2\n1\n1\n4\n4\n0\n1\n2\n4\n4\n2\n0\n955348597\n",
+      "stderr": "resources: live_buffers=0, live_bytes=0, explicit_copy_elements=0\r\n",
+      "exit": 0,
+      "wall_ms": 49,
+      "cpu_ms": 31.25
+    }
+  ],
+  "passed": true,
+  "start": "[420,1,1,1,9,1,1,4,1,2,3,4,5,17,851944543]",
+  "final": "[420,1,7,1,9,1,1,4,1,2,3,4,5,17,2,9,1,1,0,1,2,3,4,5,17,2,9,1,2,0,2,2,3,4,5,17,3,9,1,2,0,0,0,0,0,0,0,3,9,1,1,0,0,0,0,0,0,0,4,9,1,1,0,0,0,0,0,0,0,1,9,2,1,0,1,2,3,4,5,17,784914745]",
+  "conventions": "{\"version\":1,\"records\":[[0,\"访客\",\"青羽\",1,0,2,1],[1,\"访客\",\"青羽\",1,0,0,5],[2,\"访客\",\"青羽\",1,0,0,2],[3,\"访客\",\"青羽\",1,0,0,2],[2,\"访客\",\"青羽\",1,0,0,1],[2,\"访客\",\"青羽\",1,0,0,2],[1,\"访客\",\"青羽\",1,0,0,3]],\"check\":2702986075}",
+  "elapsed_ms": 1020
+}

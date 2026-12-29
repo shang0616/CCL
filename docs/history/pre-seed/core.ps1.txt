@@ -1,0 +1,40 @@
+# Source checkout entry. Always ask Cargo to rebuild and identify BOTH outputs.
+param([switch]$Check, [switch]$Prompt)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$target = Join-Path $root 'target\core'
+$local = Join-Path $root '.tools\rustup\toolchains\1.100.1-x86_64-pc-windows-gnu\bin'
+if (Test-Path -LiteralPath (Join-Path $local 'cargo.exe')) {
+    $env:PATH = "$local;$env:PATH"
+    $env:CARGO_HOME = Join-Path $root '.tools\cargo'
+    $env:RUSTUP_HOME = Join-Path $root '.tools\rustup'
+}
+$cargo = (Get-Command cargo.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+$flags = @('--release','--locked','--offline','--target-dir',$target)
+$expected = @((Join-Path $target 'release\ccl.exe'), (Join-Path $target 'release\examples\chuzhi.exe'))
+Push-Location $root
+try {
+    $raw = & $cargo build @flags --bin ccl --example chuzhi --message-format=json-render-diagnostics
+    if ($LASTEXITCODE -ne 0) { throw "Cargo build failed. No previous executable will be used." }
+    $outputs = @($raw | ForEach-Object { ConvertFrom-Json -InputObject $_ } |
+        Where-Object { $_.reason -eq 'compiler-artifact' -and $_.executable } |
+        ForEach-Object { [IO.Path]::GetFullPath($_.executable) })
+    foreach ($path in $expected) {
+        if ($outputs -notcontains $path -or !(Test-Path -LiteralPath $path -PathType Leaf)) {
+            throw "Missing confirmed Cargo artifact: $path"
+        }
+    }
+    if ($Check) {
+        & $cargo test @flags --example chuzhi
+        if ($LASTEXITCODE -ne 0) { throw 'Core regression failed' }
+        & $cargo test @flags --tests
+        if ($LASTEXITCODE -ne 0) { throw 'Compiler regression failed' }
+    }
+} finally { Pop-Location }
+if ($Prompt) {
+    while ($true) {
+        $file = (Read-Host 'CCL file').Trim().Trim('"')
+        if (!$file) { break }
+        & $expected[0] run $file --no-project
+    }
+}

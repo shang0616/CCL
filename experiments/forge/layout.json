@@ -1,0 +1,8 @@
+{
+  "parent":"forge.win64@1",
+  "reason":"p02 produced a compiler-shaped file rejected by the loader. fc alone cannot rule out two copies with the same error.",
+  "scope":"Local CCL build check on the exact emitted profile up to 131072 image bytes. Audit PE geometry, declared imports, internal direct branch boundaries and the two supported RIP-relative address forms before using the outputs. Reject unknown encodings. No claim of arbitrary x86 validation, stack proof or sandboxing.",
+  "authority":"The initial compiler, checker sources and the first checker it builds are trusted inputs. Only controlled images may be run. Never run the deliberately altered copies.",
+  "counterchecks":["independent disassembly of the generated images","compare previous application hashes before carrying forward any receipts","reject section gaps, altered permissions, wrong imports, truncation, entry drift, mid-instruction and out-of-range edges","report any accepted behavioral change outside the layout guarantee"],
+  "stop":"Keep the parent limits. Reserve at most 85 further processes and 120 seconds for this check. Never relax byte comparison. Stop on a mismatch or unrecognized layout. No switch to the default runner."
+}

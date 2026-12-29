@@ -1,0 +1,39 @@
+#bytes
+# Read only a flat listing, no access to paths. Emit a canonical decimal index.
+fn require(ok: Bool):
+    if not ok:
+        let stop = 1/0
+
+fn main():
+    let names = read_ints()
+    var seen = 0..241
+    for j in 0..241:
+        set(mut seen,j,0)
+    var p = 0
+    var count = 0
+    while p<len(names):
+        require(names[p]==118)
+        let b = p+1
+        p = b
+        var v = 0
+        while p<len(names) and names[p]>=48 and names[p]<=57:
+            v = v*10+names[p]-48
+            p = p+1
+            require(v<=240 and p-b<=3)
+        require(p>b and (p-b==1 or names[b]!=48))
+        if p<len(names) and names[p]==13:
+            p = p+1
+        require(p<len(names) and names[p]==10 and seen[v]==0)
+        set(mut seen,v,1)
+        count = count+1
+        p = p+1
+    require(count>0)
+    for i in 0..count:
+        require(seen[i]==1)
+    let n = count-1
+    if n>=100:
+        print(48+n/100)
+    if n>=10:
+        print(48+n/10%10)
+    print(48+n%10)
+    print(10)

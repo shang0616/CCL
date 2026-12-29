@@ -1,0 +1,31 @@
+   Compiling ccl v0.1.0 (D:\ccl)
+    Finished `release` profile [optimized] target(s) in 1.31s
+     Running unittests examples\chuzhi\main.rs (target\core\release\build\ccl/c15436df2b85eaee\out\chuzhi-c15436df2b85eaee.exe)
+
+running 9 tests
+test tests::desk_denies_old_preview_and_invalid_profile ... ok
+test tests::desk_scope_learning_preview_and_confirmation ... ok
+test tests::independent_prefixes_both_domains_all_devices ... ok
+test tests::journal_limit_and_corruption ... ok
+test tests::late_evidence_controls_and_locality ... ok
+test tests::malformed_packets_never_publish ... FAILED
+test tests::memory_and_file_port_agree_including_failures ... ok
+test tests::relay_continuation_unchanged ... ok
+test tests::stale_external_update_and_interrupted_draft ... ok
+
+failures:
+
+---- tests::malformed_packets_never_publish stdout ----
+
+thread 'tests::malformed_packets_never_publish' (38784) panicked at examples\chuzhi\tests.rs:212:13:
+assertion failed: matches!(reply[1], 5 | 6)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::malformed_packets_never_publish
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.93s
+
+error: test failed, to rerun pass `--example chuzhi`
+exit=101 elapsed_ms=11809

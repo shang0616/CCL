@@ -1,0 +1,167 @@
+#cut unattended
+# Reuse the compiler and its bounded image writer. No file primitive in this
+# profile. One extra operation, nextline(mut buf) -> byte count (-1 at EOF).
+fn console(mut w: Array<I64>):
+    raw(mut w,64045762998993736,7)  # 48 83 ec 38 48 89 e3; common fault stack
+    raw(mut w,3509580,3)  # 4c 8d 35; data base
+    relative(mut w,0)
+    raw(mut w,70368756665677,7)  # 4d 8d be 00 00 40 00; region
+    raw(mut w,6553600048193,6)  # 41 bc 00 e1 f5 05; shared fuel
+    raw(mut w,4242753,6)  # 41 bd 40 00 00 00
+    raw(mut w,65329,2)  # 31 ff; output bytes
+    let skip = hole(mut w,233)
+    for i in 0..10:
+        let here = w[0]
+        set(mut w,10+i,here)
+        raw(mut w,3118238024,4)
+        raw(mut w,i,4)
+        api(mut w,3)
+        byte(mut w,204)
+    fix(mut w,skip)
+    let p = hole(mut w,232)
+    set(mut w,21,p)
+    let normal = w[10]
+    go(mut w,233,normal)
+    output(mut w)
+    set(mut w,2,1)
+    set(mut w,1024,-62372852109309797)
+    let entry = w[0]
+    set(mut w,1025,entry)
+    set(mut w,1026,1)
+    set(mut w,1027,1)
+    set(mut w,1028,4)
+    raw(mut w,23715739517667413,7)  # 55 48 89 e5 56 41 54; preserve region counters and frame
+    raw(mut w,21825,2)  # 41 55
+    raw(mut w,66572443806106440,7)  # 48 83 e4 f0 48 83 ec
+    raw(mut w,48,1)  # 30
+    raw(mut w,276138824,4)  # 48 8b 75 10; vector pointer
+    raw(mut w,1099511625145,5)  # b9 f5 ff ff ff; stdout
+    api(mut w,0)
+    raw(mut w,260795879688521,6)  # 49 89 c4 45 31 ed; handle and written count
+    let again = w[0]
+    raw(mut w,16595265,3)  # 41 39 fd; cmp r13d,edi
+    let sent = hole(mut w,131)
+    raw(mut w,14780748,3)  # 4c 89 e1
+    raw(mut w,9007200036228427,7)  # 4b 8d 94 2e 00 00 20; rdx = r14 + r13 + 2 MiB
+    raw(mut w,0,1)  # 00
+    raw(mut w,255263965219137,6)  # 41 89 f8 45 29 e8
+    raw(mut w,8599276877,7)  # 4d 8d 8e 00 02 00 00
+    raw(mut w,138047440712,7)  # 48 c7 44 24 20 00 00
+    raw(mut w,0,2)  # 00 00
+    api(mut w,2)
+    success(mut w)
+    raw(mut w,8598752065,7)  # 41 8b 86 00 02 00 00
+    raw(mut w,49285,2)  # 85 c0
+    failif(mut w,132,9)
+    raw(mut w,12910913,3)  # 41 01 c5
+    go(mut w,233,again)
+    fix(mut w,sent)
+    raw(mut w,65329,2)  # 31 ff; clear output count
+    raw(mut w,268490555441,6)  # 31 c0 48 83 3e 00; empty vector requests flush only
+    let flushed = hole(mut w,132)
+    raw(mut w,26981859656,7)  # 48 81 3e 48 06 00 00; need 1608 entries
+    failif(mut w,130,1)
+    raw(mut w,1099511625401,5)  # b9 f6 ff ff ff
+    api(mut w,0)
+    raw(mut w,260795879688521,6)  # 49 89 c4 45 31 ed
+    let take = w[0]
+    raw(mut w,14780748,3)  # 4c 89 e1
+    raw(mut w,8734018889,7)  # 49 8d 96 08 02 00 00; raw byte at 520
+    raw(mut w,112705,6)  # 41 b8 01 00 00 00
+    raw(mut w,8599276877,7)  # 4d 8d 8e 00 02 00 00
+    raw(mut w,138047440712,7)  # 48 c7 44 24 20 00 00
+    raw(mut w,0,2)  # 00 00
+    api(mut w,1)
+    raw(mut w,49285,2)  # 85 c0
+    let good = hole(mut w,133)
+    api(mut w,4)
+    raw(mut w,7207043,3)  # 83 f8 6d
+    failif(mut w,133,9)
+    let closed = hole(mut w,233)
+    fix(mut w,good)
+    raw(mut w,8602420033,7)  # 41 83 be 00 02 00 00
+    raw(mut w,0,1)  # 00
+    let more = hole(mut w,133)
+    fix(mut w,closed)
+    raw(mut w,15566149,3)  # 45 85 ed
+    failif(mut w,133,1)
+    raw(mut w,72057594033784648,7)  # 48 c7 c0 ff ff ff ff
+    let done = hole(mut w,233)
+    fix(mut w,more)
+    raw(mut w,2235643072321,7)  # 41 0f b6 86 08 02 00
+    raw(mut w,0,1)  # 00
+    raw(mut w,2620,2)  # 3c 0a
+    let newline = hole(mut w,132)
+    raw(mut w,26860159297,7)  # 41 81 fd 40 06 00 00
+    failif(mut w,131,1)
+    raw(mut w,313235114314,5)  # 4a 89 44 ee 48; buf[8+received]
+    raw(mut w,12975937,3)  # 41 ff c5
+    go(mut w,233,take)
+    fix(mut w,newline)
+    raw(mut w,51505,2)  # 31 c9; system-preferred RNG
+    raw(mut w,8868236617,7)  # 49 8d 96 10 02 00 00
+    raw(mut w,571457,6)  # 41 b8 08 00 00 00
+    raw(mut w,178497,6)  # 41 b9 02 00 00 00
+    api(mut w,6)
+    raw(mut w,49285,2)  # 85 c0
+    failif(mut w,133,9)
+    raw(mut w,51505,2)  # 31 c9
+    let copy = w[0]
+    raw(mut w,580604495531841,7)  # 41 0f b6 84 0e 10 02
+    raw(mut w,0,2)  # 00 00
+    raw(mut w,37820336456,5)  # 48 89 44 ce 08
+    raw(mut w,38545900031,5)  # ff c1 83 f9 08
+    go(mut w,130,copy)
+    raw(mut w,15239492,3)  # 44 89 e8
+    fix(mut w,done)
+    fix(mut w,flushed)
+    raw(mut w,18398411139419464,7)  # 48 8d 65 e8 41 5d 41
+    raw(mut w,3277676124,4)  # 5c 5e 5d c3
+
+fn main():
+    let src = read_ints()
+    let n = len(src)
+    ensure(n>=8 and n<=69000)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,src[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var t = 0..155000
+    scan(a,mut t)
+    var w = 0..540000
+    for j in 0..10512:
+        set(mut w,j,0)
+    set(mut w,6,1)
+    set(mut w,0,512)
+    console(mut w)
+    while t[w[1]]!=0:
+        function(t,mut w)
+    ensure(w[5]>0)
+    let callfield = w[21]
+    let delta = w[5]-callfield-4
+    patch(mut w,callfield,delta,4)
+    let total = image(mut w,2)
+    let data = total-4096
+    let va = 4096+((w[0]-512+4095)/4096)*4096
+    # Retain five stream imports, install only BCryptGenRandom in DLL two.
+    for i in 168..232:
+        set(mut w,10000+data+i,0)
+    for i in 296..360:
+        set(mut w,10000+data+i,0)
+    for i in 1184..4096:
+        set(mut w,10000+data+i,0)
+    patch(mut w,152+124,60,4)
+    patch(mut w,152+212,64,4)
+    patch(mut w,data+20,va+304,4)
+    patch(mut w,data+32,va+420,4)
+    patch(mut w,data+36,va+176,4)
+    patch(mut w,data+176,va+1184,8)
+    patch(mut w,data+304,va+1184,8)
+    patch(mut w,data+420,13075875351389026,7)
+    patch(mut w,data+427,7105636,3)
+    patch(mut w,data+1186,20112749769147202,7)
+    patch(mut w,data+1193,31354147656855141,7)
+    patch(mut w,data+1200,109,1)
+    for i in 0..total:
+        print(w[10000+i])

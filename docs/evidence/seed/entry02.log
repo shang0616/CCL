@@ -1,0 +1,14 @@
+calls=26 passed=False ms=1501 details=D:\ccl\target\seed\check-8617dd28-5ca4-4ec2-b747-52773a016a7a\result.json
+ConvertFrom-Json: D:\ccl\seed\check.ps1:165
+Line |
+ 165 |  … manifest' @('check',$module,'--json') '' 1 'ccl.exe'|ConvertFrom-Json
+     |                                                         ~~~~~~~~~~~~~~~~
+     | Conversion from JSON failed with error: Bad JSON escape sequence: \e. Path 'file', line 1, position 184.
+Core checks failed
+At D:\ccl\tools\core.ps1:17 char:32
++     if ($LASTEXITCODE -ne 0) { throw 'Core checks failed' }
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Core checks failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : Core checks failed
+ 
+exit=1 elapsed_ms=20761

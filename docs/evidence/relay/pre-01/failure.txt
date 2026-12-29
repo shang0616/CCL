@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\ccl\experiments\relay\record.py", line 149, in run
+    result = pre(call) if stage.startswith('pre') else public(call)
+             ^^^^^^^^^
+  File "D:\ccl\experiments\relay\record.py", line 41, in pre
+    whole = call('continuous',pack([311,1,3,0,*values[4:]]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ccl\experiments\relay\record.py", line 147, in call
+    check(code==0,key,err[:450],out[:170])
+  File "D:\ccl\experiments\relay\record.py", line 27, in check
+    raise ValueError(detail)
+ValueError: ('continuous', b"main.cclng:75:9: error[E_NAME]: duplicate/reserved name 'sum' / \xe5\x90\x8d\xe7\xa7\xb0\xe9\x87\x8d\xe5\xa4\x8d\xe6\x88\x96\xe8\xa2\xab\xe4\xbf\x9d\xe7\x95\x99\n          var sum = 0\n          ^\n", b'')

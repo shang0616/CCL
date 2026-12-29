@@ -1,0 +1,7 @@
+{
+  "parent": "seed.windows.x64@1",
+  "scope": "Same inputs and limits. Remove the native first assembly of the control tape.",
+  "split": "Only the source of the CCL layout pass may initially run by block number. All later calls must execute its installed tape. No automatic fallback to block mode.",
+  "risk": "Both executions can agree on a faulty label. Check actual targets against block boundaries, hand-check a backward jump with two exits, and force a bad destination. Check the same two standalone workloads and an isolated rebuild twice.",
+  "stop": "No switch on a different first fault, output, stale publication, accepted invalid target, broken recovery, or implicit build tool. No claim of full compiler self-hosting."
+}

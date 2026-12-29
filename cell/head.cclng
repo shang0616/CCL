@@ -1,0 +1,15 @@
+# The committed file is checked on its own, before any client bytes are joined.
+# Recompute state from the event rows and remove the old display receipt.
+fn main():
+    let d = read_ints()
+    let expected = d[0]
+    require(expected>=0 and expected<=240)
+    require((expected==0 and d[1]==0) or (expected>0 and d[1]==1))
+    let at = 2+10*d[1]
+    require(at<len(d) and at+1+d[at]==len(d))
+    var h = 0..3535
+    let n = resume(d,at,mut h)
+    require(n==expected)
+    print(0)
+    for i in at..len(d):
+        print(d[i])

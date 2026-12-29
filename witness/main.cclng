@@ -1,0 +1,60 @@
+# Determine equality only in the named domain. Never load either side as code.
+fn reply(status: I64, original: I64, restored: I64, at: I64):
+    print(status)
+    print(original)
+    print(restored)
+    print(at)
+
+fn equal(a: Array<I64>, b: Array<I64>, n: I64) -> Bool:
+    for j in 0..n:
+        if a[j]!=b[j]:
+            return false
+    return true
+
+fn marker(a: Array<I64>, n: I64) -> Bool:
+    return n==5 and a[0]==67 and a[1]==67 and a[2]==76 and a[3]==49 and a[4]==10
+
+fn main():
+    # Empty input is EOF, not an integer binding. No input may select a path.
+    var a = 0..131072
+    var b = 0..131072
+    for i in 0..15:
+        let id = 130+6*i
+        let m = slotio(0,id,mut a,0)
+        let n = slotio(0,id+3,mut b,0)
+        if m<1 or n<1:
+            reply(4,0,0,i+1)
+            return
+        if m!=n or not equal(a,b,m):
+            reply(5,0,0,i+1)
+            return
+    let ma = slotio(0,0,mut a,0)
+    let mb = slotio(0,65,mut b,0)
+    if not marker(a,ma) or not marker(b,mb):
+        reply(6,0,0,0)
+        return
+    var left = 0
+    var right = 0
+    var first = 0
+    for j in 1..65:
+        let x = slotio(0,j,mut a,0)
+        let y = slotio(0,65+j,mut b,0)
+        if (x>=0 and (x!=184 or left+1!=j)) or (y>=0 and (y!=184 or right+1!=j)):
+            reply(6,left,right,j)
+            return
+        if x>=0:
+            left = j
+        if y>=0:
+            right = j
+        if first==0 and x>=0 and y>=0 and not equal(a,b,184):
+            first = j
+    if first!=0:
+        reply(3,left,right,first)
+    else:
+        if left==right:
+            reply(0,left,right,0)
+        else:
+            if left>right:
+                reply(2,left,right,right+1)
+            else:
+                reply(1,left,right,left+1)

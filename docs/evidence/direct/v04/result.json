@@ -1,0 +1,196 @@
+{
+  "run": "v04",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "arch": "AMD64",
+  "path": "",
+  "calls": {
+    "isolated": {
+      "exe": "start.exe",
+      "image": "5B9A9CC02F42AA76B50788011097121EEF47228AA1E32262CE4C8AFE000401BF",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 417,
+      "cpu_ms": 171.875,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "review-module": {
+      "exe": "join.exe",
+      "image": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 93,
+      "cpu_ms": 31.25,
+      "stdin_sha": "F1BCFACF585C6E1F75DD18A6D843693B55ACBCB638541A515746BDEB992E6E67",
+      "stdout_sha": "0A0FC76CC127C535394573EB115A7572E253C44199E60A5DB818DC8B1C233946",
+      "size": 12864,
+      "stderr": ""
+    },
+    "compile-review": {
+      "exe": "forge.exe",
+      "image": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 45,
+      "cpu_ms": 15.625,
+      "stdin_sha": "0A0FC76CC127C535394573EB115A7572E253C44199E60A5DB818DC8B1C233946",
+      "stdout_sha": "5527CD3B409BEBEE899392C779C81338A25B0E7C3AA6BD0AD64DDBC335FD14E6",
+      "size": 25600,
+      "stderr": ""
+    },
+    "decode-build": {
+      "exe": "review.exe",
+      "image": "5527CD3B409BEBEE899392C779C81338A25B0E7C3AA6BD0AD64DDBC335FD14E6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 89,
+      "cpu_ms": 31.25,
+      "stdin_sha": "5B9A9CC02F42AA76B50788011097121EEF47228AA1E32262CE4C8AFE000401BF",
+      "stdout_sha": "0E5F591D87F0CDEA496BB466456020B233C34DB08ACF7D27A5736BBCD08881B8",
+      "size": 129540,
+      "stderr": ""
+    }
+  },
+  "ok": false,
+  "verified": "v01",
+  "products": {
+    "build.exe": {
+      "sha": "5B9A9CC02F42AA76B50788011097121EEF47228AA1E32262CE4C8AFE000401BF",
+      "size": 62464,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError",
+        "CreateFileA",
+        "GetFileSizeEx",
+        "CloseHandle",
+        "FlushFileBuffers",
+        "MoveFileExA",
+        "GetCurrentProcessId",
+        "GetFileAttributesA"
+      ]
+    },
+    "view.exe": {
+      "sha": "2FE96EFCD22653212E33AB72EDD2186C31764462486EA490FDB159DBDB301410",
+      "size": 28672,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError",
+        "CreateFileA",
+        "GetFileSizeEx",
+        "CloseHandle",
+        "FlushFileBuffers",
+        "MoveFileExA",
+        "GetCurrentProcessId",
+        "GetFileAttributesA"
+      ]
+    },
+    "observe.exe": {
+      "sha": "9AA010FDA697696A1C5F89365A87C73ADF93EC84F4E3475092CC8D8DF9739284",
+      "size": 28672,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError",
+        "CreateFileA",
+        "GetFileSizeEx",
+        "CloseHandle",
+        "FlushFileBuffers",
+        "MoveFileExA",
+        "GetCurrentProcessId",
+        "GetFileAttributesA"
+      ]
+    },
+    "forge.exe": {
+      "sha": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+      "size": 38400,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError"
+      ]
+    },
+    "relay.exe": {
+      "sha": "3DFE3A894AA2569FD38EC8A8103EAE2F9560DFFC319389D4378F2DD18A2EF2C6",
+      "size": 9728,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError"
+      ]
+    },
+    "desk.exe": {
+      "sha": "DFAF3E08961C8490E68A77D39966A7BF3E113344AC339760F950650BAD0ABADD",
+      "size": 12800,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError"
+      ]
+    },
+    "inspect.exe": {
+      "sha": "E19E68B86E6D63F8175E53187CA36DFC9202F18C50A90CCC00F729CD47778953",
+      "size": 13824,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError"
+      ]
+    },
+    "join.exe": {
+      "sha": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814",
+      "size": 4096,
+      "dll": "KERNEL32.dll",
+      "imports": [
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile",
+        "ExitProcess",
+        "GetLastError"
+      ]
+    }
+  },
+  "disassembler": "21C07A9C2A1DA0CE7C6A3BB06719CFA28B4BAB17F754BA67A5CB48CCEA3B42B2",
+  "external": {},
+  "checker": {
+    "sha": "5527CD3B409BEBEE899392C779C81338A25B0E7C3AA6BD0AD64DDBC335FD14E6",
+    "size": 25600,
+    "dll": "KERNEL32.dll",
+    "imports": [
+      "GetStdHandle",
+      "ReadFile",
+      "WriteFile",
+      "ExitProcess",
+      "GetLastError"
+    ]
+  },
+  "failure": "Method invocation failed because [System.IO.File] does not contain a method named 'CreateNew'. at Save-Compressed, D:\\ccl\\experiments\\direct\\edge.ps1: line 5\r\nat Test-Decode, D:\\ccl\\experiments\\direct\\edge.ps1: line 12\r\nat <ScriptBlock>, D:\\ccl\\experiments\\direct\\edge.ps1: line 87\r\nat <ScriptBlock>, <No file>: line 2",
+  "wall_ms": 1204,
+  "scratch_bytes": 380522.0
+}

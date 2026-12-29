@@ -1,0 +1,10 @@
+CCL Windows x64 · 隔离的编译器换代试验
+只在可信、全新、私有、无链接或并发写入的本地 NTFS 目录操作。不要解压进已有项目。
+本包只有 old/base.exe 一个初始程序。核对原包来源和身份后，分步操作，每步退出码须为 0。
+1. 在 old 目录中运行 base.exe。它核对自身后产生 mirror.exe 和专门用于这次换代的 lift.exe。
+2. 仍在 old 目录运行 lift.exe，生成 start.exe。这里的 start.exe 是待核验的新编译器。
+3. 核对 start.exe 的外部记录。经操作者接受后，仅将它复制为 new 目录里的 base.exe。
+4. 在 new 目录中按「从这里开始.txt」运行 base.exe、lift.exe、start.exe、build.exe。
+5. 验证新目录中 base.exe 与 mirror.exe 一致，另 13 个程序与旧版验收副本逐一相同。
+禁止覆盖、原地替换或自动启用。失败时隔离失败目录，原版另存用于恢复。
+变更仅将两次编译所用的组装缓冲及发射空间改为复用。初知没有自主生成或决定采用这个变更。

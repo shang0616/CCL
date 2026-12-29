@@ -1,0 +1,759 @@
+{
+  "run": "v01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "calls": {
+    "first": {
+      "exe": "start.exe",
+      "image": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 69,
+      "cpu_ms": 31.25,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "second": {
+      "exe": "build.exe",
+      "image": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 63,
+      "cpu_ms": 31.25,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "compile-file": {
+      "exe": "compile.exe",
+      "image": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 28,
+      "cpu_ms": 0.0,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "same-source": {
+      "exe": "forge.exe",
+      "image": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "31BA13899D63772C5E174382FBC83C9A8F801FC55CE20959A9347BDB8FF2C3A1",
+      "stdout_sha": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "size": 2560,
+      "stderr": ""
+    },
+    "no-overwrite": {
+      "exe": "compile.exe",
+      "image": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 14,
+      "cpu_ms": 15.625,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "task-5": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 15.625,
+      "stdin_sha": "F25387B3731214FE2FA4A8262EB88065799E8ACF53138734B7044CF8B4A4E848",
+      "stdout_sha": "A4E80B45E6335963B93BFB520655322A4AD9980E3165C3CBE80234D784C2CEF1",
+      "size": 4,
+      "stderr": "",
+      "stdin": "3\n1\n2\n3\n-2\n0\n1\n",
+      "stdout": "3\n1\n"
+    },
+    "task-6": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 13,
+      "cpu_ms": 0.0,
+      "stdin_sha": "2E6D31A5983A91251BFAE5AEFA1C0A19D8BA3CF601D0E8A706B4CFA9661A6B8A",
+      "stdout_sha": "5D90EF7FC0D040FD56A1E48697CFA99E0DFAF4FD803AEFEFC3B5053EC1D36AEA",
+      "size": 4,
+      "stderr": "",
+      "stdin": "9\n",
+      "stdout": "1\n0\n"
+    },
+    "task-7": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 13,
+      "cpu_ms": 0.0,
+      "stdin_sha": "030B7AE8A3C46B69997BCC0C6AE1CBF25A31486544601B5D93E8EC4018B7F7A3",
+      "stdout_sha": "5D90EF7FC0D040FD56A1E48697CFA99E0DFAF4FD803AEFEFC3B5053EC1D36AEA",
+      "size": 4,
+      "stderr": "",
+      "stdin": "-1\n-1\n-1\n",
+      "stdout": "1\n0\n"
+    },
+    "task-8": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 13,
+      "cpu_ms": 0.0,
+      "stdin_sha": "16EF6846E42D22061D6E77587FC101AC8DC0C3229D366717C1785F6C3D318F23",
+      "stdout_sha": "F3B68ED9E5D9D2F161EEE374203D58C26CF26442C81C59B76C4A06A93415FEDF",
+      "size": 4,
+      "stderr": "",
+      "stdin": "0\n-2\n0\n4\n6\n7\n",
+      "stdout": "5\n1\n"
+    },
+    "task-9": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 13,
+      "cpu_ms": 15.625,
+      "stdin_sha": "566B2F07504FA1CE429B8524CA8AA27CE8FE675D9B7F177233A3211D6A4E5876",
+      "stdout_sha": "DB44F1149D04B276F1F6A499D904779A295CCDDC2EA7821566409EC8412B832E",
+      "size": 4,
+      "stderr": "",
+      "stdin": "-7\n-4\n0\n23\n1\n2\n3\n4\n",
+      "stdout": "4\n0\n"
+    },
+    "task-10": {
+      "exe": "program.exe",
+      "image": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 13,
+      "cpu_ms": 15.625,
+      "stdin_sha": "54746FF204087DECC2BC920372640630510CD52D3C1A9AC8F8448945F7910311",
+      "stdout_sha": "451D660BC5F37A981539CF07C4C6A182693A7D165B4589ECB1165A72555FF90A",
+      "size": 4,
+      "stderr": "",
+      "stdin": "9223372036854775807\n-9223372036854775808\n0\n",
+      "stdout": "2\n1\n"
+    },
+    "unavailable": {
+      "exe": "compile.exe",
+      "image": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 15,
+      "cpu_ms": 15.625,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    }
+  },
+  "dialogues": {
+    "teach": {
+      "program": "keep.exe",
+      "steps": [
+        {
+          "text": "原文 X保密甲X|X乙X",
+          "expect": "^已载入$",
+          "reply": "已载入"
+        },
+        {
+          "text": "把青羽 X 改成 Y",
+          "expect": "^依据无 仍有歧义$",
+          "reply": "依据无 仍有歧义"
+        },
+        {
+          "text": "记住 第2个",
+          "expect": "^已登记 依据#1 预览 X保密甲Y\\|X乙X 确认 ",
+          "reply": "已登记 依据#1 预览 X保密甲Y|X乙X 确认 f84c49436a747694"
+        },
+        {
+          "text": "记住 左边最近",
+          "expect": "^已登记 依据#1#2 预览 X保密甲Y\\|X乙X 确认 ",
+          "reply": "已登记 依据#1#2 预览 X保密甲Y|X乙X 确认 0242ee5d5578da2a"
+        }
+      ],
+      "greeting": "就绪",
+      "extra": "",
+      "exit": 0,
+      "error": "",
+      "cpu_ms": 15.625,
+      "wall_ms": 67
+    },
+    "recovered": {
+      "program": "keep.exe",
+      "steps": [
+        {
+          "text": "查看",
+          "expect": "^原文 $",
+          "reply": "原文 "
+        },
+        {
+          "text": "确认 0242ee5d5578da2a",
+          "expect": "^确认失效$",
+          "reply": "确认失效"
+        },
+        {
+          "text": "原文 XXX|X",
+          "expect": "^已载入$",
+          "reply": "已载入"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据#1#2 预览 XXY\\|X 确认 ",
+          "reply": "依据#1#2 预览 XXY|X 确认 0222c1629bfd3704"
+        },
+        {
+          "text": "撤回 #1",
+          "expect": "^已登记 依据#2 预览 XXY\\|X 确认 ",
+          "reply": "已登记 依据#2 预览 XXY|X 确认 f9be8a5ca0c8b9b2"
+        },
+        {
+          "text": "恢复 #1",
+          "expect": "^已登记 依据#1#2 预览 XXY\\|X 确认 ",
+          "reply": "已登记 依据#1#2 预览 XXY|X 确认 8e6bf1ee868dc0bf"
+        },
+        {
+          "text": "确认 8e6bf1ee868dc0bf",
+          "expect": "^已修改 XXY\\|X$",
+          "reply": "已修改 XXY|X"
+        },
+        {
+          "text": "说话人 小林",
+          "expect": "^已切换说话人$",
+          "reply": "已切换说话人"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据无 仍有歧义$",
+          "reply": "依据无 仍有歧义"
+        },
+        {
+          "text": "撤回 #1",
+          "expect": "^拒绝登记$",
+          "reply": "拒绝登记"
+        },
+        {
+          "text": "记住 右边最近",
+          "expect": "^已登记 依据#5 预览 XXY\\|Y 确认 ",
+          "reply": "已登记 依据#5 预览 XXY|Y 确认 a9c98a2677f63f7d"
+        }
+      ],
+      "greeting": "就绪",
+      "extra": "",
+      "exit": 0,
+      "error": "",
+      "cpu_ms": 15.625,
+      "wall_ms": 31
+    },
+    "correction": {
+      "program": "keep.exe",
+      "steps": [
+        {
+          "text": "原文 X|XX",
+          "expect": "^已载入$",
+          "reply": "已载入"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据#1#2 预览 Y\\|XX 确认 ",
+          "reply": "依据#1#2 预览 Y|XX 确认 a31c4870c369cf2f"
+        },
+        {
+          "text": "更正 右边最外",
+          "expect": "^已登记 依据#8 预览 X\\|XY 确认 ",
+          "reply": "已登记 依据#8 预览 X|XY 确认 4b865ce2f1bbba23"
+        }
+      ],
+      "greeting": "就绪",
+      "extra": "",
+      "exit": 0,
+      "error": "",
+      "cpu_ms": 0.0,
+      "wall_ms": 21
+    },
+    "replay": {
+      "program": "keep.exe",
+      "steps": [
+        {
+          "text": "原文 X|XX",
+          "expect": "^已载入$",
+          "reply": "已载入"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据#8 预览 X\\|XY 确认 ",
+          "reply": "依据#8 预览 X|XY 确认 264d92e0f382e2ea"
+        },
+        {
+          "text": "约定版本 2",
+          "expect": "^已切换版本$",
+          "reply": "已切换版本"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据无 仍有歧义$",
+          "reply": "依据无 仍有歧义"
+        },
+        {
+          "text": "说话人 小林",
+          "expect": "^已切换说话人$",
+          "reply": "已切换说话人"
+        },
+        {
+          "text": "约定版本 1",
+          "expect": "^已切换版本$",
+          "reply": "已切换版本"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据#5 预览 X\\|YX 确认 ",
+          "reply": "依据#5 预览 X|YX 确认 7bd8f2934d6cc073"
+        }
+      ],
+      "greeting": "就绪",
+      "extra": "",
+      "exit": 0,
+      "error": "",
+      "cpu_ms": 15.625,
+      "wall_ms": 24
+    },
+    "volatile": {
+      "program": "turn.exe",
+      "steps": [
+        {
+          "text": "原文 X|XX",
+          "expect": "^已载入$",
+          "reply": "已载入"
+        },
+        {
+          "text": "把青羽 X 改为 Y",
+          "expect": "^依据无 仍有歧义$",
+          "reply": "依据无 仍有歧义"
+        },
+        {
+          "text": "记住 右边最近",
+          "expect": "^已登记 依据#1 预览 X\\|YX 确认 ",
+          "reply": "已登记 依据#1 预览 X|YX 确认 684f26f91d44692b"
+        }
+      ],
+      "greeting": "就绪",
+      "extra": "",
+      "exit": 0,
+      "error": "",
+      "cpu_ms": 0.0,
+      "wall_ms": 23
+    }
+  },
+  "ok": false,
+  "build": "b02",
+  "archive": "F94993589019A2F4D4D1D2DFBBD549328FD38891C14F17225DAE5963D5D5CB9F",
+  "products": {
+    "build.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 75264,
+      "sha": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5"
+    },
+    "view.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 28672,
+      "sha": "2FE96EFCD22653212E33AB72EDD2186C31764462486EA490FDB159DBDB301410"
+    },
+    "observe.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 28672,
+      "sha": "9AA010FDA697696A1C5F89365A87C73ADF93EC84F4E3475092CC8D8DF9739284"
+    },
+    "forge.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 38400,
+      "sha": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC"
+    },
+    "relay.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 9728,
+      "sha": "3DFE3A894AA2569FD38EC8A8103EAE2F9560DFFC319389D4378F2DD18A2EF2C6"
+    },
+    "desk.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 12800,
+      "sha": "DFAF3E08961C8490E68A77D39966A7BF3E113344AC339760F950650BAD0ABADD"
+    },
+    "inspect.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 13824,
+      "sha": "E19E68B86E6D63F8175E53187CA36DFC9202F18C50A90CCC00F729CD47778953"
+    },
+    "join.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 4096,
+      "sha": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814"
+    },
+    "turn.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "bcrypt.dll/BCryptGenRandom"
+      ],
+      "size": 27136,
+      "sha": "7199DBC14AB8EE0647C677F900D44C1A29078CDD2E608B1A8484026022E7D927"
+    },
+    "keep.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA",
+        "bcrypt.dll/BCryptGenRandom"
+      ],
+      "size": 35840,
+      "sha": "E84DB0A900985924E1BF72B7665A2D777A2AFF949B31F40BA5590DEA3846880C"
+    },
+    "compile.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 59392,
+      "sha": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463"
+    }
+  },
+  "second": {
+    "build.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 75264,
+      "sha": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5"
+    },
+    "view.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 28672,
+      "sha": "2FE96EFCD22653212E33AB72EDD2186C31764462486EA490FDB159DBDB301410"
+    },
+    "observe.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 28672,
+      "sha": "9AA010FDA697696A1C5F89365A87C73ADF93EC84F4E3475092CC8D8DF9739284"
+    },
+    "forge.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 38400,
+      "sha": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC"
+    },
+    "relay.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 9728,
+      "sha": "3DFE3A894AA2569FD38EC8A8103EAE2F9560DFFC319389D4378F2DD18A2EF2C6"
+    },
+    "desk.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 12800,
+      "sha": "DFAF3E08961C8490E68A77D39966A7BF3E113344AC339760F950650BAD0ABADD"
+    },
+    "inspect.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 13824,
+      "sha": "E19E68B86E6D63F8175E53187CA36DFC9202F18C50A90CCC00F729CD47778953"
+    },
+    "join.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError"
+      ],
+      "size": 4096,
+      "sha": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814"
+    },
+    "turn.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "bcrypt.dll/BCryptGenRandom"
+      ],
+      "size": 27136,
+      "sha": "7199DBC14AB8EE0647C677F900D44C1A29078CDD2E608B1A8484026022E7D927"
+    },
+    "keep.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA",
+        "bcrypt.dll/BCryptGenRandom"
+      ],
+      "size": 35840,
+      "sha": "E84DB0A900985924E1BF72B7665A2D777A2AFF949B31F40BA5590DEA3846880C"
+    },
+    "compile.exe": {
+      "imports": [
+        "KERNEL32.dll/GetStdHandle",
+        "KERNEL32.dll/ReadFile",
+        "KERNEL32.dll/WriteFile",
+        "KERNEL32.dll/ExitProcess",
+        "KERNEL32.dll/GetLastError",
+        "KERNEL32.dll/CreateFileA",
+        "KERNEL32.dll/GetFileSizeEx",
+        "KERNEL32.dll/CloseHandle",
+        "KERNEL32.dll/FlushFileBuffers",
+        "KERNEL32.dll/MoveFileExA",
+        "KERNEL32.dll/GetCurrentProcessId",
+        "KERNEL32.dll/GetFileAttributesA"
+      ],
+      "size": 59392,
+      "sha": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463"
+    }
+  },
+  "program": {
+    "imports": [
+      "GetStdHandle",
+      "ReadFile",
+      "WriteFile",
+      "ExitProcess",
+      "GetLastError"
+    ],
+    "size": 2560,
+    "sha": "59782CA17C6C456A3E83173043E2DBFC5BF1EEB6441F6AFD37A8B613078F57D6",
+    "dll": "KERNEL32.dll"
+  },
+  "initial": {
+    "使用说明.txt": "C4663DC218F26615863BD38B082237B59F2CA70FA9E1887BBE4D9E3F1D553E63",
+    "build.exe": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5",
+    "cell/gate.cclng": "6ED94CFE9E7FD75808EC25A413C705EA2D213E24C7D81C266BEA37A96778FBD2",
+    "compile.exe": "793669950E8469868E3E5D431F93A34CBAEBC47B4029D553F5C3F434F38F0463",
+    "desk.exe": "DFAF3E08961C8490E68A77D39966A7BF3E113344AC339760F950650BAD0ABADD",
+    "Direct.txt": "EE486DC07BCCBD491A8985C2EB9E963FD74CBC0A35D72242F9A3009600CDCFF9",
+    "examples/chuzhi/desk.cclng": "691181B4D4F8C121540A5F2C870EA332B503ED018E5D43CF05AC05776A295FDE",
+    "examples/chuzhi/live.cclng": "0DEDF65B20674FB80A76915883847301BFC4A6F93B07FD9B4831FF8FA7B7EC5F",
+    "examples/relay/main.cclng": "C14AFAC216CC67494904BDBD9B8574F7A1C458E3DAD1A03E3A74263E5C4690CD",
+    "examples/relay/start.ints": "5598CA8BAEBBC7B0E43CB1EB118CE3B62E44C4E4EECC0F47825B7836F0E417C7",
+    "examples/sensebook/main.cclng": "4824023A1B9060AABC7F64513CECD7891A04F1E5EE84B32F1AE15A9BFF63F5DC",
+    "forge.exe": "990798D2296DF71A5CBF3B0AACA10D872AB0701FEB18A0127E6062DA2D4199EC",
+    "forge/batch.cclng": "A4B2EAE0CD0FFAF2A6350BAC490F8CDE90BD5C10FC0E41A54D85AC4154C19F37",
+    "forge/compiler.cclng": "54C67B52EB74CBA352BDFB43E3DD1FDB3BB0948C9445D3DDDB54F358377733EC",
+    "forge/demo/late.ints": "E787D0A80161CD7FA5B12AF0A8BCA638581614A60A86353A0E134217161BA431",
+    "forge/demo/open.ints": "7D47AEB94ABC1E606E73C044B19D729FA5D9337243A4C6C80A9A3B62F1DC884A",
+    "forge/handoff.cclng": "004FDC09E10A94B87E2BFA3F08AFE60475DAFB3AAD8C83F553044D7DFE8694FB",
+    "forge/inspect.cclng": "D46EA427648D970DEA0EFC5718B26B5B2F209DE62951F24345EAAA86CE756851",
+    "forge/join.cclng": "988E9126161FA5F7DF8085EA3DE950303C158320252D99A2D2CF831AB5B3D0AC",
+    "forge/observe.cclng": "27C0105FAB40A3321C075A3DAE7E5B69A31553D0B5D8792890EF17781C89FDC2",
+    "forge/view.cclng": "318AA6A7A099A118F0051BF0CCC7A9B0509FCDBD667FD2F944B28D38A4E690A9",
+    "inspect.exe": "E19E68B86E6D63F8175E53187CA36DFC9202F18C50A90CCC00F729CD47778953",
+    "join.exe": "DBE20845B057D557A52A3A7607580EFF8E85F8DA6933B1CD73F940D0F787C814",
+    "keep.exe": "E84DB0A900985924E1BF72B7665A2D777A2AFF949B31F40BA5590DEA3846880C",
+    "native/make.cclng": "6FF44BA95AC15C99CCB873C64C0DCE93BBF8BF3004E3D2B40BD0901030619963",
+    "native/port.cclng": "0E7A959C6D38FF713E3557B8F7AEF5E0CD4B87B7B220F4C5132BF95261B0DDA7",
+    "native/session.cclng": "94EFC70E0DEC7C157BBDBBE3F92CC63D71D97EDA222EE07B3A0470DD7737B250",
+    "observe.exe": "9AA010FDA697696A1C5F89365A87C73ADF93EC84F4E3475092CC8D8DF9739284",
+    "p/000": "A401B05BCA4748CB532378687F022360F36036CD9C1153F6A43F365A85EC21A1",
+    "relay.exe": "3DFE3A894AA2569FD38EC8A8103EAE2F9560DFFC319389D4378F2DD18A2EF2C6",
+    "start.exe": "98C4D16E84E2933D932238FA21EA5F554F4C9E4903206B2E060B2B89ECAD7DC5",
+    "suite/build.cclng": "5C6C057937127F2374DCD52EC0D9EB577D0967349FB13CAB415457F3673B4851",
+    "suite/profile.cclng": "7331AB115DAD4E7666DC1EDE12352115F096B8BBE0EAA2039F5A354507F64D40",
+    "suite/sample.cclng": "31BA13899D63772C5E174382FBC83C9A8F801FC55CE20959A9347BDB8FF2C3A1",
+    "suite/target.cclng": "AE0998A11CE6C9E02EF8BE7D7397B308C43CAADA8EBB7358B15B1020D524B82F",
+    "turn.exe": "7199DBC14AB8EE0647C677F900D44C1A29078CDD2E608B1A8484026022E7D927",
+    "turn/desk.cclng": "B95FC5D800479205786895CFCE4C6071275908F4F8D0204071F8CDB1C5E4D559",
+    "turn/stream.cclng": "46BDD3541B8B45038329440F76099320BDB2F88D90B8A7EDFCFEC482E4D0D347",
+    "view.exe": "2FE96EFCD22653212E33AB72EDD2186C31764462486EA490FDB159DBDB301410",
+    "w/000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262"
+  },
+  "committed": {
+    "000": "Q0NMMQo=",
+    "001": "pgEAAAEAAAAAAAAAAQAAAAIAAAC/iwAAolsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAAABAAAAAgAAAAIAAAAAAAAArmxLNA==",
+    "002": "pgEAAAIAAAABAAAAAgAAAAIAAAC/iwAAolsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAAAAAAAAAAAAAAAAACubEs0EqlmCg==",
+    "003": "pgEAAAMAAAACAAAAAwAAAAIAAAC/iwAAolsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAABAAAAAIAAAABAAAAAAAAAAAAAAASqWYK9A0GDg==",
+    "004": "pgEAAAQAAAADAAAABAAAAAIAAAC/iwAAolsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAABQAAAAMAAAABAAAAAAAAAAAAAAD0DQYO+TvrNA==",
+    "005": "pgEAAAUAAAAEAAAABQAAAAIAAAAPXAAAl2cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAAADAAAAAAAAAAAAAAD5O+s0HZ/wIA==",
+    "006": "pgEAAAYAAAAFAAAACAAAAAIAAAC/iwAAolsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAFKXAAC9fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAwAAAAEAAAAFAAAAAAAAAAAAAAAdn/Agq0x+Hw=="
+  },
+  "failure": "Exception calling \"ReadAllBytes\" with \"1\" argument(s): \"Could not find file 'D:\\ccl\\target\\suite\\v01\\gap\\p\\001'.\" at <ScriptBlock>, D:\\ccl\\experiments\\suite\\verify.ps1: line 153\r\nat <ScriptBlock>, <No file>: line 2",
+  "wall_ms": 732,
+  "scratch_bytes": 1074896.0
+}

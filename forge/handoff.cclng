@@ -1,0 +1,70 @@
+# Append one authorized transition relative to an external trusted head.
+# No hashes or display receipts decide equality. No file is updated here.
+fn history(d: Array<I64>, p: I64) -> I64:
+    require(p<len(d) and d[p]>=0 and d[p]<=320)
+    let at = p+1+10*d[p]
+    require(at<len(d))
+    return at
+
+fn already(d: Array<I64>, pos: I64, head: Array<I64>, count: I64) -> Bool:
+    let q = 3+11*count
+    let op = head[q]
+    let width = d[pos]
+    if op!=d[pos+2]:
+        return false
+    if op==1 and width!=12:
+        return false
+    if op==2 and width!=11:
+        return false
+    if op>2 and width!=5:
+        return false
+    for i in 0..width-1:
+        var field = i
+        if op==2 and i>=4:
+            field = i+1
+        if head[q+field]!=d[pos+i+2]:
+            return false
+    return true
+
+fn propose(d: Array<I64>, pos: I64, mut head: Array<I64>, n: I64, base: Array<I64>, m: I64) -> I64:
+    if d[pos+1]!=m or m>n or n>m+1:
+        reject(n,3)
+        return n
+    for k in 3..3+11*m:
+        if head[k]!=base[k]:
+            reject(n,3)
+            return n
+    if m==n:
+        return dispatch(d,pos,mut head,n)
+    if d[pos+2]>=2 and grant()!=1:
+        reject(n,4)
+        return n
+    if already(d,pos,head,m):
+        reject(n,9)
+    else:
+        reject(n,3)
+    return n
+
+fn main():
+    let d = read_ints()
+    let here = history(d,0)
+    var head = 0..3535
+    let n = resume(d,here,mut head)
+    let then = history(d,here+1+d[here])
+    var base = 0..3535
+    let m = resume(d,then,mut base)
+    let pos = then+1+d[then]
+    require(pos<len(d) and d[pos]>=4 and d[pos]<=12 and pos+1+d[pos]==len(d))
+    print(1)
+    let now = propose(d,pos,mut head,n,base,m)
+    if now==0:
+        print(0)
+        return
+    let end = 3+11*now
+    set(mut head,0,420)
+    set(mut head,1,1)
+    set(mut head,2,now)
+    print(end+1)
+    for i in 0..end:
+        print(head[i])
+    print(stamp(head,end))

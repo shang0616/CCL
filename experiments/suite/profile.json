@@ -1,0 +1,41 @@
+{
+  "schema": "suite.win64@1",
+  "program": "keep.exe",
+  "source": "suite/profile.cclng",
+  "scope": "operator-selected isolated private NTFS test copy",
+  "origin": "p/000 = 43 43 4c 31 0a",
+  "events": "p/001..064 consecutive, each 46 little-endian u32 (184 bytes), one full semantic command",
+  "fields": [
+    "422",
+    "ordinal",
+    "prior row count",
+    "result row count",
+    "speaker length, 16 Unicode scalars right-padded with zeros",
+    "alias length, 16 Unicode scalars right-padded with zeros",
+    "scope version 1..999",
+    "mode 2 add | 3 correct | 4 withdraw | 5 restore",
+    "kind 0 example | 1 meaning | 2 withdrawal | 3 restoration",
+    "example/meaning zero-based index or one-based reference",
+    "example left X count or 0",
+    "example right X count or 0",
+    "prior event checksum (initial 0)",
+    "checksum"
+  ],
+  "fold": "From 0, update (257*x+v+2) mod 1000000007 on the first 45 words. Not authenticity.",
+  "scope_key": "speaker, alias, version. Restart also resets selected speaker to 访客, version to 1 and clears alias, challenge, text and pending effect.",
+  "effects": "Only an explicit scoped declaration emits a file. Correction expands on replay into withdrawals of its current independent roots and one replacement. turn.exe never reads the profile. Neither program imports C++/JSON profiles.",
+  "replies": "UTF-8 with LF. As in turn.win64@1. A read consumes no evidence. Approval changes the document in memory only. Nonzero exit or lost reply requires reread, never blind resubmission. A prior session can detect changed bytes or a new suffix at its next check. A new process has no retained freshness anchor.",
+  "examples": [
+    "v02/teach",
+    "v02/recovered",
+    "v02/correction",
+    "v02/replay"
+  ],
+  "counterexamples": [
+    "v02/impossible",
+    "v02/blind",
+    "v02/stale",
+    "v03/illegal",
+    "v03/max"
+  ]
+}

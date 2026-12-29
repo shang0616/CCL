@@ -1,0 +1,191 @@
+#bytes
+# Layout review of a trusted Forge image. No target code is executed.
+# Reports three decimal integers: instruction, direct edge and import call counts.
+fn check(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn word(a: Array<I64>, p: I64) -> I64:
+    return a[p]+256*a[p+1]
+
+fn field(a: Array<I64>, p: I64) -> I64:
+    return word(a,p)+65536*word(a,p+2)
+
+fn displacement(a: Array<I64>, p: I64) -> I64:
+    let v = field(a,p)
+    if v>=2147483648:
+        return v-4294967296
+    return v
+
+fn ascii(a: Array<I64>, p: I64, n: I64) -> I64:
+    var v = 0
+    for i in 0..n:
+        check(a[p+i]<128)
+        v = v*128+a[p+i]
+    return v
+
+fn imports(a: Array<I64>, b: I64, va: I64):
+    check(field(a,b)==va+64 and field(a,b+12)==va+192 and field(a,b+16)==va+128)
+    for i in 20..40:
+        check(a[b+i]==0)
+    for i in 0..6:
+        var ptr = 0
+        if i<5:
+            ptr = va+224+32*i
+        for j in 1..3:
+            let p = b+64*j+8*i
+            check(field(a,p)==ptr and field(a,p+4)==0)
+    # KERNEL32.dll
+    check(ascii(a,b+192,6)==2595675677388)
+    check(ascii(a,b+198,6)==1765866550892)
+    check(a[b+204]==0)
+    # GetStdHandle
+    check(ascii(a,b+226,6)==2466898049636)
+    check(ascii(a,b+232,6)==2500171740773)
+    check(a[b+238]==0)
+    # ReadFile
+    check(ascii(a,b+258,6)==2844815598441)
+    check(ascii(a,b+264,2)==13925)
+    check(a[b+266]==0)
+    # WriteFile
+    check(ascii(a,b+290,6)==3020120994502)
+    check(ascii(a,b+296,3)==1734245)
+    check(a[b+299]==0)
+    # ExitProcess
+    check(ascii(a,b+322,6)==2403256313970)
+    check(ascii(a,b+328,5)==30005623283)
+    check(a[b+333]==0)
+    # GetLastError
+    check(ascii(a,b+354,6)==2466897932531)
+    check(ascii(a,b+360,6)==4004492654578)
+    check(a[b+366]==0)
+
+# Decode operand width from addressing modes. The only admitted RIP references
+# are the data base and calls through the import table. Return the next offset.
+fn operand(a: Array<I64>, at: I64) -> I64:
+    let mode = a[at]/64
+    let rm = a[at]%8
+    var p = at+1
+    if mode==3:
+        return p
+    if rm==4:
+        check(mode!=0 or a[p]%8!=5)
+        p = p+1
+    check(mode!=0 or rm!=5)
+    if mode==1:
+        return p+1
+    if mode==2:
+        return p+4
+    return p
+
+fn step(a: Array<I64>, pos: I64, va: I64, mut edges: Array<I64>, mut counts: Array<I64>) -> I64:
+    var p = pos
+    var prefix = 0
+    if a[p]>=64 and a[p]<=79:
+        prefix = a[p]
+        p = p+1
+    let op = a[p]
+    p = p+1
+    if op==232 or op==233 or (op==15 and a[p]>=128 and a[p]<=143):
+        check(prefix==0)
+        if op==15:
+            p = p+1
+        let dest = p+4+displacement(a,p)
+        set(mut edges,pos,dest)
+        check(dest>=512 and dest!=pos)
+        let n = counts[1]+1
+        set(mut counts,1,n)
+        return p+4
+    if (op==255 and a[p]==21) or (op==141 and a[p]==53):
+        let addr = p+5-512+4096+displacement(a,p+1)
+        if op==255:
+            check(prefix==0 and addr>=va+128 and addr<va+168 and addr%8==0)
+            let n = counts[2]+1
+            set(mut counts,2,n)
+        else:
+            check(prefix==76 and addr==va)
+            let n = counts[3]+1
+            set(mut counts,3,n)
+        return p+5
+    if (op>=80 and op<=90) or op==153 or op==195 or op==201 or op==204:
+        return p
+    if op>=184 and op<=191:
+        if prefix>=72:
+            return p+8
+        return p+4
+    if op==106 or op==60:
+        return p+1
+    if op==104 or op==61:
+        return p+4
+    if op==15:
+        let ext = a[p]
+        check(ext==175 or ext==182 or (ext>=144 and ext<=159))
+        return operand(a,p+1)
+    let ext = (a[p]/8)%8
+    if op==255:
+        check(ext==0 or ext==1 or ext==6)
+    if op==247:
+        check(ext==3 or ext==6 or ext==7)
+    if op==143 or op==198 or op==199:
+        check(ext==0)
+    let end = operand(a,p)
+    if op==107 or op==128 or op==131 or op==198:
+        return end+1
+    if op==129 or op==199:
+        return end+4
+    check(op==1 or op==41 or op==49 or op==57 or op==59 or op==133 or op==136 or op==137 or op==138 or op==139 or op==141 or op==143 or op==247 or op==255)
+    return end
+
+fn decimal(n: I64):
+    if n>=10:
+        decimal(n/10)
+    print(48+n%10)
+
+fn main():
+    let a = read_ints()
+    check(len(a)>=1536 and len(a)%512==0)
+    let pe = field(a,60)
+    check(word(a,0)==23117 and pe==128 and field(a,pe)==17744)
+    check(word(a,pe+4)==34404 and word(a,pe+6)==2 and word(a,pe+20)==240)
+    let o = pe+24
+    check(word(a,o)==523 and field(a,o+16)==4096)
+    check(field(a,o+32)==4096 and field(a,o+36)==512 and field(a,o+60)==512)
+    let rx = o+240
+    let rw = rx+40
+    check(field(a,rx+12)==4096 and field(a,rx+20)==512 and field(a,rx+36)==1610612768)
+    let size = field(a,rx+8)
+    let base = field(a,rw+20)
+    let va = field(a,rw+12)
+    check(size>0 and base==len(a)-512 and base==512+field(a,rx+16))
+    check(size<=base-512 and size>base-1024)
+    check(va==4096*(2+(size-1)/4096) and field(a,o+56)==va+33554432)
+    check(field(a,rw+8)==33554432 and field(a,rw+16)==512 and field(a,rw+36)==3221225536)
+    check(field(a,o+108)==16 and field(a,o+120)==va and field(a,o+124)==40)
+    check(field(a,o+208)==va+128 and field(a,o+212)==48)
+    check(field(a,o+152)==va+400 and field(a,o+156)==12)
+    for i in 0..16:
+        if i!=1 and i!=5 and i!=12:
+            check(field(a,o+112+i*8)==0 and field(a,o+116+i*8)==0)
+    check(field(a,base+400)==4096 and field(a,base+404)==12 and field(a,base+408)==0)
+    imports(a,base,va)
+    let end = 512+size
+    var edges = 0..end
+    var counts = 0..4
+    for i in 0..4:
+        set(mut counts,i,0)
+    var p = 512
+    while p<end:
+        set(mut edges,p,0)
+        p = step(a,p,va,mut edges,mut counts)
+        let total = counts[0]+1
+        set(mut counts,0,total)
+    check(p==end and counts[2]>0 and counts[3]==1)
+    # Unvisited vector entries retain their own index. A self-edge is
+    # deliberately outside this profile, so each target must differ from it.
+    for i in 512..end:
+        let dest = edges[i]
+        if dest!=0 and dest!=i:
+            check(dest<end and edges[dest]!=dest)
+    for i in 0..3:
+        decimal(counts[i])
+        print(10)

@@ -1,0 +1,16 @@
+{
+  "id":"cell.win64@1",
+  "scope":"isolated_local_simulator",
+  "parent":"docs/evidence/forge/index.json",
+  "question":"Can an unchanged native CCL toolchain perform the head selection, conditional update, independent append check and recovery decisions for a real append-only local session?",
+  "baseline":"H01 checked the two heads supplied by its caller. Compare the exact request and state words to H01 and a separate record reconstruction. A count-only check would allow two histories with an identical revision.",
+  "limits":{"events":240,"input_words":10000,"state_bytes":131072,"wall_s":180,"children":240,"evidence_mib":8,"scratch_mib":32},
+  "inputs":"Trusted owner selects an existing private local NTFS simulation directory and a fixed entry. Client frame = previous response (0 0 at creation) then one length-prefixed request. No paths or permissions in frames. Only the trusted adapter receives paths.",
+  "assumptions":"Windows x64, cmd /d /a, same-directory directory rename, ASCII canonical names v0 to v240, cooperative writers, no rollback, deletion, junctions, tampering, shared/network drives or other programs in the dedicated session. Retain abandoned work separately. No existing real archive may be targeted.",
+  "protocol":"Initialize a fresh root with v0/head.ints. Each accepted append publishes one ready directory under a new sequential name. A competing writer cannot overwrite a winning name. On nonzero exit never use partial output. Re-read from the trusted directory. If interruption follows publication but precedes reply, exact retry returns code 9 without appending. Codes 0,2,3,4,5,6,7,8,9 do not write committed history. Empty or malformed input never authorizes an effect.",
+  "checks":["clean native rebuild, source and image identity","real two-process contention at the same head","stop before and after the rename with no answer then retry","same revision different history, same answer different roots, withdrawal and replay","reject an injected bad proposal, permission mismatch, malformed index and damaged state","identify a boundary that cannot be distinguished from legal history"],
+  "risks":"Generation identity and layout checks can miss a shared semantic error. The checker must reconstruct the appended record and authorization without using the proposal's decision code as proof. The old receipt and fresh output are distinct. Directory continuity alone cannot detect removal of the entire suffix.",
+  "stop":"Stop on any unintended publication, head damage, mismatched candidate vs independent history, unbounded operation or evidence budget. No claim of power-loss durability, malicious-client isolation, autonomous learning, complete self-hosting, default change or external release.",
+  "formal_freeze":false,
+  "default_switched":false
+}

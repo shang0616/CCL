@@ -1,0 +1,55 @@
+# Only the kit may read files, never its generated dialogue.
+fn units(mut src: Array<I64>, id: I64) -> I64:
+    let entry = 230192366
+    if id==16:
+        var p = part(mut src,0,0,0,entry)
+        p = part(mut src,p,1,0,0)
+        p = part(mut src,p,2,0,439250031737317)  # through part
+        p = part(mut src,p,3,0,entry)
+        p = part(mut src,p,4,0,entry)
+        return part(mut src,p,5,0,0)
+    if id==17:
+        var p = part(mut src,0,6,0,3944371352311)
+        p = part(mut src,p,7,0,213464308)
+        return part(mut src,p,8,0,0)
+    ensure(id==18)
+    return part(mut src,0,0,0,0)
+
+fn identical(w: Array<I64>, total: I64, id: I64):
+    var content = 0..131072
+    ensure(slotio(0,id,mut content,0)==total)
+    for i in 0..total:
+        ensure(content[i]==w[10000+i])
+
+fn compile(id: I64):
+    var buf = 0..69000
+    let n = units(mut buf,id)
+    var w = 0..540000
+    var total = 0
+    if id==17:
+        var src = 0..n
+        for i in 0..n:
+            set(mut src,i,buf[i])
+        total = dialog(src,mut w)
+    else:
+        var a = 0..n+2
+        for i in 0..n:
+            set(mut a,i,buf[i])
+        set(mut a,n,10)
+        set(mut a,n+1,0)
+        if id==16:
+            total = bundle(a,n,mut w)
+            identical(w,total,15)
+        else:
+            total = assemble(a,n,mut w,0)
+    ensure(total>0 and total<=131072)
+    var b = 0..total
+    if slotio(2,id,mut b,0)<0:
+        for i in 0..total:
+            set(mut b,i,w[i+10000])
+        ensure(slotio(1,id,mut b,total)==total)
+    identical(w,total,id)
+
+fn main():
+    for id in 16..19:
+        compile(id)

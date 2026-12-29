@@ -1,0 +1,7 @@
+{
+  "parent": "seed.windows.x64@1",
+  "hypothesis": "Differential examples with --no-project may miss privilege and source attribution errors.",
+  "before": "Revision 04 selected the first ancestor manifest with no repository boundary.",
+  "invariants": ["Stop implicit discovery at the nearest repository root. Explicit selection still works.", "Bad manifests must identify the manifest. Locale conflicts and invalid UTF-8 identify original byte offsets.", "IR is not an executable input.", "Use the same isolated deployment, reference comparison, budget and rollback checks. No override on failure."],
+  "scope": "Old file contract, no new language features."
+}

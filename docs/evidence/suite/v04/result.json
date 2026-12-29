@@ -1,0 +1,46 @@
+{
+  "run": "v04",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "calls": {
+    "reference": {
+      "exe": "ccl.exe",
+      "image": "9561A24E34B2CA4E1CBAF6487CEE3B2B583EF3B403A1AB3D954A066A64A7C655",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 1373,
+      "cpu_ms": 437.5,
+      "stderr": "",
+      "stdout_sha": "371C746EF34D3FF2936C8127CC5138E93149CAB43CCE800AA9203AE10E3500BD",
+      "size": 389855
+    }
+  },
+  "dialogues": {},
+  "ok": false,
+  "experiment": "suite.origin@1",
+  "input": {
+    "body": "2C9AB1BA9CB0ACDE78E09D883E5DE585DF508D27A46AD873EA5FA09D8522D457",
+    "adapter": "3F8FBFBC52DDDE650BFDD05290D75501F9E1686F472CE9A9FA6ED63365E0E7EB",
+    "packed": "86901A24BD28E11789A4A2DEA2E502703B6B9600481FC78DFB7BF1B620F81AF1",
+    "words": 9250
+  },
+  "args": [
+    "run",
+    "emit.cclng",
+    "--no-project",
+    "--locale",
+    "en",
+    "--input",
+    "body.ints",
+    "--steps",
+    "40000000",
+    "--quota-bytes",
+    "16000000",
+    "--output-bytes",
+    "4194304",
+    "--json"
+  ],
+  "failure": "Cannot find an overload for \"CopyTo\" and the argument count: \"1\". at <ScriptBlock>, D:\\ccl\\experiments\\suite\\origin.ps1: line 76\r\nat <ScriptBlock>, <No file>: line 2",
+  "wall_ms": 1933,
+  "scratch_bytes": 217685.0
+}

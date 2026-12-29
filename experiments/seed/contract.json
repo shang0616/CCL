@@ -1,0 +1,12 @@
+{
+  "id": "seed.windows.x64@1",
+  "purpose": "Remove Rust from current Windows core and its offline rebuild, without importing a prebuilt compiler image or running historical generators.",
+  "parent": "docs/evidence/live/index.json",
+  "trusted": ["Windows x64 and filesystem", "GCC MinGW-w64 C++20 and static runtime", "PowerShell for source packaging and build invocation"],
+  "candidate": "A replaceable typed S0 seed and a CCL block assembler. Bootstrap the assembler from source, assemble its own executable schedule again, compare generations, verify every branch independently and run other programs through it.",
+  "invariants": ["CCL retains queue decisions, root revision, desk scope and edits", "no Rust, Python, Cargo, frozen IR or generated answers among build inputs", "no interpreter fallback", "phase and effect limits preserved", "no external effect on replay"],
+  "checks": ["fresh source allowlist build twice with empty target directories", "standalone environment without tool PATH", "compare public live and desk behavior, relay checkpoints, corrupt states, permission and recovery", "separate archived S0 oracle outside clean build only", "unseen sources, IR roundtrip, wrong types and modes, malformed input, short circuit, bounded faults and cleanup"],
+  "limits": {"source_bytes":1048576,"ir_bytes":16777216,"input_elements":10000,"input_bytes":1048576,"call_depth":64,"live_steps":2000000,"relay_steps":1500000,"public_wall_s":600,"evidence_mib":24},
+  "exit": "Do not switch defaults on a required workload mismatch, wrong branches, accepted unauthorized writes, missed faults or dependence on a historical tool. Preserve failures. No full self-hosting or new language freeze claim.",
+  "formal_freeze": false
+}

@@ -1,0 +1,22 @@
+g++.exe: fatal error: cannot execute 'cc1plus': CreateProcess: No such file or directory
+compilation terminated.
+seed compilation failed
+At D:\ccl\target\seed-dev\clean01\restore1\seed\build.ps1:51 char:26
++     if ($LASTEXITCODE) { throw "seed compilation failed" }
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (seed compilation failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : seed compilation failed
+ 
+Core build failed. Refusing to start an older executable.
+At D:\ccl\target\seed-dev\clean01\restore1\tools\core.ps1:9 char:28
++ ... DE -ne 0) { throw 'Core build failed. Refusing to start an older exec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Core build fail...der executable.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Core build failed. Refusing to start an older executable.
+ 
+passed=False ms=1840
+Exception: D:\ccl\experiments\seed\clean.ps1:44
+Line |
+  44 |              if($LASTEXITCODE){throw "clean build $n"}
+     |                                ~~~~~~~~~~~~~~~~~~~~~~
+     | clean build 1

@@ -1,0 +1,7 @@
+{
+  "source": "#!ccl locale=en\nfn main():\n    var a = 0..2\n    set(mut a,0,len(a))\n    print(a[0])\r\n",
+  "seed_json": "{\"diagnostic\":{\"code\":\"E_BORROW\",\"message\":\"E_BORROW\",\"span\":{\"end\":65,\"start\":64},\"trace\":[]},\"file\":\"D:\\\\ccl\\\\target\\\\forge\\\\r02/borrow.cclng\",\"status\":\"error\"}",
+  "seed_exit": 1,
+  "candidate_exit": 0,
+  "candidate_bytes": 2560
+}

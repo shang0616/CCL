@@ -1,0 +1,18 @@
+{
+  "id": "forge.win64@1",
+  "scope": "public bounded compiler and application experiment, no default replacement",
+  "parent": "docs/evidence/seed/index.json",
+  "question": "Can CCL itself construct, link, run and rebuild its compiler, then use the same tool on genuine queue and belief revision programs without the C++ toolchain?",
+  "hypothesis": "An executable common subset is more useful than extending a catalog of extractable functions. A machine-code compiler is one candidate, not a language requirement.",
+  "alternative": "Keep symbolic S0 and full replay. Do not switch when type, fault, permission or persistence guarantees are missing.",
+  "risks": ["Two generations may reproduce one bug. Compare to the previous interpreter, hand predictions, a source intervention, malformed cases and independent PE inspection.", "Compilation does not grant evidence, publication or action authority. Only controlled, locally authored source is run.", "Frame checking and output equality cannot prove compiler correctness or eliminate the initial root of trust."],
+  "profile": {
+    "source": "ASCII, four-space suites, LF/CRLF, top-level functions declared before use including self recursion; I64, Bool, Unit, local 0..n vectors, explicitly mutable or read-only vector arguments, nonescaping arrays. No implicit heap copy, no array return or rebinding. Restricted subset, not all S0 diagnostics or borrow analysis.",
+    "abi": "Win64 console, redirected streams only. The first line #bytes selects byte input and output. Otherwise newline-delimited signed decimal I64. Single immutable read_ints snapshot. Stage zero packs source only for the existing S0 input limit. No target may choose external effects or splice raw instructions.",
+    "runtime": "Checked signed arithmetic, unsigned bounds check, short circuit, frame region restored on return, loop and call fuel, bounded buffers, no effects before successful computation. Controlled faults exit nonzero, do not publish a partial program.",
+    "authority": "Native applications are pure frame transforms. Live observation permission stays with the external caller. The production lock, state publication, user consent and rollback path stay unchanged."
+  },
+  "limits": {"source_bytes":69000,"functions":128,"arguments":12,"locals":128,"depth":64,"fuel":100000000,"input_bytes":131072,"output_bytes":1048576,"heap_mib":24,"seed_steps_per_attempt":400000000,"wall_seconds":900,"evidence_mib":32,"initial_builds":10,"processes":350},
+  "criteria": ["Independent output paths from the C++ source seed and native compiler", "two native rebuilds, byte identity, rebuild a changed implementation, restore originals", "compile real relay, linked live and desk, compare checkpoint continuations, wrong authority, undo/restore and counterexamples", "inspect emitted Windows images and dependencies; save negative cases, budgets and exact sources"],
+  "stop": "Abort an affected route on unexpected writes, unsafe code, tool fallback or budget exhaustion. Retain failed variants, do not promote partial capability to the default core. No external release, training or autonomous modification."
+}

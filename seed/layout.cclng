@@ -1,0 +1,38 @@
+#!ccl locale=en
+# Each input block has its nonterminal instruction count and a symbolic exit.
+# 0 return, 1 unreachable, 2..4097 jump, 4098+4096*y+n branch.
+# Emit a linear instruction tape: opcode and two absolute successor addresses.
+fn main():
+    let d = read_ints()
+    let n = len(d)/2
+    if n==0 or n>4096 or len(d)!=n*2:
+        print(-1)
+        return
+    var address = 0..n
+    var pc = 0
+    for block in 0..n:
+        let size = d[2*block]
+        if size<0 or size>1048576:
+            print(-1)
+            return
+        set(mut address,block,pc)
+        pc = pc+size+1
+    print(pc)
+    for block in 0..n:
+        let op = d[2*block+1]
+        if op<0:
+            print(-1)
+            return
+        if op<2:
+            print(op)
+            print(-1)
+            print(-1)
+        else:
+            if op<4098:
+                print(2)
+                print(address[op-2])
+                print(-1)
+            else:
+                print(3)
+                print(address[(op-4098)/4096])
+                print(address[(op-4098)%4096])

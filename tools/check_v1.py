@@ -268,7 +268,26 @@ check('独立输入工作保留原896条身份',len(prior_rows)==prior_bound['co
 history_bound=json.loads((ROOT/'docs/evidence/bound-input/historical-evidence-manifest.json').read_text('utf-8'))
 changed=[p for p,h in history_bound['files'].items() if not (ROOT/p).is_file() or sha(ROOT/p).lower()!=h]
 check('全部26000份已发布证据字节不变',not changed and len(history_bound['files'])==26000,changed)
-changed=[p for p,h in bound['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(ROOT/'docs/evidence/bound-input/final-01/inputs'/p).lower()!=h]
+replaced = {"runtime/bound_input.rs", "runtime/interpreter.rs", "启动CCL.cmd"}
+def frozen_source(path):
+    if path in replaced:
+        return ROOT / "docs/history/pre-live" / (Path(path).name + ".txt")
+    return ROOT / path
+
+# Check the current replacement separately. Each historical batch must still
+# match its own original manifest AND its independently stored executed inputs.
+live = ROOT / "docs/evidence/live"
+current = json.loads((live/"sources.json").read_bytes())["source_files"]
+entry = json.loads((live/"index.json").read_bytes())["sha256"]
+latest = json.loads((ROOT/"docs/evidence/seed/index.json").read_bytes())["entry_sha256"]
+drift = [p for p in replaced if p.startswith("runtime/") and sha(ROOT/p).lower() != current[p]]
+for p in ("tools/core.ps1", "启动CCL.cmd", "启动初知.cmd"):
+    if sha(ROOT/"docs/history/pre-seed"/(Path(p).name+".txt")).lower() != entry[p]:
+        drift.append("pre-seed/" + p)
+    if sha(ROOT/p).lower() != latest[p]:
+        drift.append(p)
+check("原运行时、两代独立入口及当前替换身份",not drift,drift)
+changed=[p for p,h in bound['source_manifest'].items() if sha(frozen_source(p)).lower()!=h or sha(ROOT/'docs/evidence/bound-input/final-01/inputs'/p).lower()!=h]
 check('输入能力代码与真实测试输入身份绑定',bound['passed'] and not changed and all(c['passed'] and not c['timed_out'] for c in bound['commands']+bound['checks'] if 'timed_out' in c) and all(c['passed'] for c in bound['checks']),changed)
 rust=[c for c in bound['commands'] if c['name'] in ['rust-test-debug','rust-test-release']]
 check('已验收宿主输入Rust两配置实测保留（本轮未重跑）',len(rust)==2 and all(c['passed'] and c['tests']==76 for c in rust) and bound['rust_integration_tests_per_configuration']==76)
@@ -311,7 +330,7 @@ active_root=ROOT/'docs/evidence/active-observation'
 active=json.loads((active_root/'final-01/results.json').read_text('utf-8'))
 directed=json.loads((active_root/'directed-01/results.json').read_text('utf-8'))
 active_freeze=json.loads((active_root/'freeze-01/freeze.json').read_text('utf-8'))
-changed=[p for p,h in active['source_manifest'].items() if sha(ROOT/p).lower()!=h or sha(active_root/'freeze-01/inputs'/p).lower()!=h or active_freeze['source_manifest'].get(p)!=h]
+changed=[p for p,h in active['source_manifest'].items() if sha(frozen_source(p)).lower()!=h or sha(active_root/'freeze-01/inputs'/p).lower()!=h or active_freeze['source_manifest'].get(p)!=h]
 check('主动观察冻结68项来源与实际执行身份一致',active['passed'] and directed['passed'] and not changed and len(active['source_manifest'])==68 and active['source_manifest']==directed['source_manifest'] and active['artifacts']==active_freeze['artifacts']==directed['artifacts'] and active['freeze_sha256']==sha(active_root/'freeze-01/freeze.json').lower() and not active_freeze['heldouts_generated'],changed)
 prior_active=json.loads((active_root/'prior-traceability-identity.json').read_text('utf-8'))
 prior_rows=[r for r in rows if r['id'] in set(prior_active['ids'])]
@@ -347,7 +366,7 @@ experience_document_checks.verify(ROOT,rows,check,sha)
 import experience_recovery_checks
 experience_recovery_checks.verify(ROOT,rows,check,sha)
 import experience_attribution_checks
-experience_attribution_checks.verify(ROOT,rows,check,sha)
+experience_attribution_checks.verify(ROOT,rows,check,sha,frozen_source)
 passed = all(c["passed"] for c in checks)
 print(json.dumps({"scope": "v1 archive only", "passed": passed, "checks": len(checks),
                   "failures": [c for c in checks if not c["passed"]]}, ensure_ascii=False, indent=2))

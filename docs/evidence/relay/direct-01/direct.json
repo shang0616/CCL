@@ -1,0 +1,42 @@
+{
+  "supervisor": "pwsh 7.7.0",
+  "environment": [
+    "SystemRoot",
+    "PATH="
+  ],
+  "exe": "D:\\ccl\\target\\gen2-governance-01\\build\\release\\ccl.exe",
+  "calls": [
+    {
+      "args": "run examples/relay/main.cclng --no-project --input examples/relay/start.ints --steps 1500000",
+      "code": 0,
+      "pid": 19780,
+      "cpu": 0.171875,
+      "wall": 0.2120682,
+      "stderr": "resources: live_buffers=0, live_bytes=0, explicit_copy_elements=0\n"
+    },
+    {
+      "args": "run examples/relay/main.cclng --no-project --input docs/evidence/relay/direct-01/1.ints --steps 1500000",
+      "code": 0,
+      "pid": 6404,
+      "cpu": 0.15625,
+      "wall": 0.182981,
+      "stderr": "resources: live_buffers=0, live_bytes=0, explicit_copy_elements=0\n"
+    },
+    {
+      "args": "run examples/relay/main.cclng --no-project --input docs/evidence/relay/direct-01/2.ints --steps 1500000",
+      "code": 0,
+      "pid": 47484,
+      "cpu": 0.15625,
+      "wall": 0.1891496,
+      "stderr": "resources: live_buffers=0, live_bytes=0, explicit_copy_elements=0\n"
+    },
+    {
+      "args": "run examples/relay/main.cclng --no-project --input docs/evidence/relay/direct-01/3.ints --steps 1500000",
+      "code": 0,
+      "pid": 26848,
+      "cpu": 0.15625,
+      "wall": 0.1829508,
+      "stderr": "resources: live_buffers=0, live_bytes=0, explicit_copy_elements=0\n"
+    }
+  ]
+}

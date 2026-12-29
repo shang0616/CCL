@@ -1,0 +1,34 @@
+{
+  "scope": "v1 archive only",
+  "passed": false,
+  "checks": 157,
+  "failures": [
+    {
+      "check": "输入能力代码与真实测试输入身份绑定",
+      "passed": false,
+      "details": [
+        "runtime/bound_input.rs",
+        "runtime/interpreter.rs",
+        "启动CCL.cmd"
+      ]
+    },
+    {
+      "check": "主动观察冻结68项来源与实际执行身份一致",
+      "passed": false,
+      "details": [
+        "runtime/bound_input.rs",
+        "runtime/interpreter.rs",
+        "启动CCL.cmd"
+      ]
+    },
+    {
+      "check": "归属补丁91项当前源码与新冻结原始回归对应",
+      "passed": false,
+      "details": [
+        "runtime/bound_input.rs",
+        "runtime/interpreter.rs",
+        "启动CCL.cmd"
+      ]
+    }
+  ]
+}

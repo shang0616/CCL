@@ -1,0 +1,64 @@
+{
+  "seed": "9561A24E34B2CA4E1CBAF6487CEE3B2B583EF3B403A1AB3D954A066A64A7C655",
+  "source": "7861704E6AEB0364FF9A6BA980054D2EC5C745B9AF70DCBF2833D476F9F11832",
+  "words": 4853,
+  "args": [
+    "run",
+    "compiler.cclng",
+    "--no-project",
+    "--locale",
+    "en",
+    "--input",
+    "source.ints",
+    "--steps",
+    "400000000",
+    "--quota-bytes",
+    "16000000",
+    "--output-bytes",
+    "4194304",
+    "--json"
+  ],
+  "passed": false,
+  "exit": 1,
+  "cpu_ms": 109.375,
+  "stderr": "",
+  "stats": {
+    "allocation_attempts": 4,
+    "allocations": 4,
+    "explicit_copy_elements": 0,
+    "freed_buffers": 4,
+    "live_buffers": 0,
+    "live_bytes": 0,
+    "peak_bytes": 5870536,
+    "resource_events": [
+      "allocate:1:38824",
+      "allocate:2:271712",
+      "allocate:3:1240000",
+      "allocate:4:4320000",
+      "release:4",
+      "release:3",
+      "release:2",
+      "release:1"
+    ],
+    "steps": 4311485
+  },
+  "failure": {
+    "code": "E_DIV_ZERO",
+    "message": "E_DIV_ZERO",
+    "span": {
+      "end": 587,
+      "start": 586
+    },
+    "trace": [
+      {
+        "end": 31481,
+        "start": 31475
+      },
+      {
+        "end": 33815,
+        "start": 33807
+      }
+    ]
+  },
+  "wall_ms": 188
+}

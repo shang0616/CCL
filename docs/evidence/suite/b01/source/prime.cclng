@@ -1,0 +1,14 @@
+#cut main
+# Cross generation. The builder uses the same CCL backend without this entry.
+fn main():
+    let src = read_ints()
+    let n = len(src)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,src[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = suite(a,n,mut w)
+    for j in 0..total:
+        print(w[10000+j])

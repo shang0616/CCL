@@ -1,0 +1,12 @@
+{
+  "id":"turn.win64@1",
+  "parent":"docs/evidence/direct/index.json",
+  "scope":"isolated_utf8_stream",
+  "goal":"Replace C++ line framing, UTF-8 parsing, scope, correction, preview and confirmation for a bounded Chinese in-memory protocol. Keep the original desktop entry, legacy persistence and default host unchanged.",
+  "boundary":"Trusted Direct 1 native images and audited sources only. Anonymous UTF-8 byte streams only. No files, sockets or child launches in the session. No history after exit. No caller language, shell, clock or scoring data in the decision path. Windows supplies IO and the challenge bytes. User controls input and output. This is a confirmation check, not authentication.",
+  "input":"A newline-terminated UTF-8 command with optional CR. Up to 1600 bytes before LF, 400 scalars and 240 in the document. Reject invalid encoding, controls and bidi overrides. At most 96 X and one separator | or 柳. Each nextline(mut buf) flushes pending bytes and returns length or -1 for EOF between commands, filling eight random bytes then input bytes. No valid final command without newline.",
+  "rules":"Bounded in-memory changes to X only. A new command consumes a pending challenge (except 查看). Require the exact issued lower-case 16 hex digits and explicit 确认 followed by a single space. Cancel on invalid input, new goal, scope change, revision or conflict. No inferred observation or approval. Six interpretations as in sensebook. Append-only local evidence scoped by speaker, name and version.",
+  "counterexamples":["host supplies no token, X ordinal or sense","wrong, reused, delayed or other-session confirmation","same X count with different boundary","invalid UTF-8 and incomplete command","withdraw or restore one of two active roots","correct a conflict without changing unrelated speakers or versions","prior native desk on the same numeric frames"],
+  "limits":{"processes":96,"elapsed_s":180,"evidence_mib":8,"scratch_mib":24,"commands":128,"rows":64,"source_bytes":69000},
+  "stop":"Preserve failed runs. Stop on token bypass, unsafe effects, evidence leakage, unmatched prior kernel where semantics coincide or resource limit. No production transition, no training, no architecture freeze."
+}

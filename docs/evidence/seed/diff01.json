@@ -1,0 +1,2037 @@
+{
+  "reference": "A07CA475101FC525F657C26359EB63EFCAF95408D1CA0FAE08A4611637D4361A",
+  "candidate": "63EEE66A0D2E985CCADCCAF6FCD820B49468DB0D42A280B7D3EF2E28ECB657EE",
+  "elapsed_ms": 9668,
+  "all": 143,
+  "run": 28,
+  "failures": 0,
+  "rows": [
+    {
+      "path": "examples/active-observation/agent-en.cclng",
+      "source": "650E23E810F343C236D7D699D82F920EA457A4472563CE39EE5882FD59E24195",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/active-observation/agent.cclng",
+      "source": "1DBF5A5257816B4FFBC986376D94619C116724D75D81530E97D71387CBC2EBDC",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/anchors/main.cclng",
+      "source": "0B18470A75F1C842BF56F8DEDCDFBCD9CD178E0DC47F0894C89B6997DBB9B090",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/applicability/learn.cclng",
+      "source": "2DBCB15B77223C0CFF23C26C9F18689F5C09A5D0171A6FDF8B363FEEB5D69518",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/arguments/main.cclng",
+      "source": "BBB0A859E386982875CF29BCEB9CC5F9B8AC39604E2807665D60A4E12B2B40D4",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/assumptioncheck/main.cclng",
+      "source": "C86E19FE037B8B10CE8F8E34E650D580F966FA594E94952E94493DF503278303",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b1/seed.cclng",
+      "source": "E6BA6EBDFDD0AEF3E84E95CF6D0B5D81B3189180B35F17A42D92296956D96EDB",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b10/resolve.cclng",
+      "source": "690F6DBC25C0466D7284E687C678CED0D3D28F19366F7DBF3C7C1B9C29FC8931",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b11/emit.cclng",
+      "source": "1DD81A66A2281B1ABBEB07B12C7380A6189E0465DEEA4C369F75D424E6361E59",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b11/resolve.cclng",
+      "source": "322513E9D76E1F5412585982BD03AECB8A8CA91ED22EB73A3430476550952F82",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b12/pair.cclng",
+      "source": "9DB8F2880AD14B2FDCE27CE0F8DF2043A51316A7343925D03229957F9697A28F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b13/edits.cclng",
+      "source": "5395ADD7DD78613C4EBAE94BECD2501E297AF3589FB1BCECC1A312ECC24B07D3",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b14/check.cclng",
+      "source": "919A6A9BDA51006352FC62ACF1493A1B94D775C6D0B4A87921D552177BFCE250",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b15/objects.cclng",
+      "source": "FCD141D4E49C3BA51EE26C46EFA170A606C5E64FCA44821DE37D199D4B8E06F4",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b16/apply.cclng",
+      "source": "4B474D0CD1D4ECC78EB47A7AA1BAF2D5A8F17DAEB018EE55C9275988CC193855",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b16/lower.cclng",
+      "source": "044F164A8FCC21B7F513C001A5F60728A1F48798765F59220225F6B06B594B8F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b16/unpack.cclng",
+      "source": "354A07562E6DE45CD72218BDDA32206EE3042932598D28FDC8821E525B4210BE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b17/derive.cclng",
+      "source": "5A8003A0B26F7973DE140C67744A6747F7D753558F0C2FF27203D4C122AC69E6",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b17/execute.cclng",
+      "source": "DFE7924207998403F810350B63E4065D2E2D5DA0D5C4618E755CB288E56D7AEE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b18/build.cclng",
+      "source": "B52BADFC32152EB93D6116F419850D50EE39B14AA9AB5EF261C4C24980FAA909",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b18/compact.cclng",
+      "source": "2611DDBB1C266B22899B91A9098013AD00F5665872FACE15CEFFECFA0CC76801",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b18/machine.cclng",
+      "source": "52C1DDC8DAAE0CC49E7B0B3D9B13F09472F9D85456C55ADAFFB6FD897A3F1EB9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b19/select.cclng",
+      "source": "185AAE5389C9931FA3512756B7DE50F38F300AC10FF5B7C6963D007F1AF73360",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b2/machine.cclng",
+      "source": "AE2AF5C06631681CF3BA79FF08B6940FF5058C0C4E3B226AA42A8FC89E9C2637",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b2/seed.cclng",
+      "source": "968A01A91BE3EAAF8DB0CC233CE509284CD04031E3168613AFB7E268F9D4ADFF",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b20/thread.cclng",
+      "source": "0B4F36B6DE41DA5534DFA6097703BC591770F5F9CD5DDD71B98452B34C31A87F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b21/assemble.cclng",
+      "source": "9136C26EB676501073FC727DB615AC3FB7520355AC98D89C18E3270EAFEA0604",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b21/separate.cclng",
+      "source": "838A4C0890DFE99AC0B738EEE01ABF216668B1B747200A531F9F09B58CDD83D1",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b22/generate.cclng",
+      "source": "9A54B74DA39D8727AD9DE58881F5DB293BDF6A5DF353866214D0A340CCBDD737",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b23/generate.cclng",
+      "source": "FB517132508324F77A186BC5FEC497DF14FC7CF1652D6AA6DAC4D8745845BBF1",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b24/check.cclng",
+      "source": "14EF5790F942DA980B8FEE35FE15E435A105969F322F4823DD832F6501FD4717",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/apply.cclng",
+      "source": "ACDB0AE294D82D8C105046458E9727E247F0AFC6235CB10E993203191FB5EEEB",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/check.cclng",
+      "source": "BF09AFA146D6230F385C6014734AFF1BB13BDEB0C79285F6BB54C688A2EF12F9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/header.cclng",
+      "source": "1903084B354398750E19648DC94F6247162C7ABEDC825A45F75D421EB87EFDEA",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/link.cclng",
+      "source": "75BCD63ACA7117029AB71062C296EDD74128F522694BDB87F1CF145F12AF3B2D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/lower.cclng",
+      "source": "3DB1FB72ADCF0E6135F025818EBA6B078E2BA4B2DA9928B2866A6CCE196C76E8",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b25/reader.cclng",
+      "source": "900640B1D43785B32EB7D0DE015F0CFB24572B54D80C8E30D1A71786729090EB",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b2d/machine.cclng",
+      "source": "D99F3905C4A5ED1FAE30A0538A566E3A8E5F2FCECA1D3CDC660D019DF5D886FA",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b3/bound.cclng",
+      "source": "143997BFCD3A63DEF2FFB0CA95860E7A6A0FDF9128F6A2BAC97855ADD7222EAC",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b4/verify_run.cclng",
+      "source": "FC9CAA067F044429FB427449796DBDFBFF5A4DE41A1F9CBFFF4F0E4793C800E8",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b5/chain.cclng",
+      "source": "DCAFB6DEC4FF7207AA65FC38A28D91C614447F02E5C88E542411B6150BF37425",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b6b/window.cclng",
+      "source": "DC17E3DC71D47ACB338D9B005AC357909D6C8E01DEDB35ADDEDB3382A1E1BB19",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b8/direct.cclng",
+      "source": "4E86B7F335432A89031F6D69FD10A81817F97B103A91971EE6FBCD0B82053681",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b8/emit.cclng",
+      "source": "A693985F989A6841209DDC88F03098B29699458ACB591C65FCB8DF655C72DADE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/b9/coff.cclng",
+      "source": "4F0578FAD7D711F6C2491B33418BA72EBD805637C63720AB30E07FEEBB0D6D32",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/bindings/main.cclng",
+      "source": "70B6E7F29E5A88F90CF62E610DC88C43F62F04C4BA7510DAABC7A996CD700D9B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/blindspot/probe.cclng",
+      "source": "BAC5867DDDBA5E778976F35B318AB7874D4FDE951413AE8E1E0F3913435E5D8D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/bound-input/statistics-en.cclng",
+      "source": "D07092160837795F0226AEA34B380F5EBE0B1A29822681D6ED133573C0720D7C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/bound-input/statistics-zh.cclng",
+      "source": "C121690FF92BDFF4DC4AA204FDCC3D23E9E9F7C805765AD86536CA72A91870BC",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 280,
+        "output": [
+          "6",
+          "44",
+          "-5",
+          "20",
+          "2"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:48",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/boundary/main.cclng",
+      "source": "FC4B1DE2D1A68FC6B991658D61EC5575BBFDA1FD60D1AECE0BB4EE9D61122EAB",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/challenge/find.cclng",
+      "source": "FF284A8A2C8EB5120793D0C931DF3C2ECD22095B38C1655FE8BCFEE2A078CEAA",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/checkpoints/inspect.cclng",
+      "source": "C628333A23236B91DD43F3400FDB93EF34EE8ED84CC14004089CF1BDD541D4F7",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/chuzhi/desk.cclng",
+      "source": "691181B4D4F8C121540A5F2C870EA332B503ED018E5D43CF05AC05776A295FDE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/chuzhi/live.cclng",
+      "source": "0DEDF65B20674FB80A76915883847301BFC4A6F93B07FD9B4831FF8FA7B7EC5F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/clarify/main.cclng",
+      "source": "B9B3BF1D8787E384D730A4963A0EF8E3E32F803471EDBFD4DDF1DF97A4EC2031",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/composition/join.cclng",
+      "source": "4B0028937CEF56EB022F3EC262EADE9DF9C507560D94D3C257A0710EF813EAFE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/continuity/learn.cclng",
+      "source": "7D645D1762FF8FCEAD5F698E0D49A1B9B01DC6164A647458868C019328F76AAC",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/crosswords/main.cclng",
+      "source": "92AA7215106408C651322A931DC8A73C00DE6028153A2C5AD8E4A6A4E124F795",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/d0/quantity.cclng",
+      "source": "3C1871A595C7E464D88C7D2B9717C3CB38A7F51D66471F9F23C1C41468A0655C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/d13/统计.cclng",
+      "source": "C89874D9C374FCAB410321F0BD956D9F8EB173AF4F942B786975D4C548A4EDE9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/d13/statistics.cclng",
+      "source": "624D92336980A341F611AE473BD6B16936F53DE6B3671AC56B71F2787A66C70C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/dependency/learn.cclng",
+      "source": "4F0CFE71DBE95B608A713A4552C9B7FF68D57B978EBFF0E3DDD2EE23C87FB8C9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/e1/lineage.cclng",
+      "source": "6D9FCD05B463EA2F99A74336FF32BF17A03EAA227563E0BC2F02DA0FEE1E1452",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/en/alias-error.ccl",
+      "source": "821A372E004D42728689ED6B3F20B4A6B524D85852C27438339272A417F5A7D0",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": "reject:E_ALIAS_AMBIGUOUS",
+      "newRun": "reject:E_ALIAS_AMBIGUOUS"
+    },
+    {
+      "path": "examples/en/borrow-error.ccl",
+      "source": "FCC4968EBE7B8FCA081775BD2F1CC91115F1C23763B01DE0C5F4380639172D7C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": "reject:E_BORROW",
+      "newRun": "reject:E_BORROW"
+    },
+    {
+      "path": "examples/en/consumption.ccl",
+      "source": "5FE385FD44388230FFDAF807237BF5432A05B93B901E8D33B0E11E8EA82F190A",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/fault.ccl",
+      "source": "F4278C54BBA9146A5C7D06A319A992DFC37BB78EB5A5D1CA752B4C6C1CF94C87",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      },
+      "newRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      }
+    },
+    {
+      "path": "examples/en/gcd.ccl",
+      "source": "3832DC0ADF7AD4371C6B36EC49D589E8BC1880EF0C663BF7A04DCDC756BC880C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/mutation.ccl",
+      "source": "3F959FEE6CC4079065E57FA00486B5EA6FFB7EE29FB9E898719693697698EA3B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/new-data.ccl",
+      "source": "F1FF130CD855B2B23C527C9D81DE276AA27D0DDB00C1F2D98122B4F565411E27",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/pipeline.ccl",
+      "source": "114CB292FCA00341867C36F31AFBB31FC8622DEC6AFF0199F054E7211A5D9B46",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/ranges.ccl",
+      "source": "BBF692A68808A5143220718667DAA6BAEC9D5B617461C1FFA0F7374CB48DCED6",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/repair.ccl",
+      "source": "3AC74659DE25D93412C9EC2D79651ED44A75C6EE564484FEFDE5B2874D110C31",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/reuse.ccl",
+      "source": "97D99DB5D2E9F6C4F285AE8449981786ACFBEE6B3A96CFDC15355F4E88C4922F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/en/statistics.ccl",
+      "source": "7D1D52E8AF849DB69C64B4CD9D7D58693590864FDC85E04DBE1F4E7B65535758",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/evidence-mini/evidence-en.cclng",
+      "source": "1EB3BC9F8420787AA61BB4F98B97BB0F02FDF0BF82CA3169DE67A7F8F6DA7F1B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/evidence-mini/evidence.cclng",
+      "source": "2D86F739DB4049D7EA3DF86CFCC0A145D8E40F11C78A175EB9BF342C26EF0777",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/experience-learning/learner-en.cclng",
+      "source": "9EF907E962576506E7E68303329EF9AF95A735EB5DFD6744EFA1159FDD05AB0F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/experience-learning/learner.cclng",
+      "source": "FEB850B848CC847B8A552DAA4E45B0DC50831557690AFEE197D4739AD9EBE5CD",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/gap/seek.cclng",
+      "source": "C03F41CD86E59AEABCC552C8FEBD055A62E9BE00A4935E4E2920623E53BABFD0",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/handover/act.cclng",
+      "source": "42B3A2468E3E37B0A828024AA2A42948828E10761EA4615DEB6C49FDAC5E081A",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/intent/choose.cclng",
+      "source": "84B6653113AB5A7482407CB273D825EA46DBEDC420B9A76F5DE19C0BCDE7DC49",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/joinsteps/main.cclng",
+      "source": "7A21F3C710CEA374E610CE95C9F411C809948A46A1FEF9DDCF1CB70010E2E4A5",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/jointref/main.cclng",
+      "source": "1B90E0112EB14D9375A8F142F25DD0AD59BA525134246D6117DA30EF40518198",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/landmark/main.cclng",
+      "source": "8CF2CEEFEFBA1D71F81D768D61D2BCE46D9D6AD138887D892D8A7EFC25E99B4E",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/laws/main.cclng",
+      "source": "5695EBA4E85EC0840EF52C87556CAC40613945C53DBAE458F5B3C0AEA1A693D9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/localize/locate.cclng",
+      "source": "838A358B2131BC91C5B7157D8A85964A8CE78D07EE138EF97D6EBB003AF18B4C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/localroles/main.cclng",
+      "source": "012BCB5438E43576F2231465A58C2EFE69ECC8F09EEB33168CE312A54C5CA75D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/locate/main.cclng",
+      "source": "C2FEAE156537A3C528228D1E7A44CFB078B9B25E2689BEE453B70C601A1700C2",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/meanings/main.cclng",
+      "source": "2629F1E03AFCCB1CDAB6DB764E2E2B13D3C3D810F5263F6C645CA75E80E9FC6C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/phrases/main.cclng",
+      "source": "49F24673DBA734CBBAC7BAD7CBA4B5824504A6A2B134F07D5143572CE7F19881",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/quantities/infer.cclng",
+      "source": "00BB7BD2FEE5DA6D86558FDEFD24681D7AEC916D7CB8A3684E6AE1418811D9EF",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/readback/main.cclng",
+      "source": "0E5D9140719072A534A48750E35E7D7C49B11277194FD4B4AB10E961ADC7A6B0",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/receipt-learning/choose.cclng",
+      "source": "95374A8A6B0D40579A0E6B8795D19E888630643B9D9319661E15781A3EB892EE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/recheck/schedule.cclng",
+      "source": "BF55B8D5CCE4B05C2E0A26270507E7EB6B580E81518CF417BF02F00E570E521B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/reconcile/main.cclng",
+      "source": "987E4F679647EF6164215090F8FC79172C5635080986577E18E2F84A787A3BC9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/referents/main.cclng",
+      "source": "E3AC30B576CD49C3CD61CBB71689602970ED902FBEA3A15C11A1DF2EB1DF29E3",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/refine/main.cclng",
+      "source": "32FCAB6BCCF84600250C20A43D08E9DDEDA613C5EDF32E4AA18306C71803FBF8",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/relations/main.cclng",
+      "source": "D3DBAEDB34C0A070F10D37895EEDB5E086FC68BFDB59BC142FE7366463E8D41B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/relay/main.cclng",
+      "source": "C14AFAC216CC67494904BDBD9B8574F7A1C458E3DAD1A03E3A74263E5C4690CD",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 10595,
+        "output": [
+          "312",
+          "1",
+          "3",
+          "2",
+          "4",
+          "1",
+          "1",
+          "4",
+          "4",
+          "4",
+          "4",
+          "4",
+          "9",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "2",
+          "4",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "1",
+          "0",
+          "8",
+          "2",
+          "1",
+          "3",
+          "4",
+          "5",
+          "2",
+          "1",
+          "1",
+          "4",
+          "4",
+          "0",
+          "1",
+          "2",
+          "4",
+          "4",
+          "2",
+          "0",
+          "955348597"
+        ],
+        "peak": 8024,
+        "events": [
+          "allocate:1:296",
+          "allocate:2:7680",
+          "allocate:3:48",
+          "release:3",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 10595,
+        "output": [
+          "312",
+          "1",
+          "3",
+          "2",
+          "4",
+          "1",
+          "1",
+          "4",
+          "4",
+          "4",
+          "4",
+          "4",
+          "9",
+          "2",
+          "2",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "2",
+          "4",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1",
+          "1",
+          "0",
+          "8",
+          "2",
+          "1",
+          "3",
+          "4",
+          "5",
+          "2",
+          "1",
+          "1",
+          "4",
+          "4",
+          "0",
+          "1",
+          "2",
+          "4",
+          "4",
+          "2",
+          "0",
+          "955348597"
+        ],
+        "peak": 8024,
+        "events": [
+          "allocate:1:296",
+          "allocate:2:7680",
+          "allocate:3:48",
+          "release:3",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/reopen/main.cclng",
+      "source": "A9C97D63E91A56A766E01B5A144199B5594CBD552B77579856D5C8DFDC573B5E",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/repairplans/main.cclng",
+      "source": "083AE8A8922FA46B9DDFC2EA5C41C396B1ACD7410C86AECB96EC2B186BF0F007",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/ask.cclng",
+      "source": "C47D8A3AAFDE2EF58CF52C509F994019F804487B0055412C03C9BCF403D43A34",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/use.cclng",
+      "source": "F9462B7729D40591B63A00FFAA15050CDC794BE963E2D7D4440A377F2D09B45B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/reuse/watch.cclng",
+      "source": "AF829EC9DD0D1988F92099D9BE1CDA27AC9AA823A72469C021885FBA53B38BC6",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/revision/revise.cclng",
+      "source": "397B7FAE9B18F02B5F1E516A3BD9BD69757CDD2B2461EFD573EBEBE054AF7FCE",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/rolelab/main.cclng",
+      "source": "9150106BFA936C7696084232D3D71A71BAFCE8E9C7EF57C19BE6B9C47C169113",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/scenematch/main.cclng",
+      "source": "C29A0ECF9651D05ED0868C66A29C6F63D3B1804CB26992D00A89B054F4F6A694",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/scope/reuse.cclng",
+      "source": "E64D738C8015394434B1F0BE73B5721F7F2B80069A5029D17AA83BD7EB035508",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/scopeprobe/main.cclng",
+      "source": "620178F17104CCCBC3A85783AB619AB0DF20161792714A3F918BF34206D451AF",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/segments/main.cclng",
+      "source": "02BACAB784EA8D2E1F345841301AF2357419321CF6BCBCBB2F00B8318123A77C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/sensebook/main.cclng",
+      "source": "4824023A1B9060AABC7F64513CECD7891A04F1E5EE84B32F1AE15A9BFF63F5DC",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/sharing/share.cclng",
+      "source": "EB51203907FDA72E88A0097DB64E07FE4220E4912D38092A492F6336913BC7C9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/01-run.cclng",
+      "source": "FF85A2A7B0620C66440092265B0F9A0FD153FCAD1A3BD791416AA1B9B4A68582",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/02-array.cclng",
+      "source": "81A3DE8F3D45F783C1C7194912EC18E86A5CA1E218A823F7738933A4A190B3F9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/03-read.cclng",
+      "source": "8F2FC1428EF869F82B6841D25F91CA3070ED5F910786A27AB580BBD57AAD6644",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/04-repeat.cclng",
+      "source": "ED530A3F4A968714099572B967808F38E8A69CA4BD9CF825971E0B08A6F26AE6",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/05-functions.cclng",
+      "source": "C180933188B251C358E114DAA2CAFB6D984801174090EE5384345E659F9DA9A6",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/06-change.cclng",
+      "source": "877D779167B60DAFD75C27061C2A77CA5EC4DEB8B15F88EBB3C9595567B5EA04",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/start/ownership/consume.cclng",
+      "source": "9727AAFDD854254059BC092A51618CCB628F3265B2B66E1749A2657D35171C9D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/stockdesk/main.cclng",
+      "source": "1E1D7337F5AED15B932CF36F152810F4C0D5C691E02AD23BAF972A113B85123F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/streamsteps/main.cclng",
+      "source": "3B582A359C00A11C4D0F2A9ADB64F74F373C47A6834798A0A336B7A9B985EB1E",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/unseen/main.cclng",
+      "source": "E072EB0D0274A652769E7936D08DE00271FEEC561F3DE8BF09D3735BB3631E14",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/use-policy/use.cclng",
+      "source": "64C1AE2F3D5BA00E39776214074B488C44D5D06F4981BB9B00307E146421192C",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/vetoes/main.cclng",
+      "source": "214389914280E4F2954262121F2050E5A4AA3E2786B0BBBB37A2F2F9AB53A81B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/wait-value/plan.cclng",
+      "source": "77D7011C2F6EC152367B47B8041E085C86D8AAE80E3AE0EAADA5FB5B0ED18941",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/wiring/connect.cclng",
+      "source": "3354D8474A2F9F9DA6C02A4869925755F4DBC09C391B09F37BDF1C40ED05DA3D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/withdrawals/main.cclng",
+      "source": "E5D32C05C069D86E273AC71E06ED1DD98209841942A740DA01A8A271E5EE8EF1",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/witnesses/main.cclng",
+      "source": "E0479A18E088FF486B1845615D9BAEC11E7880D7C0992B03DE63C451498D25CB",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/witnessreuse/main.cclng",
+      "source": "702605720B36347B62208F462B35EC6BA997C056769967F2840C81FE1A7AF8C0",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true
+    },
+    {
+      "path": "examples/zh-CN/alias-error.ccl",
+      "source": "F9E9172A9B5E70DC7C3B7944427BF4F1FA307DF307D563C1B8117D35185FEEC3",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": "reject:E_ALIAS_AMBIGUOUS",
+      "newRun": "reject:E_ALIAS_AMBIGUOUS"
+    },
+    {
+      "path": "examples/zh-CN/borrow-error.ccl",
+      "source": "AFE08823B1BC4E48B68341BCA2121FE7CD25AB7629C2CBEA899BF1C05CF05920",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": "reject:E_BORROW",
+      "newRun": "reject:E_BORROW"
+    },
+    {
+      "path": "examples/zh-CN/consumption.ccl",
+      "source": "D288A06B497BD33C29F8732DABADC0596E3F93F3D4F08C413C14DAD91254B0E9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 43,
+        "output": [
+          "6",
+          "15",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1",
+          "allocate:2:16",
+          "allocate:3:8",
+          "release:3",
+          "release:2"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/fault.ccl",
+      "source": "67C4966D248B05B2201A1ED945EB1FC08CB87396E5871EA4E66BD8A86B065D1F",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      },
+      "newRun": {
+        "exit": 1,
+        "fault": "E_DIV_ZERO",
+        "line": null,
+        "steps": 25,
+        "output": [],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 3
+      }
+    },
+    {
+      "path": "examples/zh-CN/gcd.ccl",
+      "source": "110B31EA55BAD0DBE9D4421E6C08A229352031CE8BA8E2B981AEB6DC9C18E121",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 89,
+        "output": [
+          "6",
+          "7"
+        ],
+        "peak": 0,
+        "events": [],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/mutation.ccl",
+      "source": "1309F3F1A99EA884E59308B812D219F1F6614CF6297CA56C9D3478F1D96C389D",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 96,
+        "output": [
+          "[2, 3, 4]",
+          "9"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/new-data.ccl",
+      "source": "C493C1F32CDBD857CB19982C068587CF482D16D461D27A56771298760500AEF2",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 102,
+        "output": [
+          "[2, 4, 6]",
+          "[1, 2, 3]",
+          "6"
+        ],
+        "peak": 48,
+        "events": [
+          "allocate:1:24",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/pipeline.ccl",
+      "source": "AE52B6C6E27B4266AF0494CFCFB820FD2EA0488E298AC8A95C79DC060CB22148",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 214,
+        "output": [
+          "[1, 3, 5, 7]",
+          "12",
+          "[0, 1, 2, 3]"
+        ],
+        "peak": 64,
+        "events": [
+          "allocate:1:32",
+          "allocate:2:32",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/ranges.ccl",
+      "source": "1369675039D013D9334151C615847AECEBD98E84DC8E4C65E0FFC60505F9CD67",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 1974,
+        "output": [
+          "5050",
+          "2550",
+          "0",
+          "0",
+          "0",
+          "0",
+          "9223372036854775806"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1",
+          "allocate:2:0",
+          "release:2",
+          "allocate:3:0",
+          "release:3",
+          "allocate:4:40",
+          "release:4",
+          "allocate:5:0",
+          "release:5"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/repair.ccl",
+      "source": "78137B5635EDC7984E7ADE37C6F924ECB7AB8435C6EFE48042B9C8BAEC11BA11",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 24,
+        "output": [
+          "[3, 2, 3]"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/reuse.ccl",
+      "source": "1213C38817EDDDE8250229F46987A15ABB45C17623213FB478ED2FECBA101984",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 44,
+        "output": [
+          "6",
+          "12",
+          "3"
+        ],
+        "peak": 24,
+        "events": [
+          "allocate:1:24",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "examples/zh-CN/statistics.ccl",
+      "source": "C89874D9C374FCAB410321F0BD956D9F8EB173AF4F942B786975D4C548A4EDE9",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 3744,
+        "output": [
+          "5050",
+          "2550",
+          "100"
+        ],
+        "peak": 800,
+        "events": [
+          "allocate:1:800",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    },
+    {
+      "path": "seed/layout.cclng",
+      "source": "2079D6A5D7F2E426E382F4E3593ACA4DB6C52B3E1B90AC12C5DE96913E59A72B",
+      "prior": "reject:E_CLI",
+      "candidate": "reject:E_CLI",
+      "match": true,
+      "priorRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 88,
+        "output": [
+          "-1"
+        ],
+        "peak": 72,
+        "events": [
+          "allocate:1:48",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      },
+      "newRun": {
+        "exit": 0,
+        "fault": null,
+        "line": null,
+        "steps": 88,
+        "output": [
+          "-1"
+        ],
+        "peak": 72,
+        "events": [
+          "allocate:1:48",
+          "allocate:2:24",
+          "release:2",
+          "release:1"
+        ],
+        "live": 0,
+        "copies": 0
+      }
+    }
+  ]
+}

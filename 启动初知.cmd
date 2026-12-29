@@ -1,4 +1,6 @@
 @echo off
 setlocal
-python -B -X utf8 "%~dp0experiments\desk\console.py"
-if errorlevel 1 pause
+powershell.exe -NoProfile -File "%~dp0tools\core.ps1"
+if errorlevel 1 exit /b 1
+"%~dp0target\seed\chuzhi.exe" %*
+exit /b %errorlevel%

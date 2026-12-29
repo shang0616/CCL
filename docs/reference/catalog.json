@@ -2,6 +2,18 @@
   "format": "ccl.reference/0.1",
   "governance": "2.1",
   "v2_defined_entries": 0,
+  "host_ports": [
+    {
+      "id": "s0.read_ints.snapshot@1",
+      "scope": "HOST_ONLY",
+      "binding": "execute_with_snapshot",
+      "semantics": "Owned immutable bytes for one call. Same parser, limits, lazy validation and fault codes as the read-only file binding. No input path or new CCL primitive.",
+      "max_bytes": 1048576,
+      "max_items": 10000,
+      "test": "cargo test --release --locked --offline --example chuzhi memory_and_file_port",
+      "evidence": "docs/evidence/live/index.json"
+    }
+  ],
   "domains": {
     "spec": "语言规范",
     "primitives": "基本计算原语",
@@ -281,6 +293,62 @@
       "goal": "N13",
       "contract": "experiments/b25/contract.json",
       "evidence": "docs/evidence/b25/index.json"
+    },
+    {
+      "id": "seed.windows.x64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/seed/contract.json",
+      "evidence": "docs/evidence/seed/index.json"
+    },
+    {
+      "id": "forge.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/forge/contract.json",
+      "evidence": "docs/evidence/forge/index.json"
+    },
+    {
+      "id": "cell.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N06",
+      "contract": "experiments/cell/contract.json",
+      "evidence": "docs/evidence/cell/index.json"
+    },
+    {
+      "id": "direct.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/direct/contract.json",
+      "evidence": "docs/evidence/direct/index.json"
+    },
+    {
+      "id": "turn.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/turn/contract.json",
+      "evidence": "docs/evidence/turn/index.json"
+    },
+    {
+      "id": "suite.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/suite/contract.json",
+      "evidence": "docs/evidence/suite/index.json"
+    },
+    {
+      "id": "root.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/root/contract.json",
+      "evidence": "docs/evidence/root/index.json"
+    },
+    {
+      "id": "witness.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N11",
+      "contract": "experiments/witness/contract.json",
+      "evidence": "docs/evidence/witness/index.json"
     }
   ]
 }

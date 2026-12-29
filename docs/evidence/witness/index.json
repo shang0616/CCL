@@ -1,0 +1,57 @@
+{
+  "id": "witness.win64@1",
+  "parent": "docs/evidence/root/index.json",
+  "archive": "docs/evidence/witness/v03/CCL-Witness-1.zip",
+  "platform": "Windows x64",
+  "scope": "independently_retained_quiescent_snapshot",
+  "failures": {
+    "v01": "The observer requested a nonempty integer binding at EOF. The input binding was removed.",
+    "v02": "The measuring wrapper counted the program named start.exe as a build on every comparison and stopped before gap. v03 measured the identical reader as a standalone client."
+  },
+  "claims": {
+    "offline_equality": true,
+    "common_rollback_detection": false,
+    "semantic_validation": false,
+    "deployment": false,
+    "independent_person_review": false
+  },
+  "usage": {
+    "calls": 55,
+    "elapsed_ms": 4307,
+    "scratch_snapshot_bytes": 48468045.0
+  },
+  "sha256": {
+    "docs/evidence/witness/v01/CCL-Witness-1.zip": "8d6b0dc254205acc9db06d0b265a5c029a3363a7331d158cadbf9c098cde6a2e",
+    "docs/evidence/witness/v01/negative.bin": "adf7b29c73e7357a8240bbabccb18130351aab92e1a59a77394532bd5e70316c",
+    "docs/evidence/witness/v01/reader.bin": "072374a6db6a68b96daafc2bf321f66bf60de3c83d478618ed7166e187cdd03a",
+    "docs/evidence/witness/v01/result.json": "6688a1b928602116467635d522e7d884830c6cf6ca529c3133c83ee69b19f30d",
+    "docs/evidence/witness/v01/source/使用说明.txt": "10c351947b34f4a074dde2a4abf6120ca2ebeebf6defbaa10988bb7694c34af3",
+    "docs/evidence/witness/v01/source/check.ps1": "cdcd8d7ebc8d4a3ad8217763bb986f4bf6f072f505749ee3bd315e852dc9deb6",
+    "docs/evidence/witness/v01/source/contract.json": "f25f7385094cb859f1c5cb3a5c89b991b428d56aab41a154c1ea6bb55f7b6681",
+    "docs/evidence/witness/v01/source/emit.cclng": "38b4a2aa21188090620d0ef91dde7aec45203a0b7ccde04fddb0900339dc91f9",
+    "docs/evidence/witness/v01/source/main.cclng": "9830e9e08f7a9be933ddc441f71ddbcfc45d90aecfccd25acb9f1d8ca76821d4",
+    "docs/evidence/witness/v02/CCL-Witness-1.zip": "4bce7094bc581d274b6f8fb88e069ece7c5e72d27ffbd19fefdce77a881eecc9",
+    "docs/evidence/witness/v02/negative.bin": "adf7b29c73e7357a8240bbabccb18130351aab92e1a59a77394532bd5e70316c",
+    "docs/evidence/witness/v02/reader.bin": "2e5477d2bf841bb6f1254465fe381da7885e98e708d833e6cb78fe142fcdae42",
+    "docs/evidence/witness/v02/result.json": "4ad67ab5e69b290f911aed1732414a29fcf9a766a2dc9914d5276f8195ab951a",
+    "docs/evidence/witness/v02/source/使用说明.txt": "10c351947b34f4a074dde2a4abf6120ca2ebeebf6defbaa10988bb7694c34af3",
+    "docs/evidence/witness/v02/source/check.ps1": "cdcd8d7ebc8d4a3ad8217763bb986f4bf6f072f505749ee3bd315e852dc9deb6",
+    "docs/evidence/witness/v02/source/contract.json": "f25f7385094cb859f1c5cb3a5c89b991b428d56aab41a154c1ea6bb55f7b6681",
+    "docs/evidence/witness/v02/source/emit.cclng": "38b4a2aa21188090620d0ef91dde7aec45203a0b7ccde04fddb0900339dc91f9",
+    "docs/evidence/witness/v02/source/main.cclng": "26218b378035dbcce975d097f3dfe3f64e48e5ed2f289d976d7dfed88f583672",
+    "docs/evidence/witness/v03/CCL-Witness-1.zip": "4bce7094bc581d274b6f8fb88e069ece7c5e72d27ffbd19fefdce77a881eecc9",
+    "docs/evidence/witness/v03/negative.bin": "adf7b29c73e7357a8240bbabccb18130351aab92e1a59a77394532bd5e70316c",
+    "docs/evidence/witness/v03/reader.bin": "2e5477d2bf841bb6f1254465fe381da7885e98e708d833e6cb78fe142fcdae42",
+    "docs/evidence/witness/v03/result.json": "cad1fb61a75d43975b04e148798d51b4abbca44f0c8b85e6f947654ae5552c3b",
+    "docs/evidence/witness/v03/source/使用说明.txt": "10c351947b34f4a074dde2a4abf6120ca2ebeebf6defbaa10988bb7694c34af3",
+    "docs/evidence/witness/v03/source/check.ps1": "df426a19ab132d91fb1d725a23b45333a8b604994da23a7c91671c3852d67359",
+    "docs/evidence/witness/v03/source/contract.json": "f25f7385094cb859f1c5cb3a5c89b991b428d56aab41a154c1ea6bb55f7b6681",
+    "docs/evidence/witness/v03/source/emit.cclng": "38b4a2aa21188090620d0ef91dde7aec45203a0b7ccde04fddb0900339dc91f9",
+    "docs/evidence/witness/v03/source/main.cclng": "26218b378035dbcce975d097f3dfe3f64e48e5ed2f289d976d7dfed88f583672",
+    "experiments/witness/check.ps1": "df426a19ab132d91fb1d725a23b45333a8b604994da23a7c91671c3852d67359",
+    "experiments/witness/contract.json": "f25f7385094cb859f1c5cb3a5c89b991b428d56aab41a154c1ea6bb55f7b6681",
+    "witness/使用说明.txt": "10c351947b34f4a074dde2a4abf6120ca2ebeebf6defbaa10988bb7694c34af3",
+    "witness/emit.cclng": "38b4a2aa21188090620d0ef91dde7aec45203a0b7ccde04fddb0900339dc91f9",
+    "witness/main.cclng": "26218b378035dbcce975d097f3dfe3f64e48e5ed2f289d976d7dfed88f583672"
+  }
+}

@@ -1,0 +1,106 @@
+# Compose the two native ports. nextline uses the second import descriptor
+# here. Its RNG binding must not alias the file size API in the first.
+fn persistent(a: Array<I64>, mut w: Array<I64>) -> I64:
+    var t = 0..155000
+    scan(a,mut t)
+    for j in 0..10512:
+        set(mut w,j,0)
+    set(mut w,6,1)
+    set(mut w,0,512)
+    console(mut w)
+    var bound = 0
+    let old = w[24]
+    for i in 0..old:
+        if w[551+2*i]==176:
+            set(mut w,551+2*i,232)
+            bound = bound+1
+    ensure(bound==1)
+    for j in 0..5:
+        let v = w[1024+j]
+        set(mut w,1040+j,v)
+    fileproc(mut w,2)
+    set(mut w,2,2)
+    while t[w[1]]!=0:
+        function(t,mut w)
+    ensure(w[5]>0)
+    let callfield = w[21]
+    let delta = w[5]-callfield-4
+    patch(mut w,callfield,delta,4)
+    let total = image(mut w,2)
+    let data = total-4096
+    let va = 4096+((w[0]-512+4095)/4096)*4096
+    patch(mut w,152+124,60,4)
+    patch(mut w,152+212,120,4)
+    patch(mut w,data+20,va+360,4)
+    patch(mut w,data+32,va+420,4)
+    patch(mut w,data+36,va+232,4)
+    patch(mut w,data+232,va+1504,8)
+    patch(mut w,data+360,va+1504,8)
+    patch(mut w,data+420,13075875351389026,7)
+    patch(mut w,data+427,7105636,3)
+    patch(mut w,data+1506,20112749769147202,7)
+    patch(mut w,data+1513,31354147656855141,7)
+    patch(mut w,data+1520,109,1)
+    for i in 0..241:
+        patch(mut w,data+2048+i*8,112,1)
+    return total
+
+fn sources(mut a: Array<I64>, id: I64) -> I64:
+    let entry = 230192366
+    if id==21 or id==31:
+        var k = part(mut a,0,0,0,entry)
+        k = part(mut a,k,1,0,0)
+        if id==31:
+            return part(mut a,k,18,entry,0)
+        k = part(mut a,k,2,0,7196677022450282996)
+        k = part(mut a,k,15,0,entry)
+        k = part(mut a,k,18,0,entry)
+        return part(mut a,k,19,0,0)
+    if id==29 or id==30:
+        var end = part(mut a,0,11,0,3944371352311)
+        end = part(mut a,end,12,0,213464308)
+        if id==29:
+            return part(mut a,end,16,0,0)
+        end = part(mut a,end,16,0,entry)
+        return part(mut a,end,17,0,0)
+    return compose(mut a,id-5)
+
+fn compile(id: I64):
+    var buf = 0..69000
+    let n = sources(mut buf,id)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,buf[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    var size = 0
+    if id==21:
+        size = kitimage(a,n,mut w)
+    if id>=22 and id<=28:
+        var role = 0
+        if id<24:
+            role = 2
+        size = assemble(a,n,mut w,role)
+    if id==29:
+        var src = 0..n
+        for i in 0..n:
+            set(mut src,i,a[i])
+        size = dialog(src,mut w)
+    if id==30:
+        size = persistent(a,mut w)
+    if id==31:
+        size = independent(a,n,mut w)
+    ensure(size>0 and size<=131072)
+    var product = 0..size
+    for j in 0..size:
+        set(mut product,j,w[10000+j])
+    if id==21:
+        compare(product,size,20)
+    if slotio(2,id,mut product,0)<0:
+        ensure(slotio(1,id,mut product,size)==size)
+    compare(product,size,id)
+
+fn main():
+    for id in 21..32:
+        compile(id)

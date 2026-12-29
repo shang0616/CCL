@@ -56,32 +56,60 @@ B24 = "docs/evidence/b24/index.json"
 B25 = "docs/evidence/b25/index.json"
 Q1 = "docs/evidence/q1/index.json"
 REUSE = "docs/evidence/reuse/index.json"
+RELAY = "docs/evidence/relay/index.json"
+LIVE = "docs/evidence/live/index.json"
+PRE_LIVE = "docs/history/pre-live/"
+SEED = "docs/evidence/seed/index.json"
+FORGE = "docs/evidence/forge/index.json"
+CELL = "docs/evidence/cell/index.json"
+DIRECT = "docs/evidence/direct/index.json"
+TURN = "docs/evidence/turn/index.json"
+SUITE = "docs/evidence/suite/index.json"
+BOOT_ROOT = "docs/evidence/root/index.json"
+WITNESS = "docs/evidence/witness/index.json"
+NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS)
+PRE_SEED = "docs/history/pre-seed/"
+REPLACED_LAUNCHERS = {"tools/core.ps1", "启动初知.cmd", "启动CCL.cmd"}
 PROBE_LOGS = {"M0": M0, "B1": B1}
 
 
 def probe_files(manifest=M0):
-    if manifest not in (M0, Q1, REUSE, *BOOTSTRAP):
+    if manifest not in (M0, Q1, REUSE, RELAY, LIVE, *NATIVE, *BOOTSTRAP):
         raise ValueError(f"unknown manifest: {manifest}")
     batch = Path(manifest).parent.name
     prefixes = (f"docs/evidence/{batch}/", f"experiments/{batch}/")
     if manifest not in (M0, Q1):
         prefixes += (f"examples/{batch}/",)
     members = json.loads((ROOT / manifest).read_bytes())["sha256"]
-    if not all(p.startswith(prefixes) and p != manifest
+    special = set()
+    if manifest == LIVE:
+        prefixes += ("examples/chuzhi/", PRE_LIVE)
+        special = REPLACED_LAUNCHERS | {"tools/reference.py"}
+    if manifest == SEED:
+        prefixes += ("seed/", PRE_SEED)
+    if manifest in (FORGE, CELL, TURN, SUITE, BOOT_ROOT, WITNESS):
+        prefixes += (batch + "/",)
+    if manifest == DIRECT:
+        prefixes += ("native/",)
+    if not all((p.startswith(prefixes) or p in special) and p != manifest
                and ".." not in Path(p).parts and Path(p).as_posix() == p for p in members):
         raise ValueError(f"unexpected manifest path for {manifest}")
     return tuple(members)
 
 
 def input_files():
-    probes = tuple(p for manifest in (M0, Q1, REUSE, *BOOTSTRAP) for p in (manifest, *probe_files(manifest)))
+    probes = tuple(p for manifest in (M0, Q1, REUSE, RELAY, LIVE, *NATIVE, *BOOTSTRAP) for p in (manifest, *probe_files(manifest)))
+    built = json.loads((ROOT / "docs/evidence/live/sources.json").read_bytes())["source_files"]
+    if any(p.startswith("/") or "\\" in p or ":" in p or ".." in Path(p).parts or
+           Path(p).suffix not in {".rs",".json",".cclng",".ccl",".txt",".ints",".toml",".lock",".ps1"}
+           for p in built):
+        raise ValueError("unsafe live build inventory")
     return (SPEC, (MATRIX / "requirements.csv").as_posix(), DECISION, PLAN, KNOWLEDGE,
             FEEDBACK, FEEDBACK_STUDY, FIDELITY, FIDELITY_STUDY, COUNTEREXAMPLES, *RECORDS,
             "docs/research/knowledge.md", "docs/research/machine-native.md",
             "docs/research/bootstrap.md", "docs/research/reading-guide.md", "docs/planning/current.md",
-            reference.CATALOG, "tools/reference.py", RECEIPT, S0_CATALOG, *probes,
-            "examples/e1/lineage.cclng", "examples/bound-input/statistics-en.cclng",
-            "runtime/bound_input.rs", "runtime/interpreter.rs",
+            reference.CATALOG, RECEIPT, S0_CATALOG, *probes, *(p for p in built if p not in probes),
+            "examples/e1/lineage.cclng",
             "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
             "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
 
@@ -144,21 +172,28 @@ def check_reference(raw, root):
     data = json.loads(raw[reference.CATALOG])
     # The original S0 receipt binds its historical catalog, before experiment links.
     proposals = data.pop("experimental", None)
+    ports = data.pop("host_ports", [])
+    if (len(ports) != 1 or ports[0]["scope"] != "HOST_ONLY" or ports[0]["evidence"] != LIVE
+            or ports[0]["id"] != "s0.read_ints.snapshot@1" or ports[0]["binding"] != "execute_with_snapshot"
+            or (ports[0]["max_bytes"],ports[0]["max_items"]) != (1048576,10000)):
+        raise ValueError("host port drift")
     if data != json.loads(raw[S0_CATALOG]):
         raise ValueError("S0 catalog projection drift")
     expected = []
-    for manifest in BOOTSTRAP:
+    for manifest in (*BOOTSTRAP, *NATIVE):
         folder = Path(manifest).parent.name
         path = f"experiments/{folder}/contract.json"
         spec = json.loads(raw[path])
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
-        expected.append(dict(id=key, scope="PROBE_ONLY", goal="N13", contract=path, evidence=manifest))
+        goal = {CELL:"N06", WITNESS:"N11"}.get(manifest, "N13")
+        expected.append(dict(id=key, scope="PROBE_ONLY", goal=goal, contract=path, evidence=manifest))
     if proposals != expected:
         raise ValueError("experimental reference drift")
     item = reference.check(data, root)
     receipt = json.loads(raw[RECEIPT])
     if (receipt["catalog_sha256"] != digest(raw[S0_CATALOG])
-            or receipt["checker_sha256"] != digest(raw["tools/reference.py"])
+            or receipt["checker_sha256"] != digest(raw[PRE_LIVE+"reference.py.txt"])
+            or digest(raw["tools/reference.py"]) != json.loads(raw[LIVE])["sha256"]["tools/reference.py"]
             or receipt["entry"] != item["id"] or receipt["version"] != item["version"]
             or receipt["program"] != reference.PROGRAM):
         raise ValueError("reference receipt identity mismatch")
@@ -230,6 +265,915 @@ def check_reuse(raw):
         if entry["stage"] in ("open","resume") and (
                 digest(raw[name+"result.json"]) != json.loads(raw[name+"identity.json"])["sha256"]):
             raise ValueError("reuse checkpoint mismatch")
+
+
+def check_live(raw):
+    # Preserve the exact original inputs of the previous clean build. Check the
+    # active launchers against their own manifest before taking this projection.
+    if {p:digest(raw[p]) for p in REPLACED_LAUNCHERS} != json.loads(raw[SEED])["entry_sha256"]:
+        raise ValueError("live core launcher mismatch")
+    raw = {**raw, **{p:raw[PRE_SEED + Path(p).name + ".txt"] for p in REPLACED_LAUNCHERS}}
+    base = "docs/evidence/live/"
+    index = json.loads(raw[LIVE])
+    contract = json.loads(raw["experiments/live/contract.json"])
+    report = json.loads(raw[base+"proof01.json"])
+    sources = json.loads(raw[base+"sources.json"])["source_files"]
+    required = {base+k for k in ("proof01.json","clean02.log","sources.json","live01.log",
+                "desk01.log","core-test01.log","clean01.log")} | {"tools/core.ps1","tools/reference.py",
+                "启动初知.cmd","启动CCL.cmd","experiments/live/verify.ps1","experiments/live/contract.json"}
+    if (index["id"] != contract["id"] or index["scope"] != "local_public_engineering"
+            or index["parent"] != RELAY or not index["rust_bootstrap"]
+            or any(index[k] is not False for k in ("runtime_python","build_python","independent_build",
+                                                   "autonomous_discovery","formal_freeze"))
+            or not required <= index["sha256"].keys() or len(sources) != 59
+            or not {"runtime/bound_input.rs","runtime/interpreter.rs","examples/chuzhi/main.rs",
+                    "examples/chuzhi/live.cclng","examples/chuzhi/desk.cclng"} <= sources.keys()
+            or any(digest(raw[p]) != h for group in (index["sha256"], sources) for p,h in group.items())):
+        raise ValueError("live core identity or scope mismatch")
+    calls = report["calls"]
+    names = [c["case"] for c in calls]
+    logs = raw[base+"clean02.log"].decode()
+    counts = re.findall(r"test result: ok\. (\d+) passed; 0 failed",logs)
+    limits = contract["limits"]
+    if (not report["passed"] or report["environment"] != ["SystemRoot","PATH="]
+            or report["images"] != index["images"] or not all(v.upper() in logs for v in report["images"].values())
+            or sum(map(int,counts)) != 85 or names != ["first","repeat-denied","late-A","late-B",
+                "revise","replay","truncated","teach","desk-resume","desk-revise","relay-1",
+                "relay-2","relay-3","relay-4","direct-ccl"]
+            or any(c["exit"] != int(c["case"]=="truncated") for c in calls)
+            or [calls[k]["stdout"].split()[-3:] for k in (0,2,3)] !=
+               [["0","-1","0"],["2","17","1"],["1","7","1"]]
+            or any(calls[k+9]["stdout"].split() != raw[f"docs/evidence/relay/direct-01/{k}.ints"].decode().split()
+                   for k in range(1,5))
+            or len(calls)>limits["public_processes"] or report["elapsed_ms"]>1000*limits["public_wall_seconds"]
+            or sum(len(data) for p,data in raw.items() if p.startswith(base))>limits["evidence_mib"]*2**20):
+        raise ValueError("live core receipt mismatch")
+
+
+def check_forge(raw):
+    """Tie the recoverable root, the original application trial and its layout recheck together."""
+    base = "docs/evidence/forge/"
+    def load(path):
+        return json.loads(raw[base + path + ".json"])
+
+    idx, spec = load("index"), json.loads(raw["experiments/forge/contract.json"])
+    prev = json.loads(raw[SEED])["image"]
+    root, files = idx["root"], idx["sha256"]
+    if (idx["id"] != spec["id"] or idx["parent"] != SEED or spec["parent"] != SEED
+            or idx["scope"] != "local_public_integer_vector_subset" or idx["platform"] != "Windows x64"
+            or idx["stage_zero_cpp"] is not True or idx["subset_self_hosted"] is not True
+            or any(idx[k] is not False for k in ("native_rebuild_external_compiler", "full_self_hosted",
+                   "default_switched", "autonomous_discovery", "formal_freeze"))
+            or set(files) != set(probe_files(FORGE)) or any(digest(raw[p]) != h for p,h in files.items())
+            or sum(len(b) for p,b in raw.items() if p.startswith(base)) > spec["limits"]["evidence_mib"]*2**20):
+        raise ValueError("forge identity or scope drift")
+    prime, run = load("p04/prime"), load("v01/result")
+    image = bytes(map(int,load("p04/execution")["output"]))
+    if (digest(image) != root or len(image) != idx["root_bytes"] or not prime["passed"]
+            or prime["source"].lower() != digest(raw["forge/compiler.cclng"])
+            or raw["forge/compiler.cclng"] != raw[base+"p04/compiler.cclng"]
+            or prime["seed"].lower() != prev or prime["image"].lower() != root
+            or load("p04/first-self")["hash"].lower() != root or load("p01/prime")["passed"]
+            or load("p02/load")["load"] or load("r02/alias")["candidate_exit"] != 0):
+        raise ValueError("forge root or counterexample mismatch")
+    calls = {c["case"]:c for c in run["calls"]}
+    codes = {f"abort-{i}":i for i in range(2,9)}
+    codes["bad-input"] = 1
+    codes.update(dict.fromkeys(("impossible-history","bad-checksum","truncated","too-many","join-missing",
+                                "reject-bad-return","reject-borrow","reject-immutable","reject-syntax",
+                                "reject-unbound","reject-wrong-type","overlap"),2))
+    if (not run["passed"] or len(calls) != len(run["calls"]) or len(calls) != 80
+            or run["reference"].lower() != prev or run["process_environment"] != ["SystemRoot","PATH="]
+            or {k:v["exit"] for k,v in calls.items() if v["exit"]} != codes
+            or any(c["exit"] != c["want"] or (c["exit"] and c["size"])
+                   or ("text" in c and c["stdout"].lower() != digest(c["text"].encode())) for c in calls.values())):
+        raise ValueError("forge execution mismatch")
+    a,b,c,d,r = (calls["compile-"+k]["stdout"] for k in ("A","B","C","D","restored"))
+    if (b != c or len({a,b,d,r}) != 4 or r.lower() != root
+            or calls["compile-A"]["stdin"].lower() != digest(raw[base+"v01/variant.cclng"])
+            or any(run["images"][p]["hash"].lower() != root for p in ("first.exe","forge.exe"))):
+        raise ValueError("forge generation mismatch")
+    refs = {k.removeprefix("reference-"):v for k,v in calls.items() if k.startswith("reference-")}
+    for name,record in refs.items():
+        words = json.loads(record["text"])["output"]
+        if record["image"].lower() != prev or calls[name]["text"].splitlines() != list(map(str,words)):
+            raise ValueError("forge interpreter mismatch")
+    one = list(map(int,calls["continuous"]["text"].split()))
+    turns = [list(map(int,calls[f"restart-{k}"]["text"].split())) for k in range(12)]
+    if (len(refs) != 9 or one != [12]+[v for row in turns for v in row[1:11]]+turns[-1][11:]
+            or calls["denied"]["text"].split()[11:] != list(map(str,turns[0][11:]))
+            or calls["survivor"]["text"].split()[8:11] != ["2","17","2"]
+            or any(calls[f"relay-{k}"]["stdout"] != calls[f"variant-relay-{k}"]["stdout"] for k in range(1,5))):
+        raise ValueError("forge application mismatch")
+    build, review = load("a01/result"), load("a02/result")
+    if (build["passed"] or build["cold"]["exit"] or not review["passed"]
+            or review["recheck"].lower() != digest(raw[base+"a01/result.json"])
+            or review["zip"] != build["zip"] or review["zip"].lower() != idx["archive"]
+            or build["files"] != review["files"] or review["files"]["forge.exe"].lower() != root
+            or any(digest(raw[p]) != h.lower() for p,h in review["files"].items() if p != "forge.exe")
+            or set(review["images"]) != set(run["images"]) | {"inspect.exe"}
+            or any(v["layout"] != v["objdump"] for v in review["images"].values())
+            or any(review["images"][p]["sha256"] != v["hash"] for p,v in run["images"].items())
+            or review["demo"]["stdout"] != calls["demo"]["text"] or len(review["controls"]) != 11
+            or any(v["response"]["exit"] != (0 if k=="different-fuel" else 2)
+                   for k,v in review["controls"].items())):
+        raise ValueError("forge layout or handoff mismatch")
+    hand = load("h01/result")
+    trials = hand["calls"]
+    if (not hand["passed"] or hand["zip"].lower() != idx["handoff_archive"]
+            or len(trials) != 23 or trials["build"]["exit"]
+            or any(hand["files"].get(p) != h for p,h in review["files"].items())
+            or any(trials[k]["stdout"] != calls[v]["text"] for k,v in
+                   (("open","restart-0"),("before-write","restart-1"),("other-branch","rollback"),
+                    ("corroborate","same-value"),("withdraw","survivor")))
+            or trials["lost-before"]["stdout"] != trials["before-write"]["stdout"]):
+        raise ValueError("forge continuation mismatch")
+    for name, row in trials.items():
+        if name == "build":
+            continue
+        wanted = row["expected"]
+        if wanted == "invalid":
+            if row["exit"] != 2 or row["stdout"]:
+                raise ValueError("forge malformed frame")
+            continue
+        result = row["stdout"].split()
+        if row["exit"] or (isinstance(wanted,str) and result != wanted.split()):
+            raise ValueError("forge response mismatch")
+        if isinstance(wanted,int):
+            head = row["stdin"].split()
+            p = 1+10*int(head[0])
+            if int(result[2]) != wanted or result[11:] != head[p:p+1+int(head[p])]:
+                raise ValueError("forge rejected request changed state")
+    if any(trials[k]["expected"] != code for k,code in (("same-revision",3),("lost-after",9),
+            ("no-resurrection",3),("lost-grant",4),("wrong-root",3),("trailing","invalid"))):
+        raise ValueError("forge conditional control mismatch")
+
+
+def check_cell(raw):
+    """Check the physical heads and interrupted writers, not just a successful exit."""
+    base = "docs/evidence/cell/"
+    def load(name):
+        return json.loads(raw[base+name+".json"])
+
+    idx, spec = load("index"), json.loads(raw["experiments/cell/contract.json"])
+    claims, usage, limit = idx["claims"], idx["usage"], spec["limits"]
+    if (idx["id"] != spec["id"] or idx["parent"] != FORGE or spec["parent"] != FORGE
+            or idx["scope"] != "isolated_local_simulator" or spec["scope"] != idx["scope"]
+            or claims != dict(native_head_and_gate=True, cooperative_publication=True, rollback_detected=False,
+                              power_loss_tested=False, native_file_io=False, independent_person_review=False,
+                              full_self_hosted=False, default_switched=False, formal_freeze=False)
+            or set(idx["sha256"]) != set(probe_files(CELL))
+            or any(digest(raw[p]) != h for p,h in idx["sha256"].items())):
+        raise ValueError("cell identity or scope drift")
+    first, bad, kit, trial, clean = (load(k) for k in (
+        "b01/build", "t01/result", "b02/build", "t02/result", "b03/build"))
+    if (sum(x["wall_ms"] for x in (first,bad,kit,trial,clean)) != usage["measured_windows_ms"]
+            or usage["measured_windows_ms"] > 1000*limit["wall_s"]
+            or usage["scratch_bytes"] > limit["scratch_mib"]*2**20
+            or sum(len(b) for p,b in raw.items() if p.startswith(base)) > limit["evidence_mib"]*2**20
+            or usage["children_upper"] != 2*42+5+bad["max_children"]+trial["max_children"]
+            or usage["children_upper"] > limit["children"]):
+        raise ValueError("cell budget mismatch")
+    prev = json.loads(raw["docs/evidence/forge/h01/result.json"])
+    if (not all(row["passed"] for row in (first,kit,trial,clean)) or bad["passed"]
+            or bad["calls"]["open"]["exit"] != 2 or first["archive"] != bad["archive"]
+            or first["files"]["cell/step.cmd"] == kit["files"]["cell/step.cmd"]
+            or kit["reused"].lower() != digest(raw[base+"b01/build.json"])
+            or kit["archive"] != trial["archive"] or clean["archive"].lower() != idx["archive"]
+            or clean["files"] != kit["files"] or not first["images"] == kit["images"] == clean["images"]
+            or any(build["exit"] or build["parent"] != prev["zip"] for build in (first,clean))
+            or any(clean["files"][p] != h for p,h in prev["files"].items())
+            or any(clean["files"]["ready/"+k+".exe"] != v["sha256"] for k,v in clean["images"].items())
+            or any(clean["files"]["ready/"+k] != clean["files"]["cell/"+k] for k in ("step.cmd","zero.ints"))
+            or any(digest(raw["experiments/"+p if p=="cell/contract.json" else p]) != h.lower()
+                   for p,h in clean["files"].items() if p.startswith("cell/"))):
+        raise ValueError("cell cold build or adapter mismatch")
+
+    calls, times, files = trial["calls"], trial["milestones"], load("t02/frames")
+    def output(name):
+        return list(map(int,calls[name]["stdout"].split()))
+    rejected = "existing trailing no-authority wrong-request bad-prefix gap damage wrongslot".split()
+    if (len(calls) != 26 or trial["environment"] != ["SystemRoot","PATH="]
+            or {k:r["exit"] for k,r in calls.items() if r["exit"]}
+            != {**dict.fromkeys(rejected,2),"interrupted":-1,"writer-a":-1,"writer-b":3}
+            or any(r["exit"] and r["stdout"] for r in calls.values())
+            or not all(calls[k]["forced_stop"] for k in ("interrupted","writer-a"))
+            or not (times["stop-before"] <= calls["interrupted"]["end_ms"] < calls["writer-a"]["start_ms"]
+                    and max(times["win-before"],times["race-before"]) <= times["win-after"]
+                    <= calls["writer-b"]["end_ms"] <= calls["writer-a"]["end_ms"])
+            or calls["writer-a"]["frame"] != calls["repeat"]["frame"]
+            or calls["writer-b"]["frame"] != calls["stale"]["frame"]):
+        raise ValueError("cell interruption evidence mismatch")
+    # Reconstruct the actual durable prefix with the earlier pure trial as a separate control.
+    keys = ("open","before-write","corroborate","withdraw")
+    heads = [[0,0]] + [list(map(int,prev["calls"][key]["stdout"].split())) for key in keys]
+    for i,head in enumerate(heads):
+        path = f"world/v{i}/head.ints"
+        if files[path] != trial["snapshots"][f"v{i}"] or list(map(int,files[path].split())) != head:
+            raise ValueError("cell committed history mismatch")
+    staged = sorted(v for k,v in files.items() if k.startswith("world/pending-") and k.endswith("/head.ints"))
+    if (staged != sorted(prev["calls"][k]["stdout"] for k in ("before-write","other-branch"))
+            or output("after-stop") != [0,*heads[1][11:]] or output("after-rename") != [0,*heads[2][11:]]
+            or output("final") != [0,*heads[4][11:]] or output("read")[8:11] != [2,17,2]
+            or output("suffix") != output("after-stop") or trial["rollback_detected"] is not False):
+        raise ValueError("cell recovery or rollback mismatch")
+    for name,n,code in (("denied",1,4),("repeat",2,9),("stale",2,3),("fork",2,3),("no-resurrection",4,3)):
+        if output(name) != [1,n,code,*([-1]*8),*heads[n][11:]]:
+            raise ValueError("cell refusal changed state")
+
+
+def check_direct(raw):
+    """Follow the native boot chain and reconstruct the retained event files without running them."""
+    import base64
+    import gzip
+    import struct
+    import zipfile
+
+    base = "docs/evidence/direct/"
+    idx = json.loads(raw[DIRECT])
+    spec = json.loads(raw["experiments/direct/contract.json"])
+    abi = json.loads(raw["experiments/direct/abi.json"])
+    phases = "b01 v01 v02 v03 v04 v05 v06 b02".split()
+    if (idx["id"] != spec["id"] or abi["id"] != spec["id"] or idx["parent"] != CELL
+            or idx["scope"] != spec["scope"] or idx["phases"] != phases
+            or idx["claims"] != dict(native_file_io=True, native_rebuild=True, relative_prefix=True,
+                                     global_freshness=False, independent_person_review=False,
+                                     power_loss_tested=False, default_switched=False,
+                                     seedless=False, formal_freeze=False)
+            or set(idx["sha256"]) != set(probe_files(DIRECT))
+            or any(digest(raw[p]) != h for p,h in idx["sha256"].items())):
+        raise ValueError("direct identity or scope drift")
+    runs = {p:json.loads(raw[base+p+"/result.json"]) for p in phases}
+    calls = [c for r in runs.values() for c in r["calls"].values()]
+    usage, limit = idx["usage"], spec["limits"]
+    if ({p for p,r in runs.items() if not r["ok"]} != set(idx["failures"]) or
+            set(idx["failures"]) != {"v02","v03","v04"} or
+            any(r["path"] or r["arch"] != "AMD64" for r in runs.values()) or
+            any(c["timeout"] or c["stderr"] for c in calls) or
+            len(calls) != usage["native_calls"] or usage["extra_manual_reads"] != 3 or
+            sum(len(r.get("external", {})) for r in runs.values()) != usage["disassemblies"] or
+            len(calls)+usage["disassemblies"]+3 > limit["processes"] or
+            not sum(c["exe"] in ("build.exe","start.exe") for c in calls) == usage["build_calls"] <= limit["builds"] or
+            sum(r["wall_ms"] for r in runs.values()) != usage["wall_ms"] or usage["wall_ms"]+10000 > 1000*limit["wall_s"] or
+            sum(len(raw[p]) for p in idx["sha256"]) > limit["evidence_mib"]*1048576 or
+            not sum(r["scratch_bytes"] for r in runs.values()) == usage["scratch_snapshot_bytes"] <= limit["scratch_mib"]*1048576):
+        raise ValueError("direct measured limits or failure history")
+    first, trial, edge, cold, again = (runs[p] for p in ("b01","v01","v05","v06","b02"))
+    archive = raw[base+"v01/CCL-Direct-1.zip"]
+    seed = idx["seed"].upper()
+    if (idx["archive"] != base+"v01/CCL-Direct-1.zip" or digest(archive).upper() != trial["archive"]
+            or trial["archive"] != cold["archive"] or seed != trial["sources"]["start.exe"]):
+        raise ValueError("direct cold archive")
+    rename = {"使用说明.txt":"native/使用说明.txt", "w/000":"cell/zero.ints"}
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        if len(z.namelist()) != 21 or set(z.namelist()) != trial["sources"].keys():
+            raise ValueError("direct archive members")
+        for name,h in trial["sources"].items():
+            if digest(z.read(name)).upper() != h or (name!="start.exe" and digest(raw[rename.get(name,name)]).upper()!=h):
+                raise ValueError("direct source bytes")
+    products = first["products"]
+    prior = json.loads(raw["docs/evidence/forge/a02/result.json"])["images"]
+    if (set(products) != set(abi["builder"]["in_order"][16:]) or products["build.exe"]["sha"] != seed or
+            any(table != products for table in (trial["first"],trial["second"],edge["products"],cold["products"],again["products"])) or
+            any(trial["recheck"][k] != item["sha"] for k,item in products.items()) or
+            any(products[k]["sha"] != prior[k]["sha256"] for k in abi["builder"]["in_order"][19:]) or
+            any(r["calls"]["make"]["stdout_sha"] != seed or r["calls"]["prime"]["image"] != products["forge.exe"]["sha"]
+                or r["calls"]["join-make"]["image"] != products["join.exe"]["sha"] for r in (first,again)) or
+            any(trial[k]["before"] != trial[k]["after"] or trial["calls"][k]["exit"] != 2 for k in ("occupied","damaged"))):
+        raise ValueError("direct generation mismatch")
+    for role in ("build","view","observe"):
+        out = edge["calls"]["decode-"+role]
+        trace = gzip.decompress(raw[base+"v05/"+role+".bin.gz"])
+        n, branches, imports = struct.unpack_from("<III",trace,len(trace)-12)
+        if (len(trace)!=8*n+12 or out["stdout_sha"] != digest(trace).upper() or
+                out["stdin_sha"] != products[role+".exe"]["sha"] or
+                [n,branches,imports] != edge["external"][role+".exe"]["counts"] or
+                any(edge["calls"][role+"-"+k]["exit"]!=2 for k in ("iat","api","slot","edge")) or
+                edge["calls"][role+"-fuel"]["stdout_sha"] != out["stdout_sha"]):
+            raise ValueError("direct layout or negative control")
+    h = trial["calls"]
+    old = json.loads(raw["docs/evidence/forge/h01/result.json"])["calls"]
+    codes = {"retry":9,"stale":3,"denied":4,"no-witness":10,"equal":11,"extension":12,
+             "rollback":13,"rollback-write":13,"fork":14,"fork-write":14}
+    if (any(h[k]["exit"] or int(h[k]["stdout"].split()[2]) != v for k,v in codes.items()) or
+            any(h[k]["stdout"] != old[j]["stdout"] for k,j in
+                (("open","open"),("first","before-write"),("alt","other-branch"),
+                 ("corroborate","corroborate"),("withdraw","withdraw"),("query","query"))) or
+            sum(h[k]["stdout"].startswith("1\n2\n1\n") for k in ("left","right"))!=1 or
+            any(h[k]["exit"] not in (2,9) or h[k]["stdout"] for k in ("gap","bad-stamp","malformed","oversize","absent")) or
+            any(edge["calls"][k]["exit"]!=2 for k in ("full","impossible")) or
+            not edge["calls"]["intact"]["stdout"].startswith("1\n240\n11\n") or
+            any(cold["calls"][k]["exit"]!=9 for k in ("occupied-temp","broken-pipe")) or
+            cold["calls"]["retry"]["stdout"]!=h["retry"]["stdout"] or cold["calls"]["after"]["stdout"]!=h["extension"]["stdout"]):
+        raise ValueError("direct relative recovery mismatch")
+    checksum = 0
+    rows = []
+    for i in range(1,5):
+        data = base64.b64decode(trial["rows"][str(i)],validate=True)
+        tag, serial, *event, stored = [x-1 for x in struct.unpack("<14I",data)]
+        for value in [i,*event]:
+            checksum = (checksum*257+value+2)%1000000007
+        if ((tag,serial,stored)!=(421,i,checksum) or digest(data).upper()!=trial["final"][f"w/{i:03}"]):
+            raise ValueError("direct binary record")
+        rows.extend(event)
+    if rows!=list(map(int,h["withdraw"]["stdout"].split()[15:-1])) or cold["written"]!=trial["final"]["w/002"]:
+        raise ValueError("direct relative prefix or receipt")
+
+
+def check_turn(raw):
+    """Replay confirmations as a separate observer. Never execute a retained image."""
+    import base64
+    import zipfile
+
+    base = "docs/evidence/turn/"
+    idx, spec = json.loads(raw[TURN]), json.loads(raw["experiments/turn/contract.json"])
+    if (idx["parent"] != DIRECT or idx["id"] != spec["id"] or idx["scope"] != spec["scope"]
+            or idx["phases"] != ["t01","t02","t03"] or set(idx["sha256"]) != set(probe_files(TURN))
+            or idx["claims"] != dict(native_rebuild=True, memory_only=True, confirmed_edit=True, profile_compatible=False,
+                                     language_acquisition=False, independent_person_review=False, default_switched=False)
+            or any(digest(raw[p])!=h for p,h in idx["sha256"].items())):
+        raise ValueError("turn identity mismatch")
+    runs = [json.loads(raw[base+p+"/result.json"]) for p in idx["phases"]]
+    final = runs[-1]
+    limits = spec["limits"]
+    cases = [d for r in runs for d in r["dialogues"].values()]
+    usage = dict(support_calls=sum(len(r["calls"]) for r in runs), sessions=len(cases),
+                 inputs_including_repeats=sum(len(d["steps"]) for d in cases),
+                 elapsed_ms=sum(r["wall_ms"] for r in runs), scratch_bytes=sum(r["scratch_bytes"] for r in runs))
+    if (usage != idx["usage"] or usage["sessions"]+usage["support_calls"] > limits["processes"]
+            or usage["elapsed_ms"] > 1000*limits["elapsed_s"] or usage["scratch_bytes"] > 1048576*limits["scratch_mib"]
+            or sum(len(raw[p]) for p in idx["sha256"]) > 1048576*limits["evidence_mib"]):
+        raise ValueError("turn resources mismatch")
+    imports = ["KERNEL32.dll/"+n for n in ("GetStdHandle","ReadFile","WriteFile","ExitProcess","GetLastError")]
+    app = idx["app"].upper()
+    if (any(not r["ok"] or r["path"] or r["calls"]["emit"]["stdout_sha"]!=app
+            or r["imports"]!=imports+["bcrypt.dll/BCryptGenRandom"] for r in runs)
+            or final["files"]["turn.exe"]!=app or final["files"]["build.exe"]!=final["root"]["sha"]
+            or final["calls"]["bootstrap"]["stdout_sha"]!=final["root"]["sha"]
+            or final["calls"]["rebuild"]["image"]!=final["root"]["sha"]
+            or any(c["exit"] or c["timeout"] for r in runs for c in r["calls"].values())):
+        raise ValueError("turn generation mismatch")
+    blob = raw[base+"t03/CCL-Turn-1.zip"]
+    sources = {**final["sources"],"使用说明.txt":digest(raw["turn/使用说明.txt"]).upper(),"start.exe":final["root"]["sha"]}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        if (digest(blob).upper()!=final["archive"] or len(z.namelist())!=11 or set(z.namelist())!=sources.keys()
+                or any(digest(z.read(p)).upper()!=h for p,h in sources.items())
+                or any(digest(raw[p]).upper()!=h for p,h in final["sources"].items())):
+            raise ValueError("turn cold sources mismatch")
+    for r in runs:
+        for name,d in r["dialogues"].items():
+            if (len(d["steps"])>limits["commands"] or d["greeting"]!="就绪" or d.get("interrupted")
+                    or d["extra"] or d["error"] or d["exit"]!=int(name in {"truncated","oversize"})):
+                raise ValueError("turn session or EOF mismatch")
+            pending = None
+            for s in d["steps"]:
+                b = base64.b64decode(s["bytes"],validate=True)
+                reply = s["reply"]
+                try:
+                    command = b.decode("utf8").removesuffix("\n").removesuffix("\r")
+                except UnicodeDecodeError:
+                    command = ""
+                if s.get("text") is not None and b!=(s["text"]+"\n").encode():
+                    raise ValueError("turn input mismatch")
+                if not b.endswith(b"\n") or len(b)>1601 or command=="退出":
+                    if reply is not None:
+                        raise ValueError("turn stream boundary mismatch")
+                elif not command or re.search(r"[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]",command):
+                    if reply!="无效输入":
+                        raise ValueError("turn invalid input")
+                elif command.startswith("确认"):
+                    wanted = "已修改 "+pending[0] if pending and command=="确认 "+pending[1] else "确认失效"
+                    if reply!=wanted:
+                        raise ValueError("turn confirmation mismatch")
+                elif reply and reply.startswith("已修改"):
+                    raise ValueError("turn unapproved edit")
+                if command!="查看":
+                    m = re.search(r"预览 (.+) 确认 ([a-f0-9]{16})$",reply or "")
+                    pending = m.groups() if m else None
+        if "scope" in r["dialogues"]:
+            scope = r["dialogues"]["scope"]["steps"]
+            for i,expected in ((1,-1),(6,2),(7,-2),(10,2),(11,-2),(12,3)):
+                words = list(map(int,r["calls"][f"old-{i}"]["stdout"].split()))
+                j = 2+7*words[1]
+                basis = "".join("#"+str(k) for k in words[j+1:j+1+words[j]]) or "无"
+                if words[j+1+words[j]]!=expected or "依据"+basis+" " not in scope[i]["reply"]:
+                    raise ValueError("turn prior kernel mismatch")
+            if (scope[24]["reply"].split(" 确认 ")[0]!="依据#7 预览 X甲X乙X柳Y"
+                    or scope[26]["reply"].split(" 确认 ")[0]!="依据#8 预览 X甲X乙Y柳X"
+                    or len(r["dialogues"]["limits"]["steps"])!=128):
+                raise ValueError("turn scope mismatch")
+
+
+def check_suite_origin(raw, logs, start):
+    """Reconstruct the input and compare S0's actual output, without loading a PE."""
+    rule = json.loads(raw["experiments/suite/origin.json"])
+    limits = rule["limits"]
+    def prefix(path, symbol="main"):
+        src = raw[path+".cclng"]
+        marker = b"\nfn "+symbol.encode()+b"("
+        if src.count(marker)!=1:
+            raise ValueError("suite ambiguous splice")
+        return src.partition(marker)[0]+b"\n"
+
+    head = prefix("forge/compiler")+raw["native/port.cclng"]
+    emitter = prefix("suite/target")
+    body = head+prefix("native/make","construct")+prefix("turn/stream")+emitter+raw["suite/build.cclng"]
+    adapter = head+emitter+raw["experiments/suite/origin.cclng"]
+    words = [-len(body)]+[int.from_bytes(body[i:i+7],"little") for i in range(0,len(body),7)]
+    packed = b"".join(b"%d\n"%x for x in words)
+    inputs = dict(adapter=digest(adapter).upper(), body=digest(body).upper(),
+                  words=len(words), packed=digest(packed).upper())
+    args = ["run","emit.cclng","--no-project","--locale","en","--input","body.ints",
+            "--steps","40000000","--quota-bytes","16000000","--output-bytes","4194304","--json"]
+    attempts = ("v04","v05")
+    if (rule["id"]!="suite.origin@1" or len(attempts)>limits["runs"] or len(body)!=64743
+            or inputs["body"]!=logs["b02"]["calls"]["body"]["stdout_sha"]
+            or "CopyTo" not in logs["v04"]["failure"] or logs["v04"].get("generated")
+            or sum(logs[k]["wall_ms"] for k in attempts)>limits["additional_wall_ms"]):
+        raise ValueError("suite origin contract")
+    for key in attempts:
+        base = "docs/evidence/suite/"+key+"/"
+        r = logs[key]
+        receipt = raw[base+"execution.json"]
+        result = json.loads(receipt)
+        stats = result["stats"]
+        call = r["calls"]["reference"]
+        if (r["experiment"]!=rule["id"] or r["args"]!=args or r["input"]!=inputs
+                or raw[base+"emit.cclng"]!=adapter or raw[base+"body.ints"]!=packed
+                or set(r["calls"])!={"reference"} or r["dialogues"] or call["exit"]
+                or call["image"].lower()!=json.loads(raw[SEED])["image"]
+                or call["stdout_sha"]!=digest(receipt).upper() or call["size"]!=len(receipt)
+                or result["fault"] is not None or stats["live_bytes"] or stats["live_buffers"]
+                or not 0<stats["steps"]<=limits["steps_per_run"] or len(receipt)>limits["output_bytes"]
+                or not 0<stats["peak_bytes"]<=limits["live_bytes"] or call["wall_ms"]>limits["per_call_ms"]
+                or bytes(map(int,result["output"]))!=start):
+            raise ValueError("suite origin transcript")
+    def changed(buf, pos):
+        return digest(buf[:pos]+bytes([buf[pos]^1])+buf[pos+1:]).upper()
+    complete = logs["v05"]
+    if (complete["generated"]!=dict(size=len(start),sha=digest(start).upper(),
+                                    steps=stats["steps"],live_peak=stats["peak_bytes"])
+            or complete["control"]!=dict(image=changed(start,512),source=changed(body,11))):
+        raise ValueError("suite origin comparison")
+
+
+def check_suite(raw):
+    """Independent offline checks of boot inputs, physical rows and visible consequences."""
+    import base64
+    import struct
+    import zipfile
+
+    base = "docs/evidence/suite/"
+    idx, spec = json.loads(raw[SUITE]), json.loads(raw["experiments/suite/contract.json"])
+    phases = "b01 b02 v01 v02 v03 v04 v05".split()
+    logs = {key:json.loads(raw[base+key+"/result.json"]) for key in phases}
+    build, run, cold = (logs[k] for k in ("b02","v02","v03"))
+    claims = dict(native_build=True, native_file_compiler=True, scoped_restart=True,
+                  rollback_across_restart=False, power_loss_tested=False, compatibility_profile=False,
+                  seedless=False, full_language=False, independent_person_review=False, default_switched=False)
+    if (idx["claims"]!=claims or idx["parent"]!=TURN or idx["id"]!=spec["id"] or idx["scope"]!=spec["scope"]
+            or idx["phases"]!=phases or set(idx["sha256"])!=set(probe_files(SUITE))
+            or {k for k,r in logs.items() if not r["ok"]}!=set(idx["failures"]) or set(idx["failures"])!={"b01","v01","v04"}
+            or logs["b01"]["calls"]["bridge"]["exit"]!=2 or "001" not in logs["v01"]["failure"]
+            or any(digest(raw[p])!=h for p,h in idx["sha256"].items())):
+        raise ValueError("suite identity or retained failures")
+    limit = spec["limits"]
+    calls = [c for r in logs.values() for c in r["calls"].values()]
+    dialogs = [d for r in logs.values() for d in r["dialogues"].values()]
+    use = dict(calls=len(calls), dialogues=len(dialogs), builds=sum(c["exe"] in ("start.exe","build.exe") for c in calls),
+               elapsed_ms=sum(r["wall_ms"] for r in logs.values()), scratch_snapshot_bytes=sum(r["scratch_bytes"] for r in logs.values()))
+    if (use!=idx["usage"] or use["builds"]>limit["builds"] or use["elapsed_ms"]>1000*limit["elapsed_s"]
+            or use["scratch_snapshot_bytes"]>1048576*limit["scratch_mib"] or len(calls)+len(dialogs)>limit["runs"]
+            or sum(len(raw[p]) for p in idx["sha256"])>1048576*limit["evidence_mib"]
+            or any(r["path"] for r in logs.values()) or any(c["timeout"] or c["stderr"] for c in calls)
+            or any(d["extra"] or d["error"] or d.get("interrupted") or d["greeting"]!="就绪" for d in dialogs)):
+        raise ValueError("suite measurements or resources")
+    blob = raw[base+"b02/CCL-Suite-1.zip"]
+    sources = build["sources"]
+    rename = {"使用说明.txt":"suite/使用说明.txt","Direct.txt":"native/使用说明.txt","p/000":"suite/zero","w/000":"cell/zero.ints"}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        if (digest(blob).upper()!=build["archive"] or run["archive"]!=cold["archive"] or cold["archive"]!=build["archive"]
+                or cold["initial"]!=sources or len(z.namelist())!=29 or set(z.namelist())!=sources.keys()
+                or any(digest(z.read(k)).upper()!=v or (k!="start.exe" and digest(raw[rename.get(k,k)]).upper()!=v)
+                       for k,v in sources.items())):
+            raise ValueError("suite physical archive")
+        check_suite_origin(raw, logs, z.read("start.exe"))
+    products = build["products"]
+    direct = json.loads(raw["docs/evidence/direct/v01/result.json"])["first"]
+    files = {k:v["sha"] for k,v in products.items()}
+    if (len(files)!=11 or any(table!=products for table in (run["products"],run["second"],cold["products"]))
+            or cold["fresh"]!={**sources,**files} or files["build.exe"]!=sources["start.exe"]
+            or build["calls"]["seed"]["stdout_sha"]!=sources["start.exe"]
+            or any(files[k]!=v["sha"] for k,v in direct.items() if k!="build.exe")
+            or files["turn.exe"].lower()!=json.loads(raw[TURN])["app"]
+            or cold["only"]!={"compile.exe":files["compile.exe"],"program.cclng":digest(raw["forge/compiler.cclng"]).upper()}
+            or cold["new_compiler"]["sha"]!=files["forge.exe"] or cold["calls"]["next"]["stdout_sha"]!=files["forge.exe"]
+            or any(cold["calls"]["emit-"+n]["stdout_sha"]!=files[n+".exe"] for n in ("relay","forge","join","inspect"))
+            or run["program"]["sha"]!=run["calls"]["same-source"]["stdout_sha"]):
+        raise ValueError("suite rebuild or compiler mismatch")
+    for i in range(5,11):
+        case = run["calls"][f"task-{i}"]
+        numbers = list(map(int,case["stdin"].split()))
+        starts = [0]+[j for j in range(1,len(numbers)) if numbers[j]<=numbers[j-1]]+[len(numbers)]
+        length, neg_first = max((b-a,-a) for a,b in zip(starts,starts[1:]))
+        if case["exit"] or case["stdout"]!=f"{length}\n{-neg_first}\n" or case["image"]!=run["program"]["sha"]:
+            raise ValueError("suite fresh task mismatch")
+    # Rebuild all six files from the public Chinese trials. Scope IDs, original
+    # text, authorization challenges and run-specific name order must not leak.
+    def name(s):
+        return [len(s),*map(ord,s)]+[0]*(16-len(s))
+    prior = 0
+    expected = dict(run["initial"])
+    for i,(before,after,mode,kind,z,l,r) in enumerate((
+        (0,1,2,0,1,2,2), (1,2,2,1,0,0,0), (2,3,4,2,1,0,0),
+        (3,4,5,3,1,0,0), (4,5,2,1,3,0,0), (5,8,3,1,5,0,0)),1):
+        row = [422,i,before,after,*name("小林" if i==5 else "访客"),*name("青羽"),1,mode,kind,z,l,r,prior]
+        prior = 0
+        for x in row:
+            prior = (257*prior+x+2)%1000000007
+        data = struct.pack("<46I",*row,prior)
+        if data!=base64.b64decode(run["committed"][f"{i:03}"],validate=True):
+            raise ValueError("suite incorrect scope or evidence")
+        expected[f"p/{i:03}"] = digest(data).upper()
+    def replies(tag):
+        return [s["reply"] for s in run["dialogues"][tag]["steps"]]
+    recovered = replies("recovered")
+    if (expected!=run["final"] or recovered[:2]!=["原文 ","确认失效"] or recovered[6]!="已修改 XXY|X"
+            or not replies("replay")[1].startswith("依据#8 预览 X|XY 确认 ")
+            or not replies("replay")[-1].startswith("依据#5 预览 X|YX 确认 ")
+            or not replies("blind")[-1].startswith("依据#1#2 预览 Y|XX 确认 ")
+            or run["dialogues"]["stale"]["exit"]!=2 or set(run["race"])!={"000","001"}
+            or any(run["calls"][key]["exit"] not in (2,9) or run["calls"][key]["size"] for key in
+                   ("invalid","gap","truncated","badroot","unknown","impossible","unavailable","no-overwrite"))
+            or cold["calls"]["illegal"]["exit"]!=2 or cold["calls"]["illegal"]["size"]
+            or len(cold["max"])!=65 or "#63#64\n" not in cold["calls"]["restart"]["reply"]):
+        raise ValueError("suite replay, effect boundary or negative control")
+
+
+def check_boot_root(raw):
+    """Cold input, two emitter paths and the precise effects of a manual change."""
+    import zipfile
+
+    base = "docs/evidence/root/"
+    idx = json.loads(raw[BOOT_ROOT])
+    spec = json.loads(raw["experiments/root/contract.json"])
+    old = json.loads(raw["docs/evidence/suite/b02/result.json"])
+    production, trial = (json.loads(raw[base+k+"/result.json"]) for k in ("b01","v01"))
+    files, lim = idx["sha256"], spec["limits"]
+    renewal = json.loads(raw[base+"v02/result.json"])
+    batches = production, trial, renewal
+    calls = production["calls"] | trial["calls"]
+    claims = dict(smaller_image=True, manual_recipe_change=True, external_compiler_in_cold_build=False,
+                  seedless=False, default_switched=False, self_modification=False, independent_person_review=False)
+    usage = dict(runs=sum(len(r["calls"]) for r in batches), elapsed_ms=sum(r["wall_ms"] for r in batches),
+                 scratch_snapshot_bytes=sum(r["scratch_bytes"] for r in batches))
+    if (idx["id"]!=spec["id"] or idx["parent"]!=spec["parent"] or spec["parent"]!=SUITE
+            or idx["claims"]!=claims or idx["platform"]!="Windows x64" or idx["scope"]!="isolated_private_windows_x64"
+            or idx["usage"]!=usage or usage["runs"]>lim["runs"] or usage["elapsed_ms"]>lim["elapsed_ms"]
+            or usage["scratch_snapshot_bytes"]>lim["scratch_mib"]*2**20
+            or set(files)!=set(probe_files(BOOT_ROOT)) or any(digest(raw[p])!=h for p,h in files.items())
+            or sum(len(raw[p]) for p in files)>lim["evidence_mib"]*2**20
+            or any(not r["ok"] or r["path"] for r in batches)
+            or any(c["timeout"] or c["stderr"] or c["wall_ms"]>lim["timeout_ms"]
+                   for r in batches for c in r["calls"].values())):
+        raise ValueError("boot root scope, identity or resources")
+
+    def sha(data):
+        return digest(data).upper()
+
+    archive = raw[base+"b01/CCL-Root-1.zip"]
+    inputs = old["sources"].copy()
+    original = inputs.pop("start.exe")
+    inputs.update({"root/"+p:sha(raw["root/"+p]) for p in ("emit.cclng","base.cclng","lift.cclng")})
+    inputs["从这里开始.txt"] = sha(raw["root/使用说明.txt"])
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        seed = z.read("base.exe")
+        inputs["base.exe"] = sha(seed)
+        if (idx["archive"]!=base+"b01/CCL-Root-1.zip" or sha(archive)!=production["archive"]
+                or trial["archive"]!=production["archive"] or len(z.namelist())!=len(inputs)
+                or {p:sha(z.read(p)) for p in z.namelist()}!=inputs
+                or any(r!=inputs for r in (production["sources"],trial["initial"],trial["mirror"]))):
+            raise ValueError("boot root extra input or stale source")
+    names = ["forge/compiler","native/port","native/make","turn/stream","suite/target","suite/build",
+             "root/emit","root/base","root/lift"]
+    names = [k.replace("/","\\")+".cclng" for k in names]+["base.exe"]+[""]*6+["mirror.exe","lift.exe"]
+    if seed[-2048:]!=b"".join(k.encode().ljust(64,b"\0") for k in names).ljust(2048,b"\0"):
+        raise ValueError("boot root slot mismatch")
+
+    def cut(path, symbol, right=False):
+        src = raw[path+".cclng"]
+        pos = src.index(b"\nfn "+symbol.encode()+b"(")+1
+        return src[pos:] if right else src[:pos]
+
+    front = (cut("forge/compiler","finish")+cut("forge/compiler","output",True).split(b"fn main(")[0]
+             +cut("native/port","assemble"))
+    emitter = front+raw["root/emit.cclng"]
+    body = front+cut("native/make","compose")+raw["root/emit.cclng"]+raw["root/base.cclng"]
+    def adapter(k):
+        return emitter+raw[k].replace(b"kitimage(a,n,mut w)",b"stem(a,n,mut w,false)")
+    packed = [-len(body)]+[int.from_bytes(body[i:i+7],"little") for i in range(0,len(body),7)]
+    receipt = raw[base+"b01/execution.json"]
+    oracle = json.loads(receipt)
+    s0, bridge, native = (calls[k] for k in ("s0","bridge","base"))
+    if (set(production["calls"])!={"s0","bridge","base"} or any(c["exit"] for c in production["calls"].values())
+            or len(body)>lim["max_source"] or len(seed)*5>4*old["products"]["build.exe"]["size"]
+            or production["body"]!=sha(body) or list(map(int,raw[base+"b01/source.ints"].split()))!=packed
+            or raw[base+"b01/emit.cclng"]!=adapter("experiments/suite/origin.cclng")
+            or s0["image"].lower()!=json.loads(raw[SEED])["image"] or s0["stdout_sha"]!=sha(receipt)
+            or oracle["fault"] is not None or oracle["stats"]["live_bytes"] or bytes(map(int,oracle["output"]))!=seed
+            or not 0<oracle["stats"]["steps"]<=lim["steps_s0"] or oracle["stats"]["peak_bytes"]>lim["bytes_s0"]
+            or bridge["image"].lower()!=json.loads(raw[FORGE])["root"]
+            or bridge["stdin_sha"]!=sha(adapter("suite/prime.cclng")) or bridge["stdout_sha"]!=native["image"]
+            or native["stdin_sha"]!=sha(body) or native["stdout_sha"]!=sha(seed)
+            or production["initial"]["sha"]!=sha(seed) or production["initial"]["size"]!=len(seed)):
+        raise ValueError("boot root emitter discrepancy")
+
+    lift = trial["slots"]["first"]["sha"]
+    alt = trial["builder"]["changed"]["sha"]
+    changed = raw["suite/build.cclng"].replace(b"    for id in 21..32:\n        compile(id)",
+                                              b"    compile(21)\n    for i in 0..10:\n        compile(31-i)")
+    complete = inputs | {"mirror.exe":sha(seed),"lift.exe":lift,"start.exe":original}
+    complete.update({k:v["sha"] for k,v in old["products"].items()})
+    variant = complete | {"suite/build.cclng":sha(changed),"start.exe":alt,"build.exe":alt}
+    if (alt==original or trial["complete"]!=complete or trial["second"]!=complete or trial["first"]!=old["products"]
+            or raw[base+"v01/changed.cclng"]!=changed or trial["alternate"]!=variant
+            or {k:v["sha"] for k,v in trial["changed"].items()}!={k:variant[k] for k in old["products"]}):
+        raise ValueError("boot root changes outside the builder")
+    refusal = {"different","occupied","read","print"}
+    paths = {"first","second","changed","early","late"}
+    expected = {k+"-base":sha(seed) for k in paths} | {k+"-lift":lift for k in paths}
+    expected.update(dict.fromkeys(refusal,sha(seed)))
+    expected.update(dict.fromkeys(("generate","validate","regenerate","early-stop"),original))
+    expected.update(dict.fromkeys(("revised","recheck","late-stop"),alt))
+    if (set(trial["calls"])!=set(expected) or set(trial["negative"])!=refusal
+            or any(calls[k]["image"]!=v or calls[k]["size"] or calls[k]["stdin"]
+                   or calls[k]["exit"]!=(2 if k in refusal or k.endswith("-stop") else 0) for k,v in expected.items())):
+        raise ValueError("boot root process boundary")
+    for key, case in trial["negative"].items():
+        before = inputs.copy()
+        after = {}
+        if key=="occupied":
+            before["mirror.exe"] = sha(bytes(len(seed)))
+        elif key=="different":
+            before["root/base.cclng"] = sha(raw["root/base.cclng"].replace(b"230192366",b"230192367"))
+        else:
+            extra = b"let unused = read_ints()" if key=="read" else b"if false:\n        print(1)"
+            before["root/lift.cclng"] = sha(raw["root/lift.cclng"].replace(b"fn main():",b"fn main():\n    "+extra))
+            after["mirror.exe"] = sha(seed)
+        if case["before"]!=before or case["after"]!=before|after:
+            raise ValueError("boot root refusal side effect")
+    for key, src, keep in (("early",complete,set(old["products"])-{"keep.exe","compile.exe"}),
+                           ("late",variant,{"build.exe","compile.exe"})):
+        partial = {k:v for k,v in src.items() if k not in old["products"] or k in keep}
+        partial["suite/profile.cclng"] = sha(b"fn main():\n    broken()\n")
+        if trial["stopped"][key]!=partial:
+            raise ValueError("boot root order witness")
+
+    # A manually changed compiler must close the loop without a new binary input.
+    recipe = raw["root/reuse.cclng"]
+    revised = inputs | {"root/base.cclng":sha(recipe)}
+    manual = {k:inputs[k] for k in ("base.exe","root/emit.cclng","root/base.cclng","native/port.cclng",
+                                      "native/make.cclng","suite/target.cclng","forge/compiler.cclng")}
+    manual.update({"suite/build.cclng":sha(recipe),"root/lift.cclng":sha(raw["root/emit.cclng"]+raw["root/renew.cclng"])})
+    kit = {"old/"+k:v for k,v in manual.items()} | {"new/"+k:v for k,v in revised.items() if k!="base.exe"}
+    kit["换代.txt"] = sha(raw["root/换代.txt"])
+    archive = raw[base+"v02/CCL-Renew-1.zip"]
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        if (renewal["experiment"]!=json.loads(raw["experiments/root/renew.json"])["id"]
+                or idx["renewal"]!=base+"v02/CCL-Renew-1.zip" or sha(archive)!=renewal["archive"]
+                or len(z.namelist())!=len(kit) or {k:sha(z.read(k)) for k in z.namelist()}!=kit
+                or renewal["inputs"]!=kit or renewal["wall_ms"]>60000 or renewal["scratch_bytes"]>10*2**20
+                or sum(len(raw[p]) for p in files if p.startswith(base+"v02/"))>3*2**20):
+            raise ValueError("boot root maintenance input")
+    image = sha(raw[base+"v02/new.bin"])
+    records = renewal["calls"]
+    expected = {"compile":sha(seed),"produce":renewal["produced"]["lift.exe"],
+                "translate":complete["forge.exe"],"reference":native["image"],
+                "old-on-new":sha(seed),"new-on-old":image,"base":image,"lift":lift,"start":original,"build":original}
+    if (image==sha(seed) or renewal["new"]["sha"]!=image or set(records)!=set(expected)
+            or any(records[k]["image"]!=v or records[k]["exit"]!=(2 if "-on-" in k else 0) for k,v in expected.items())
+            or records["translate"]["stdin_sha"]!=bridge["stdin_sha"]
+            or records["translate"]["stdout_sha"]!=native["image"] or records["reference"]["stdout_sha"]!=image
+            or records["reference"]["stdin_sha"]!=sha(body.removesuffix(raw["root/base.cclng"])+recipe)
+            or renewal["produced"]!=manual|{"mirror.exe":sha(seed),"lift.exe":expected["produce"],"start.exe":image}
+            or renewal["old-on-new"]!=revised or renewal["new-on-old"]!=inputs|{"base.exe":image}
+            or renewal["final"]!=complete|{"base.exe":image,"mirror.exe":image,"root/base.cclng":sha(recipe)}):
+        raise ValueError("boot root maintenance comparison")
+
+
+def check_witness(raw):
+    """Derive recovery decisions again from the snapshots, without running either tree."""
+    import base64
+    import zipfile
+
+    here = "docs/evidence/witness/"
+    idx = json.loads(raw[WITNESS])
+    spec = json.loads(raw["experiments/witness/contract.json"])
+    a,b,c = runs = [json.loads(raw[here+k+"/result.json"]) for k in ("v01","v02","v03")]
+    members, limits = idx["sha256"], spec["limits"]
+    calls = [x for r in runs for x in r["calls"].values()]
+    use = dict(calls=len(calls), elapsed_ms=sum(r["wall_ms"] for r in runs),
+               scratch_snapshot_bytes=sum(r["scratch_bytes"] for r in runs))
+    if (idx["id"]!=spec["id"] or idx["parent"]!=BOOT_ROOT or spec["parent"]!=BOOT_ROOT
+            or idx["scope"]!="independently_retained_quiescent_snapshot" or idx["platform"]!="Windows x64"
+            or idx["claims"]!=dict(offline_equality=True,common_rollback_detection=False,semantic_validation=False,
+                                  deployment=False,independent_person_review=False)
+            or set(members)!=set(probe_files(WITNESS)) or any(digest(raw[p])!=h for p,h in members.items())
+            or sum(len(raw[p]) for p in members)>limits["evidence_mib"]*2**20
+            or use!=idx["usage"] or len(calls)>limits["calls"] or use["elapsed_ms"]>limits["elapsed_ms"]
+            or use["scratch_snapshot_bytes"]>limits["scratch_mib"]*2**20
+            or any(s["timeout"] or s["stderr"] or s["stdin"] or s["wall_ms"]>limits["timeout_ms"] for s in calls)
+            or any(r["path"] or not r["untouched"] or r["calls"]["write"]["exit"]!=9
+                   or r["calls"]["write"]["stdout"] for r in runs)
+            or set(idx["failures"])!={"v01","v02"} or a["ok"] or b["ok"] or not c["ok"]
+            or a["calls"]["identical"]["exit"]!=1 or "budget" not in b["failure"]
+            or b["reader"]!=c["reader"] or "gap" in b["calls"] or "gap" not in b["cases"]):
+        raise ValueError("witness bounds, refusal or failure record")
+    root = json.loads(raw["docs/evidence/root/v01/result.json"])
+    ledger = json.loads(raw["docs/evidence/suite/v02/result.json"])["committed"]
+    domain = "base mirror lift start build view observe forge relay desk inspect join turn keep compile".split()
+    names = [s+".exe" for s in domain]
+    expected = {k:root["initial"][k] for k in ("base.exe","forge/compiler.cclng","native/port.cclng",
+                "native/make.cclng","root/base.cclng","root/emit.cclng","suite/target.cclng")}
+    for label, source in (("root/lift.cclng","emit.cclng"),("suite/build.cclng","main.cclng"),("先读.txt","使用说明.txt")):
+        expected[label] = digest(raw["witness/"+source]).upper()
+    zipname = here+"v03/CCL-Witness-1.zip"
+    with zipfile.ZipFile(io.BytesIO(raw[zipname])) as z:
+        if (idx["archive"]!=zipname or c["archive"]!=digest(raw[zipname]).upper()
+                or c["inputs"]!=expected or len(z.namelist())!=len(expected)
+                or {s:digest(z.read(s)).upper() for s in z.namelist()}!=expected):
+            raise ValueError("witness input discrepancy")
+    table = [f"{d}\\p\\{j:03}".encode()+b"\0" for d in "rt" for j in range(65)]
+    table += [(side+"\\"+f).encode().ljust(24,b"\0") for f in names for side in "rt"]
+    for role in ("reader","negative"):
+        data = raw[here+"v03/"+role+".bin"]
+        if (digest(data).upper()!=c[role]["sha"] or data[-2048:]!=b"".join(table).ljust(2048,b"\0")
+                or c["calls"][role+"-base"]["image"]!=expected["base.exe"]
+                or any(c["calls"][role+"-"+p]["exit"] for p in ("base","lift"))):
+            raise ValueError("witness filename mapping")
+    if c["calls"]["write"]["image"]!=c["negative"]["sha"]:
+        raise ValueError("witness write control")
+    # Source all unmodified files from the separate Root and Suite evidence.
+    def sample(side, src, count):
+        d = {side+"/"+p:src[p] for p in names if p in src}
+        for i in range(count+1):
+            key = f"{i:03}"
+            d[side+"/p/"+key] = digest(base64.b64decode(ledger[key],validate=True)).upper()
+        return d
+
+    normal, alt = root["complete"], root["alternate"]
+    early, late = (root["stopped"][s] for s in ("early","late"))
+    matrix = {
+        "identical":(normal,normal,6,6), "copied":(normal,normal,0,0), "changed":(normal,alt,6,6),
+        "early":(normal,early,0,0), "late":(alt,late,0,0), "missing":(early,normal,0,0),
+        "extra":(normal,normal,2,6), "truncated":(normal,normal,6,2), "bothold":(normal,normal,2,2),
+        "diverged":(normal,normal,6,3), "marker":(normal,normal,0,0),
+        "gap":(normal,normal,6,2), "size":(normal,normal,6,2),
+    }
+    matrix.update({f"image-{j}":(normal,normal,0,0) for j in range(1,16)})
+    if set(c["cases"])!=set(matrix):
+        raise ValueError("witness fixture coverage")
+    for label,(x,y,m,n) in matrix.items():
+        case, call = c["cases"][label], c["calls"][label]
+        want = sample("r",x,m)|sample("t",y,n)
+        if label.startswith("image-"):
+            name = "t/"+names[int(label.split("-")[1])-1]
+            if case["before"][name]==want[name]:
+                raise ValueError("witness absent image change")
+            want[name] = case["before"][name]
+        if label=="gap":
+            want["t/p/006"] = want["r/p/006"]
+        if label=="size":
+            want["t/p/003"] = digest(bytes(183)).upper()
+        if label in ("marker","diverged"):
+            key = "000" if label=="marker" else "002"
+            changed = bytearray(base64.b64decode(ledger[key]))
+            changed[-1] ^= 1
+            want["t/p/"+key] = digest(changed).upper()
+        answer = (0,m,n,0) if m==n else (1 if m<n else 2,m,n,min(m,n)+1)
+        for pos, name in enumerate(names,1):
+            left, right = want.get("r/"+name), want.get("t/"+name)
+            if not left or not right or left!=right:
+                answer = (5 if left and right else 4,0,0,pos)
+                break
+        answer = {"marker":(6,0,0,0),"gap":(6,5,2,6),"size":(6,2,2,3),"diverged":(3,6,3,2)}.get(label,answer)
+        if (case["before"]!=want or case["after"]!=want or call["exit"] or call["image"]!=c["reader"]["sha"]
+                or call["stdout"]!="".join(f"{v}\n" for v in answer)
+                or digest(call["stdout"].encode()).upper()!=call["stdout_sha"]):
+            raise ValueError("witness result or mutated state")
+
+
+def check_seed(raw):
+    base = "docs/evidence/seed/"
+    def load(name):
+        return json.loads(raw[base + name + ".json"])
+
+    index = load("index")
+    current = index["current"]
+    build, clean = load(current["build"]), load(current["clean"])
+    spec = json.loads(raw["experiments/seed/contract.json"])
+    image, members = index["image"], index["sha256"]
+    actual = {p:digest(raw[p]) for p in REPLACED_LAUNCHERS}
+    if (index["id"] != spec["id"] or index["parent"] != LIVE or not index["cpp_seed"]
+            or index["scope"] != "local_public_engineering" or index["entry_sha256"] != actual
+            or any(index[k] is not False for k in ("build_rust","runtime_rust","build_python","runtime_python",
+                   "self_hosted","independent_toolchain","formal_freeze","autonomous_discovery"))
+            or any(digest(raw[p]) != h for p,h in members.items())
+            or not 0 < index["measured_ms"] <= spec["limits"]["public_wall_s"] * 1000
+            or sum(len(v) for p,v in raw.items() if p.startswith(base)) > spec["limits"]["evidence_mib"]*2**20):
+        raise ValueError("seed identity or scope drift")
+    expected = {"seed/" + n for n in "base.hpp model.hpp front.hpp run.hpp cli.hpp session.hpp main.cpp layout.cclng build.ps1".split()}
+    expected.update({"locales/registry.json", "examples/relay/main.cclng", "examples/sensebook/main.cclng",
+                     "examples/chuzhi/live.cclng", "examples/chuzhi/desk.cclng"})
+    files = expected | REPLACED_LAUNCHERS | {"seed/check.ps1","examples/relay/start.ints"}
+    package = load(current["package"])
+    if (set(build["sources"]) != expected or set(clean["inputs"]) != files
+            or any(digest(raw[p]) != h.lower() for m in (build["sources"], clean["inputs"]) for p,h in m.items())
+            or build["target"] != "x86_64-w64-mingw32" or build["sha256"].lower() != image
+            or not clean["passed"] or len(clean["builds"]) != 2 or not clean["invalid_source"]["exit"]
+            or "layout bootstrap failed" not in clean["invalid_source"]["output"]
+            or any(not b["cached"] or b["sha256"] != image or b["calls"] != 41 for b in clean["builds"])
+            or clean["zip"] != package["source"] or not package["checked"]
+            or any(package["files"][n] != image for n in ("ccl.exe","chuzhi.exe"))
+            or load("clean01")["passed"] or load("clean02")["passed"]
+            or load("check03")["passed"] or load("entry02")["passed"]
+            or current["extractions"] != ["restore3","restore4"]):
+        raise ValueError("seed build mismatch")
+    layout = build["layout"]
+    if (not layout["verified"] or not layout["bad_target_rejected"] or layout["first_fetch"] != "symbolic blocks"
+            or layout["back_edge"] != [9,3,4,3,2,0,-1,0,-1,-1]
+            or not layout["generation1"] or layout["generation1"] != layout["generation2"]):
+        raise ValueError("seed layout mismatch")
+    def checked(name, n):
+        obj = load(name)
+        if (not obj["passed"] or obj["environment"] != ["SystemRoot","PATH="] or len(obj["calls"]) != n
+                or obj["images"] != {"ccl.exe":image,"chuzhi.exe":image}):
+            raise ValueError("seed isolation mismatch")
+        return obj
+
+    for case in (*current["extractions"],current["check"],current["entry"]):
+        calls = {c["case"]:c for c in checked(case,41)["calls"]}
+        if (len(calls) != 41 or json.loads(calls["layout"]["stdout"]) != layout
+                or json.loads(calls["repo-boundary"]["stdout"])["diagnostic"]["code"] != "E_LOCALE_MISSING"
+                or json.loads(calls["explicit-project"]["stdout"])["output"] != ["42"]
+                or calls["deny"]["stdout"].split()[1] != "4" or calls["stale"]["stdout"].split()[1] != "3"
+                or not all(calls[k]["exit"] == 1 for k in ("corrupt","locked","collision","bad-schema"))):
+            raise ValueError("seed negative control mismatch")
+    before = json.loads(raw["docs/evidence/live/proof01.json"])
+    after = checked(current["proof"],15)
+    def public(c):
+        # Confirmation tokens must be ephemeral. Keep the entire rest of the output.
+        return c["case"], c["args"], c["exit"], re.sub(r"确认 [0-9a-f]{16}", "确认 ?", c["stdout"].replace("\r",""))
+    resume = load(current["resume"])
+    if (any(before[k] != after[k] for k in ("start","final","conventions"))
+            or list(map(public,before["calls"])) != list(map(public,after["calls"]))
+            or not resume["passed"] or resume["digest"].lower() != image
+            or [c["before"] != c["after"] for c in resume["calls"]] != [False,True,False,True]):
+        raise ValueError("seed continuity mismatch")
+    report = load(current["differential"])
+    rows = report["rows"]
+    runs = [r["priorRun"] for r in rows if isinstance(r.get("priorRun"),dict)]
+    if (report["reference"].lower() != before["images"]["ccl.exe"] or report["candidate"].lower() != image
+            or len({r["path"] for r in rows}) != len(rows) or report["failures"]
+            or any(not r["match"] or r["candidate"] != r["prior"] or r["prior"] == "reject:E_CLI"
+                   or r.get("priorRun") != r.get("newRun") for r in rows)
+            or len(rows) != 143 or sum(bool(re.fullmatch("[A-F0-9]{64}",r["prior"])) for r in rows) != 121
+            or sum("priorRun" in r for r in rows) != 28 or len(runs) != 24
+            or sum(v["fault"] == "E_DIV_ZERO" for v in runs) != 2 or any(v["live"] != 0 for v in runs)
+            or index["claims"] != dict(isolated_builds=2,isolated_calls_per_build=41,live_comparison_calls=15,
+                    old_state_calls=4,canonical_ir=121,matching_rejections=22,executions=24,
+                    runtime_faults=2,early_rejections_in_run=4)):
+        raise ValueError("seed comparison mismatch")
+
+
+def check_relay(raw):
+    base = "docs/evidence/relay/"
+    index = json.loads(raw[RELAY])
+    contract = json.loads(raw["experiments/relay/contract.json"])
+    members = index["sha256"]
+    if (index["scope"] != "PUBLIC_PROBE_ONLY" or index["id"] != contract["id"]
+            or index["base"] != contract["base"] or index["goals"] != ["N06","N07","N13","N17"]
+            or any(index[k] is not False for k in ("runtime_python","independent_build",
+                                                    "autonomous_discovery","formal_freeze"))
+            or index["rust_bootstrap"] is not True or len(members) != 19
+            or any(digest(raw[p]) != h for p,h in members.items())):
+        raise ValueError("relay evidence or scope mismatch")
+    log = [json.loads(s) for s in raw[base+"usage.jsonl"].splitlines()]
+    direct = json.loads(raw[base+"direct-01/direct.json"])["calls"]
+    observations = dict(calls=sum(e["calls"] for e in log)+len(direct),cpu_s=sum(e["cpu"] for e in log+direct),
+                        wall_s=sum(e["wall"] for e in log+direct),bench_peak_bytes=max(e["peak_commit"] for e in log),
+                        direct_peak_bytes=None,bytes_excluding_index=sum(len(raw[p]) for p in members if p.startswith(base)))
+    limits = contract["limits"]
+    if ([(e["stage"], e["calls"], e["passed"]) for e in log] !=
+            [("pre-01",1,False), ("pre-02",12,True), ("public-01",104,True), ("audit-01",0,True)]
+            or len(direct)!=4 or any(c["code"]!=0 for c in direct)
+            or index["s0"] != json.loads(raw[REUSE])["interpreter"]
+            or any(e["s0"]!=index["s0"] for e in log)
+            or any(digest(raw[p])!=h for e in log[1:] for p,h in e["source"].items())
+            or index["observed"]!=observations or any(observations[k]>limits[k] for k in ("cpu_s","wall_s","calls"))
+            or observations["bench_peak_bytes"]>limits["peak_mib"]*2**20
+            or observations["bytes_excluding_index"]+len(raw[RELAY])>limits["output_mib"]*2**20):
+        raise ValueError("relay run or budget mismatch")
 
 
 def check_bootstrap(raw):
@@ -702,6 +1646,7 @@ def check_b8(raw):
 
 def check_b9(raw):
     """Bind the failed prefix, unchanged writer, later offline review and separate frame checks."""
+    raw = {**raw, "runtime/bound_input.rs": raw[PRE_LIVE+"bound_input.rs.txt"]}
     base = "docs/evidence/b9/"
     index = json.loads(raw[B9])
     members = index["sha256"]
@@ -1699,6 +2644,20 @@ def navigation(raw, rows, spans, decisions):
     routes["Q1"].update(precheck=Q1, contract="experiments/q1/contract.json")
     for key in ("N05", "N07", "N19", "N20", "C1", "I1", "Q1"):
         routes[key]["shared_probe"] = REUSE
+    for key in ("N06", "N07", "N13", "N17", "C1", "L1"):
+        routes[key]["runtime_probe"] = RELAY
+        routes[key]["live_core"] = LIVE
+        routes[key]["seed_core"] = SEED
+        routes[key]["native_core"] = FORGE
+    for key in ("N06", "N07", "N11", "N13", "N19", "C1"):
+        routes[key]["conditional_session"] = CELL
+        routes[key]["direct_core"] = DIRECT
+        routes[key]["stream_core"] = TURN
+        routes[key]["standalone_core"] = SUITE
+    for key in ("N11", "N13", "N15"):
+        routes[key]["bootstrap_root"] = BOOT_ROOT
+    for key in ("N06", "N11", "N13", "N20", "C1"):
+        routes[key]["recovery_observer"] = WITNESS
     manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
     followups = {}
     for key, manifest in manifests.items():
@@ -1751,6 +2710,16 @@ def render(root):
     check_records(raw)
     check_q1(raw)
     check_reuse(raw)
+    check_relay(raw)
+    check_live(raw)
+    check_seed(raw)
+    check_forge(raw)
+    check_cell(raw)
+    check_direct(raw)
+    check_turn(raw)
+    check_suite(raw)
+    check_boot_root(raw)
+    check_witness(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24
@@ -1767,6 +2736,14 @@ def render(root):
           "", "全部为开放目标。首个探针用于定位，局部观测不关闭目标。"
           "[M0](../history/m0.md) 与 [B1–B27](../research/bootstrap.md) 的原判和失败按批保留。"
           "按编号查询 [来源与证据](../research/reading-guide.md)，共用批次只算一次。", "",
+          "[渐进独立](../research/bootstrap.md#哪些依赖需要优先撤去)按职责检查。"
+          "[队列](../evidence/relay/index.json)与[旧入口](../evidence/live/index.json)保留原判。"
+          "[默认入口](../evidence/seed/index.json)仍用 C++ 引导。[原生子集](../evidence/forge/index.json)已从给定镜像重建自身，"
+          "[隔离会话](../evidence/cell/index.json)已检查并发提交与进程中断。"
+          "[直接构建与落盘](../evidence/direct/index.json)已检查独立前缀及失去回复。"
+          "[中文流会话](../evidence/turn/index.json)已检查进程内指认与确认失效。"
+          "[独立试验包](../evidence/suite/index.json)已复核文件编译和跨进程恢复，[缩减引导](../evidence/root/index.json)核对了两代净重建和手工换代。"
+          "[恢复比对](../evidence/witness/index.json)只认相对差异。N06、N11、N13 仍开放。", "",
           "N19 关联 " + "、".join(related["N19"]) + "。[跨计算与记忆的局部试验](../research/interactive-feedback.md#新增项与旧依据)已运行，I1 的实时反馈仍待验证。", "",
           "N20 关联 " + "、".join(related["N20"]) + "。[Q1 有限预检](../evidence/q1/index.json)只检验[两类问题的信息边界](../research/fidelity.md#同值换源的有限预检)。N17 的自主诊断按 L1 另验。", "",
           "|编号|目标|首个探针|量度|反证或停止信号|状态|", "|---|---|---|---|---|---|"]

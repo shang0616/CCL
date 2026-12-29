@@ -237,6 +237,228 @@ class Governance(unittest.TestCase):
                 for delay in (0, 1):
                     self.assertEqual(trials[key, delay, None, "watch"], trials[twin, delay, None, "watch"])
 
+    def test_live_isolated_build_and_history_are_separately_bound(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_live(raw)
+        self.assertEqual(tr.lookup("N13")["live_core"],tr.LIVE)
+        for p in ("runtime/interpreter.rs","runtime/bound_input.rs",tr.PRE_LIVE+"interpreter.rs.txt",
+                  "启动初知.cmd","examples/chuzhi/live.cclng","docs/evidence/live/desk01.log"):
+            with self.subTest(path=p), self.assertRaisesRegex(ValueError,"live core"):
+                tr.check_live({**raw,p:raw[p]+b" "})
+        for flag in ("rust_bootstrap","independent_build","build_python","runtime_python"):
+            data=json.loads(raw[tr.LIVE])
+            data[flag]=not data[flag]
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
+                tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
+
+    def test_witness_keeps_both_sided_rollback_blind_spot(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_witness(raw)
+        self.assertEqual(tr.lookup("C1")["recovery_observer"], tr.WITNESS)
+        for path, bad in (
+            (("calls","bothold","stdout"), "2\n6\n2\n3\n"),
+            (("calls","truncated","stdout"), "0\n2\n2\n0\n"),
+            (("calls","write","exit"), 0),
+            (("cases","extra","after","t/p/001"), "0"*64),
+            (("cases","image-15","before","t/compile.exe"), "0"*64),
+        ):
+            name = "docs/evidence/witness/v03/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[-1]=="stdout":
+                obj["stdout_sha"] = tr.digest(bad.encode()).upper()
+            updated = json.dumps(data).encode()
+            idx = json.loads(raw[tr.WITNESS])
+            idx["sha256"][name] = tr.digest(updated)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "witness"):
+                tr.check_witness({**raw,tr.WITNESS:json.dumps(idx).encode(),name:updated})
+
+    def test_root_rejects_hidden_dependencies_and_misattributed_effects(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_boot_root(raw)
+        self.assertEqual(tr.lookup("N15")["bootstrap_root"], tr.BOOT_ROOT)
+        for run, path, bad in (
+            ("b01", ("calls","bridge","stdin_sha"), "0"*64),
+            ("b01", ("calls","s0","stdout_sha"), "0"*64),
+            ("v01", ("initial","start.exe"), "0"*64),
+            ("v01", ("second","compile.exe"), "0"*64),
+            ("v01", ("alternate","keep.exe"), "0"*64),
+            ("v01", ("stopped","early","compile.exe"), "0"*64),
+            ("v01", ("negative","occupied","after","mirror.exe"), "0"*64),
+            ("v01", ("calls","read","exit"), 0),
+            ("v02", ("final","lift.exe"), "0"*64),
+            ("v02", ("calls","reference","stdout_sha"), "0"*64),
+            ("v02", ("calls","old-on-new","exit"), 0),
+            ("v02", ("inputs","new/base.exe"), "0"*64),
+        ):
+            name = f"docs/evidence/root/{run}/result.json"
+            trial = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            altered = json.dumps(trial).encode()
+            idx = json.loads(raw[tr.BOOT_ROOT])
+            idx["sha256"][name] = tr.digest(altered)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "boot root"):
+                tr.check_boot_root({**raw,tr.BOOT_ROOT:json.dumps(idx).encode(),name:altered})
+
+    def test_suite_requires_native_rebuild_and_scoped_rows(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_suite(raw)
+        self.assertEqual(tr.lookup("C1")["standalone_core"], tr.SUITE)
+        for run, part, key, bad in (
+            ("v02","committed","006",base64.b64encode(bytes(184)).decode()),
+            ("v02","final","p/003","0"*64),
+            ("v03","new_compiler","sha","0"*64),
+            ("v03","only","external.exe","0"*64),
+            ("v04","input","packed","0"*64),
+            ("v05","generated","size",75263),
+            ("v05","control","source","0"*64),
+        ):
+            name = f"docs/evidence/suite/{run}/result.json"
+            trial = json.loads(raw[name])
+            trial[part][key] = bad
+            altered = json.dumps(trial).encode()
+            idx = json.loads(raw[tr.SUITE])
+            idx["sha256"][name] = tr.digest(altered)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "suite"):
+                tr.check_suite({**raw,tr.SUITE:json.dumps(idx).encode(),name:altered})
+
+    def test_turn_confirmation_scope_and_invalid_bytes(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_turn(raw)
+        self.assertEqual(tr.lookup("N13")["stream_core"], tr.TURN)
+        name = "docs/evidence/turn/t03/result.json"
+        for group, i in (("first",5), ("bytes",3), ("scope",24)):
+            trial = json.loads(raw[name])
+            trial["dialogues"][group]["steps"][i]["reply"] = "已修改 X甲X|Y乙X"
+            altered = json.dumps(trial).encode()
+            idx = json.loads(raw[tr.TURN])
+            idx["sha256"][name] = tr.digest(altered)
+            with self.subTest(group=group), self.assertRaisesRegex(ValueError, "turn"):
+                tr.check_turn({**raw,tr.TURN:json.dumps(idx).encode(),name:altered})
+
+    def test_direct_rechecks_bootstrap_records_and_known_limits(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_direct(raw)
+        self.assertEqual(tr.lookup("N13")["direct_core"], tr.DIRECT)
+        for run, path, bad in (
+            ("b02", ("products","build.exe","sha"), "0"*64),
+            ("v01", ("calls","rollback-write","stdout"), "1\n1\n11\n"),
+            ("v01", ("rows","2"), base64.b64encode(bytes(56)).decode()),
+            ("v05", ("calls","build-fuel","stdout_sha"), "0"*64),
+            ("v06", ("calls","broken-pipe","exit"), 0),
+            ("v02", ("ok",), True),
+        ):
+            name = f"docs/evidence/direct/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            altered = json.dumps(data).encode()
+            idx = json.loads(raw[tr.DIRECT])
+            idx["sha256"][name] = tr.digest(altered)
+            with self.subTest(field=path), self.assertRaisesRegex(ValueError, "direct"):
+                tr.check_direct({**raw, tr.DIRECT:json.dumps(idx).encode(), name:altered})
+
+    def test_cell_physical_prefix_and_negative_result_survive_reindexing(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_cell(raw)
+        self.assertEqual(tr.lookup("C1")["conditional_session"],tr.CELL)
+        for path,field in (("result","rollback_detected"),("frames","world/v2/head.ints"),
+                           ("result","writer-b")):
+            name = "docs/evidence/cell/t02/"+path+".json"
+            log = json.loads(raw[name])
+            if field == "writer-b":
+                log["calls"][field]["exit"] = 0
+            elif path == "frames":
+                log[field] = log["world/v1/head.ints"]
+            else:
+                log[field] = True
+            altered = json.dumps(log).encode()
+            idx = json.loads(raw[tr.CELL])
+            idx["sha256"][name] = tr.digest(altered)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError,"cell"):
+                tr.check_cell({**raw,tr.CELL:json.dumps(idx).encode(),name:altered})
+
+    def test_forge_checks_native_generations_and_does_not_promote_scope(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_forge(raw)
+        self.assertEqual(tr.lookup("N13")["native_core"],tr.FORGE)
+        for key in ("full_self_hosted","default_switched","autonomous_discovery","stage_zero_cpp"):
+            idx = json.loads(raw[tr.FORGE])
+            idx[key] = not idx[key]
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError,"forge"):
+                tr.check_forge({**raw,tr.FORGE:json.dumps(idx).encode()})
+        for path in ("forge/compiler.cclng","forge/inspect.cclng","docs/evidence/forge/r02/alias.json"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError,"forge"):
+                tr.check_forge({**raw,path:raw[path]+b" "})
+        path = "docs/evidence/forge/a02/result.json"
+        audit = json.loads(raw[path])
+        audit["controls"]["different-fuel"]["response"]["exit"] = 2
+        fake = json.dumps(audit).encode()
+        idx = json.loads(raw[tr.FORGE])
+        idx["sha256"][path] = tr.digest(fake)
+        with self.assertRaisesRegex(ValueError,"forge layout"):
+            tr.check_forge({**raw,tr.FORGE:json.dumps(idx).encode(),path:fake})
+
+    def test_seed_rebuild_does_not_upgrade_the_bootstrap_claim(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_seed(raw)
+        self.assertEqual(tr.lookup("N13")["seed_core"], tr.SEED)
+        for p in ("seed/layout.cclng","seed/build.ps1","seed/main.cpp","tools/core.ps1",
+                  tr.PRE_SEED+"启动初知.cmd.txt","docs/evidence/seed/clean01.log"):
+            with self.subTest(path=p), self.assertRaisesRegex(ValueError,"seed"):
+                tr.check_seed({**raw,p:raw[p]+b" "})
+        for flag in ("cpp_seed","self_hosted","build_rust","runtime_python","formal_freeze"):
+            idx = json.loads(raw[tr.SEED])
+            idx[flag] = not idx[flag]
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"seed"):
+                tr.check_seed({**raw,tr.SEED:json.dumps(idx).encode()})
+        # Even perfectly matching errors do not count as successful compilation.
+        p = "docs/evidence/seed/diff05.json"
+        data = json.loads(raw[p])
+        data["rows"][0]["prior"] = data["rows"][0]["candidate"] = "reject:E_CLI"
+        fake = json.dumps(data).encode()
+        idx = json.loads(raw[tr.SEED])
+        idx["sha256"][p] = tr.digest(fake)
+        with self.assertRaisesRegex(ValueError, "seed comparison"):
+            tr.check_seed({**raw,tr.SEED:json.dumps(idx).encode(),p:fake})
+
+    def test_relay_has_a_rust_seed_and_no_formal_acceptance(self):
+        raw = {p:(ROOT / p).read_bytes() for p in tr.input_files()}
+        tr.check_relay(raw)
+        self.assertEqual(tr.lookup("N13")["runtime_probe"],tr.RELAY)
+        self.assertEqual(tr.lookup("L1")["runtime_probe"],tr.RELAY)
+        for field in ("rust_bootstrap","independent_build","autonomous_discovery","formal_freeze"):
+            idx = json.loads(raw[tr.RELAY])
+            idx[field] = not idx[field]
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError,"relay"):
+                tr.check_relay({**raw,tr.RELAY:json.dumps(idx).encode()})
+        for p in ("examples/relay/main.cclng","docs/evidence/relay/pre-01/snapshot.json",
+                  "docs/evidence/relay/direct-01/3.ints","docs/evidence/relay/public-01/calls.jsonl"):
+            with self.subTest(file=p), self.assertRaisesRegex(ValueError,"relay"):
+                tr.check_relay({**raw,p:raw[p]+b" "})
+
+    def test_relay_direct_receipts_and_silent_failures(self):
+        base = ROOT / "docs/evidence/relay"
+        records = {r["key"]:r for r in map(json.loads,(base/"pre-02/calls.jsonl").read_bytes().splitlines())}
+        previous = (ROOT/"examples/relay/start.ints").read_bytes()
+        for j in range(4):
+            r = records[f"resume{j}"]
+            self.assertEqual(base64.b64decode(r["input"]),previous)
+            previous = (base/f"direct-01/{j+1}.ints").read_bytes()
+            self.assertEqual(base64.b64decode(r["out"]),previous)
+        self.assertEqual(previous,base64.b64decode(records["continuous"]["out"]))
+        self.assertEqual(previous,base64.b64decode(records["repeat"]["out"]))
+        error = json.loads((base/"pre-01/calls.jsonl").read_bytes())
+        self.assertIn(b"E_NAME",base64.b64decode(error["err"]))
+        verify = subprocess.run([sys.executable,"-B",str(ROOT/"experiments/relay/audit.py")],
+                                capture_output=True,check=True,timeout=20)
+        self.assertIn(b"'hidden_wrong': 24",verify.stdout)
+
     def test_reuse_scope_and_sources(self):
         self.assertEqual(tr.lookup("I1")["shared_probe"], tr.REUSE)
         self.assertEqual(tr.lookup("C1")["shared_probe"], tr.REUSE)

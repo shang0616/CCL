@@ -1,0 +1,57 @@
+# The smaller compiler emits only file-to-file tools. Reuse Forge's scanner,
+# checked vector allocator, application ABI and the Direct file implementation.
+fn stem(a: Array<I64>, n: I64, mut w: Array<I64>, lift: Bool) -> I64:
+    ensure(n>=8 and n<=69000 and len(a)==n+2 and a[n]==10 and a[n+1]==0)
+    var t = 0..155000
+    scan(a,mut t)
+    var k = 0
+    while t[k]!=0:
+        # This target has no streams. Reject read_ints and print even in dead code.
+        ensure(t[k]!=274 and t[k]!=276)
+        k = k+1
+    for j in 0..10512:
+        set(mut w,j,0)
+    set(mut w,0,512)
+    unattended(mut w)
+    output(mut w)
+    fileproc(mut w,1)
+    while t[w[1]]!=0:
+        function(t,mut w)
+    ensure(w[5]>0)
+    let callfield = w[21]
+    let delta = w[5]-callfield-4
+    patch(mut w,callfield,delta,4)
+    let total = image(mut w,1)
+    let data = total-2048
+    # Retain only compiler, port and make from the original constant table.
+    for i in data+192..total:
+        set(mut w,10000+i,0)
+    patch(mut w,data+192,32777938125616500,7)  # turn\stream.cclng
+    patch(mut w,data+199,27975073749099890,7)
+    patch(mut w,data+206,6778476,3)
+    patch(mut w,data+256,32752688112956787,7)  # suite\target.cclng
+    patch(mut w,data+263,27917100146717281,7)
+    patch(mut w,data+270,1735289955,4)
+    patch(mut w,data+320,27686138532164979,7)  # suite\build.cclng
+    patch(mut w,data+327,27975073598826869,7)
+    patch(mut w,data+334,6778476,3)
+    patch(mut w,data+384,30792220226318194,7)  # root\emit.cclng
+    patch(mut w,data+391,31081421559723113,7)
+    patch(mut w,data+398,103,1)
+    patch(mut w,data+448,27411221970906994,7)  # root\base.cclng
+    patch(mut w,data+455,31081421559719283,7)
+    patch(mut w,data+462,103,1)
+    patch(mut w,data+512,29674016900870002,7)  # root\lift.cclng
+    patch(mut w,data+519,31081421559723110,7)
+    patch(mut w,data+526,103,1)
+    patch(mut w,data+576,33888247150240098,7)  # base.exe
+    patch(mut w,data+583,101,1)
+    if not lift:
+        patch(mut w,data+1024,13073671915727213,7)  # mirror.exe
+        patch(mut w,data+1031,6649957,3)
+        patch(mut w,data+1088,33888247401048428,7)  # lift.exe
+        patch(mut w,data+1095,101,1)
+    else:
+        patch(mut w,data+1024,28480050317849715,7)  # start.exe
+        patch(mut w,data+1031,25976,2)
+    return total

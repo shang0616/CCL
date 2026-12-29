@@ -1,0 +1,50 @@
+# Use only complete declarations in the existing ASCII source modules.
+fn description(mut buf: Array<I64>, lift: Bool) -> I64:
+    let entry = 230192366
+    let finish_id = 3533111458280
+    let compose_id = 439250031737317
+    var end = part(mut buf,0,0,0,finish_id)
+    if lift:
+        end = part(mut buf,end,0,31114951028,entry)  # start
+        end = part(mut buf,end,1,0,0)
+        end = part(mut buf,end,2,0,compose_id)
+        end = part(mut buf,end,4,0,entry)
+        return part(mut buf,end,8,0,0)
+    end = part(mut buf,end,0,3845583026932,entry)  # output
+    end = part(mut buf,end,1,0,55115899542746725)  # assemble
+    end = part(mut buf,end,2,0,compose_id)
+    end = part(mut buf,end,6,0,0)
+    return part(mut buf,end,7,0,0)
+
+fn emitfile(lift: Bool, mut buf: Array<I64>, mut w: Array<I64>):
+    let n = description(mut buf,lift)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,buf[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    let size = stem(a,n,mut w,lift)
+    ensure(size>0 and size<=131072)
+    var data = 0..size
+    var id = 16
+    if lift:
+        id = 17
+    else:
+        ensure(slotio(0,9,mut data,0)==size)
+        for i in 0..size:
+            ensure(data[i]==w[10000+i])
+    if slotio(2,id,mut data,0)<0:
+        for j in 0..size:
+            set(mut data,j,w[10000+j])
+        ensure(slotio(1,id,mut data,size)==size)
+    ensure(slotio(0,id,mut data,0)==size)
+    for j in 0..size:
+        ensure(data[j]==w[10000+j])
+
+fn main():
+    # description overwrites [0,n). Only that prefix enters the scanner.
+    # stem resets the header and re-emits the entire live image, including padding.
+    var buf = 0..69000
+    var w = 0..540000
+    emitfile(false,mut buf,mut w)
+    emitfile(true,mut buf,mut w)

@@ -1,0 +1,45 @@
+#bytes
+# Join complete functions only. A line "#cut NAME" drops that declaration
+# and the rest of the preceding module. No filenames, capabilities or eval.
+fn check(ok: Bool):
+    if not ok:
+        let failed = 1/0
+
+fn main():
+    let a = read_ints()
+    let n = len(a)
+    var b = 0..n
+    var used = 0
+    var cuts = 0
+    var i = 0
+    while i<n:
+        let start = i
+        while i<n and a[i]!=10:
+            i = i+1
+        var stop = i
+        if stop>start and a[stop-1]==13:
+            stop = stop-1
+        if i<n:
+            i = i+1
+        if stop-start>=5 and a[start]==35 and a[start+1]==99 and a[start+2]==117 and a[start+3]==116 and a[start+4]==32:
+            cuts = cuts+1
+            let size = stop-start-5
+            check(size>0 and size<=64 and cuts<=8)
+            var chosen = -1
+            for j in 0..used-size-3:
+                if (j==0 or b[j-1]==10) and b[j]==102 and b[j+1]==110 and b[j+2]==32 and b[j+3+size]==40:
+                    var k = 0
+                    while k<size and a[start+5+k]==b[j+3+k]:
+                        k = k+1
+                    if k==size:
+                        check(chosen<0)
+                        chosen = j
+            check(chosen>=0)
+            used = chosen
+        else:
+            for j in start..i:
+                set(mut b,used,a[j])
+                used = used+1
+    check(cuts>0 and used>0)
+    for j in 0..used:
+        print(b[j])
