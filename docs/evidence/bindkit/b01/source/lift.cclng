@@ -1,0 +1,7 @@
+# Only needed to cross the Root boundary. The resulting compiler rebuilds
+# from the same four modules without this adapter or the seed.
+fn main():
+    var buf = 0..69000
+    let n = own(mut buf)
+    var empty = 0..1
+    publish(buf,n,1,empty,0)

@@ -1,0 +1,65 @@
+# The paid operation in this toy world is creating a bill. A physical
+# operation outside that file would require its own recovery protocol.
+fn deliver():
+    var raw = 0..1608
+    var cmd = 0..14
+    let size = nextline(mut raw)
+    require(size>0)
+    let fields = decode(raw,size,mut cmd)
+    require(nextline(mut raw)==-1)
+    require((fields==2 and cmd[0]==60) or (fields==14 and cmd[0]==61))
+    let q = cmd[1]
+    require(q>=1 and q<=8)
+    var ask = 0..1600
+    let bytes = slotio(0,q-1,mut ask,0)
+    let old = baseof(ask,bytes,q)
+    if cmd[0]==61:
+        for i in 1..14:
+            require(unpack(ask,i)==cmd[i])
+    let id = unpack(ask,11)
+    let epoch = unpack(ask,12)
+    let root = unpack(ask,13)
+    require(id>0 and epoch>0 and root>=1 and root<=2)
+    var at = 0
+    for i in 0..old:
+        let p = 14+11*i
+        if unpack(ask,p)==1 and unpack(ask,p+1)==id:
+            at = p
+    require(at>0 and unpack(ask,at+2)==epoch)
+    let domain = unpack(ask,at+3)
+    var b = 0..1600
+    let received = slotio(0,23+q,mut b,0)
+    var code = 72
+    if received>0:
+        billed(ask,bytes,b,received,domain)
+    else:
+        if cmd[0]==60:
+            let empty = error(70,q)
+            return
+        require(slotio(2,7+q,mut b,0)==-1)
+        var fixture = 0..1580
+        let n = slotio(0,15+q,mut fixture,0)
+        require(n>1 and fixture[n-1]==10)
+        for i in 0..n:
+            set(mut raw,8+i,fixture[i])
+        var sample = 0..17
+        require(decode(raw,n-1,mut sample)==17)
+        for i in 0..10:
+            require(sample[i]==unpack(ask,at+i+1))
+        require(sample[10]==root and readings(sample,11,domain))
+        for i in 0..bytes:
+            set(mut b,i,ask[i])
+        for i in 0..6:
+            pack(mut b,bytes/4+i,sample[i+11])
+        putfile(23+q,mut b,bytes/4+6)
+        code = 71
+    digits(code)
+    field(q)
+    for j in 0..6:
+        field(unpack(b,bytes/4+j))
+    print(10)
+
+fn main():
+    deliver()
+    var flush = 0..0
+    let sent = nextline(mut flush)

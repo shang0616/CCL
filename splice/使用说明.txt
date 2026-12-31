@@ -1,0 +1,27 @@
+CCL Splice 1 · Windows x64
+在受信、全新、独占的本地 NTFS 目录解压。保留空 bin 目录。先核对包来源与外部记录的摘要。
+在该目录用 cmd.exe 逐行运行。每步单独检查退出码和回执，异常即停。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..
+prep\linked.exe < make.ints
+prep\linked.exe < check.ints
+bin\ccl.exe < nul
+linked.exe < inspect.ints
+linked.exe < issue.ints
+linked.exe < verify.ints
+
+末三步各打印八个整数，每行一个。首次构建应依次收到
+682 0 0 1 2 7260 7615 0
+682 1 11 1 2 7260 7615 48640
+682 4 12 3 2 7260 7615 48640
+已有相同 built 时第二步状态 10。核对操作使用同一程序的只读行为，程序仍有写端口。
+built 仅用于比对，不要执行。未提供部署、认证、并发保护或自动回退。
+
+受信引导 station.exe 与 source 来自 Pulse 1。add 和 recipe 描述构建器自身。
+unit/003 是 Tally 历史单元。delta 由原生 CCL 比较两个版本产生，proof 来自另一份四处变更账本。
+order 指定固定依赖、版本、选择范围与权限。包内未放入新版完整单元或预编译的目标。
+两份变更共享父代。全单元一致只在可信父代与其余输入固定条件下成立，不能据此认证其他单元。

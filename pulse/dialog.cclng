@@ -1,0 +1,98 @@
+# Optional ninth unit. One request outstanding. The peer cannot select a
+# different action or reuse a response from an earlier request.
+fn waiting(n: I64, status: I64, job: Array<I64>):
+    digits(n)
+    field(status)
+    for i in 0..3:
+        field(job[i])
+    print(10)
+
+fn request(h: Array<I64>, n: I64, job: Array<I64>, raw: Array<I64>, mut key: Array<I64>):
+    var s = 0..4
+    resolve(h,n,job[0],job[1],mut s)
+    set(mut key,0,n)
+    set(mut key,1,13)
+    for i in 0..8:
+        set(mut key,2+i,raw[i])
+    for j in 0..10:
+        set(mut key,10+j,h[s[1]+1+j])
+    set(mut key,20,job[2])
+    digits(n)
+    for k in 1..21:
+        field(key[k])
+    print(10)
+
+fn accept(d: Array<I64>, size: I64, key: Array<I64>, mut h: Array<I64>, n: I64) -> I64:
+    require(size==27)
+    for j in 0..21:
+        require(key[j]==d[j])
+    require(readings(d,21,key[12]))
+    var pkt = 0..13
+    set(mut pkt,0,11)
+    set(mut pkt,1,n)
+    set(mut pkt,2,2)
+    set(mut pkt,3,key[10])
+    set(mut pkt,4,key[11])
+    set(mut pkt,5,key[20])
+    for i in 0..6:
+        set(mut pkt,6+i,d[21+i])
+    let after = apply(pkt,mut h,n)
+    require(after==n+1)
+    return after
+
+fn main():
+    var h = 0..3535
+    var n = loadlog(mut h)
+    var buf = 0..1608
+    var d = 0..138
+    var key = 0..21
+    var job = 0..3
+    var empty = 0..2
+    var disk = 0..3535
+    var count = 0
+    var left = 0
+    while true:
+        if left>0:
+            let unused = select(h,n,empty,2,mut job)
+            if job[0]==0:
+                waiting(n,10,job)
+                left = 0
+            else:
+                if n==240:
+                    n = error(n,8)
+                    left = 0
+                else:
+                    request(h,n,job,buf,mut key)
+        let size = nextline(mut buf)
+        if size<0:
+            require(left==0)
+            return
+        require(count<32)
+        count = count+1
+        let end = decode(buf,size,mut d)
+        if left>0:
+            verify(h,n,mut disk)
+            if end==1 and d[0]==-1:
+                waiting(n,11,job)
+                left = 0
+            else:
+                n = accept(d,end,key,mut h,n)
+                left = left-1
+                if left==0:
+                    let skipped = select(h,n,empty,2,mut job)
+                    if job[0]==0:
+                        waiting(n,10,job)
+                    else:
+                        waiting(n,12,job)
+        else:
+            if end==2 and d[0]==6:
+                verify(h,n,mut disk)
+                if grant()!=1:
+                    n = error(n,4)
+                else:
+                    if d[1]<1 or d[1]>8 or d[1]+count>32:
+                        n = error(n,5)
+                    else:
+                        left = d[1]
+            else:
+                n = dispatch(d,end,mut h,n)

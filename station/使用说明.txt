@@ -1,0 +1,62 @@
+CCL Station 1 · Windows x64
+
+只在可信、私有、全新、无链接或别名、无并发写入的本机 NTFS 目录使用。先对照另存的可信来源核准 station.exe 和 source，留存一份独立副本。没有沙箱。使用模拟资料，不导入旧 JSON 档案。以下是 cmd.exe 命令，每次只运行一行。每步用 echo %ERRORLEVEL% 检查退出码，非 0 立即停用并隔离整份工作副本，不执行其中产物。输入以换行和 EOF 结束。
+
+一、构建与只读复核
+
+在解压根目录操作。若解压工具没保留空目录，请先建立空 bin、src 和 try。核心只需 station.exe 与 source。bin 必须先为空。
+echo 1|station.exe
+echo 0|station.exe
+
+两次均应依次输出 3 2 4 5 6 7 8 9 10 11 12，每行一个。第一次从源重建、逐件发布并读回。第二次只读重编比较，未核准前不要运行 bin 内任何程序。数字对应 station.exe、source、audit.exe、ccl.exe、view.exe、observe.exe、keep.exe、save.exe、check.exe、restore.exe、ready。ready 最后写入，单独存在无效。核验仅覆盖这些名字，不能发现目录中的其他文件。只信任另外保管的父代。重编一致不能证明初始信任、编译器正确或版本最新。
+
+bin 内的 station.exe 和 source 可作为下一对独立起点。例子中用已核准的第一代 audit.exe 核对第二代。它与构建程序使用同一发射逻辑，文件权限只读。
+cd bin
+mkdir bin
+echo 1|station.exe
+echo 0|audit.exe
+cd ..
+
+二、实际接续
+
+以下从包根目录开始。在 demo 内先做两次任务操作。使用原始字节重定向，不能改成空格分隔的整数。
+cd demo
+..\bin\view.exe < open.ints > response
+copy /b response+late.ints next
+..\bin\observe.exe < next
+..\bin\keep.exe < note.txt
+..\bin\save.exe < nul
+cd ..
+
+note.txt 明示登记一条模拟约定，不能修改真实外部原文。任务和约定分别保存在 w 和 p。保存程序只会创建一次 anchor，含原始明文。实际使用须先由两域分别核准，再在静止副本上保存，另行保管。确认码和原文不随约定保存。
+
+在全新 recovered 目录建空 w、p，只带入经独立核准的 anchor。用下一代程序实际恢复。已有记录不允许覆盖。
+mkdir recovered
+cd recovered
+mkdir w
+mkdir p
+copy /b ..\demo\anchor anchor
+..\bin\bin\restore.exe < nul
+..\bin\bin\check.exe < nul > report
+echo -1|..\bin\bin\view.exe
+..\bin\bin\keep.exe < ..\demo\query.txt
+cd ..
+
+核对结果为任务、约定各四行，分别给出关系、当前事件数、依据事件数、共同前缀长。关系 1 相同、2 追加待验、3 截短、4 分叉。单行 0 表示缺依据。示例为 1 2 2 2 和 1 1 1 1。只比字节和结构，不自动切换。两域需要分别重放核准。中文输入输出为 UTF-8 字节流，原文与目标需要重新提供。
+
+三、编译新程序
+
+在 example 中由第二代的通用 Bind 编译器读取 plan、a、b，编译一个此前没有的结果读取程序。它只在两份记录相同时输出两域的事件总数，其他情况输出 -1。输出不授予任何权限。例子预期返回 3。
+cd example
+..\bin\bin\ccl.exe
+linked.exe < ..\recovered\report
+cd ..
+
+四、取回和修订源
+
+回到解压根。2 逐字节取回 28 份模块到空 src，顺序见 units.json。3 从这里的模块组装隔离的 try\source 和 try\station.exe。4 只读复核草稿。未编辑时这两份文件应与起点完全一致。
+echo 2|station.exe
+echo 3|station.exe
+echo 4|bin\audit.exe
+
+2 输出 13 到 40。3 和 4 先输出有变化的模块编号加 100，最后输出 41 和 42。只允许可信操作者修改独立试验副本，不自动执行候选，不覆盖旧代。这里只重建候选的引导对，未证明其余应用能编译或行为正确。不得仅凭候选自检启用新版本。所有新建操作需新目录，不能把中途失败留下的文件用于下一步。

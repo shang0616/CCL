@@ -1,0 +1,50 @@
+CCL Latch 1 · Windows x64 · 受限编译与独立读回
+
+在可信、全新、私有、无链接和别名的本地 NTFS 目录解压。先由外部核对来源与包身份。运行期间禁止其他写入者。本包只用模拟授权和已知输入，没有操作系统沙箱。不要运行 built 或替换下游工作目录。
+
+一、在解压根目录的 cmd.exe 中逐行执行
+
+每步单独检查 echo %ERRORLEVEL% 应为 0。station 两次输出须相同，三个工程各自的 make 与 check 输出须相同。任何缺失或异常立即隔离整份副本。若未解压空目录，新建空 bin、work\add 和 deny\add。启动所用的 station.exe 是受信起点。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\restore
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\issue
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\reader
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\work
+
+二、在 work 运行一次静态序列
+
+..\restore\linked.exe < nul > nul & ..\reader\linked.exe < ..\inspect.ints & ..\issue\linked.exe < ..\issue.ints & ..\reader\linked.exe < ..\verify.ints
+
+这行有意丢弃恢复器回执，四个程序顺次启动。后续程序各自核对材料和权限。整行退出码只对应最后的程序。输出每六行为一组，下列空格代表换行，三组应全部相符。
+
+672 0 0 7615 7615 0
+672 1 11 7615 7615 48640
+672 3 12 7615 0 48640
+
+恢复器只写 add\003。核准编译器把旧源和四处修订还原成预期单元，核对整个候选，直接编译内存中的九个单元并发布到 built。读回器只有读权限，最后一步直接从归档重编核对镜像。它不能证明恢复曾成功，也不能授权执行。若输出缺失，隔离现场，只做独立复核，不自动重放外部动作。
+
+在 deny 做一次拒绝对照
+
+cd ..\deny
+..\restore\linked.exe < nul > nul & ..\reader\linked.exe < ..\inspect.ints & ..\issue\linked.exe < ..\issue.ints & ..\reader\linked.exe < ..\verify.ints
+
+此时同一输入可通过检查，第二、三组应为 672 1 3 0 0 0 和 672 3 9 7615 0 48640。不得出现 built。
+
+三、资格与限制
+
+输入 671、任务、修订、授权轮次、操作，每行一个整数。操作 0 检查单元，1 核准后编译，2 直接按归档编译，3 从归档复算核对产物。两份样例均未授予 2。输出 672、操作、状态、预期单元长度、实际读取长度、预期镜像长度。状态 0 相符，1 缺授权，2 授权版本不符，3 禁止，4 缺归档，5 归档版本不符，6 缺单元，7 内容不同，8 旧产物不同，9 缺产物，10 旧产物相符，11 新建并读回，12 重编相符。退出码为零不保证操作成功。
+
+授权、归档与当次请求必须由可信方分别供应。部分材料错误但共同自洽，或所有信任根一起回退，本程序不能识别。不得拿编译结果相等推断未参与编译的部分也一致。

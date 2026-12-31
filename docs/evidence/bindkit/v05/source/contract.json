@@ -1,0 +1,12 @@
+{
+  "id": "bindkit.win64@1",
+  "parent": "docs/evidence/root/index.json",
+  "profile": "Trusted local Windows x64, Root 1 bounded Forge ABI. New role and manifest protocol only. 1 seed, six compiler modules. No shell between input and output.",
+  "input": "plan, ASCII LF <=8192 bytes. Header <role><space for new or ? for verify><module count> LF. 1 0 self. Otherwise 1..9 complete LF-terminated modules a..i, each optionally preceded in plan order by :left right LF, '-' is file boundary. Effective total 8..69000 bytes. Declaration names a-z of length 1..9, end exclusive.",
+  "roles": {"0":"pure Forge","1":"self","2":"integer streams + bound slots","3":"nextline + byte output + bound slots"},
+  "grants": "Only 2/3. r, m or w, lowercase basename 1..7 excluding Windows devices, decimal count 0..512. Single spaces. 0 denotes one file, positive N denotes directory/000 through directory/(N-1). m requires N>=2. Nonempty read-only prefix (r and first m slot), optional create-only publications in remaining slots, all slots readable, no repeated names. No runtime names.",
+  "output": "New linked.exe, or compare existing only. Zero exit required. Exit 2 assertion or 9 file error on tested refusals. No authority to execute a product. Empty directories, single writer, no aliases or reparse. A failed run invalidates the working copy.",
+  "anchor": "WB1 LF, one byte per count (w then p), then complete w and p bytes including genesis in slot order. No implicit authority or freshness. save and restore print counts. check prints 0 if missing or two groups of status, current length, reference length, common prefix. Status 1 equal, 2 extension, 3 shorter, 4 fork. Invalid data is a failure. Validate contents with both owners.",
+  "limits": {"calls":200,"elapsed_ms":395000,"timeout_ms":15000,"evidence_mib":12,"slots":512,"image_bytes":131072,"anchor_bytes":25231},
+  "protocol":"experiments/bindkit/contract.md"
+}

@@ -1,0 +1,203 @@
+# Build the existing Latch frame in memory. No external archive constructor.
+fn respond(op: I64, state: I64, whole: I64, part: I64, x: I64, y: I64, image: I64):
+    print(682)
+    print(op)
+    print(state)
+    print(whole)
+    print(part)
+    print(x)
+    print(y)
+    print(image)
+
+fn frame(d: Array<I64>, m: I64, mut b: Array<I64>) -> I64:
+    let count = d[8]
+    let index = d[9]
+    ensure(count>=1 and count<=9 and index<count)
+    let startat = 10+count
+    let span = m-startat
+    ensure(span>=4 and span<=8192 and d[startat+1]==32 and d[startat+2]==48+count and d[startat+3]==10)
+    ensure(d[startat]==50 or d[startat]==51)
+    var s = 0..131072
+    let n = slotio(0,0,mut s,0)
+    ensure(n>88 and s[0]==67 and s[1]==67 and s[2]==83 and s[3]==49)
+    var pos = 0..29
+    set(mut pos,0,88)
+    for i in 0..28:
+        let len1 = size3(s,4+3*i)
+        let last = pos[i]+len1
+        ensure(len1>=1 and len1<=69000 and last<=n and s[last-1]==10)
+        set(mut pos,i+1,last)
+    ensure(pos[28]==n)
+    set(mut b,0,76)
+    set(mut b,1,65)
+    set(mut b,2,49)
+    set(mut b,3,d[3])
+    set(mut b,4,d[5])
+    set(mut b,5,count)
+    set(mut b,6,index)
+    set(mut b,8,span%256)
+    set(mut b,9,span/256)
+    var end = gather(mut b,10,d,startat,m)
+    var u = 0..69000
+    for i in 0..count:
+        let id = d[10+i]
+        ensure(id<37 and (i==index or id!=d[10+index]))
+        var z = 0
+        if id<28:
+            z = gather(mut u,0,s,pos[id],pos[id+1])
+        else:
+            z = slotio(0,4+id-28,mut u,0)
+        ensure(z>0 and u[z-1]==10 and end+z+3<=len(b))
+        set(mut b,end,z%256)
+        set(mut b,end+1,z/256%256)
+        set(mut b,end+2,z/65536)
+        end = gather(mut b,end+3,u,0,z)
+    return end
+
+fn applyrow(slot: I64, d: Array<I64>, mut b: Array<I64>, end: I64, mut loc: Array<I64>, mut dst: Array<I64>) -> I64:
+    var row = 0..131072
+    let n = slotio(0,slot,mut row,0)
+    if n<0:
+        return 0
+    ensure(n>=7 and row[0]==83 and row[1]==68 and row[2]==49)
+    if row[3]!=d[4] or row[4]!=d[5] or row[5]!=d[10+d[9]]:
+        return -1
+    set(mut b,7,row[6])
+    let size = gather(mut b,end,row,7,n)
+    return rebuild(b,size,mut loc,mut dst)
+
+fn ident(a: Array<I64>, p: I64, n: I64, b: Array<I64>, q: I64, m: I64) -> Bool:
+    if n!=m:
+        return false
+    for j in 0..n:
+        if a[p+j]!=b[q+j]:
+            return false
+    return true
+
+fn limits1(a: Array<I64>, n: I64, r: Array<I64>, mut out: Array<I64>):
+    var p = 0
+    var q = n
+    if r[1]>0:
+        p = boundary(a,n,r[1])
+    if r[2]>0:
+        q = boundary(a,n,r[2])
+    ensure(q>p)
+    set(mut out,0,p)
+    set(mut out,1,q-p)
+
+# Re-evaluate declaration boundaries in both editions. Byte coordinates move.
+fn spans(b: Array<I64>, base: I64, fresh: Array<I64>, n: I64, mut lens: Array<I64>) -> I64:
+    var plan = 0..8192
+    let size = gather(mut plan,0,b,10,10+b[8]+256*b[9])
+    var at = 4
+    var r = 0..3
+    for j in 0..b[5]:
+        if j<=b[6]:
+            set(mut r,1,0)
+            set(mut r,2,0)
+            if at<size and plan[at]==58:
+                bounds(plan,size,at,mut r)
+                at = r[0]
+    var old = 0..69000
+    let m = gather(mut old,0,b,base,base+size3(b,base-3))
+    var a = 0..2
+    var c = 0..2
+    limits1(old,m,r,mut a)
+    limits1(fresh,n,r,mut c)
+    set(mut lens,0,a[1])
+    set(mut lens,1,c[1])
+    if ident(old,a[0],a[1],fresh,c[0],c[1]):
+        return 1
+    return 2
+
+fn placepe(w: Array<I64>, n: I64, op: I64) -> I64:
+    ensure(n>0 and n<=131072)
+    var buf = 0..131072
+    var status = 10
+    if slotio(2,13,mut buf,0)== -1:
+        if op==4:
+            return 9
+        for i in 0..n:
+            set(mut buf,i,w[10000+i])
+        ensure(slotio(1,13,mut buf,n)==n)
+        status = 11
+    let size = slotio(0,13,mut buf,0)
+    if not ident(w,10000,n,buf,0,size):
+        return 8
+    if op==4:
+        return 12
+    return status
+
+fn main():
+    let r = read_ints()
+    ensure(len(r)==6 and r[0]==681)
+    for j in 1..5:
+        ensure(r[j]>0 and r[j]<=255)
+    let op = r[5]
+    ensure(op>=0 and op<=4 and r[2]<r[3])
+    var d = 0..8211
+    let m = slotio(0,1,mut d,0)
+    if m<0:
+        respond(op,1,0,0,0,0,0)
+        return
+    ensure(m>=15 and d[0]==83 and d[1]==79 and d[2]==49 and d[7]<32)
+    for j in 1..5:
+        if r[j]!=d[j+2]:
+            respond(op,2,0,0,0,0,0)
+            return
+    var rights = d[7]
+    for j in 0..op:
+        rights = rights/2
+    if rights%2==0:
+        respond(op,3,0,0,0,0,0)
+        return
+    var b = 0..196608
+    let end = frame(d,m,mut b)
+    var loc = 0..9
+    var fresh = 0..69000
+    var whole = 0
+    var n = 0
+    if op<3:
+        n = applyrow(2,d,mut b,end,mut loc,mut fresh)
+        if n<=0:
+            var code = 4
+            if n<0:
+                code = 13
+            respond(op,code,0,0,0,0,0)
+            return
+        var other = 0..69000
+        let size = applyrow(3,d,mut b,end,mut loc,mut other)
+        if size<0:
+            respond(op,13,0,0,0,0,0)
+            return
+        if size>0:
+            whole = 2
+            if ident(fresh,0,n,other,0,size):
+                whole = 1
+    else:
+        n = applyrow(3,d,mut b,end,mut loc,mut fresh)
+        if n<=0:
+            var fail = 5
+            if n<0:
+                fail = 13
+            respond(op,fail,0,0,0,0,0)
+            return
+        whole = 3
+    var sizes = 0..2
+    let same = spans(b,loc[d[9]],fresh,n,mut sizes)
+    var result = 0
+    var image = 0
+    if op>0:
+        if whole==2:
+            result = 6
+        else:
+            if op==1 and whole!=1:
+                result = 5
+            else:
+                if op==2 and same!=1:
+                    result = 7
+                else:
+                    var w = 0..540000
+                    image = emitjob(b,loc,fresh,n,mut w)
+                    result = placepe(w,image,op)
+    respond(op,result,whole,same,sizes[0],sizes[1],image)

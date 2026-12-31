@@ -1,0 +1,130 @@
+{
+  "id": "splice.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 681,
+    "simulated": true,
+    "candidate_executed": false,
+    "learned": false,
+    "trusted_parent_required": true,
+    "independent_backend": false
+  },
+  "usage": {
+    "calls": 108,
+    "elapsed_ms": 8903,
+    "cpu_ms": 1671.875,
+    "native_ms": 3543,
+    "scratch_snapshot_bytes": 12172128
+  },
+  "comparison": {
+    "1": {
+      "offer": 4480,
+      "product": 48640,
+      "inspect_issue_cpu_wall": [
+        15.625,
+        55
+      ],
+      "direct_cpu_wall": [
+        0.0,
+        26
+      ],
+      "issue_cpu_wall": [
+        15.625,
+        35
+      ],
+      "verify_cpu_wall": [
+        15.625,
+        19
+      ]
+    },
+    "2": {
+      "offer": 4480,
+      "product": 22016,
+      "inspect_issue_cpu_wall": [
+        0.0,
+        54
+      ],
+      "direct_cpu_wall": [
+        15.625,
+        23
+      ],
+      "issue_cpu_wall": [
+        0.0,
+        35
+      ],
+      "verify_cpu_wall": [
+        31.25,
+        24
+      ]
+    },
+    "3": {
+      "offer": 7,
+      "product": 75264,
+      "inspect_issue_cpu_wall": [
+        31.25,
+        61
+      ],
+      "direct_cpu_wall": [
+        15.625,
+        27
+      ],
+      "issue_cpu_wall": [
+        31.25,
+        41
+      ],
+      "verify_cpu_wall": [
+        15.625,
+        32
+      ]
+    },
+    "4": {
+      "offer": 7,
+      "product": 80896,
+      "inspect_issue_cpu_wall": [
+        15.625,
+        44
+      ],
+      "direct_cpu_wall": [
+        15.625,
+        25
+      ],
+      "issue_cpu_wall": [
+        0.0,
+        26
+      ],
+      "verify_cpu_wall": [
+        15.625,
+        24
+      ]
+    }
+  },
+  "failures": {},
+  "sha256": {
+    "docs/evidence/splice/b01/result.json": "03ac9632f0ffc104060a88f32dc583d17b0ae2860b675819aa38a9964f96d478",
+    "docs/evidence/splice/inputs.zip": "38f097ca2c44efdac47a39df98246bc69362cff1906fb8cc0e8d99d8162c2106",
+    "docs/evidence/splice/v01/result.json": "968dfcd41a979ff0a2c2a2ea3b341e68d4e6fa7aa42a9e737d6cc50a771f54d3",
+    "docs/evidence/splice/v02/result.json": "d896758fbf4b512ec327426cdfd667400186d83790495a05c5582233ff3cf4be",
+    "docs/evidence/splice/v03/result.json": "58e3cfecf3528c1477d3945f7f928e330cf34c7770a58943edaab95df909a0b7",
+    "docs/evidence/splice/v04/result.json": "52ed36db3cd94fd6a1f707865fa7ee8eb7ae4ce80a1e1c159f6a7ad16fda7ec3",
+    "docs/evidence/splice/v05/CCL-Splice-1.zip": "dad374432b793e20a8e82dc7e3c1705f96c7f6812980f009d92f2696a304cd43",
+    "docs/evidence/splice/v05/result.json": "f9813908b337c935258f12c387a38e0d77d53bc1d41d40633bfd32139d922e70",
+    "docs/evidence/splice/v06/result.json": "75284a260599ce7a879eab39710f367f370a75822a74419deb432f57f3017bef",
+    "docs/evidence/splice/v07/result.json": "126ea0cfbb348af632fd405b1cdda229a699829844769448a95b4649b38933ad",
+    "experiments/splice/build.ps1": "a3c3cc5250896abece9eb8715984715acaa9ba89e6b516ee2778b6bd1abc6faa",
+    "experiments/splice/challenge.ps1": "80e4e80dd03e3c2c002a62d32390da71b0d7e3f2ff7f19007998dc5fe1815ea6",
+    "experiments/splice/contract.json": "48cd1f2fc0dc134a960891a1dc19143cf6c148e9bffa3f948ca6338eeeecacc5",
+    "experiments/splice/effects.ps1": "64f382ebc1612e2b28d13ff28021cf4fd82fd6920363404d045f3c4e0e8af686",
+    "experiments/splice/fixture.ps1": "489e1e30b51df6a9c564c55a16c59f51f2e81cf2e82ad0530a229b56d4929a7b",
+    "experiments/splice/full.ps1": "c58cb23be16882b5973492e86db4a81f441986f625af06b60b398f4e0bdba708",
+    "experiments/splice/parent.ps1": "97b9a9c09e7778a58a47b44b2ece41d6b06d8fbca017cd942727338727f25489",
+    "experiments/splice/recheck.ps1": "ab7a89c44891d92f12b00e43c927536a46b7e735ea8916efcd222a7f65aa85a4",
+    "experiments/splice/ship.ps1": "56548aad4dd3ff2065746f3af2dc29c1c449da5fac697473df13449ddd9dc7d2",
+    "experiments/splice/support.ps1": "8ea6091e6421a8ee8d519adc6fd8755e61dc341ce341d5e0532a807c83d078e9",
+    "experiments/splice/trial.ps1": "8dd5d53c4a9fa166a302de811deb3d7219ff828d3d5e0f536fbe5f754985b405",
+    "splice/diff.cclng": "f388740ecfae4f79640a62451985fe2369676ff72d69d2de5c80b750c506680a",
+    "splice/diff.plan": "6d95fe73a9652fdca72db472e071fe566a12231e78fa3fb9bd02d6793073ef71",
+    "splice/main.cclng": "820bc4d66a58b0616cba6f958557013b405075457e46244f7fe6ed2bef03057d",
+    "splice/main.plan": "9e16d5043d24c5e694c6bcd29f7c88e5e7d7a9156de1f73244f6d5e0ccc12672",
+    "splice/使用说明.txt": "d97c2795534a596c50896f4d8376e1ef0d3c0699c1bb81ebe2d067d67dcb93cb"
+  }
+}

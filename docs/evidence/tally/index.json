@@ -1,0 +1,60 @@
+{
+  "id": "tally.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 632,
+    "simulated": true,
+    "exactly_once_external": false,
+    "authenticates_peer": false,
+    "automatic_retry": false,
+    "shared_rollback_detected": false
+  },
+  "failures": {
+    "b01": "paid output",
+    "v03": "approval from A accepted on a different reading B",
+    "v04": "export exit 9"
+  },
+  "usage": {
+    "calls": 170,
+    "elapsed_ms": 20987,
+    "cpu_ms": 3875.0,
+    "scratch_snapshot_bytes": 7584864
+  },
+  "sha256": {
+    "docs/evidence/tally/b01/after-failure.json": "9258b0ee36f8c39428d25dcf9110398c4f9382989b0ba3b6b279c0ec6231db10",
+    "docs/evidence/tally/b01/result.json": "05eb957b4c244751fff581c68ba47d8e8a62f89d9c1645f8022e88e224cf008f",
+    "docs/evidence/tally/b02/result.json": "2d4c5e7863fcf2364017d9df618096c0736c01d5070fc8704d72091775e40c41",
+    "docs/evidence/tally/inputs.zip": "261d1eeaf201c9863da22d4dfaace6235a8d3369de2e0483c14e9e4bfc6a3cec",
+    "docs/evidence/tally/precheck.json": "67a56915050f6f31a4462ed9a3dc7c967a47712a05e1b1eadf85c8d0ceace909",
+    "docs/evidence/tally/v01/result.json": "5c90d023dc2fb79b99beafd61cce2d6a5c7fcfca95695d42507111055648c3c2",
+    "docs/evidence/tally/v02/result.json": "00701fe1316951fc7e367ca58d8a4a95a467de48b21f9b47fafeecd799743ba2",
+    "docs/evidence/tally/v03/result.json": "764e04367fd77dad210cdc0483233d4fec4c83a4d3dbc8b9be2d5aedb45070aa",
+    "docs/evidence/tally/v04/result.json": "55c17cfa12dd14a9317059ad53123fe1e1b8628fd26d13f4dc71c1aa8712fa39",
+    "docs/evidence/tally/v05/result.json": "6d325e8ab69a250a520f5e3b8622746c806e619cefe3b3d04eb85491e9537e4a",
+    "docs/evidence/tally/v06/CCL-Tally-1.zip": "81e09a40fa54d6bb2ae577f29f250e29d632aa15edfdd90837e79de04480b568",
+    "docs/evidence/tally/v06/result.json": "f079cf5a2c463b599a2c8726ea884c5f11208a778cc4a7f2b627536c1bd05061",
+    "docs/evidence/tally/v07/result.json": "cdec7cd5841e1de5a65e60050a4735482ad1b528e33cf2a2c138000f6db5f68e",
+    "experiments/tally/boundary.ps1": "ea1d2e021548783fbf17b555242152c499cd7d2ce2a87544d5ff5a97a9f72c25",
+    "experiments/tally/continuation.ps1": "10db1a15404c63f7ea28654b3bb5d953cb6b6fd49904743ea37026744d4d699e",
+    "experiments/tally/continuity.ps1": "41547b4499b3e99119896316350a37f49da2bfcbb4e4e4e6dcc45472267df63b",
+    "experiments/tally/contract.json": "1ec60e5cd2b3788cb7980b396e30221193dd261f860aa22eb01eba8db1915add",
+    "experiments/tally/guards.ps1": "60931ecf19c8a039adc06aeb62be209779ea6844bfd8057eb9be5e7de2471cbb",
+    "experiments/tally/precheck.py": "2b37bd6972a30c0cb1d05daea1f3a206213af6c7c0af95ce5fee87a0539e3096",
+    "experiments/tally/revision.ps1": "78c88e670811cb4604de3e4cd17ac0e0efe450632c27b1758e3466b6233ccf82",
+    "experiments/tally/ship.ps1": "735d5faddecf6dac7ef89979070c71f258d7f36789d139c3a790063496f63ea0",
+    "experiments/tally/start.ps1": "e3d939b9d9b55bc3ace8909ff52f05ff5b2b4ac41624f9b9cfcfd6f88e531101",
+    "experiments/tally/support.ps1": "a6aa139f066ca9dc0c894548f26a7fab5f3a8d2bac7c52e011f7d04a3ba5b98b",
+    "experiments/tally/twins.ps1": "382e4c70a330542d011a1e2c91783c30f95315a8522c314e38d7accabf9f8d37",
+    "tally/anchor.cclng": "88e106a67b0cd0101038a035ef419023b0f78a98d31e0de00e6c1dd83018aee7",
+    "tally/live.plan": "82ebf0b5295129091a00aabe8dec42cea554728693e7e8519bcf51dac5a65198",
+    "tally/main.cclng": "9fee0c10b2e4089c84244b0c746d8918b6b09d4cd6311c8f8c091a97b14a5794",
+    "tally/meter.cclng": "fda93f8654ec91a591f6db81794cc90b9e6ff522c1be68d96c8f0b9170f1d643",
+    "tally/meter.plan": "d1c016ba622470dee9f65c19085dc26274df9886fe9787a4ca83ebad3b7dfe4a",
+    "tally/offset.cclng": "e30c3c05f860c049fa4c68081a537681e65c62d967122a7a2264f1727401ac2b",
+    "tally/restore.cclng": "9c0408e71eba9ea21c84a138756e4935e2dd5cef3fd2554181d7f41f47e93cfa",
+    "tally/restore.plan": "014310565358c660056ac79bca16c0060b9671643c80232c6fafe38d75eb1d58",
+    "tally/save.cclng": "5a2656c8c87a483878d55b0371fcad43770eadb45badff145461a491d12bef4a",
+    "tally/save.plan": "cb29dc89ed7f3271b272d7d9093345a9fdebd52bc6aa1caa4dfd9b3becfaa402",
+    "tally/使用说明.txt": "ffa21d03d4bf5d7c7b56f5ddd31c0682b81984377d4b62ecc14630e55e56c3b5"
+  }
+}

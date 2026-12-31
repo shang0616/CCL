@@ -1,0 +1,106 @@
+# ProofPath 661. Every layer includes the exact, sealed layer below it.
+# Files are single-assignment. A replay can only confirm the existing bytes.
+fn getrow(slot: I64, mut dst: Array<I64>) -> I64:
+    var raw = 0..1600
+    let n = slotio(0,slot,mut raw,0)
+    require(n>=8 and n%4==0)
+    checked(raw,n/4-1)
+    for i in 0..n/4:
+        set(mut dst,i,unpack(raw,i))
+    return n/4
+
+fn equal(a: Array<I64>, b: Array<I64>, n: I64):
+    for j in 0..n:
+        require(a[j]==b[j])
+
+fn record(slot: I64, data: Array<I64>, n: I64):
+    var raw = 0..1600
+    for i in 0..n:
+        pack(mut raw,i,data[i])
+    if slotio(2,slot,mut raw,0)==1:
+        var saved = 0..400
+        require(getrow(slot,mut saved)==n+1)
+        equal(data,saved,n)
+    else:
+        putfile(slot,mut raw,n)
+
+fn request(raw: Array<I64>, size: I64, mut d: Array<I64>):
+    require(decode(raw,size,mut d)==2)
+    require(d[0]>=0 and d[0]<12 and d[1]>=1 and d[1]<=4)
+
+fn forward(e: I64, mode: I64):
+    digits(e)
+    field(mode)
+    print(10)
+
+# Header: wire branch epoch key rev source target live excluded R C P U mode
+# then outcome, read attempts, graph length, key rev n and (u v cost root)*.
+fn policy(e: I64, mode: I64, mut x: Array<I64>):
+    require(numbers(e,mut x)==13)
+    require(x[0]==661 and x[1]>0 and x[2]==e and x[3]>0 and x[4]>0)
+    require(x[5]>=0 and x[5]<24 and x[6]>=0 and x[6]<24 and x[5]!=x[6])
+    require(x[8]>=0 and x[8]<=255)
+    for j in 7..13:
+        if j!=8:
+            require(x[j]==0 or x[j]==1)
+    require(e>0 or x[7]==1)
+    set(mut x,13,mode)
+
+fn graph(x: Array<I64>):
+    let n = x[19]
+    require(x[16]>=3 and x[16]<=227 and (x[16]-3)%4==0)
+    require(n>=2 and n<=24 and x[5]<n and x[6]<n)
+    require(x[17]==x[3] and x[18]==x[4])
+    for i in 0..(x[16]-3)/4:
+        let p = 20+i*4
+        require(x[p]>=0 and x[p]<n and x[p+1]>=0 and x[p+1]<n)
+        require(x[p+2]>=0 and x[p+2]<=99 and x[p+3]>=0 and x[p+3]<8)
+
+fn sameinput(x: Array<I64>, y: Array<I64>) -> Bool:
+    if x[16]!=y[16]:
+        return false
+    for j in 17..17+x[16]:
+        if x[j]!=y[j]:
+            return false
+    return true
+
+fn initial(slot: I64, x: Array<I64>, mut ref: Array<I64>):
+    let n = getrow(slot,mut ref)
+    require(n==18+ref[16] and ref[0]==661 and ref[2]==0 and ref[1]==x[1])
+    require(ref[14]==0 and ref[15]==1 and ref[7]==1 and ref[3]==x[3])
+    graph(ref)
+
+fn observation(slot: I64, e: I64, mode: I64, mut x: Array<I64>) -> I64:
+    var permit = 0..16
+    policy(e,mode,mut permit)
+    let n = getrow(slot+e,mut x)
+    require(n>=18 and n==18+x[16])
+    equal(x,permit,14)
+    let pinned = x[7]==0
+    let fresh = not pinned or mode==4
+    if x[10]==0 or (pinned and x[12]==0) or (fresh and x[9]==0):
+        var refusal = 3
+        if pinned and x[12]==0:
+            refusal = 2
+        if x[10]==0:
+            refusal = 1
+        require(x[14]==refusal and x[15]==0 and x[16]==0)
+    else:
+        if fresh:
+            require(x[15]==1)
+        else:
+            require(x[15]==0)
+        if x[16]==0:
+            require(fresh and x[14]==4)
+        else:
+            graph(x)
+            if pinned:
+                var ref = 0..400
+                initial(slot,x,mut ref)
+                if not sameinput(x,ref):
+                    require(fresh and x[14]==5)
+                else:
+                    require(x[14]==0)
+            else:
+                require(x[14]==0)
+    return n

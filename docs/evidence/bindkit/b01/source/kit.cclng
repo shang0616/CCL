@@ -1,0 +1,170 @@
+# Bind 1. Compiler role only. Rebuild from ordinary, independently read
+# declarations. Slots 0..2 and 4 retain the Root seed's layout.
+fn own(mut buf: Array<I64>) -> I64:
+    var n = part(mut buf,0,0,0,3533111458280)
+    n = part(mut buf,n,0,31114951028,230192366)
+    n = part(mut buf,n,1,0,0)
+    n = part(mut buf,n,2,0,439250031737317)
+    return part(mut buf,n,4,0,0)
+
+fn tool(a: Array<I64>, n: I64, mut w: Array<I64>) -> I64:
+    let total = assemble(a,n,mut w,1)
+    let data = total-2048
+    for i in data+192..total:
+        set(mut w,10000+i,0)
+    patch(mut w,data+192,1851878512,4)  # plan
+    patch(mut w,data+256,32752688112956787,7)  # suite\target.cclng
+    patch(mut w,data+263,27917100146717281,7)
+    patch(mut w,data+270,1735289955,4)
+    for i in 0..11:
+        patch(mut w,data+320+i*64,97+i,1)
+    patch(mut w,data+1024,13058235685562732,7)  # linked.exe
+    patch(mut w,data+1031,6649957,3)
+    return total
+
+# Integer streams plus an ordered capability table. The only call target
+# for slotio is the grant check. The original ABI also checks op and bounds.
+fn bound(a: Array<I64>, n: I64, mut w: Array<I64>, names: Array<I64>, count: I64, first: I64) -> I64:
+    ensure(n>=8 and count>=1 and count<=512 and first>=1 and first<=count)
+    var t = 0..155000
+    scan(a,mut t)
+    for i in 0..10512:
+        set(mut w,i,0)
+    set(mut w,0,512)
+    start(mut w)
+    streams(mut w)
+    output(mut w)
+    fileproc(mut w,2)
+    let old = w[1025]
+    let guard = w[0]
+    set(mut w,1025,guard)
+    raw(mut w,1237562721096,6)  # cmp qword [rsp+32],1
+    let skip = hole(mut w,133)
+    raw(mut w,103691354440,5)  # cmp qword [rsp+24],first
+    raw(mut w,first,4)
+    failif(mut w,130,9)
+    fix(mut w,skip)
+    go(mut w,233,old)
+    while t[w[1]]!=0:
+        function(t,mut w)
+    ensure(w[5]>0)
+    let callfield = w[21]
+    let delta = w[5]-callfield-4
+    patch(mut w,callfield,delta,4)
+    # Text tail is read-only and disjoint from the stdin scratch buffer.
+    let table = w[0]
+    for i in 0..count*16:
+        byte(mut w,names[i])
+    let va = 4096+((w[0]-512+4095)/4096)*4096
+    let p = 10000+old
+    ensure(w[p+22]==72 and w[p+23]==61 and w[p+24]==240 and w[p+28]==15 and w[p+29]==135)
+    ensure(w[p+34]==72 and w[p+35]==193 and w[p+36]==224 and w[p+37]==3)
+    ensure(w[p+38]==77 and w[p+39]==141 and w[p+40]==172 and w[p+41]==6)
+    ensure(w[p+42]==0 and w[p+43]==8 and w[p+44]==0 and w[p+45]==0)
+    patch(mut w,old+24,count-1,4)
+    patch(mut w,old+37,4,1)
+    patch(mut w,old+42,3584+table-va,4)
+    let total = image(mut w,2)
+    for i in total-2048..total:
+        set(mut w,10000+i,0)
+    return total
+
+# A line grants one lowercase basename or a numbered family. No input
+# path separator, drive, dot, digit, device name or repeated prefix.
+fn grants(d: Array<I64>, size: I64, mut names: Array<I64>, mut meta: Array<I64>):
+    var keys = 0..512
+    var lines = 0
+    var at = 4
+    var count = 0
+    var read = 0
+    while at<size:
+        let right = d[at]
+        ensure((right==114 or right==119) and d[at+1]==32)
+        let begin = at+2
+        at = begin
+        var key = 0
+        while at<size and d[at]!=32:
+            ensure(d[at]>=97 and d[at]<=122 and at-begin<7)
+            key = key*256+d[at]
+            at = at+1
+        let width = at-begin
+        ensure(width>0 and key!=6516590 and key!=7239020 and key!=6387064 and key!=7369326)
+        for i in 0..lines:
+            ensure(keys[i]!=key)
+        set(mut keys,lines,key)
+        lines = lines+1
+        at = at+1
+        let pos = at
+        var group = 0
+        while at<size and d[at]!=10:
+            ensure(d[at]>=48 and d[at]<=57 and at-pos<3)
+            group = group*10+d[at]-48
+            at = at+1
+        ensure(at<size and at>pos and (at==pos+1 or d[pos]!=48))
+        at = at+1
+        var num = group
+        if group==0:
+            num = 1
+        ensure(count+num<=512)
+        if right==114:
+            ensure(read==count)
+            read = read+num
+        for i in 0..num:
+            let base = (count+i)*16
+            for k in 0..16:
+                set(mut names,base+k,0)
+            for j in 0..width:
+                set(mut names,base+j,d[begin+j])
+            if group>0:
+                set(mut names,base+width,92)
+                set(mut names,base+width+1,48+i/100)
+                set(mut names,base+width+2,48+i/10%10)
+                set(mut names,base+width+3,48+i%10)
+        count = count+num
+    set(mut meta,0,count)
+    set(mut meta,1,read)
+
+fn publish(buf: Array<I64>, n: I64, role: I64, d: Array<I64>, size: I64):
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,buf[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    var total = 0
+    if role==1:
+        total = tool(a,n,mut w)
+    else:
+        if role==0:
+            total = assemble(a,n,mut w,0)
+        else:
+            var names = 0..8192
+            var meta = 0..2
+            grants(d,size,mut names,mut meta)
+            total = bound(a,n,mut w,names,meta[0],meta[1])
+    ensure(total>0 and total<=131072)
+    var out = 0..total
+    for j in 0..total:
+        set(mut out,j,w[10000+j])
+    ensure(slotio(1,16,mut out,total)==total)
+    ensure(slotio(0,16,mut out,0)==total)
+    for j in 0..total:
+        ensure(out[j]==w[10000+j])
+
+fn main():
+    var d = 0..8192
+    let size = slotio(0,3,mut d,0)
+    ensure(size>=4 and d[1]==32 and d[3]==10)
+    let role = d[0]-48
+    let count = d[2]-48
+    ensure(role>=0 and role<=2 and (role==2 or size==4))
+    var buf = 0..69000
+    var n = 0
+    if role==1:
+        ensure(count==0)
+        n = own(mut buf)
+    else:
+        ensure(count>=1 and count<=9)
+        for i in 0..count:
+            n = part(mut buf,n,i+5,0,0)
+    publish(buf,n,role,d,size)

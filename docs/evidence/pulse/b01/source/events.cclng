@@ -1,0 +1,141 @@
+# Pulse 1. ASCII wire. No implicit zero, leading zero or prefix command.
+fn decode(buf: Array<I64>, end: I64, mut d: Array<I64>) -> I64:
+    var i = 0
+    var n = 0
+    while i<end:
+        if n>=len(d):
+            return 0
+        var value = 0
+        if buf[i]==45:
+            if i+1>=end or buf[i+1]!=49:
+                return 0
+            value = -1
+            i = i+2
+        else:
+            let start = i
+            while i<end and buf[i]>=48 and buf[i]<=57:
+                if i-start>=6 or (i>start and buf[start]==48):
+                    return 0
+                value = 10*value+buf[i]-48
+                i = i+1
+            if i==start:
+                return 0
+        set(mut d,n,value)
+        n = n+1
+        if i<end:
+            if buf[i]!=32 or i+1==end:
+                return 0
+            i = i+1
+    return n
+
+fn digits(v: I64):
+    if v>=10:
+        digits(v/10)
+    print(48+v%10)
+
+fn field(v: I64):
+    print(32)
+    if v<0:
+        print(45)
+        digits(0-v)
+    else:
+        digits(v)
+
+fn error(n: I64, code: I64) -> I64:
+    digits(n)
+    field(code)
+    print(10)
+    return n
+
+fn measure(h: Array<I64>, p: I64, domain: I64, impl: I64, mut values: Array<I64>) -> I64:
+    var x = 0..6
+    for i in 0..6:
+        set(mut x,i,h[p+5+i])
+    let a = choose(x,2,0,0,0)
+    set(mut values,0,a)
+    set(mut values,1,device(x,domain,impl,a))
+    return device(x,domain,impl,0)
+
+# Reconstruct both device output and support, never persist a cached answer.
+fn report(h: Array<I64>, n: I64, p: I64, code: I64):
+    var s = 0..4
+    resolve(h,n,h[p+1],h[p+2],mut s)
+    let start = s[1]
+    let domain = h[start+3]
+    var values = 0..2
+    let base = measure(h,start,domain,h[start+4],mut values)
+    digits(n)
+    field(code)
+    field(h[p+1])
+    field(h[p+2])
+    field(h[p])
+    if h[p]>=2:
+        field(h[p+3])
+    else:
+        field(0)
+    field(base)
+    field(values[0])
+    field(values[1])
+    var mask = 0
+    var source = 0
+    for k in 2..4:
+        if s[k]>0:
+            mask = mask+k-1
+            source = s[k]
+    var state = 0
+    var actual = -1
+    if mask>0:
+        if mask==3 and not matches(h,s[2]+5,s[3]+5):
+            state = 3
+        else:
+            actual = measure(h,source,domain,0,mut values)
+            state = 1
+            if actual!=base:
+                state = 2
+    field(state)
+    field(actual)
+    field(mask)
+    print(10)
+
+fn verify(h: Array<I64>, n: I64, mut disk: Array<I64>):
+    require(loadlog(mut disk)==n)
+    for i in 3..3+11*n:
+        require(h[i]==disk[i])
+
+# Only this function may call the inherited append guard. The guard receives
+# an independently reloaded preimage and the original packet.
+fn apply(d: Array<I64>, mut h: Array<I64>, n: I64) -> I64:
+    let p = 3+n*11
+    let op = d[2]
+    for j in 0..11:
+        var v = 0
+        if op==2 and j>=4:
+            if j>4:
+                v = d[j+1]
+        else:
+            if j+1<d[0]:
+                v = d[j+2]
+        set(mut h,p+j,v)
+    if not packet(h,p,d[0]):
+        return error(n,5)
+    if op!=0 and grant()!=1:
+        return error(n,4)
+    if d[1]!=n:
+        return error(n,3)
+    var s = 0..4
+    resolve(h,n,h[p+1],h[p+2],mut s)
+    let code = decide(h,p,s,grant())
+    if code>2:
+        return error(n,code)
+    if code!=1:
+        report(h,n,p,code)
+        return n
+    if n==240:
+        return error(n,8)
+    var disk = 0..3535
+    verify(h,n,mut disk)
+    publish(h,disk,n,d,0)
+    verify(h,n+1,mut disk)
+    set(mut h,3533,disk[3533])
+    report(h,n+1,p,code)
+    return n+1

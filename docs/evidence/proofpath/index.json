@@ -1,0 +1,309 @@
+{
+  "id": "proofpath.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 661,
+    "simulated": true,
+    "fresh_requires_capture": true,
+    "learned": false,
+    "independent_os_sandbox": false
+  },
+  "usage": {
+    "calls": 165,
+    "elapsed_ms": 19043,
+    "tapped_cpu_ms": 2515.625,
+    "scratch_snapshot_bytes": 7754130.0
+  },
+  "comparison": {
+    "graphs": {
+      "1": {
+        "points": 34,
+        "captures": 10,
+        "routes": [
+          34,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full": 34,
+        "work": [
+          908,
+          7140,
+          702,
+          0,
+          0,
+          0
+        ],
+        "reviewed": 741,
+        "cpu_ms": 203.125,
+        "stdout_bytes": 1537,
+        "record_bytes": 60448
+      },
+      "2": {
+        "points": 34,
+        "captures": 10,
+        "routes": [
+          3,
+          10,
+          0,
+          4,
+          17
+        ],
+        "full": 24,
+        "work": [
+          618,
+          4588,
+          454,
+          774,
+          99,
+          0
+        ],
+        "reviewed": 741,
+        "cpu_ms": 171.875,
+        "stdout_bytes": 1535,
+        "record_bytes": 60448
+      },
+      "3": {
+        "points": 34,
+        "captures": 10,
+        "routes": [
+          3,
+          10,
+          11,
+          4,
+          6
+        ],
+        "full": 13,
+        "work": [
+          618,
+          1512,
+          176,
+          774,
+          99,
+          292
+        ],
+        "reviewed": 741,
+        "cpu_ms": 218.75,
+        "stdout_bytes": 1521,
+        "record_bytes": 60448
+      },
+      "4": {
+        "points": 34,
+        "captures": 34,
+        "routes": [
+          34,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full": 34,
+        "work": [
+          908,
+          7140,
+          702,
+          0,
+          0,
+          0
+        ],
+        "reviewed": 741,
+        "cpu_ms": 171.875,
+        "stdout_bytes": 1537,
+        "record_bytes": 60448
+      }
+    },
+    "codec": {
+      "1": {
+        "points": 7,
+        "captures": 1,
+        "routes": [
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full": 7,
+        "work": [
+          294,
+          1792,
+          220,
+          0,
+          0,
+          0
+        ],
+        "reviewed": 220,
+        "cpu_ms": 46.875,
+        "stdout_bytes": 343,
+        "record_bytes": 18188
+      },
+      "2": {
+        "points": 7,
+        "captures": 1,
+        "routes": [
+          1,
+          1,
+          0,
+          0,
+          5
+        ],
+        "full": 6,
+        "work": [
+          252,
+          1536,
+          186,
+          252,
+          24,
+          0
+        ],
+        "reviewed": 220,
+        "cpu_ms": 31.25,
+        "stdout_bytes": 346,
+        "record_bytes": 18188
+      },
+      "3": {
+        "points": 7,
+        "captures": 1,
+        "routes": [
+          1,
+          1,
+          1,
+          0,
+          4
+        ],
+        "full": 5,
+        "work": [
+          252,
+          1280,
+          146,
+          252,
+          24,
+          71
+        ],
+        "reviewed": 220,
+        "cpu_ms": 15.625,
+        "stdout_bytes": 345,
+        "record_bytes": 18188
+      }
+    },
+    "offline": {
+      "all_spans_dp_vs_greedy": [
+        [
+          123,
+          123
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          123,
+          123
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          159,
+          159
+        ],
+        [
+          223,
+          223
+        ],
+        [
+          159,
+          159
+        ],
+        [
+          223,
+          223
+        ],
+        [
+          123,
+          123
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          123,
+          123
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          290,
+          290
+        ],
+        [
+          369,
+          369
+        ],
+        [
+          308,
+          308
+        ],
+        [
+          394,
+          394
+        ]
+      ],
+      "dictionary_bytes": 31731
+    }
+  },
+  "failures": {
+    "v02": "noCache-agent exit 2",
+    "v09": "replaced exit 2",
+    "v10": "replaced output "
+  },
+  "sha256": {
+    "docs/evidence/proofpath/b01/result.json": "37be479218efb2a94e41e152cc0d90a3357c0f4b789865bebbf1facfcf4c1b1a",
+    "docs/evidence/proofpath/b02/result.json": "39010d24cf8933a6b7524d4ed4ccba38b46dc7bbf5e71573371eb588aab52fcc",
+    "docs/evidence/proofpath/inputs.zip": "5c7837abbdc0e9017f1fe508e7e996b9bc8a4c123fb1696b89aa6d15474964fd",
+    "docs/evidence/proofpath/precheck.json": "fc4ddba459c3d7e87615e46458c731a54edf6a3c9c51b49602cb9fc47ea6c513",
+    "docs/evidence/proofpath/recovery-inputs.zip": "96cd4d453c89430c474b6ffad4fed9eb02353bbc6711b00b8c48834051edd4e1",
+    "docs/evidence/proofpath/v01/result.json": "29e4a59a58abbeb4867cfd99a4a793461b78698c4df022d0533335424dd6b314",
+    "docs/evidence/proofpath/v02/result.json": "f7edf5286324db2447ab8ad4c88679b47c516a6b36171d3833d83948e10a89ce",
+    "docs/evidence/proofpath/v03/result.json": "d5b2572779ae1b1b5f2e0d7aee54d76f8050b62571eb59a1931f2c9ea3f58615",
+    "docs/evidence/proofpath/v04/result.json": "3611622269b367c225e4f9790bbb01056ec0e0030b41c43550d2da4daf9ad808",
+    "docs/evidence/proofpath/v05/result.json": "c0d744f53a565fb4d6c4a3b0af8a8a32d18a7f5051260df5b7f69ec2d8c41e4d",
+    "docs/evidence/proofpath/v06/result.json": "ae98754e63c77d59f4b7afca335e558eef639f30f9adb104f5e3723e6906b1a4",
+    "docs/evidence/proofpath/v07/result.json": "e6b90159d5446e6bc95ea51323a277e5519d7a11373de4135372f6d1694bdbb7",
+    "docs/evidence/proofpath/v08/CCL-ProofPath-1.zip": "6e8991247c708ba6198032fd2a85d2df687cbf117914904a04a36666930a990f",
+    "docs/evidence/proofpath/v08/result.json": "42436d338a5634e67cd197a3f9409d0d7eefb9f7db3b0cc5bf6488e1b9673e5c",
+    "docs/evidence/proofpath/v09/result.json": "3d014b9c1773c14e1f00f4a703f2993e683ad9598cc9e81a9eb7aba2bc20aabf",
+    "docs/evidence/proofpath/v10/result.json": "da07bab21f15bf032f9976c9475a4cadf7bd468880b4bb3988e9349d51962c36",
+    "docs/evidence/proofpath/v11/result.json": "f39c413a564944e596381cbecbc9f1ac3f85267d24f2c6f73fef3e6c1a05d782",
+    "experiments/proofpath/build.ps1": "bd8f3611909fcba237a941a7b277e4a61d3e73b54b00abf7819cf44bd904de10",
+    "experiments/proofpath/challenge.ps1": "023b46107251f491cd8d5df419a04737631db75a28aad28026c3c34a34cefa6b",
+    "experiments/proofpath/compare.ps1": "494a4de03c11ceac20774fe51b94f3ca003c5f0b408bf0581a8455c0c9529d76",
+    "experiments/proofpath/contract.json": "6aa1ec6e2f7e747b7bd11a7109202f92a95d6064a3a420dda9eb4c12bafdc39f",
+    "experiments/proofpath/library.ps1": "753248a4203d5b13f7db48e181939fb96f11f457239f288c93516c04610bf8a0",
+    "experiments/proofpath/panel.ps1": "89934941d2bdabcd3131e2d4befd5c9e3e1ce80d8b4a0bc68b12f1d4400b54db",
+    "experiments/proofpath/precheck.py": "8dd26667ac026f360d889a5fa003dbf4a5008ca462216486ea8a2e9859fa8534",
+    "experiments/proofpath/recover.ps1": "316f26b7f0539af61352a48aaa3eeb3e6f6d255a6125ad066f984fba8dbc0a26",
+    "experiments/proofpath/recovery.json": "05e500af5cc771fe99185c0bb69197746071bef79564b1a9f86c9a8e01dbc3f3",
+    "experiments/proofpath/rights.ps1": "e7d186189f186dd1072d2ef6fa60b7e747758fb0687426403e64b07d234ea18b",
+    "experiments/proofpath/ship.ps1": "e1bf77e9fb7475f82642d485d316bcf4c6911e75089b9be78e79a144818f96e7",
+    "experiments/proofpath/support.ps1": "3f3e34d3c2e1b364a238ae9dba70bb1fd349cb7a72fa9531e86cae3a31718dfc",
+    "experiments/proofpath/transfer.ps1": "7eb21faf64a2eb3895d1b2852bb33d501e604fc934453b2a054eb9f18a8f7933",
+    "proofpath/agent.cclng": "eecf4432eef893880d2717d15684fa276243800d1c1deb61564b4722b338b5d7",
+    "proofpath/agent.plan": "ec9dc41fdcece2241213b26a0da3072d82e9c49eea4fd41bb32bdc02a995a935",
+    "proofpath/codec.cclng": "960c5eae3ef0cb9a459c6b27e3b3cd1df48d5f87ba598f0c0780ae42d017f750",
+    "proofpath/codec.plan": "3eeb6c5a7a94f691b6afc3d797321e5759837896a821f83d8560487237e5cc0d",
+    "proofpath/common.cclng": "f4099f76ca6b52b8be18431590ade4f43033e28254719979a769b0293d17760e",
+    "proofpath/judge.cclng": "ae3f184c32c73e62866dfb4eae74232609ddf98837eba56f670c6762cbd4e92d",
+    "proofpath/judge.plan": "45b14c729463d944d41c21d1e4d5ce8b401afecb26aa18f5e0b7f134dc1af4d2",
+    "proofpath/meter.cclng": "26cda233eb33b55541e1cb89359edf0cc9425425f30a460f043b4ac8e7cca873",
+    "proofpath/meter.plan": "7815db21496612435bc000001e1204c8adecc62f312218caa0a076b466b298da",
+    "proofpath/recover.cclng": "3a241a02476358fb9ce9be68aafab42a6df1fbc677f25fff77f08ec84d066786",
+    "proofpath/recover.plan": "b974c3fce2c83d7f6c3d995e94d1131af0b721eb8c637d0499e512378bb09679",
+    "proofpath/使用说明.txt": "2136a57ddb1526f7a5b2f64f2b5e91aa66dd16f71330f3d621033650ea227c5c"
+  }
+}

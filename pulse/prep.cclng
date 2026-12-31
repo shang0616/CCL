@@ -1,0 +1,64 @@
+# Materialize a normal Bind project, using a CCS1 base and up to nine
+# additional ordinary files. No assumption about application semantics.
+fn require(ok: Bool):
+    if not ok:
+        let fail = 1/0
+
+fn locate(s: Array<I64>, n: I64, mut start: Array<I64>):
+    require(n>=88 and s[0]==67 and s[1]==67 and s[2]==83 and s[3]==49)
+    var p = 88
+    for j in 0..28:
+        let a = 4+3*j
+        let size = s[a]+256*s[a+1]+65536*s[a+2]
+        set(mut start,j,p)
+        p = p+size
+        require(size>0 and size<=69000 and p<=n and s[p-1]==10)
+    require(p==n)
+    set(mut start,28,p)
+
+fn extract(s: Array<I64>, start: Array<I64>, id: I64, mut buf: Array<I64>) -> I64:
+    require(id>=0 and id<37)
+    if id>=28:
+        let size = slotio(0,id-27,mut buf,0)
+        require(size>0 and buf[size-1]==10)
+        return size
+    let n = start[id+1]-start[id]
+    for k in 0..n:
+        set(mut buf,k,s[start[id]+k])
+    return n
+
+fn check(slot: I64, buf: Array<I64>, n: I64):
+    var test = 0..69000
+    require(slotio(0,slot,mut test,0)==n)
+    for i in 0..n:
+        require(test[i]==buf[i])
+
+fn main():
+    let d = read_ints()
+    require(len(d)>=2 and len(d)<=10 and (d[0]==1 or d[0]==0))
+    let count = len(d)-1
+    var plan = 0..8192
+    let size = slotio(0,10,mut plan,0)
+    require(size>=4 and plan[0]>=48 and plan[0]<=51 and plan[0]!=49)
+    require(plan[1]==32 and plan[2]==48+count and plan[3]==10 and plan[size-1]==10)
+    var s = 0..131072
+    var start = 0..29
+    let n = slotio(0,0,mut s,0)
+    locate(s,n,mut start)
+    var buf = 0..69000
+    if d[0]==1:
+        for j in 11..21:
+            require(slotio(2,j,mut buf,0)==-1)
+        for k in 0..count:
+            let len1 = extract(s,start,d[k+1],mut buf)
+            require(len1>0)
+    for i in 0..count:
+        let len2 = extract(s,start,d[i+1],mut buf)
+        if d[0]==1:
+            require(slotio(1,11+i,mut buf,len2)==len2)
+        check(11+i,buf,len2)
+        print(len2)
+    if d[0]==1:
+        require(slotio(1,20,mut plan,size)==size)
+    check(20,plan,size)
+    print(size)

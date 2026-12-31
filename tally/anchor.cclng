@@ -1,0 +1,91 @@
+# Capture exact w, ask, bill and end bytes, including absent slots. No
+# inference runs here. Require read-only semantic replay on both sides.
+fn require(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn sum(b: Array<I64>, end: I64) -> I64:
+    var x = 0
+    for i in 0..end:
+        x = (257*x+b[i]+1)%1000000007
+    return x
+
+fn capture(mut b: Array<I64>) -> I64:
+    set(mut b,0,84)
+    set(mut b,1,76)
+    set(mut b,2,49)
+    var v = 0..1600
+    var at = 533
+    for i in 0..265:
+        var n = slotio(0,i,mut v,0)
+        if n<0:
+            n = 0
+        require(at+n+4<=len(b))
+        set(mut b,3+2*i,n%256)
+        set(mut b,4+2*i,n/256)
+        for j in 0..n:
+            set(mut b,at+j,v[j])
+        at = at+n
+    var value = sum(b,at)
+    for j in 0..4:
+        set(mut b,at+j,value%256)
+        value = value/256
+    return at+4
+
+fn width(b: Array<I64>, i: I64) -> I64:
+    return b[3+2*i]+256*b[4+2*i]
+
+fn validate(b: Array<I64>, n: I64):
+    require(n>=541 and b[0]==84 and b[1]==76 and b[2]==49)
+    require(width(b,0)==4 and b[533]==48 and b[534]==10 and b[535]==48 and b[536]==10)
+    var at = 533
+    for i in 0..265:
+        let size = width(b,i)
+        require(size<=1600)
+        if i>0 and i<=240 and size>0:
+            require(i<=32 and size==56 and width(b,i-1)>0)
+        at = at+size
+    require(at+4==n)
+    var value = sum(b,at)
+    for k in 0..4:
+        require(b[at+k]==value%256)
+        value = value/256
+
+fn publish(b: Array<I64>, pos: I64, count: I64, slot: I64):
+    var tmp = 0..1600
+    for i in 0..count:
+        set(mut tmp,i,b[pos+i])
+    require(slotio(1,slot,mut tmp,count)==count)
+    require(slotio(0,slot,mut tmp,0)==count)
+    for j in 0..count:
+        require(tmp[j]==b[pos+j])
+
+fn main():
+    let args = read_ints()
+    require(len(args)==1)
+    var b = 0..50000
+    if restoring():
+        require(args[0]==2)
+        let n = slotio(0,0,mut b,0)
+        validate(b,n)
+        for i in 1..266:
+            require(slotio(2,i,mut b,0)==-1)
+        var at = 537
+        for k in 1..265:
+            let size = width(b,k)
+            if size>0:
+                publish(b,at,size,k+1)
+            at = at+size
+        publish(b,533,4,1)
+        print(n)
+    else:
+        require(args[0]==0 or args[0]==1)
+        let size = capture(mut b)
+        validate(b,size)
+        if args[0]==1:
+            require(slotio(1,265,mut b,size)==size)
+        var prev = 0..50000
+        require(slotio(0,265,mut prev,0)==size)
+        for j in 0..size:
+            require(prev[j]==b[j])
+        print(size)

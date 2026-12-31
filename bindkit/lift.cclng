@@ -1,0 +1,13 @@
+# Only needed to cross the Root boundary. The resulting compiler rebuilds
+# from the same four modules without this adapter or the seed.
+fn main():
+    var buf = 0..69000
+    let n = own(mut buf)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,buf[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    let total = tool(a,n,mut w)
+    deliver(w,total,false)

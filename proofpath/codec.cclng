@@ -1,0 +1,158 @@
+# The input is one literal block, with cuts at line boundaries. The path
+# evaluator has no knowledge of literal encoding, copies or dictionaries.
+fn edge(mut g: Array<I64>, u: I64, v: I64, price: I64, root: I64, pos: I64):
+    let k = g[0]
+    require(k<56 and price<=99)
+    set(mut g,4+4*k,u)
+    set(mut g,5+4*k,v)
+    set(mut g,6+4*k,price)
+    set(mut g,7+4*k,root)
+    set(mut g,240+k,pos)
+    set(mut g,0,k+1)
+
+fn layout(text: Array<I64>, size: I64, mut cuts: Array<I64>, mut g: Array<I64>):
+    require(size>0 and text[size-1]==10)
+    set(mut g,0,0)
+    set(mut g,1,37)
+    set(mut g,2,1)
+    var n = 0
+    for j in 0..size:
+        if text[j]==10:
+            require(n<23)
+            edge(mut g,n,n+1,j+2-cuts[n],7,0)
+            n = n+1
+            set(mut cuts,n,j+1)
+    set(mut g,3,n+1)
+    var lib = 0..16384
+    for r in 0..4:
+        let length = slotio(0,25+r,mut lib,0)
+        require(length>0)
+        for i in 0..n:
+            let start = cuts[i]
+            var last = i
+            var pick = 0
+            for at in 0..length:
+                if lib[at]==text[start]:
+                    var t = 0
+                    while at+t<length and start+t<size and lib[at+t]==text[start+t]:
+                        t = t+1
+                    while last<n and cuts[last+1]<=start+t:
+                        last = last+1
+                        pick = at
+            if last>i:
+                edge(mut g,i,last,5,r,pick)
+
+fn decimal(mut a: Array<I64>, p: I64, v: I64) -> I64:
+    var cursor = p
+    if v>=10:
+        cursor = decimal(mut a,p,v/10)
+    set(mut a,cursor,48+v%10)
+    return cursor+1
+
+fn writegraph(g: Array<I64>):
+    var bytes = 0..1580
+    var p = 0
+    for i in 1..4+4*g[0]:
+        if i>1:
+            set(mut bytes,p,32)
+            p = p+1
+        p = decimal(mut bytes,p,g[i])
+    set(mut bytes,p,10)
+    require(slotio(1,29,mut bytes,p+1)==p+1)
+    var check = 0..227
+    let n = numbers(29,mut check)
+    require(n==3+4*g[0])
+    for i in 0..n:
+        require(g[i+1]==check[i])
+    digits(663)
+    field(g[3])
+    field(g[0])
+    print(10)
+
+fn encode(g: Array<I64>, cuts: Array<I64>, text: Array<I64>, e: I64, mode: I64):
+    var x = 0..400
+    let n = getrow(12+e,mut x)
+    var plan = 0..16
+    policy(e,mode,mut plan)
+    equal(x,plan,14)
+    require(x[10]==1 and x[11]==1 and x[14]==0 and x[16]==3+g[0]*4)
+    require(x[5]==0 and x[6]==g[3]-1 and (e==0 or (x[7]==0 and x[12]==1)))
+    for j in 0..x[16]:
+        require(g[j+1]==x[17+j])
+    let b = 18+x[16]
+    require(x[b+7]==g[3] and n==b+14+g[3]+x[b+8])
+    let steps = x[b+8]
+    var body = 0..2048
+    var size = 0
+    var here = 0
+    for j in 0..steps:
+        let k = x[b+9+g[3]+j]
+        require(k>=0 and k<g[0] and g[4+k*4]==here)
+        let root = g[7+k*4]
+        var excluded = x[8]
+        for h in 0..root:
+            excluded = excluded/2
+        require(excluded%2==0)
+        let next = g[5+k*4]
+        let length = cuts[next]-cuts[here]
+        if root==7:
+            set(mut body,size,length)
+            for t in 0..length:
+                set(mut body,size+1+t,text[cuts[here]+t])
+        else:
+            let pos = g[240+k]
+            set(mut body,size,128+root)
+            set(mut body,size+1,pos%256)
+            set(mut body,size+2,pos/256)
+            set(mut body,size+3,length%256)
+            set(mut body,size+4,length/256)
+        size = size+g[6+k*4]
+        here = next
+    require(here==g[3]-1 and size==x[n-4])
+    require(slotio(1,41+e,mut body,size)==size)
+    require(slotio(0,41+e,mut body,0)==size)
+    var src = 0..16384
+    var i = 0
+    var out = 0
+    while i<size:
+        let code = body[i]
+        if code<128:
+            for t in 0..code:
+                require(text[out+t]==body[i+1+t])
+            i = i+code+1
+            out = out+code
+        else:
+            require(code<=131)
+            let offset = body[i+1]+256*body[i+2]
+            let length = body[i+3]+256*body[i+4]
+            require(slotio(0,25+code-128,mut src,0)>=offset+length)
+            for t in 0..length:
+                require(text[out+t]==src[offset+t])
+            i = i+5
+            out = out+length
+    require(i==size and out==cuts[here])
+    digits(664)
+    field(e)
+    field(size)
+    field(out)
+    print(10)
+
+fn main():
+    var text = 0..1580
+    let n = slotio(0,24,mut text,0)
+    var cuts = 0..24
+    var g = 0..300
+    layout(text,n,mut cuts,mut g)
+    var raw = 0..1608
+    var d = 0..2
+    var len1 = nextline(mut raw)
+    var count = 0
+    while len1>=0:
+        require(count<12)
+        if len1==1 and raw[8]==48:
+            writegraph(g)
+        else:
+            request(raw,len1,mut d)
+            encode(g,cuts,text,d[0],d[1])
+        len1 = nextline(mut raw)
+        count = count+1

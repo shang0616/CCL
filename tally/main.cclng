@@ -1,0 +1,254 @@
+# Tally 1. The peer and owner share only file encoding and input grammar.
+# Packed signed words include the exact preimage. Checksum detects damage.
+fn seal(mut b: Array<I64>, words: I64):
+    var total = 0
+    for k in 0..words:
+        total = add_word(total,unpack(b,k))
+    pack(mut b,words,total)
+
+fn checked(b: Array<I64>, words: I64):
+    var total = 0
+    for k in 0..words:
+        total = add_word(total,unpack(b,k))
+    require(unpack(b,words)==total)
+
+fn prefix(a: Array<I64>, b: Array<I64>, words: I64):
+    for i in 0..4*words:
+        require(a[i]==b[i])
+
+fn putfile(slot: I64, mut b: Array<I64>, words: I64):
+    seal(mut b,words)
+    let size = 4*(words+1)
+    require(slotio(1,slot,mut b,size)==size)
+    var copy = 0..1600
+    require(slotio(0,slot,mut copy,0)==size)
+    prefix(b,copy,words+1)
+
+fn baseof(a: Array<I64>, size: I64, q: I64) -> I64:
+    require(size>=60 and unpack(a,0)==632 and unpack(a,1)==q)
+    let old = unpack(a,2)
+    require(old>=1 and old<32 and size==4*(15+11*old))
+    checked(a,14+old*11)
+    for k in 3..11:
+        let byte = unpack(a,k)
+        require(byte>=0 and byte<256)
+    return old
+
+fn billed(a: Array<I64>, size: I64, b: Array<I64>, length: I64, domain: I64):
+    require(length==size+28)
+    prefix(a,b,size/4)
+    checked(b,length/4-1)
+    var x = 0..6
+    for k in 0..6:
+        set(mut x,k,unpack(b,size/4+k))
+    require(readings(x,0,domain))
+
+# Every paid row in w must have a unique authorization in end. Replay each
+# selection at its historical prefix, not against the latest conclusions.
+# state: phase, used, base, task/epoch/root, nonce[8], values[6], hasBill.
+fn review(h: Array<I64>, n: I64, mut s: Array<I64>):
+    require(n<=32)
+    for i in 0..21:
+        set(mut s,i,0)
+    var a = 0..1600
+    var b = 0..1600
+    var c = 0..1600
+    var needkey = 0..3
+    var empty = 0..2
+    var job = 0..4
+    var cursor = 0
+    for i in 0..8:
+        let q = i+1
+        let size = slotio(0,249+i,mut a,0)
+        let length = slotio(0,i,mut b,0)
+        let finish = slotio(0,257+i,mut c,0)
+        if size<0:
+            require(length<0 and finish<0)
+        else:
+            require(s[1]==i and (s[0]==0 or s[0]>=4))
+            let old = baseof(a,size,q)
+            require(old>=cursor and old<=n)
+            for k in cursor..old:
+                require(h[3+11*k]!=2)
+            cursor = old
+            for j in 0..11*old:
+                require(unpack(a,14+j)==h[3+j])
+            let ignored = select(h,old,empty,2,mut needkey)
+            require(needkey[0]>0)
+            for j in 0..3:
+                require(needkey[j]==unpack(a,11+j))
+                set(mut s,3+j,needkey[j])
+            for j in 0..8:
+                set(mut s,6+j,unpack(a,3+j))
+            set(mut s,0,1)
+            set(mut s,1,q)
+            set(mut s,2,old)
+            set(mut s,20,0)
+            if length>0:
+                resolve(h,old,needkey[0],needkey[1],mut job)
+                billed(a,size,b,length,h[job[1]+3])
+                set(mut s,20,1)
+                for j in 0..6:
+                    set(mut s,14+j,unpack(b,size/4+j))
+                set(mut s,0,2)
+            if finish>0:
+                if length>0:
+                    require(finish==length+8)
+                    prefix(b,c,length/4)
+                else:
+                    require(finish==size+8)
+                    prefix(a,c,size/4)
+                checked(c,finish/4-1)
+                let op = unpack(c,finish/4-2)
+                if op==7:
+                    set(mut s,0,5)
+                else:
+                    require(op==8 and length>0)
+                    set(mut s,0,3)
+                    if old<n:
+                        let p = 3+old*11
+                        require(h[p]==2 and h[p+4]==0)
+                        for k in 0..3:
+                            require(h[p+1+k]==needkey[k])
+                        for k in 0..6:
+                            require(h[p+5+k]==s[14+k])
+                        cursor = old+1
+                        set(mut s,0,4)
+            if s[0]<4:
+                require(n==old)
+    for k in cursor..n:
+        require(h[3+11*k]!=2)
+
+fn status(s: Array<I64>, n: I64):
+    digits(62)
+    field(s[0])
+    field(s[1])
+    field(8-s[1])
+    field(n)
+    for k in 3..14:
+        field(s[k])
+    if s[20]==1:
+        for j in 14..20:
+            field(s[j])
+    print(10)
+
+fn reserve(h: Array<I64>, n: I64, q: I64, raw: Array<I64>):
+    var key = 0..3
+    var empty = 0..2
+    let unused = select(h,n,empty,2,mut key)
+    if key[0]==0:
+        let idle = error(n,10)
+        return
+    var a = 0..1600
+    pack(mut a,0,632)
+    pack(mut a,1,q)
+    pack(mut a,2,n)
+    for i in 0..8:
+        pack(mut a,3+i,raw[i])
+    for k in 0..3:
+        pack(mut a,11+k,key[k])
+    for j in 0..11*n:
+        pack(mut a,14+j,h[3+j])
+    putfile(248+q,mut a,14+11*n)
+    digits(61)
+    for i in 1..14:
+        field(unpack(a,i))
+    print(10)
+
+fn boundkey(d: Array<I64>, count: I64, s: Array<I64>) -> Bool:
+    if d[1]!=s[1]:
+        return false
+    if d[0]==7:
+        if count!=10:
+            return false
+    else:
+        # A restored reservation may exist in two branches with different
+        # measurements. Authorize the reviewed vector, not just the request.
+        if count!=16 or s[20]!=1:
+            return false
+        for i in 0..6:
+            if d[10+i]!=s[14+i]:
+                return false
+    for k in 0..8:
+        if d[k+2]!=s[k+6]:
+            return false
+    return true
+
+fn advancejob(d: Array<I64>, count: I64, raw: Array<I64>, mut h: Array<I64>, n: I64) -> I64:
+    var disk = 0..3535
+    var s = 0..21
+    verify(h,n,mut disk)
+    review(h,n,mut s)
+    if count==0:
+        return error(n,5)
+    let op = d[0]
+    let phase = s[0]
+    let q = s[1]
+    let busy = phase>0 and phase<4
+    if op==5 and count==1:
+        status(s,n)
+        return n
+    if op==0:
+        return dispatch(d,count,mut h,n)
+    if grant()!=1:
+        return error(n,4)
+    if op==7 or op==8 or op==9:
+        if not busy or not boundkey(d,count,s):
+            return error(n,6)
+        if op==9:
+            if phase!=3:
+                return error(n,6)
+            var pkt = 0..13
+            set(mut pkt,0,11)
+            set(mut pkt,1,n)
+            set(mut pkt,2,2)
+            for j in 0..3:
+                set(mut pkt,3+j,s[3+j])
+            for k in 0..6:
+                set(mut pkt,6+k,s[14+k])
+            let after = apply(pkt,mut h,n)
+            require(after==n+1)
+            review(h,after,mut s)
+            require(s[0]==4)
+            return after
+        if phase==3 or (op==8 and phase!=2):
+            return error(n,6)
+        var slot = 248+q
+        if phase==2:
+            slot = q-1
+        var copy = 0..1600
+        let words = slotio(0,slot,mut copy,0)/4
+        require(words>=15)
+        pack(mut copy,words,op)
+        putfile(256+q,mut copy,words+1)
+        review(h,n,mut s)
+        status(s,n)
+        return n
+    if busy:
+        return error(n,6)
+    if n>=32:
+        return error(n,8)
+    if op==6 and count==1:
+        if q==8:
+            return error(n,8)
+        reserve(h,n,q+1,raw)
+        return n
+    if op==1 or op==3 or op==4:
+        return dispatch(d,count,mut h,n)
+    return error(n,5)
+
+fn main():
+    var h = 0..3535
+    var n = loadlog(mut h)
+    var s = 0..21
+    review(h,n,mut s)
+    var raw = 0..1608
+    var d = 0..138
+    var size = nextline(mut raw)
+    var lines = 0
+    while size>=0:
+        require(lines<32)
+        let count = decode(raw,size,mut d)
+        n = advancejob(d,count,raw,mut h,n)
+        lines = lines+1
+        size = nextline(mut raw)

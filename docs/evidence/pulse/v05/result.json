@@ -1,0 +1,449 @@
+{
+  "run": "v05",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": true,
+  "calls": {
+    "build": {
+      "exe": "station.exe",
+      "image": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 89,
+      "cpu_ms": 46.875,
+      "stdin_sha": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865",
+      "stdout_sha": "62C44040CAA0CFBBA8DCB0166AD826925EF221C5D8C6898DB71080BB11FBA042",
+      "size": 25,
+      "stderr": "",
+      "stdin": "1\n",
+      "stdout": "3\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n"
+    },
+    "verify": {
+      "exe": "station.exe",
+      "image": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 42,
+      "cpu_ms": 15.625,
+      "stdin_sha": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA",
+      "stdout_sha": "62C44040CAA0CFBBA8DCB0166AD826925EF221C5D8C6898DB71080BB11FBA042",
+      "size": 25,
+      "stderr": "",
+      "stdin": "0\n",
+      "stdout": "3\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n"
+    },
+    "export": {
+      "exe": "station.exe",
+      "image": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 52,
+      "cpu_ms": 31.25,
+      "stdin_sha": "53C234E5E8472B6AC51C1AE1CAB3FE06FAD053BEB8EBFD8977B010655BFDD3C3",
+      "stdout_sha": "4CCCC5EB5171FC70F037F5A6DD0530F7DBCED0131F96282D69A6B39D545E4522",
+      "size": 84,
+      "stderr": "",
+      "stdin": "2\n",
+      "stdout": "13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n"
+    },
+    "live-dialog": {
+      "exe": "ccl.exe",
+      "image": "3D28E8692969E8AFF117FA6D4BC5E55CA2AF6A8230B200F0F3972B688A06D688",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 41,
+      "cpu_ms": 0.0,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "watch-dialog": {
+      "exe": "ccl.exe",
+      "image": "3D28E8692969E8AFF117FA6D4BC5E55CA2AF6A8230B200F0F3972B688A06D688",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 36,
+      "cpu_ms": 0.0,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "interactive": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 96,
+      "cpu_ms": 31.25,
+      "stdin_sha": "994C9845BF3B30C7393F35EBD6A4A432C4953A2474138EB02CD59623083238CC",
+      "stdout_sha": "3C4930592CF477595962FB5F31F9C4BEB47E8CEA1A59E9725AD5BC948B2AAE97",
+      "size": 408,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 16 141 85 209 145 164 32 18 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n3 13 77 192 196 28 97 251 184 169 21 2 2 4 -1 0 1 -1 0 0 1 1 0 1 0 0 0\n4 13 136 56 144 37 98 15 240 164 9 1 1 4 1 2 3 4 5 17 2 17 2 3 4 5 1\n3 5 9 1 2\n0 9 1\n4 6 9 1 2\n0 21 2\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 16 141 85 209 145 164 32 18 9 1 1 4 1 2 3 4 5 17 1\n3 1 9 1 2 1 7 1 7 2 17 1\n3 13 77 192 196 28 97 251 184 169 21 2 2 4 -1 0 1 -1 0 0 1\n4 1 21 2 2 1 1 1 1 1 1 1\n4 13 136 56 144 37 98 15 240 164 9 1 1 4 1 2 3 4 5 17 2\n5 1 9 1 2 2 7 1 7 3 -1 3\n5 10 0 0 0\n6 1 9 1 3 2 7 1 7 2 17 1\n6 0 9 1 0 0 7 1 7 2 17 1\n7 1 9 1 4 2 7 1 7 3 -1 3\n7 0 21 2 0 0 1 1 1 1 1 1\n",
+      "marks": [
+        {
+          "out_bytes": 107,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 54
+        },
+        {
+          "out_bytes": 191,
+          "in_bytes": 121,
+          "slots": 3,
+          "elapsed_ms": 67
+        },
+        {
+          "out_bytes": 272,
+          "in_bytes": 192,
+          "slots": 4,
+          "elapsed_ms": 80
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F",
+        "003": "23CB5A9AE33D6CEA9D4DCE8DE7603DE82ED438FE43053BD658280E08D41B61E2",
+        "004": "9A4BF2086FC4A9E62AA669B1754893F8A5F247F9C86148D42F2365FFFCD3B044",
+        "005": "624EA6B58EDEB4C86044CF71D2BC70D5E5796A581D6F0A906926A868C54BB904",
+        "006": "124FB146B0B1B6D7E814CE426C655C059A72840B7D7AB2B4551B5E8C71CEF518",
+        "007": "BD2E737B8BAD752F24B71E84E050D1504E5CDC74581D2FDB0E71C0A1EA89D4FD"
+      }
+    },
+    "different": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 53,
+      "cpu_ms": 0.0,
+      "stdin_sha": "85E455F5AE347DD36B42FAE10AEF9C7CB2229CD9E62FEDF2EBEF7E646C41FE15",
+      "stdout_sha": "2EB2DA7798C370A36890A9BA412032951263C41D1A6384CB4EE7CFE5C7840E98",
+      "size": 222,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 0 38 254 158 55 68 130 44 9 1 1 4 1 2 3 4 5 17 1 7 2 3 4 5 1\n3 13 154 63 108 89 115 0 72 146 21 2 2 4 -1 0 1 -1 0 0 1 1 0 1 0 0 0\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 0 38 254 158 55 68 130 44 9 1 1 4 1 2 3 4 5 17 1\n3 1 9 1 2 1 7 1 7 1 7 1\n3 13 154 63 108 89 115 0 72 146 21 2 2 4 -1 0 1 -1 0 0 1\n4 1 21 2 2 1 1 1 1 1 1 1\n4 10 0 0 0\n",
+      "marks": [
+        {
+          "out_bytes": 105,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 33
+        },
+        {
+          "out_bytes": 186,
+          "in_bytes": 118,
+          "slots": 3,
+          "elapsed_ms": 47
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F",
+        "003": "ABA7EC0CF0CC5D0225D4A09994BB1BDAC62F4EFCB8C5F0A0F27E3BEF4E4F00C5",
+        "004": "EE94D91BEFBAAC67FB655B354A0E7A2AC5E72764CEA85C47FA36A0B9071268EF"
+      }
+    },
+    "cancel": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 49,
+      "cpu_ms": 15.625,
+      "stdin_sha": "B381FFBFB8D40B607FB77FD1390BA77DB675C27992A3CD573F37294D15533F46",
+      "stdout_sha": "D092C4C283DEC34F93606880E8505F69B4E45CBEE3DFFCC0F5316A3EB3A618EB",
+      "size": 146,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n-1\n0 9 1\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 185 73 134 205 166 115 246 244 9 1 1 4 1 2 3 4 5 17 1\n2 11 9 1 1\n2 0 9 1 0 0 7 1 7 0 -1 0\n",
+      "marks": [
+        {
+          "out_bytes": 110,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 45
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F"
+      }
+    },
+    "wrongScope": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 38,
+      "cpu_ms": 15.625,
+      "stdin_sha": "9511437427B99000ACDC924C31E5561EAD2FAB85714B20135E3B9C03B1A29548",
+      "stdout_sha": "0985E09567509A22D8B961C4B15B936B3124C81BEA07218E2C6F9E80F55C770D",
+      "size": 107,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 73 33 37 151 54 250 218 148 21 2 2 4 -1 0 1 -1 0 0 1 1 2 3 4 5 17\n1 4 3 1 0 6 5 4 3 2 1\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 73 33 37 151 54 250 218 148 9 1 1 4 1 2 3 4 5 17 1\n",
+      "marks": [
+        {
+          "out_bytes": 107,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 36
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F"
+      }
+    },
+    "wrongToken": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 36,
+      "cpu_ms": 15.625,
+      "stdin_sha": "F81155515B8FCDAB347CE6C002C10584644C6872B34593CCA309AED535CEF63B",
+      "stdout_sha": "148A411BD5666481BADD5889ECEF6B042966867D917A163114F4308BC57EEFE1",
+      "size": 106,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 221 180 82 179 32 75 16 84 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 220 180 82 179 32 75 16 84 9 1 1 4 1 2 3 4 5 17 1\n",
+      "marks": [
+        {
+          "out_bytes": 106,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 29
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F"
+      }
+    },
+    "stale": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 58,
+      "cpu_ms": 31.25,
+      "stdin_sha": "C7855AC44304ACBC06B20F99B8EC2C49E8601CBBD117E758316E27AD2E0AFBA2",
+      "stdout_sha": "A5F2C0C4390096CDFEC7C57BD3D75136DAB1BCCDB74C9D96D65E54C84A6C13C2",
+      "size": 192,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 126 26 35 160 102 73 228 151 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n2 13 126 26 35 160 102 73 228 151 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 126 26 35 160 102 73 228 151 9 1 1 4 1 2 3 4 5 17 1\n3 1 9 1 2 1 7 1 7 2 17 1\n3 13 74 171 222 168 79 174 99 214 21 2 2 4 -1 0 1 -1 0 0 1\n",
+      "marks": [
+        {
+          "out_bytes": 108,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 43
+        },
+        {
+          "out_bytes": 192,
+          "in_bytes": 122,
+          "slots": 3,
+          "elapsed_ms": 55
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F",
+        "003": "23CB5A9AE33D6CEA9D4DCE8DE7603DE82ED438FE43053BD658280E08D41B61E2"
+      }
+    },
+    "lost": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 94,
+      "cpu_ms": 31.25,
+      "stdin_sha": "F387B29B77B69D34BF16867B58CE6CB4F721B1D394D601E4BF676E9368E6EC95",
+      "stdout_sha": "D776A079CB46DD8BD1F6F3B47F95CA79C36D72537A77DAF1F7FEE8A57501E306",
+      "size": 108,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 10 76 227 130 196 101 28 194 9 1 1 4 1 2 3 4 5 17 1\n",
+      "marks": [
+        {
+          "out_bytes": 108,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 89
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F"
+      }
+    },
+    "stop": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": -1,
+      "timeout": false,
+      "wall_ms": 96,
+      "cpu_ms": 31.25,
+      "stdin_sha": "71DEE7C0167278D72151078B7D86FAA9650BCB779BD747C5398A7BF50EF992F7",
+      "stdout_sha": "516F2B41F45646B743A4ABBDDC1B45CE06BA7DE19EF2F9F344DE77B69F44995B",
+      "size": 188,
+      "stderr": "",
+      "stdin": "1 9 1 1 4 1 2 3 4 5 17\n1 21 2 2 4 -1 0 1 -1 0 0\n6 8\n2 13 13 203 120 91 76 128 80 84 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n",
+      "stdout": "1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n2 13 13 203 120 91 76 128 80 84 9 1 1 4 1 2 3 4 5 17 1\n3 1 9 1 2 1 7 1 7 2 17 1\n3 13 213 6 52 34 74 243 233 248 21 2 2 4 -1 0 1 -1 0 0 1\n",
+      "marks": [
+        {
+          "out_bytes": 106,
+          "in_bytes": 52,
+          "slots": 2,
+          "elapsed_ms": 66
+        },
+        {
+          "out_bytes": 188,
+          "in_bytes": 120,
+          "slots": 3,
+          "elapsed_ms": 81
+        }
+      ],
+      "records": {
+        "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+        "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+        "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F",
+        "003": "23CB5A9AE33D6CEA9D4DCE8DE7603DE82ED438FE43053BD658280E08D41B61E2"
+      }
+    },
+    "replay": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 46,
+      "cpu_ms": 46.875,
+      "stdin_sha": "5EEE6098E4F68775C0093A6D208DCC19090197AF7E1ABFAA5E4DDCA85D3E746A",
+      "stdout_sha": "CDC197BC9027EA5916F537702F2319FBC16BD6E1E21AA42B233B426FDA2A7878",
+      "size": 161,
+      "stderr": "",
+      "stdin": "5 8 21 2 2 4 -1 0 1 -1 0 0 2 -1 0 1 -1 0 0 9 1 1 4 1 2 3 4 5 17 2 17 2 3 4 5 1 21 2 2 4 -1 0 1 -1 0 0 1 1 0 1 0 0 0 9 1 1 4 1 2 3 4 5 17 1 1 2 3 4 5 17\n3 5 9 1 2\n0 9 1\n4 6 9 1 2\n0 21 2\n",
+      "stdout": "4 1 21 2 2 1 1 1 1 1 1 1\n5 1 9 1 2 2 7 1 7 3 -1 3\n5 10 0 0 0\n6 1 9 1 3 2 7 1 7 2 17 1\n6 0 9 1 0 0 7 1 7 2 17 1\n7 1 9 1 4 2 7 1 7 3 -1 3\n7 0 21 2 0 0 1 1 1 1 1 1\n"
+    },
+    "denied": {
+      "exe": "linked.exe",
+      "image": "AE13F4296D9840500E30C9C67E3DE9773AFED7B68FBA2E0189BAD22952E1BA24",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 46,
+      "cpu_ms": 31.25,
+      "stdin_sha": "AD7208D5177C740E4B3D0C6AFB2F2014052F0E9A6185992791610BFFF5CC4B06",
+      "stdout_sha": "8C6390011CC78658FA6934F3C934246BCF6EAC7BE9A97456CC1CA8961A7F1195",
+      "size": 8,
+      "stderr": "",
+      "stdin": "6 2\n1 4 3 1 0 6 5 4 3 2 1\n",
+      "stdout": "7 4\n7 4\n"
+    },
+    "limits": {
+      "exe": "linked.exe",
+      "image": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 83,
+      "cpu_ms": 62.5,
+      "stdin_sha": "45303541719F83B10BECCFAE5FA98362F71A96A8AA6329C79BF888D87C36D816",
+      "stdout_sha": "0377E22ED6D3C3E9814A4B3160E33B6E74695D98322C55BC5EEE54A834B8243D",
+      "size": 737,
+      "stderr": "",
+      "stdin": "6 9\n6 0\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n0 9 1\n6 1\n",
+      "stdout": "2 5\n2 5\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 0 9 1 0 0 7 1 7 0 -1 0\n2 5\n"
+    }
+  },
+  "inputs": {
+    "dialog.cclng": "CE63CE8C178BA3F958A50B3740F43A14030107AD93B3F0864913B25FE4E90C17",
+    "dialog.plan": "34F909987559ACE88A437587FC225E91AC6B564AFC5C4082A6401F7B1E07BA93",
+    "events.cclng": "4F81BD78C7BC919B32864CD858F5519D2DBD04573E0FD1F5D993E9B57523E7AA",
+    "live.plan": "0A902BE228B2B7F0A5BDF8F08FD1AAC2BA7B7300536FA63C9F9AF85B43E886FC",
+    "loop.cclng": "171464574EFE8B59A7EDDE3F084478BC966106BBCAC84A58C2AD7BA15C622A43",
+    "prep.cclng": "058AFA59F0D6CC2523CACC34E363ACADAA47731EEE10A6DC3E2A0433F9DDD5E1",
+    "prep.plan": "79978D030D6ACA61ABC9ED172A448B85ACEC1589E4E48DD2156E20E2A537922C",
+    "boundary.ps1": "93405E1558E5A193072898026D664905A25B33504EC873180BE9294EEB73EC97",
+    "contract.json": "036C164A734B152385AAEE7118FDFA55E4C2AAD0730C280DF3B1A00B958E9472",
+    "dialog.ps1": "3DCC262D8D47B2F32551D5E028DD048E7F9ED021C15C709154F41D8EDB1BF2BB",
+    "interrupt.ps1": "23208A940D659BAF2106887BE36A92BCFB50A851620F7E3AB15EF202DDE29874",
+    "package.ps1": "0A6CB212A5AE9E74BA00F82A80F6F153CAAF0315BA258BC263A2A108BB625B9B",
+    "probes.ps1": "0ED74A6296888B140CFF6EF4C0ABD2BE2AFFC734C85712A240DD5802EE92DA6F",
+    "run.ps1": "D24E5E7DF5D99D559DF9CD35A16CDEDE329801D2C74F18412C899FCF3E673D39",
+    "support.ps1": "EDAC2D22ABEE2C8986E9914DD1E253145B5877C3E50701F66E86EAD736DA1448"
+  },
+  "station": {
+    "audit.exe": "A0B6EE55B236A67F18624533FDE195EC9CA3DC0096EBC7C2B391BFE5B27637ED",
+    "ccl.exe": "3D28E8692969E8AFF117FA6D4BC5E55CA2AF6A8230B200F0F3972B688A06D688",
+    "check.exe": "194C0A3BC939912E5328131993C1BE468969ED35DAE27B9C854B15228EB57E78",
+    "keep.exe": "BBC8A86C66FD3E7E2A2B902321F5C4BAAECA018DA7E8F9321449EB67872BBA58",
+    "observe.exe": "69A41BE08970F978EEC047322014D58C525BC46B111C76A75FDC8BA290A9D470",
+    "ready": "912333E910EEC7DDD6BF1DFCD6767399C9C38B50DD2C081C16B8AE88FF90DD7B",
+    "restore.exe": "D374E9C24A830D1852CF5CE96B8268A4A79D6E63405520A1A8F203E28DB94E79",
+    "save.exe": "7FEF6F862B376E09744E5D6D67FC54ABF774CE1A07F50CDF3822F2B2DA5DD126",
+    "source": "BC17F92C85F5602F62C734D65A6AF7F16F061516347A6A4228BABF82F975C403",
+    "station.exe": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+    "view.exe": "05DCAA963040B31676500BA8820AE012A627FD5615C5B801C598165BA86C5E36"
+  },
+  "liveDialog": "B15BAEEFD81C53958BFF8920763947C53B5B7CF6012A025ECCAAF52E27D149AB",
+  "liveImports": [
+    "KERNEL32.dll/GetStdHandle",
+    "KERNEL32.dll/ReadFile",
+    "KERNEL32.dll/WriteFile",
+    "KERNEL32.dll/ExitProcess",
+    "KERNEL32.dll/GetLastError",
+    "KERNEL32.dll/CreateFileA",
+    "KERNEL32.dll/GetFileSizeEx",
+    "KERNEL32.dll/CloseHandle",
+    "KERNEL32.dll/FlushFileBuffers",
+    "KERNEL32.dll/MoveFileExA",
+    "KERNEL32.dll/GetCurrentProcessId",
+    "KERNEL32.dll/GetFileAttributesA",
+    "bcrypt.dll/BCryptGenRandom"
+  ],
+  "watchDialog": "AE13F4296D9840500E30C9C67E3DE9773AFED7B68FBA2E0189BAD22952E1BA24",
+  "watchImports": [
+    "KERNEL32.dll/GetStdHandle",
+    "KERNEL32.dll/ReadFile",
+    "KERNEL32.dll/WriteFile",
+    "KERNEL32.dll/ExitProcess",
+    "KERNEL32.dll/GetLastError",
+    "KERNEL32.dll/CreateFileA",
+    "KERNEL32.dll/GetFileSizeEx",
+    "KERNEL32.dll/CloseHandle",
+    "KERNEL32.dll/FlushFileBuffers",
+    "KERNEL32.dll/MoveFileExA",
+    "KERNEL32.dll/GetCurrentProcessId",
+    "KERNEL32.dll/GetFileAttributesA",
+    "bcrypt.dll/BCryptGenRandom"
+  ],
+  "resumed": {
+    "000": "52F96C26A39ED25108A6DB43D6E11C6051EBA8A498A5BAAB1891ADFA7AC7C262",
+    "001": "1C65BE3E0B4E1447F51F5EEF3EBD0062EFB06A9B3DCE41DE677F6C1B0F57DD75",
+    "002": "5CA53B84EE7E50D9F2E3FF914F7D0DF0D481761B21555C21FA234BAD130D827F",
+    "003": "23CB5A9AE33D6CEA9D4DCE8DE7603DE82ED438FE43053BD658280E08D41B61E2",
+    "004": "9A4BF2086FC4A9E62AA669B1754893F8A5F247F9C86148D42F2365FFFCD3B044",
+    "005": "624EA6B58EDEB4C86044CF71D2BC70D5E5796A581D6F0A906926A868C54BB904",
+    "006": "124FB146B0B1B6D7E814CE426C655C059A72840B7D7AB2B4551B5E8C71CEF518",
+    "007": "BD2E737B8BAD752F24B71E84E050D1504E5CDC74581D2FDB0E71C0A1EA89D4FD"
+  },
+  "wall_ms": 1820,
+  "scratch_bytes": 996663.0
+}

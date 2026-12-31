@@ -1,0 +1,29 @@
+# 0 missing anchor, 1 identical, 2 extended, 3 shorter, 4 diverged.
+fn report(now: Array<I64>, old: Array<I64>, key: I64, a: I64, b: I64, width: I64):
+    var i = 0
+    while i<now[key] and i<old[key] and same(now,a+i*width,old,b+i*width,width):
+        i = i+1
+    var status = 1
+    if i<now[key]:
+        status = 2
+        if i<old[key]:
+            status = 4
+    else:
+        if i<old[key]:
+            status = 3
+    print(status)
+    print(now[key])
+    print(old[key])
+    print(i)
+
+fn main():
+    var now = 0..25231
+    let n = capture(mut now)
+    var old = 0..25231
+    let size = slotio(0,306,mut old,0)
+    if size<0:
+        print(0)
+        return
+    valid(old,size)
+    report(now,old,4,10,10,56)
+    report(now,old,5,15+now[4]*56,15+old[4]*56,184)

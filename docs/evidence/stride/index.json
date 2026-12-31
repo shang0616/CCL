@@ -1,0 +1,69 @@
+{
+  "id": "stride.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 641,
+    "independent_os_sandbox": false,
+    "manual_dynamic_relay": false,
+    "simulated": true,
+    "shared_rollback_detected": false,
+    "new_learning": false
+  },
+  "usage": {
+    "calls": 151,
+    "elapsed_ms": 10419,
+    "tapped_cpu_ms": 2750.0,
+    "scratch_snapshot_bytes": 6345715.0
+  },
+  "comparison": {
+    "manual": {
+      "processes": 10,
+      "stdin_bytes": 250,
+      "stdout_bytes": 470,
+      "cpu_ms": 93.75,
+      "retained_bytes": 3212
+    },
+    "pipeline": {
+      "processes": 3,
+      "stdin_bytes": 540,
+      "stdout_bytes": 702,
+      "cpu_ms": 78.125,
+      "retained_bytes": 3212
+    }
+  },
+  "failures": {
+    "v01": "normal output 1 1 9 1 1 0 7 1 7 0 -1 0\n2 1 21 2 1 0 1 1 1 0 -1 0\n643 1\n3 1 9 1 2 1 7 1 7 2 17 1\n643 2\n4 1 21 2 2 1 1 1 1 1 1 1\n643 3\n5 1 9 1 2 2 7 1 7 3 -1 3\n641 1 4 3 5 5 9 1 2",
+    "v04": "empty exit 9"
+  },
+  "sha256": {
+    "docs/evidence/stride/b01/result.json": "18fad1a37ad33efd878023df76a3d07fca8f283e8a37ce67377740c684f7760a",
+    "docs/evidence/stride/b02/result.json": "fe305765f4fe10e06613cc4381bfcf21831e2327259d4d68f7eb370b3af774db",
+    "docs/evidence/stride/inputs.zip": "a3ebb0387693ea211c420d466918c63dea0b209808abdc0853a80cc066d8510d",
+    "docs/evidence/stride/v01/result.json": "53fbb9e2712664ff02afc35b1ee1bac5571bea565144f309a34f0b5ef4cee4be",
+    "docs/evidence/stride/v02/result.json": "8c02780947a90f5d54ac9e21bba88e23e3bc063f432d1e0ee573ceffb526dde2",
+    "docs/evidence/stride/v03/result.json": "2223fb7812861016899615f83b4f742c9fb39ae60ee4a7e0e1f076773dfa939f",
+    "docs/evidence/stride/v04/result.json": "cc83655055270e353c7fdfd56ea2ada2252935c74c8d930b4d195507bce6438e",
+    "docs/evidence/stride/v05/result.json": "d314e8f770b7ada5133706d39db42155d2931f43ec5348623d43e1f03e2c50fd",
+    "docs/evidence/stride/v06/CCL-Stride-1.zip": "a16f74b4bcf396037a6eb4e77b43300505f37c7235a7e6b6ccbae467f8ca76f6",
+    "docs/evidence/stride/v06/result.json": "0b7bb6071624479b633f2c95dbf4cff9221fd0a12f24a6d7c91d9e7e1a710658",
+    "docs/evidence/stride/v07/result.json": "4e50d8c1827facca270d87c4f0833a8a0c751973a96878a201abc92a94bb606e",
+    "experiments/stride/build.ps1": "f71e2ad3590891bd6a647ac909c58ce236f9f4991418a50d239b047722778919",
+    "experiments/stride/contract.json": "d59ba601ca492a44e5cdd304fe41d7eb4fb8b67ef364dbd3ca377265feef2a94",
+    "experiments/stride/contrast.ps1": "c3772f747bd93a5a5837155ebc8747b67b56349c69bac5fa096aec2593feed6a",
+    "experiments/stride/deny.ps1": "7cb1632fe7e0ef74f3652c98881ff7f5e932ee8584f1fab3ecf6822204e193da",
+    "experiments/stride/live.ps1": "1d9f0d469c13daa795464315e721f1ffacc2608204888ba46d4fd2f215b6629a",
+    "experiments/stride/pipe.ps1": "65efa8b27be27e2d3b978f1bd2c2f248bea0a6bd6b60e67c529f656ea2e1d3c1",
+    "experiments/stride/recovery.ps1": "1825473f746dfb029c839060f1563e149bd76848bec0b43d1fe555f82b8a6984",
+    "experiments/stride/ship.ps1": "ed87238437ce13fc15941f600eaa090f07bf6b8d6b78f12f0e438f0f42eb1ca6",
+    "experiments/stride/support.ps1": "566ff01ff84117ffb0da0d452fbaac8fa75e66336a4563d2f0d01edcbe3dffed",
+    "stride/agent.cclng": "6b30bc04feac3f21f380e84a7d8348e7f6bbf972439a0d60875ed4df63ee0d6d",
+    "stride/agent.plan": "81835c1c4d3ff2aba8929d98ab7df3c4b5e18b4ce52c41bdf2213773bfc521a6",
+    "stride/judge.cclng": "dc4cf3ba96903acafe38718ba05b5bc68247d9a3b5eeb0aae3df516c9a54b4ad",
+    "stride/judge.plan": "8b9557c1560460f08a902bfc142c3df8de02a907124adc599192acbb4da2f89a",
+    "stride/main.cclng": "9ae6b38e38832323bc7ccebaeb9c94c7b65823a482f234d12a30a726203436d9",
+    "stride/meter.cclng": "fcd830b0eab895d48ed531b1bcb50ce74b5448c7886e265d0c31110b162a17cd",
+    "stride/meter.plan": "0db3abd5d60b33f1890d772961cde4d1748b7a8d2e756a3fd61dc12028172a00",
+    "stride/offset.cclng": "b526aebf2ccb82a8709d20508e10f7b498e28e3be6d2393a8a46a1a099655067",
+    "stride/使用说明.txt": "a0ee903d5b79d6506dbb937e121aa36acb3b1be7d178cdd84a5229d71a396cc9"
+  }
+}

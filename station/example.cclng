@@ -1,0 +1,6 @@
+fn main():
+    let d = read_ints()
+    if len(d)==8 and agreed(d,0) and agreed(d,4):
+        print(d[1]+d[5])
+    else:
+        print(-1)

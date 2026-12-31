@@ -1,0 +1,24 @@
+# The offline owner explicitly selects the source and an empty destination.
+fn emit(src: Array<I64>, slot: I64, at: I64, n: I64):
+    var row = 0..184
+    for i in 0..n:
+        set(mut row,i,src[at+i])
+    check(slotio(1,slot,mut row,n)==n)
+    check(slotio(0,slot,mut row,0)==n and same(src,at,row,0,n))
+
+fn main():
+    var src = 0..25231
+    let n = slotio(0,0,mut src,0)
+    valid(src,n)
+    var probe = 0..1
+    for i in 1..307:
+        check(slotio(2,i,mut probe,0)<0)
+    for i in 0..src[4]:
+        emit(src,2+i,10+i*56,56)
+    let p = 10+src[4]*56
+    for i in 0..src[5]:
+        emit(src,243+i,p+5+i*184,184)
+    emit(src,1,6,4)
+    emit(src,242,p,5)
+    print(src[4])
+    print(src[5])

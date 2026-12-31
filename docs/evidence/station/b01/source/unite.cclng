@@ -1,0 +1,28 @@
+# The container has a fixed count. Never infer unit boundaries from text.
+fn require(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn main():
+    var data = 0..131072
+    set(mut data,0,67)
+    set(mut data,1,67)
+    set(mut data,2,83)
+    set(mut data,3,49)
+    var end = 88
+    var buf = 0..69000
+    for i in 0..28:
+        let n = slotio(0,i,mut buf,0)
+        require(n>0 and buf[n-1]==10 and end+n<=len(data))
+        for j in 0..n:
+            set(mut data,end+j,buf[j])
+        set(mut data,4+3*i,n%256)
+        set(mut data,5+3*i,n/256%256)
+        set(mut data,6+3*i,n/65536)
+        end = end+n
+    require(slotio(1,28,mut data,end)==end)
+    var check = 0..131072
+    require(slotio(0,28,mut check,0)==end)
+    for i in 0..end:
+        require(check[i]==data[i])
+    print(end)

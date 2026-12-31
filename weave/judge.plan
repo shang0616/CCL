@@ -1,0 +1,19 @@
+3 9
+:- advance
+:require stamp
+:decode error
+:unpack loadlog
+:numbers policy
+:seal baseof
+:arrived owner
+:- -
+:- -
+r permit 0
+r halt 0
+r loss 6
+r open 6
+r ask 6
+r bill 6
+r done 6
+r sample 12
+w end 6

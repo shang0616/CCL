@@ -1,0 +1,122 @@
+{
+  "id": "weave.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 651,
+    "simulated": true,
+    "automatic_rebinding": false,
+    "learned": false,
+    "independent_os_sandbox": false
+  },
+  "usage": {
+    "calls": 161,
+    "elapsed_ms": 13105,
+    "tapped_cpu_ms": 4281.25,
+    "scratch_snapshot_bytes": 4696171.0
+  },
+  "comparison": {
+    "fifo": {
+      "mode": 2,
+      "active": [],
+      "spent": 1,
+      "cpu_ms": 46.875,
+      "wire_bytes": 898,
+      "ledger_bytes": 352
+    },
+    "static": {
+      "mode": 3,
+      "active": [
+        2,
+        6
+      ],
+      "spent": 3,
+      "cpu_ms": 93.75,
+      "wire_bytes": 1207,
+      "ledger_bytes": 1824
+    },
+    "proof": {
+      "mode": 1,
+      "active": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "spent": 5,
+      "cpu_ms": 93.75,
+      "wire_bytes": 1590,
+      "ledger_bytes": 3920
+    },
+    "tight": {
+      "mode": 1,
+      "active": [
+        2,
+        3
+      ],
+      "spent": 3,
+      "cpu_ms": 78.125,
+      "wire_bytes": 1222,
+      "ledger_bytes": 2032
+    },
+    "cheap": {
+      "mode": 3,
+      "active": [
+        2,
+        6
+      ],
+      "spent": 3,
+      "cpu_ms": 62.5,
+      "wire_bytes": 1227,
+      "ledger_bytes": 1824
+    },
+    "nonzero": {
+      "mode": 1,
+      "active": [
+        2,
+        6
+      ],
+      "spent": 3,
+      "cpu_ms": 93.75,
+      "wire_bytes": 1242,
+      "ledger_bytes": 1824
+    }
+  },
+  "failures": {
+    "v02": "local exit 2",
+    "v05": "counter outcome"
+  },
+  "sha256": {
+    "docs/evidence/weave/b01/result.json": "7feafc092ce085b56f0e7b15c9ba7f38e6acf17b53575de1ee708ce1b12329c0",
+    "docs/evidence/weave/inputs.zip": "25c5a09f348fbaacd37fe68bcd134bfd02ad3acbb78faf2fc9c20e5cc900a9a2",
+    "docs/evidence/weave/precheck.json": "688eb81151825c924135aba53c0ba961d4edee5d3901977eb9749ad211f9ccec",
+    "docs/evidence/weave/v01/result.json": "3aa7b2182991a9e0740b6da80e7cd7d24e16f0682ce5959787c8379e69097d84",
+    "docs/evidence/weave/v02/malformed.bin": "90b25ae17085b49c6f87e39c8d137811e6ed612208ea04f0165528b513ddaa15",
+    "docs/evidence/weave/v02/result.json": "4ea804737ae8c72c8fa79084e6be3160d445b986221d31b2f9d6bc8efe4a99d5",
+    "docs/evidence/weave/v03/result.json": "a4fde500efa58f395a6d7d4fc209a0f4b0f8ed75708842a0089ed829851b3322",
+    "docs/evidence/weave/v04/result.json": "bea271a67be69181354dcd16f57ec5d7e2b29d5d4634557f6b748c524c34788f",
+    "docs/evidence/weave/v05/result.json": "233322898645685794daf7270efb94811baa8b87e8505838c084254611214a61",
+    "docs/evidence/weave/v06/result.json": "877d2aa1786d37b1ac702dad58173260c7de7135687df1b411eb77f2c4d24a73",
+    "docs/evidence/weave/v07/CCL-Weave-1.zip": "4938a124d6845ffe2fa4375ef1b2bbd80adeda9c4cf7db5dbf8d5f83046cb804",
+    "docs/evidence/weave/v07/result.json": "db1b43048d586f10ad65fd6533b7236f8e522f5a0148d8d5e58c6bd36ed17f73",
+    "experiments/weave/boundary.ps1": "eaa8ff89d5fe7536d6881ceae6f6792ab2a104348b81533d810d6f99719e1685",
+    "experiments/weave/build.ps1": "45c97caf795965f87e484057f884865ea313d0b5879df8d9b6f71a0845ce5eea",
+    "experiments/weave/compare.ps1": "5395e4a527a316c6620e9f9a59b09ab4baed2a09e5a2dfa40c42c0615a0fe6a1",
+    "experiments/weave/contract.json": "e32361fa46331795f1daafde4b96f3add7636e299b33987d1c2e14d19b7d4f91",
+    "experiments/weave/cross.ps1": "f76f35b54538bdeefd3dd89803d4f504de294fbbc7cf3b47eba646f62dc4cc32",
+    "experiments/weave/loss.ps1": "f86b9e78bae2fe04b677ac0ed3a1657db7cb60325f35fb625b698ac5e081ae42",
+    "experiments/weave/pipe.ps1": "271ed1c467e13de3058c9dde8d7e8689493c3e12ece8ebf4d89c546d1382525a",
+    "experiments/weave/precheck.py": "e9b64a66955d14b5010a29acbc5b5ff9f2e7ef9053ac43b6e2050b637e5ea66a",
+    "experiments/weave/resume.ps1": "8b6939ebbd93452b8de6e736b66f5f23b7e6db1c84287f0bd1aba522b0770140",
+    "experiments/weave/revision.ps1": "c4e2d2689a10960bcbc13c1142affa0794c605a73de517f191649e10d2a21599",
+    "experiments/weave/ship.ps1": "8dea61b6f17d9515ba9976a6e7180d6850632c717a48fe5ef35849b1e97030cf",
+    "experiments/weave/support.ps1": "b4540de0d2df2a3145f8a1f104a09ca141e3883573b8828794ef125d64326635",
+    "weave/agent.cclng": "daaee63ec6be03c73f8fad23b790be32d4a233bf29f1588c91a3c303f1de8a7c",
+    "weave/agent.plan": "4bf1def732d5ca0f65e5ed79a966e70165b52bab2f9cedda41306964e315c667",
+    "weave/judge.cclng": "ced7286e690c04f7a0d5c3dd6fefa20c9c0a9ea4219f80ef617b23b0aa037305",
+    "weave/judge.plan": "37b4f28f246afd33ed2c479303a2b16b749fd82f7e8e688b3fba56170dfa1541",
+    "weave/main.cclng": "78dabdb228d418686c1b791c3c20dbe6d26a939b8d00686d57c1b8029cc35d93",
+    "weave/meter.cclng": "14f71c47dd469e391d37148ca4ed7f499de0ec4938a36a19280fe8bff8865028",
+    "weave/meter.plan": "20ee329cf6e9de1075bb1cc99b2bc40d984162788896470a847c9f9794ac225a",
+    "weave/使用说明.txt": "abf808508efb655404e499458daf169b1a710a869149a21c404e5032761ab52d"
+  }
+}

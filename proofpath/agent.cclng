@@ -1,0 +1,216 @@
+# Proposal: route, indexed edges, vertex inspections, Dijkstra edge visits,
+# potential checks, old path steps, tight visits, n, path length, potentials, edges.
+# Internal work buffer keeps paths at 33 irrespective of graph size.
+fn tick(mut a: Array<I64>, i: I64):
+    let n = a[i]+1
+    set(mut a,i,n)
+
+fn enabled(x: Array<I64>, p: I64) -> Bool:
+    var v = x[8]
+    for k in 0..x[p+3]:
+        v = v/2
+    return v%2==0
+
+fn links(x: Array<I64>, mut heads: Array<I64>, mut work: Array<I64>):
+    for j in 0..24:
+        set(mut heads,j,-1)
+    var k = (x[16]-3)/4
+    while k>0:
+        k = k-1
+        let p = 20+k*4
+        tick(mut work,1)
+        if enabled(x,p):
+            let last = heads[x[p]]
+            set(mut heads,24+k,last)
+            set(mut heads,x[p],k)
+
+fn trace(x: Array<I64>, pred: Array<I64>, mut a: Array<I64>):
+    var reverse = 0..24
+    var n = 0
+    var v = x[6]
+    while v!=x[5]:
+        require(pred[v]>=0 and n<x[19]-1)
+        set(mut reverse,n,pred[v])
+        v = x[20+4*pred[v]]
+        n = n+1
+    set(mut a,8,n)
+    for j in 0..n:
+        set(mut a,33+j,reverse[n-1-j])
+
+# Dense extract-min, adjacency lists for relaxation. Truncate every
+# distance at the target so the lower bound need not characterize the rest.
+fn solve(x: Array<I64>, heads: Array<I64>, mut a: Array<I64>):
+    let n = x[19]
+    var dist = 0..24
+    var pred = 0..24
+    var used = 0..24
+    for j in 0..n:
+        set(mut dist,j,3000)
+        set(mut pred,j,-1)
+        set(mut used,j,0)
+    set(mut dist,x[5],0)
+    var done = 0
+    while done==0:
+        var cost = 3000
+        var v = -1
+        for i in 0..n:
+            tick(mut a,2)
+            if used[i]==0 and dist[i]<cost:
+                v = i
+                cost = dist[i]
+        if v<0 or v==x[6]:
+            done = 1
+        else:
+            set(mut used,v,1)
+            var edge = heads[v]
+            while edge>=0:
+                tick(mut a,3)
+                let p = 20+4*edge
+                let dest = x[p+1]
+                let candidate = cost+x[p+2]
+                if candidate<dist[dest]:
+                    set(mut dist,dest,candidate)
+                    set(mut pred,dest,edge)
+                edge = heads[24+edge]
+    let best = dist[x[6]]
+    for j in 0..n:
+        var bound = best
+        if dist[j]<best:
+            bound = dist[j]
+        set(mut a,9+j,bound)
+    set(mut a,8,0)
+    if best<3000:
+        trace(x,pred,mut a)
+
+fn fits(x: Array<I64>, mut a: Array<I64>) -> Bool:
+    if a[9+x[5]]!=0:
+        return false
+    for k in 0..(x[16]-3)/4:
+        let p = 20+4*k
+        tick(mut a,4)
+        if enabled(x,p) and a[9+x[p+1]]>a[9+x[p]]+x[p+2]:
+            return false
+    return true
+
+fn existing(x: Array<I64>, mut a: Array<I64>) -> Bool:
+    if a[9+x[6]]==3000:
+        return a[8]==0
+    var u = x[5]
+    var total = 0
+    var visited = 0..24
+    for j in 0..x[19]:
+        set(mut visited,j,0)
+    set(mut visited,u,1)
+    for k in 0..a[8]:
+        tick(mut a,5)
+        let id = a[33+k]
+        if id<0 or id>=(x[16]-3)/4:
+            return false
+        let p = 20+4*id
+        if x[p]!=u or not enabled(x,p):
+            return false
+        total = total+x[p+2]
+        u = x[p+1]
+        if visited[u]!=0:
+            return false
+        set(mut visited,u,1)
+    return u==x[6] and total==a[9+u]
+
+# Search only edges attaining equality in the lower bound. A feasible
+# potential alone is insufficient; the best distance may have risen.
+fn alternate(x: Array<I64>, heads: Array<I64>, mut a: Array<I64>) -> Bool:
+    var q = 0..24
+    var pred = 0..24
+    for i in 0..x[19]:
+        set(mut pred,i,-1)
+    set(mut q,0,x[5])
+    set(mut pred,x[5],-2)
+    var head = 0
+    var tail = 1
+    while head<tail:
+        let v = q[head]
+        head = head+1
+        var edge = heads[v]
+        while edge>=0:
+            tick(mut a,6)
+            let p = 20+edge*4
+            let u = x[p+1]
+            if pred[u]== -1 and a[9+u]==a[9+v]+x[p+2]:
+                set(mut pred,u,edge)
+                if u==x[6]:
+                    trace(x,pred,mut a)
+                    return true
+                set(mut q,tail,u)
+                tail = tail+1
+            edge = heads[24+edge]
+    return false
+
+fn compute(x: Array<I64>, mut a: Array<I64>):
+    let n = x[19]
+    set(mut a,7,n)
+    set(mut a,0,1)
+    var heads = 0..80
+    var built = 0
+    if x[2]>0 and x[12]==1 and (x[13]==2 or x[13]==3) and slotio(2,24,mut heads,0)==1:
+        var old = 0..400
+        let limit = getrow(24,mut old)
+        let base = old[16]+18
+        require(base>=18 and base+10<=limit and old[0]==661 and old[2]==0)
+        if old[14]==0 and old[1]==x[1] and old[3]==x[3] and old[5]==x[5] and old[6]==x[6] and old[base+7]==n:
+            let length = old[base+8]
+            require(length>=0 and length<n and limit==base+10+n+length)
+            set(mut a,8,length)
+            for j in 0..n:
+                let y = old[base+9+j]
+                require(y>=0 and y<=3000)
+                set(mut a,9+j,y)
+            for j in 0..length:
+                set(mut a,33+j,old[base+9+n+j])
+            set(mut a,0,4)
+            if fits(x,mut a):
+                if existing(x,mut a):
+                    set(mut a,0,2)
+                    return
+                set(mut a,0,5)
+                if x[13]==3:
+                    links(x,mut heads,mut a)
+                    built = 1
+                    if alternate(x,heads,mut a):
+                        set(mut a,0,3)
+                        return
+    if built==0:
+        links(x,mut heads,mut a)
+    solve(x,heads,mut a)
+
+fn propose(e: I64, mode: I64):
+    var x = 0..400
+    let base = observation(12,e,mode,mut x)
+    # A cache created after this epoch must not change an earlier decision.
+    if slotio(2,24+e,mut x,0)==1:
+        var prior = 0..400
+        require(getrow(24+e,mut prior)>=base+10)
+        equal(x,prior,base)
+        return
+    var a = 0..64
+    for j in 0..9:
+        set(mut a,j,0)
+    if x[14]==0:
+        compute(x,mut a)
+    for j in 0..9+a[7]:
+        set(mut x,base+j,a[j])
+    for j in 0..a[8]:
+        set(mut x,base+9+a[7]+j,a[33+j])
+    record(24+e,x,base+9+a[7]+a[8])
+
+fn main():
+    var raw = 0..1608
+    var d = 0..2
+    var size = nextline(mut raw)
+    var lines = 0
+    while size>=0:
+        require(lines<12)
+        request(raw,size,mut d)
+        propose(d[0],d[1])
+        forward(d[0],d[1])
+        lines = lines+1
+        size = nextline(mut raw)

@@ -1,0 +1,104 @@
+# No search or reuse code here. Bound all admitted edges and check an
+# explicit simple witness with the same cost. Output mask concerns the path
+# only; the lower bound depends on the entire eligible graph snapshot.
+fn rootbit(r: I64) -> I64:
+    var n = 1
+    for j in 0..r:
+        n = n*2
+    return n
+
+fn certify(x: Array<I64>, b: I64, mut verdict: Array<I64>):
+    let nodes = x[19]
+    let edges = (x[16]-3)/4
+    let h = b+9
+    let steps = x[b+8]
+    require(x[b]>=1 and x[b]<=5 and x[b+7]==nodes and steps>=0 and steps<nodes)
+    require(x[h+x[5]]==0)
+    let best = x[h+x[6]]
+    for i in 0..nodes:
+        require(x[h+i]>=0 and x[h+i]<=best and best<=3000)
+    var checkededges = 0
+    for j in 0..edges:
+        let at = 20+j*4
+        if x[8]/rootbit(x[at+3])%2==0:
+            require(x[h+x[at+1]]-x[h+x[at]]<=x[at+2])
+            checkededges = checkededges+1
+    set(mut verdict,2,checkededges)
+    if best==3000:
+        # Any finite shortest simple path costs at most 23 * 99.
+        require(steps==0 and best>(nodes-1)*99)
+        set(mut verdict,0,-1)
+        set(mut verdict,1,0)
+        return
+    var seen = 0..24
+    for j in 0..nodes:
+        set(mut seen,j,0)
+    var total = 0
+    var support = 0
+    var here = x[5]
+    for k in 0..steps:
+        let id = x[h+nodes+k]
+        require(id>=0 and id<edges and seen[here]==0)
+        set(mut seen,here,1)
+        let p = 20+id*4
+        let mask = rootbit(x[p+3])
+        require(x[p]==here and x[8]/mask%2==0)
+        if support/mask%2==0:
+            support = support+mask
+        total = total+x[p+2]
+        here = x[p+1]
+    require(here==x[6] and seen[here]==0 and best==total)
+    set(mut verdict,0,best)
+    set(mut verdict,1,support)
+
+fn decide(e: I64, mode: I64):
+    var receipt = 0..400
+    let b = observation(12,e,mode,mut receipt)
+    var x = 0..400
+    let size = getrow(24+e,mut x)
+    require(size>=b+10)
+    equal(receipt,x,b)
+    var result = 0..3
+    set(mut result,0,-1)
+    set(mut result,1,0)
+    set(mut result,2,0)
+    var reason = x[14]
+    if reason==0:
+        require(size==b+10+x[19]+x[b+8])
+        certify(x,b,mut result)
+        if x[11]==0:
+            reason = 6
+            set(mut result,0,-1)
+            set(mut result,1,0)
+    else:
+        require(size==b+10)
+        for i in 0..9:
+            require(x[b+i]==0)
+    if reason==0:
+        for j in 0..3:
+            set(mut x,size+j,result[j])
+        record(36+e,x,size+3)
+    else:
+        require(slotio(2,36+e,mut receipt,0)==-1)
+    digits(662)
+    field(e)
+    field(mode)
+    field(reason)
+    field(x[15])
+    for i in 0..3:
+        field(result[i])
+    for k in 0..7:
+        field(x[b+k])
+    print(10)
+
+fn main():
+    var raw = 0..1608
+    var d = 0..2
+    var size = nextline(mut raw)
+    var lines = 0
+    while size>=0:
+        require(lines<12)
+        request(raw,size,mut d)
+        decide(d[0],d[1])
+        lines = lines+1
+        size = nextline(mut raw)

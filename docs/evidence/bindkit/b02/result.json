@@ -1,0 +1,68 @@
+{
+  "run": "b02",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "calls": {
+    "seed": {
+      "exe": "base.exe",
+      "image": "87527C50B0CE187B3095E52FD99D45F724B50A2F88A9C3445E2561E10634EDE0",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 103,
+      "cpu_ms": 46.875,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "lift": {
+      "exe": "lift.exe",
+      "image": "E93C9053414827128CF8D77D3E2D4B5CA941ED782A9BF8D4D6A4978ED18A9CF9",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 85,
+      "cpu_ms": 15.625,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "first": {
+      "exe": "start.exe",
+      "image": "B65D1FA128F2F1BEF05ECD74F30F809DD8C0589ABD2D78F7A7F54BEE53639E47",
+      "exit": 2,
+      "timeout": false,
+      "wall_ms": 40,
+      "cpu_ms": 31.25,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    }
+  },
+  "ok": false,
+  "root": "1AE576ED04EADEEF7C5D7A09E5E9D6F7094BBDEE8836E39DA99728C77BB7B1AE",
+  "sources": {
+    "base.exe": "87527C50B0CE187B3095E52FD99D45F724B50A2F88A9C3445E2561E10634EDE0",
+    "forge/compiler.cclng": "54C67B52EB74CBA352BDFB43E3DD1FDB3BB0948C9445D3DDDB54F358377733EC",
+    "native/make.cclng": "6FF44BA95AC15C99CCB873C64C0DCE93BBF8BF3004E3D2B40BD0901030619963",
+    "native/port.cclng": "0E7A959C6D38FF713E3557B8F7AEF5E0CD4B87B7B220F4C5132BF95261B0DDA7",
+    "plan": "F4A8AE8E74DDFB896A256DE4E3099911DCAA6A9302591713898069B0BCD6E3D7",
+    "root/base.cclng": "5C43DC05E52043543122614990B186F15DF764A34EC6E93D6B30CE71279465EC",
+    "root/emit.cclng": "164B581A043D8EE3EFC4AF9D8FCC63C2B52392DEFDBD20DA71E61570B353ED44",
+    "root/lift.cclng": "E6CBCFEA0F212CF78DCF919463024C8F77788C1421AC7ED7620F7DAF03439946",
+    "suite/build.cclng": "96E43CD90C26E182DCFB9D877BF5F352A2C3F82E2D4E6B360E3F0667D6755AB4",
+    "suite/target.cclng": "369E1E1D5ED8D6BB10606022486BC39AAF88558104AAF2C0B4CD547F0C8F5C27",
+    "turn/stream.cclng": "46BDD3541B8B45038329440F76099320BDB2F88D90B8A7EDFCFEC482E4D0D347"
+  },
+  "failure": "first exit 2",
+  "where": "at Confirm-Condition, D:\\ccl\\experiments\\direct\\audit.ps1: line 7\r\nat Invoke-Native, D:\\ccl\\experiments\\direct\\audit.ps1: line 82\r\nat New-Compiler, D:\\ccl\\experiments\\bindkit\\support.ps1: line 37\r\nat <ScriptBlock>, D:\\ccl\\experiments\\bindkit\\build.ps1: line 8\r\nat <ScriptBlock>, <No file>: line 2",
+  "wall_ms": 498,
+  "scratch_bytes": 497302.0
+}

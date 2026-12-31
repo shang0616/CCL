@@ -251,6 +251,328 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_splice_separates_edit_projection_and_dependencies(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        for goal in ("N05","N11","N13","N14","N20"):
+            self.assertEqual(tr.lookup(goal)["splice"],tr.SPLICE)
+        audit = tr.splice_audit
+        audit.check(raw)
+        for run,case in (("v01","self"),("v01","edit"),("v02","projection"),
+                         ("v03","late"),("v03","parent"),("v04","stock"),
+                         ("v05","cold"),("v06","shared"),("v07","sibling")):
+            key = audit.HERE+run+"/result.json"
+            r = json.loads(raw[key])
+            states = r["states"]
+            if case=="self":
+                r["products"]["4"] = r["products"]["3"]
+            elif case=="edit":
+                r["deltas"]["author"] = r["deltas"]["copy3"]
+            elif case=="projection":
+                c = r["calls"]["projection2"]
+                c["stdout"] = audit.lines(682,2,11,1,1,1631,1631,22016)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+            elif case=="late":
+                states["late"].pop("built")
+            elif case=="parent":
+                states["bothWrong-before"]["unit/003"] = states["reserved"]["unit/003"]
+            elif case=="stock":
+                states["newLive"]["linked.exe"] = states["live"]["linked.exe"]
+            elif case=="cold":
+                r["files"].pop("proof")
+            elif case=="shared":
+                r["products"]["sibling"] = r["products"]["clean"]
+            else:
+                r["calls"]["sibling-both"] = r["calls"]["clean-both"]
+            revised = json.dumps(r).encode()
+            idx = json.loads(raw[tr.SPLICE])
+            idx["sha256"][key] = tr.digest(revised)
+            idx["usage"] = audit.costs({n:json.loads(raw[audit.HERE+n+"/result.json"])
+                                        if n!=run else r for n in audit.RUNS})
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError,"splice"):
+                audit.check({**raw,key:revised,tr.SPLICE:json.dumps(idx).encode()})
+
+    def test_latch_separates_source_image_receipt_and_authority(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        self.assertEqual(tr.lookup("N13")["latch"],tr.LATCH)
+        audit = tr.latch_audit
+        audit.check(raw)
+        for run,case in (("v01","build"),("v01","history"),("v01","reader"),
+                         ("v02","late"),("v02","blind"),("v03","shell"),
+                         ("v04","lost"),("v04","phantom"),("v04","revoked")):
+            key = audit.HERE+run+"/result.json"
+            r = json.loads(raw[key])
+            states = r["states"]
+            if case=="build":
+                r["product3"] = r["product1"]
+            elif case=="history":
+                buf = bytearray(base64.b64decode(r["ref1"]))
+                buf[-1] ^= 1
+                r["ref1"] = base64.b64encode(buf).decode()
+            elif case=="reader":
+                r["calls"]["inspect1"]["image"] = r["images"]["issue"]
+            elif case=="late":
+                states["swap-before"] = states["swap-ok"]
+            elif case=="blind":
+                states["blind"]["archive"] = states["changed"]["archive"]
+            elif case=="shell":
+                r["denied"]["stdout"] = r["allowed"]["stdout"]
+            elif case=="lost":
+                r["calls"]["cut11"]["closed"] = False
+            elif case=="phantom":
+                states["cut9"]["built"] = states["cut11"]["built"]
+            else:
+                c = r["calls"]["noReissue"]
+                c["stdout"] = audit.outcome(1,10,7615,7615,48640)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            revised = json.dumps(r).encode()
+            idx = json.loads(raw[tr.LATCH])
+            idx["sha256"][key] = tr.digest(revised)
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError,"latch"):
+                audit.check({**raw,key:revised,tr.LATCH:json.dumps(idx).encode()})
+
+    def test_proofpath_rechecks_bytes_scope_and_witness(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        self.assertEqual(tr.lookup("N07")["proofpath"], tr.PROOFPATH)
+        a = tr.proofpath_audit
+        a.check(raw)
+        for run,case in (("v04","same-value"),("v03","publish"),("v06","cut"),
+                         ("v07","payload"),("v08","pipe"),("v10","receipt"),("v11","build")):
+            name = a.HERE+run+"/result.json"
+            r = json.loads(raw[name])
+            if case=="same-value":
+                # The original path is still optimal by cost, but this root is excluded.
+                files = r["mode3"]
+                row = a.words(bytes.fromhex(files["draft/001"]))
+                row[-3:-1] = [0,1]
+                files["draft/001"] = a.pack(a.sealed(row[:-1])).hex()
+                r["states"]["mode3-agent"]["draft/001"] = a.sha(bytes.fromhex(files["draft/001"]))
+            elif case=="publish":
+                r["rights"]["end/003"] = r["rights"]["end/000"]
+            elif case=="cut":
+                r["calls"]["stopped"]["alive"] = False
+            elif case=="payload":
+                r["block3-packed"]["packed/002"] = r["block3-packed"]["packed/000"]
+            elif case=="pipe":
+                r["pipe"]["stdout"] = r["pipe"]["stdout"].splitlines(True)[-1]
+            elif case=="receipt":
+                c = r["calls"]["replaced"]
+                c["stdout"] = "666 123 7615\n"
+                c["size"] = len(c["stdout"])
+                c["stdout_sha"] = a.sha(c["stdout"].encode())
+            else:
+                r["images"]["live"] = r["images"]["recover"]
+            revised = json.dumps(r).encode()
+            idx = json.loads(raw[tr.PROOFPATH])
+            idx["sha256"][name] = tr.digest(revised)
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError,"proofpath"):
+                a.check({**raw,name:revised,tr.PROOFPATH:json.dumps(idx).encode()})
+
+    def test_weave_sufficient_operands_and_release_order(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        self.assertEqual(tr.lookup("N07")["weave"], tr.WEAVE)
+        tr.weave_audit.check(raw)
+        job = (30,1,2,1)
+        for left in (None,*range(10)):
+            for right in (None,*range(10)):
+                obs = {i:v for i,v in enumerate((left,right),1) if v is not None}
+                result,proof = tr.weave_audit.solution(job,obs)
+                if 0 in obs.values():
+                    self.assertEqual((result,proof),(30,{1 if left==0 else 2}))
+                elif len(obs)==2:
+                    self.assertEqual((result,proof),(30+left*right,{1,2}))
+                else:
+                    self.assertEqual((result,proof),(-1,set()))
+        for run,path,bad in (
+            ("v01", ("calls","static-agent","stdin"), "1\n"),
+            ("v01", ("proof","done/004"), "00"),
+            ("v01", ("tight","ask/002"), "00"),
+            ("v02", ("ok",), True),
+            ("v03", ("conflict","loss/001"), "00"),
+            ("v03", ("late","end/002"), "00"),
+            ("v03", ("calls","late","stdout"), "653 1 5 1 4 1 0 1\n"),
+            ("v04", ("calls","stopped","alive"), False),
+            ("v04", ("states","duplicate","bill/000"), "0"*64),
+            ("v04", ("calls","graft","exit"), 0),
+            ("v05", ("later-loss","done/004"), "00"),
+            ("v05", ("failure",), ""),
+            ("v06", ("calls","first-meter","stdin"), "0\n"),
+            ("v07", ("images","agent"), "0"*64),
+            ("v07", ("pipe","stdout"), "653 1 5 1 4 0 1 1\n"),
+        ):
+            name = f"docs/evidence/weave/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[0]=="calls" and path[-1] in ("stdout","stdin"):
+                obj[path[-1]+"_sha"] = tr.digest(bad.encode()).upper()
+                if path[-1]=="stdout":
+                    obj["size"] = len(bad)
+            revised = json.dumps(data).encode()
+            idx = json.loads(raw[tr.WEAVE])
+            idx["sha256"][name] = tr.digest(revised)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError,"weave"):
+                tr.weave_audit.check({**raw, name:revised, tr.WEAVE:json.dumps(idx).encode()})
+
+    def test_stride_does_not_trust_an_updated_digest(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        self.assertEqual(tr.lookup("N11")["stride"], tr.STRIDE)
+        tr.stride_audit.check(raw)
+        for run, path, bad in (
+            ("v01", ("ok",), True),
+            ("v02", ("normal","end/000"), "00"),
+            ("v02", ("calls","bill3","stdin"), "-1 3\n"),
+            ("v02", ("full","w/012"), "00"),
+            ("v03", ("calls","denied-agent","stdout"), "0\n"),
+            ("v03", ("states","forged","w/002"), "0"*64),
+            ("v04", ("calls","empty","exit"), 0),
+            ("v05", ("calls","stopped","alive"), False),
+            ("v05", ("calls","recovered-meter","stdin"), "-1\n"),
+            ("v05", ("reject-swapped","end/000"), "00"),
+            ("v05", ("states","rollback","permit"), "0"*64),
+            ("v06", ("images","judge"), "0"*64),
+            ("v06", ("pipe","stdout"), "643 1\n"),
+            ("v07", ("differY","w/005"), "00"),
+        ):
+            name = f"docs/evidence/stride/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[0] == "calls" and path[-1] in ("stdout","stdin"):
+                obj[path[-1]+"_sha"] = tr.digest(bad.encode()).upper()
+                if path[-1] == "stdout":
+                    obj["size"] = len(bad)
+            revised = json.dumps(data).encode()
+            idx = json.loads(raw[tr.STRIDE])
+            idx["sha256"][name] = tr.digest(revised)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "stride"):
+                tr.stride_audit.check({**raw, name:revised, tr.STRIDE:json.dumps(idx).encode()})
+
+    def test_tally_charge_review_and_cold_replay(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.tally_audit.check(raw)
+        self.assertEqual(tr.lookup("N06")["tally"], tr.TALLY)
+        for run, path, bad in (
+            ("v01", ("calls","staleView","stdout"), "0\n"),
+            ("v02", ("calls","swappedBill","exit"), 0),
+            ("v03", ("ok",), True),
+            ("v03", ("calls","crossed","stdout"), "1 6\n"),
+            ("v05", ("calls","crossed","stdin"), "8 1\n"),
+            ("v05", ("states","mismatch","end/000"), "0"*64),
+            ("v06", ("calls","lost","closedReader"), False),
+            ("v06", ("calls","approved","killedWhileBlocked"), False),
+            ("v06", ("complete","anchor"), "00"),
+            ("v06", ("complete","w/003"), "FF"*56),
+            ("v06", ("states","duplicate","bill/001"), "0"*64),
+            ("v06", ("images","meter"), "0"*64),
+            ("v07", ("calls","late","exit"), 0),
+            ("v07", ("calls","restart","stdout"), "1 7\n"),
+        ):
+            name = f"docs/evidence/tally/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[-1] in ("stdout","stdin"):
+                obj[path[-1]+"_sha"] = tr.digest(bad.encode()).upper()
+                if path[-1] == "stdout":
+                    obj["size"] = len(bad)
+            revised = json.dumps(data).encode()
+            idx = json.loads(raw[tr.TALLY])
+            idx["sha256"][name] = tr.digest(revised)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "tally"):
+                tr.tally_audit.check({**raw, name:revised, tr.TALLY:json.dumps(idx).encode()})
+
+    def test_pulse_checks_live_order_and_independent_replay(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.pulse_audit.check(raw)
+        self.assertEqual(tr.lookup("N13")["pulse"], tr.PULSE)
+        for run, path, bad in (
+            ("b02", ("ok",), True),
+            ("v02", ("calls","s5","stdout"), "1\n"),
+            ("v02", ("calls","reverse","stdin"), "5 0\n"),
+            ("v02", ("calls","fork","exit"), 0),
+            ("v02", ("calls","kill","visible_before_eof"), False),
+            ("v03", ("watchProject","c"), "0"*64),
+            ("v04", ("full","240"), "0"*64),
+            ("v05", ("calls","interactive","marks",0,"in_bytes"), 999),
+            ("v05", ("calls","wrongToken","exit"), 0),
+            ("v05", ("calls","stop","records","003"), "0"*64),
+            ("v06", ("raw","003"), "00"*56),
+            ("v06", ("dialog",), "0"*64),
+        ):
+            name = f"docs/evidence/pulse/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[-1] == "stdout":
+                obj["stdout_sha"] = tr.digest(bad.encode()).upper()
+                obj["size"] = len(bad)
+            if path[-1] == "stdin":
+                obj["stdin_sha"] = tr.digest(bad.encode()).upper()
+            revised = json.dumps(data).encode()
+            idx = json.loads(raw[tr.PULSE])
+            idx["sha256"][name] = tr.digest(revised)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "pulse"):
+                tr.pulse_audit.check({**raw, name:revised, tr.PULSE:json.dumps(idx).encode()})
+
+    def test_station_requires_parent_identity_and_preserves_limits(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_station(raw)
+        self.assertEqual(tr.lookup("N13")["station"], tr.STATION)
+        for run, path, bad in (
+            ("b02", ("calls","build","exit"), 0),
+            ("v03", ("calls","foreign","exit"), 0),
+            ("v03", ("revised","009"), "0"*64),
+            ("v03", ("new","keep.exe"), "0"*64),
+            ("v04", ("calls","noBuild","exit"), 0),
+            ("v04", ("calls","extra","exit"), 2),
+            ("v04", ("reads","ready","after","bin/ready"), "0"*64),
+            ("v05", ("second","audit.exe"), "0"*64),
+            ("v05", ("calls","result","output"), "4\n"),
+        ):
+            name = f"docs/evidence/station/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[-1]=="output":
+                obj["stdout_sha"] = tr.digest(bad.encode()).upper()
+            updated = json.dumps(data).encode()
+            idx = json.loads(raw[tr.STATION])
+            idx["sha256"][name] = tr.digest(updated)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError,"station"):
+                tr.check_station({**raw,tr.STATION:json.dumps(idx).encode(),name:updated})
+
+    def test_bindkit_roles_and_independent_anchor(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        tr.check_bindkit(raw)
+        self.assertEqual(tr.lookup("C1")["bound_compiler"], tr.BINDKIT)
+        for run, path, bad in (
+            ("v03", ("calls","readonly306","exit"), 0),
+            ("v03", ("calls","missing-product","exit"), 0),
+            ("v05", ("calls","extendBoth","reply"), "1\n3\n2\n2\n1\n2\n1\n1\n"),
+            ("v05", ("calls","blind","reply"), "3\n1\n2\n1\n3\n0\n1\n0\n"),
+            ("v05", ("cases","forkBoth","after","w/002"), "0"*64),
+            ("v05", ("anchors","reopened"), ""),
+            ("v06", ("sources","tool.exe"), "0"*64),
+        ):
+            name = f"docs/evidence/bindkit/{run}/result.json"
+            data = obj = json.loads(raw[name])
+            for key in path[:-1]:
+                obj = obj[key]
+            obj[path[-1]] = bad
+            if path[-1]=="reply":
+                obj["stdout_sha"] = tr.digest(bad.encode()).upper()
+            updated = json.dumps(data).encode()
+            idx = json.loads(raw[tr.BINDKIT])
+            idx["sha256"][name] = tr.digest(updated)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError,"bindkit"):
+                tr.check_bindkit({**raw,tr.BINDKIT:json.dumps(idx).encode(),name:updated})
+
     def test_witness_keeps_both_sided_rollback_blind_spot(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         tr.check_witness(raw)

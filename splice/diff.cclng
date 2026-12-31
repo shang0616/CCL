@@ -1,0 +1,51 @@
+# Compute one contiguous replacement. Caller supplies version labels only.
+fn small(mut a: Array<I64>, pos: I64, number: I64):
+    var v = number
+    for i in pos..pos+3:
+        set(mut a,i,v%256)
+        v = v/256
+    ensure(v==0)
+
+fn main():
+    let r = read_ints()
+    ensure(len(r)==4 and r[0]==683)
+    ensure(r[1]>=1 and r[1]<r[2] and r[2]<256 and r[3]>=0 and r[3]<37)
+    var a = 0..69000
+    var b = 0..69000
+    let n = slotio(0,0,mut a,0)
+    let m = slotio(0,1,mut b,0)
+    ensure(n>0 and m>0 and a[n-1]==10 and b[m-1]==10)
+    var p = 0
+    while p<n and p<m and a[p]==b[p]:
+        p = p+1
+    var k = 0
+    while k<n-p and k<m-p and a[n-1-k]==b[m-1-k]:
+        k = k+1
+    var d = 0..69016
+    set(mut d,0,83)
+    set(mut d,1,68)
+    set(mut d,2,49)
+    for j in 1..4:
+        set(mut d,j+2,r[j])
+    var end = 7
+    set(mut d,6,0)
+    if p!=n or p!=m:
+        set(mut d,6,1)
+        small(mut d,7,p)
+        small(mut d,10,n-p-k)
+        small(mut d,13,m-p-k)
+        for j in p..m-k:
+            set(mut d,16+j-p,b[j])
+        end = 16+m-p-k
+    ensure(slotio(2,2,mut a,0)== -1)
+    ensure(slotio(1,2,mut d,end)==end)
+    var check = 0..69016
+    ensure(slotio(0,2,mut check,0)==end)
+    for j in 0..end:
+        ensure(check[j]==d[j])
+    print(684)
+    print(n)
+    print(m)
+    print(p)
+    print(k)
+    print(end)

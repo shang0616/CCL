@@ -1,0 +1,61 @@
+{
+  "model": "not observed",
+  "cases": [
+    {
+      "before": 0,
+      "ack": 0,
+      "retry": 0,
+      "recompute": 0,
+      "register_only": 0,
+      "lookup": 0,
+      "dedup_explicit": 0
+    },
+    {
+      "before": 0,
+      "ack": 0,
+      "retry": 1,
+      "recompute": 1,
+      "register_only": 0,
+      "lookup": 0,
+      "dedup_explicit": 1
+    },
+    {
+      "before": 1,
+      "ack": 0,
+      "retry": 0,
+      "recompute": 1,
+      "register_only": 1,
+      "lookup": 1,
+      "dedup_explicit": 1
+    },
+    {
+      "before": 1,
+      "ack": 0,
+      "retry": 1,
+      "recompute": 2,
+      "register_only": 1,
+      "lookup": 1,
+      "dedup_explicit": 1
+    },
+    {
+      "before": 1,
+      "ack": 1,
+      "retry": 0,
+      "recompute": 1,
+      "register_only": 1,
+      "lookup": 1,
+      "dedup_explicit": 1
+    },
+    {
+      "before": 1,
+      "ack": 1,
+      "retry": 1,
+      "recompute": 1,
+      "register_only": 1,
+      "lookup": 1,
+      "dedup_explicit": 1
+    }
+  ],
+  "sender_only": "unknown",
+  "after_loss_of_both_copies": "unknown"
+}

@@ -6,7 +6,16 @@
 |---|---|---|
 |目标、规范何时取代旧要求|[需求矩阵](../traceability/requirements.md)|[切换决定](../adr/0015-machine-native.md)与[旧版目录](../history/README.md)|
 |能否换一种程序表示|[五条架构路线](machine-native.md#真正不同的执行假说)|[同一干预的对照](machine-native.md#同一次局部干预怎样检验五条路线)与 [M0 勘误](../evidence/m0/review.json)|
+|局部变更、编译范围与共同错误|[Splice](bootstrap.md#父代与局部变更) · [运行](../../splice/使用说明.txt)|[父代干预](../evidence/splice/v06/result.json) · [独立副本复查](../evidence/splice/v07/result.json) · [核查](../../tools/splice_audit.py)|
+|无回执、编译许可、源与产物身份|[Latch](bootstrap.md#无回执时核准编译输入) · [运行](../../latch/使用说明.txt)|[断流](../evidence/latch/v04/result.json) · [共同错误](../evidence/latch/v02/result.json) · [核查](../../tools/latch_audit.py)|
+|旧证明替换、重新取证、恢复编译输入|[ProofPath](bootstrap.md#旧证明与新许可) · [运行](../../proofpath/使用说明.txt)|[总账](../evidence/proofpath/index.json) · [无回执](../evidence/proofpath/v10/result.json) · [独立核查](../../tools/proofpath_audit.py)|
+|未结任务、局部撤证、同值异证|[Weave](bootstrap.md#未结任务与实际依据) · [运行](../../weave/使用说明.txt)|[调度对照](../evidence/weave/v01/result.json) · [两条路径](../evidence/weave/v05/result.json) · [独立重建](../../tools/weave_audit.py)|
+|自动交接、独立许可与分支恢复|[Stride](bootstrap.md#固定管道与独立许可) · [运行](../../stride/使用说明.txt)|[中断与换账](../evidence/stride/v05/result.json) · [单项干预](../evidence/stride/v07/result.json) · [离线核查](../../tools/stride_audit.py)|
+|未结观察、重复计费、同号异值|[Tally](bootstrap.md#中断后的请求与余额) · [运行](../../tally/使用说明.txt)|[误核准](../evidence/tally/v03/result.json) · [修订](../evidence/tally/v05/result.json) · [冷恢复](../evidence/tally/v06/result.json)|
+|连续任务、回执错接与中断|[Pulse](bootstrap.md#连续任务与按需取证) · [操作](../../pulse/使用说明.txt)|[逐步对照](../evidence/pulse/v02/result.json) · [请求与回执](../evidence/pulse/v05/result.json) · [分块构建与恢复](../evidence/pulse/v06/result.json)|
+|单次构建下一代、核对及跨代接续|[Station](bootstrap.md#由-ccl-组装并核对下一代) · [实际操作](../../station/使用说明.txt)|[人工换代和错配](../evidence/station/v03/result.json) · [权限与反例](../evidence/station/v04/result.json) · [冷启动](../evidence/station/v05/result.json)|
 |独立重建、新程序与中文记忆|[缩减引导](bootstrap.md#缩减首个镜像)与[运行说明](../../root/使用说明.txt)|[初始镜像](../evidence/root/index.json) · [工具与接续](../evidence/suite/index.json) · [中文流](../evidence/turn/index.json) · [直接落盘](../evidence/direct/index.json)|
+|多模块编译、只读复编与两域恢复|[Bind](bootstrap.md#多模块编译与两域恢复) · [运行与许可](../../bindkit/使用说明.txt)|[越权反例](../evidence/bindkit/v03/result.json) · [恢复与接续](../evidence/bindkit/v05/result.json) · [冷启动](../evidence/bindkit/v06/result.json)|
 |编译器改动如何换代|[旧编译器构建新版](bootstrap.md#旧编译器能否构建改过的编译器) · [换代操作](../../root/换代.txt)|[新旧错配与 47 项对照](../evidence/root/v02/result.json) · [实际改动](../../root/reuse.cclng)|
 |恢复时能查出什么|[静态快照比对](bootstrap.md#恢复时能否沿用一整套结果) · [四行结果](../../witness/使用说明.txt)|[28 对记录](../evidence/witness/v03/result.json)中的 `truncated`、`extra`、`bothold` · [试验失败](../evidence/witness/index.json)|
 |兼容入口和早期反例|[直接构建与接续](bootstrap.md#从单个镜像直接构建和接续)与[默认入口](bootstrap.md#直接运行与接续)|[会话账本](../evidence/cell/index.json) · [原生实测](../evidence/forge/index.json) · [无 Rust 重建](../evidence/seed/index.json) · [跨版本接续](../evidence/seed/resume02.json)|

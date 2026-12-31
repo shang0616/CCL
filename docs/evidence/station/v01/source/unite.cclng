@@ -1,0 +1,9 @@
+fn main():
+    var data = 0..131072
+    let end = unite(mut data,0)
+    ensure(slotio(1,28,mut data,end)==end)
+    var check = 0..131072
+    ensure(slotio(0,28,mut check,0)==end)
+    for i in 0..end:
+        ensure(check[i]==data[i])
+    print(end)

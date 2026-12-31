@@ -9,6 +9,13 @@ import re
 from pathlib import Path
 
 import reference
+import pulse_audit
+import tally_audit
+import stride_audit
+import weave_audit
+import proofpath_audit
+import latch_audit
+import splice_audit
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path("docs/traceability")
@@ -67,7 +74,16 @@ TURN = "docs/evidence/turn/index.json"
 SUITE = "docs/evidence/suite/index.json"
 BOOT_ROOT = "docs/evidence/root/index.json"
 WITNESS = "docs/evidence/witness/index.json"
-NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS)
+BINDKIT = "docs/evidence/bindkit/index.json"
+STATION = "docs/evidence/station/index.json"
+PULSE = pulse_audit.INDEX
+TALLY = tally_audit.INDEX
+STRIDE = stride_audit.INDEX
+WEAVE = weave_audit.INDEX
+PROOFPATH = proofpath_audit.INDEX
+LATCH = latch_audit.INDEX
+SPLICE = splice_audit.INDEX
+NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS, BINDKIT, STATION, PULSE, TALLY, STRIDE, WEAVE, PROOFPATH, LATCH, SPLICE)
 PRE_SEED = "docs/history/pre-seed/"
 REPLACED_LAUNCHERS = {"tools/core.ps1", "启动初知.cmd", "启动CCL.cmd"}
 PROBE_LOGS = {"M0": M0, "B1": B1}
@@ -87,7 +103,7 @@ def probe_files(manifest=M0):
         special = REPLACED_LAUNCHERS | {"tools/reference.py"}
     if manifest == SEED:
         prefixes += ("seed/", PRE_SEED)
-    if manifest in (FORGE, CELL, TURN, SUITE, BOOT_ROOT, WITNESS):
+    if manifest in (FORGE, CELL, TURN, SUITE, BOOT_ROOT, WITNESS, BINDKIT, STATION, PULSE, TALLY, STRIDE, WEAVE, PROOFPATH, LATCH, SPLICE):
         prefixes += (batch + "/",)
     if manifest == DIRECT:
         prefixes += ("native/",)
@@ -109,7 +125,9 @@ def input_files():
             "docs/research/knowledge.md", "docs/research/machine-native.md",
             "docs/research/bootstrap.md", "docs/research/reading-guide.md", "docs/planning/current.md",
             reference.CATALOG, RECEIPT, S0_CATALOG, *probes, *(p for p in built if p not in probes),
-            "examples/e1/lineage.cclng",
+            "examples/e1/lineage.cclng", "tools/pulse_audit.py", "tools/tally_audit.py",
+            "tools/stride_audit.py", "tools/weave_audit.py", "tools/proofpath_audit.py", "tools/latch_audit.py",
+            "tools/splice_audit.py",
             "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
             "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
 
@@ -185,7 +203,7 @@ def check_reference(raw, root):
         path = f"experiments/{folder}/contract.json"
         spec = json.loads(raw[path])
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
-        goal = {CELL:"N06", WITNESS:"N11"}.get(manifest, "N13")
+        goal = {CELL:"N06", WITNESS:"N11", TALLY:"N06", STRIDE:"N11", WEAVE:"N07", PROOFPATH:"N07"}.get(manifest, "N13")
         expected.append(dict(id=key, scope="PROBE_ONLY", goal=goal, contract=path, evidence=manifest))
     if proposals != expected:
         raise ValueError("experimental reference drift")
@@ -1061,6 +1079,226 @@ def check_witness(raw):
                 or call["stdout"]!="".join(f"{v}\n" for v in answer)
                 or digest(call["stdout"].encode()).upper()!=call["stdout_sha"]):
             raise ValueError("witness result or mutated state")
+
+
+def check_bindkit(raw):
+    """Check actual closed inputs, refusal paths and both histories without executing a PE."""
+    import base64
+    import zipfile
+
+    here = "docs/evidence/bindkit/"
+    idx = json.loads(raw[BINDKIT])
+    spec = json.loads(raw["experiments/bindkit/contract.json"])
+    batches = "b01 b02 b03 v01 v02 v03 v04 v05 v06".split()
+    runs = {k:json.loads(raw[here+k+"/result.json"]) for k in batches}
+    checks, prior, session, cold = (runs[k] for k in batches[-4:])
+    members = idx["sha256"]
+    calls = [x for r in runs.values() for x in r["calls"].values()]
+    use = dict(calls=len(calls), elapsed_ms=sum(r["wall_ms"] for r in runs.values()),
+               cpu_ms=sum(x["cpu_ms"] for x in calls),
+               scratch_snapshot_bytes=sum(r["scratch_bytes"] for r in runs.values()))
+    failures = {"b02":"first exit 2", "v02":"ascending exit 1", "v04":"profile replay"}
+    if (idx["id"]!=spec["id"] or spec["parent"]!=BOOT_ROOT or idx["platform"]!="Windows x64"
+            or set(members)!=set(probe_files(BINDKIT)) or any(digest(raw[p])!=h for p,h in members.items())
+            or idx["usage"]!=use or len(calls)!=200 or use["elapsed_ms"]>spec["limits"]["elapsed_ms"]
+            or len(calls)>spec["limits"]["calls"] or sum(len(raw[p]) for p in members)>spec["limits"]["evidence_mib"]*2**20
+            or any(r["path"] for r in runs.values()) or any(c["timeout"] or c["stderr"] or
+               c["wall_ms"]>spec["limits"]["timeout_ms"] for c in calls)
+            or {k:r["failure"] for k,r in runs.items() if not r["ok"]}!=failures or idx["failures"]!=failures
+            or idx["claims"]!=dict(bounded_self_build=True, retained_prefix=True, atomic_switch=False,
+                shared_rollback_detection=False, independent_seed=False, legacy_replaced=False)):
+        raise ValueError("bindkit evidence, failures or scope")
+    root = json.loads(raw["docs/evidence/root/v01/result.json"])
+    package = raw[here+"v05/CCL-Bind-1.zip"]
+    with zipfile.ZipFile(io.BytesIO(package)) as z:
+        files = {f:digest(z.read(f)).upper() for f in z.namelist()}
+        if len(z.namelist())!=46 or len(files)!=46:
+            raise ValueError("bindkit package size")
+    mapping = {"suite/target.cclng":"kit.cclng","suite/build.cclng":"profiles.cclng",
+               "root/lift.cclng":"lift.cclng","使用说明.txt":"使用说明.txt"}
+    for name in ("save","check","restore"):
+        mapping.update({name+"/a":"ledger.cclng",name+"/b":name+".cclng",name+"/plan":name+".plan"})
+    for name in ("view","observe","keep"):
+        mapping[name+"/plan"]=("keep" if name=="keep" else "task")+".plan"
+        sources = ("examples/sensebook/main examples/chuzhi/desk turn/desk suite/profile" if name=="keep"
+                   else f"examples/relay/main examples/chuzhi/live forge/{name} forge/batch forge/handoff cell/gate native/session")
+        for letter, path in zip("abcdefg",sources.split()):
+            if files[name+"/"+letter]!=root["initial"][path+".cclng"]:
+                raise ValueError("bindkit original application source")
+    for name,src in mapping.items():
+        if files[name]!=digest(raw["bindkit/"+src]).upper():
+            raise ValueError("bindkit module drift")
+    modules = "forge/compiler.cclng native/port.cclng native/make.cclng turn/stream.cclng suite/target.cclng suite/build.cclng plan".split()
+    tool, apps = checks["tool"], checks["apps"]
+    if (files!=session["sources"] or files!=cold["sources"] or session["reused"]!="v04"
+            or digest(package).upper()!=cold["archive"] or session["archive"]!=cold["archive"]
+            or any(files[f]!=root["initial"][f] for f in modules[:4]+["root/base.cclng","root/emit.cclng","base.exe"])
+            or checks["sources"]!={k:v for k,v in files.items() if k!="使用说明.txt"}
+            or prior["sources"]!={**checks["sources"], "使用说明.txt":digest(raw[here+"v04/source/使用说明.txt"]).upper()}
+            or checks["next"]!={**{f:files[f] for f in modules},"cc.exe":tool}
+            or set(apps)!=set("save check restore view observe keep".split()) or prior["apps"]!=apps or session["apps"]!=apps
+            or any(r["tool"]!=tool for r in (prior,session,cold)) or cold["reader"]!=apps["check"]["sha"]
+            or cold["before"]!=cold["after"] or any(cold["after"][p]!=tool for p in ("linked.exe","start.exe"))
+            or cold["calls"]["noAnchor"]["reply"]!="0\n" or any(x["exit"] for x in cold["calls"].values())):
+        raise ValueError("bindkit independent inputs or rebuild")
+    a, b = checks["calls"], session["calls"]
+    reject = ("missing-product altered-product path reserved overlap order nowitness limit nosep decimal "
+              "invalid empty unknown marker bare missingunit malformed nostream").split()
+    denied = "occupied deny-1 deny0 deny1 deny510 deny512 repeat readonly1 readonly240 readonly241 readonly305 readonly306".split()
+    if ({k:x["exit"] for k,x in a.items() if x["exit"]}!={**dict.fromkeys(reject,2),**dict.fromkeys(denied,9),"oneLine":1}
+            or {k:x["exit"] for k,x in b.items() if x["exit"]}!={"conflict":9,"collide":2,"badAnchor":2,"corrupt":2,"gap":2,"lastBusy":2}
+            or a["ascending"]["image"]!=checks["match"] or a["ascending"]["reply"]!="3\n1\n"
+            or a["long"]["reply"]!="1\n" or len(a["long"]["request"].splitlines())!=10000
+            or any(a["verify-"+name]["image"]!=tool for name in ["self",*apps])
+            or b["materialize"]["image"]!=apps["restore"]["sha"] or b["materialize"]["reply"]!="2\n1\n"
+            or b["oldRead"]["reply"]!=b["newRead"]["reply"] or "依据#1#2 依据冲突" not in b["reread"]["reply"]
+            or any("依据#1 预览 Y|X" not in b[tag]["reply"] for tag in ("oldNote","newNote"))):
+        raise ValueError("bindkit refusal, handoff or cross-read")
+    for c in calls:
+        if "reply" in c and (digest(c["reply"].encode()).upper()!=c["stdout_sha"] or
+                             digest(c["request"].encode()).upper()!=c["stdin_sha"]):
+            raise ValueError("bindkit transcript")
+    # Reconstruct the expected raw prefix by slicing the independent file
+    # capture. Compare per-file identities, not the CCL rolling checks.
+    anchors = {k:base64.b64decode(v,validate=True) for k,v in session["anchors"].items()}
+    keys = "afterConflict restored noClobber extendW extendBoth shortTask shortBoth blind forkTask forkBoth badAnchor zero".split()
+    if (anchors["original"]!=anchors["reopened"] or set(session["cases"])!=set(keys)
+            or b["missing"]["reply"]!="0\n" or b["shortBoth"]["reply"]!="3\n1\n2\n1\n3\n0\n1\n0\n"
+            or b["blind"]["reply"]!="1\n1\n1\n1\n1\n0\n0\n0\n" or b["forkBoth"]["reply"]!="4\n2\n2\n1\n4\n1\n1\n0\n"):
+        raise ValueError("bindkit common rollback or forks")
+    for key, case in session["cases"].items():
+        now = case["before"]
+        if now!=case["after"] or b[key]["image"]!=apps["check"]["sha"]:
+            raise ValueError("bindkit read mutated state")
+        if key=="badAnchor":
+            continue
+        old = anchors[{"blind":"shorter","zero":"empty"}.get(key,"original")]
+        if digest(old).upper()!=now["anchor"] or old[:4]!=b"WB1\n":
+            raise ValueError("bindkit anchor")
+        answer = []
+        for folder,at,width,n in (("w",10,56,old[4]),("p",15+56*old[4],184,old[5])):
+            if now[folder+"/000"]!=files["demo/"+folder+"/000"]:
+                raise ValueError("bindkit marker")
+            rows = [now[p] for p in sorted(now) if p.startswith(folder+"/") and p!=folder+"/000"]
+            common = 0
+            for i in range(min(len(rows),n)):
+                if digest(old[at+i*width:at+(i+1)*width]).upper()!=rows[i]:
+                    break
+                common += 1
+            status = 4 if common<min(len(rows),n) else 3 if len(rows)<n else 2 if len(rows)>n else 1
+            answer.extend((status,len(rows),n,common))
+        if b[key]["reply"]!="".join(f"{x}\n" for x in answer):
+            raise ValueError("bindkit prefix mismatch")
+
+
+def check_station(raw):
+    """Recreate the byte container and read-only grant independently of the CCL reader."""
+    import zipfile
+    here = "docs/evidence/station/"
+    idx = json.loads(raw[STATION])
+    spec = json.loads(raw["experiments/station/contract.json"])
+    hashes, limits = idx["sha256"], spec["limits"]
+    runs = {k:json.loads(raw[here+k+"/result.json"]) for k in "b01 b02 b03 v01 v02 v03 v04 v05".split()}
+    base, change, guard, cold = (runs[k] for k in ("b03","v03","v04","v05"))
+    def sha(data):
+        return digest(data).upper()
+
+    def require(ok, reason):
+        if not ok:
+            raise ValueError("station "+reason)
+
+    calls = [c for r in runs.values() for c in r["calls"].values()]
+    use = dict(calls=len(calls), elapsed_ms=sum(r["wall_ms"] for r in runs.values()),
+               cpu_ms=sum(c["cpu_ms"] for c in calls), scratch_snapshot_bytes=sum(r["scratch_bytes"] for r in runs.values()))
+    require(spec["parent"]==BINDKIT and spec["id"]==idx["id"]=="station.win64@1" and idx["platform"]=="Windows x64"
+            and set(hashes)==set(probe_files(STATION)) and all(digest(raw[p])==h for p,h in hashes.items())
+            and idx["claims"]==dict(self_rebuild=True,separate_grant=True,manual_revision=True,automatic_promotion=False,
+                                    directory_enumeration=False,independent_seed=False,legacy_replaced=False), "scope or seal")
+    require(use==idx["usage"] and len(calls)<=limits["calls"] and use["elapsed_ms"]<=limits["elapsed_ms"]
+            and use["scratch_snapshot_bytes"]<=limits["scratch_mib"]*2**20
+            and sum(len(raw[p]) for p in hashes)<=limits["evidence_mib"]*2**20, "accounting")
+    for key,r in runs.items():
+        require(not r["path"], "child environment")
+        for f,h in r["inputs"].items():
+            paths = (here+key+"/source/"+f,"station/"+f,"experiments/station/"+f)
+            require(sha(next((raw[p] for p in paths if p in raw),b""))==h, "source version")
+    for c in calls:
+        require(not c["timeout"] and not c["stderr"] and c["wall_ms"]<=limits["timeout_ms"]
+                and sha(c["input"].encode())==c["stdin_sha"] and sha(c["output"].encode())==c["stdout_sha"]
+                and len(c["output"].encode())==c["size"], "transcript")
+    require({k:r["failure"].strip() for k,r in runs.items() if not r["ok"]}==idx["failures"] and
+            set(idx["failures"])=={"b02","v01","v02"} and runs["b02"]["calls"]["build"]["exit"]==2
+            and json.loads(raw[here+"b02/partial.json"])["files"]==runs["b02"]["initial"]
+            and all(runs[k]["calls"][tag]["exit"]==2 and not runs[k]["calls"][tag]["output"]
+                    for k,tag in (("v01","foreign"),("v02","swap-view.exe"))), "partial or failed batch")
+
+    parent = json.loads(raw["docs/evidence/bindkit/v05/result.json"])
+    package = raw[here+"v05/CCL-Station-1.zip"]
+    with zipfile.ZipFile(io.BytesIO(package)) as z:
+        files = {p:z.read(p) for p in z.namelist() if not p.endswith("/")}
+        require(len(files)==sum(not p.endswith("/") for p in z.namelist())==13 and
+                {p for p in files if p.endswith(".exe")}=={"station.exe"} and
+                sha(package)==cold["archive"] and {k:sha(v) for k,v in files.items()}==cold["initial"], "package")
+    with zipfile.ZipFile(io.BytesIO(raw["docs/evidence/bindkit/v05/CCL-Bind-1.zip"])) as z:
+        order = json.loads(raw["station/units.json"])
+        units = [raw["station/engine.cclng"] if k=="@engine.cclng" else z.read(k) for k in order]
+    def bundle(parts):
+        return b"CCS1"+b"".join(len(s).to_bytes(3,"little") for s in parts)+b"".join(parts)
+
+    def identities(parts):
+        return {f"{i:03}":sha(s) for i,s in enumerate(parts)}
+
+    require(len(units)==28 and files["units.json"]==raw["station/units.json"] and files["source"]==bundle(units)
+            and identities(units)==base["units"] and base["compiler"]==parent["tool"]
+            and len(files["source"])<=limits["source_bytes"] and len(files["station.exe"])<=limits["image_bytes"]
+            and {k:sha(files[k]) for k in ("station.exe","source")}==base["initial"], "source roundtrip")
+    patchpoint = bytes.fromhex("48817c2418020000000f82")
+    image = files["station.exe"]
+    require(image.count(patchpoint)==1 and image.index(patchpoint)+5==guard["grant"]["site"], "grant ABI")
+    audit = image.replace(patchpoint,bytes.fromhex("48817c24182b0000000f82"))
+    expected = {**base["initial"], "audit.exe":sha(audit), "ccl.exe":parent["tool"], "ready":sha(b"ST1\n"),
+                **{k+".exe":v["sha"] for k,v in parent["apps"].items()}}
+    require(base["products"]==cold["first"]==cold["second"]==expected, "generation identity")
+    seq = "3\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n"
+    cc = cold["calls"]
+    images = dict(build="station",verify="station",rebuild="station",audit="audit",open="view",observe="observe",
+                  note="keep",save="save",recover="restore",check="check",replay="view",recall="keep",compile="ccl")
+    require(all(cc[k]["image"]==expected[app+".exe"] for k,app in images.items())
+            and all(cc[k]["output"]==seq for k in ("build","verify","rebuild","audit"))
+            and all(not c["exit"] for c in cc.values()) and cold["anchor"]==parent["anchors"]["original"]
+            and cold["recovered"]==parent["cases"]["restored"]["before"] and cc["replay"]["output"]==parent["calls"]["oldRead"]["reply"]
+            and cc["observe"]["input"]==cc["open"]["output"]+files["demo/late.ints"].decode()
+            and "依据#1 预览 Y|X" in cc["recall"]["output"] and cc["result"]["input"]==cc["check"]["output"]=="1\n2\n2\n2\n1\n1\n1\n1\n"
+            and cc["noEvidence"]["image"]==cc["result"]["image"]==cold["example"]
+            and (cc["result"]["output"],cc["noEvidence"]["output"])==("3\n","-1\n"), "handoff")
+
+    units[6] = units[6].replace(b"ensure(size>=88",b"ensure(len(offs)==29 and size>=88")
+    units[9] = units[9].replace(b"return 0",b"return 0+0")
+    new = change["new"]
+    require(change["roundtrip"]==base["initial"] and identities(units)==change["revised"]
+            and sha(bundle(units))==change["draft"]["source"]==new["source"]
+            and change["cross"]==change["draft"]["station.exe"]==new["station.exe"]
+            and new["view.exe"]==change["variant"] and set(new)==set(expected)
+            and {k for k in expected if new[k]!=expected[k]}=={"station.exe","source","audit.exe","view.exe"}
+            and change["calls"]["revise"]["output"]==change["calls"]["compareDraft"]["output"]=="106\n109\n41\n42\n"
+            and change["calls"]["behavior"]["image"]==new["view.exe"]
+            and change["calls"]["behavior"]["output"]==cc["open"]["output"], "revision attribution")
+    for batch in (change,guard):
+        for key,case in batch["reads"].items():
+            require(case["before"]==case["after"] and (key in ("occupied","header") or
+                    batch["calls"][key]["image"]==expected["audit.exe"]), "write or wrong verifier")
+    rc = change["calls"]
+    require(rc["localPass"]["output"]==seq and rc["refusePack"]["exit"]==9 and
+            all(rc[k]["exit"]==2 and rc[k]["output"]=="" for k in ("foreign","swap-source","swap-view.exe")), "mixed release")
+    wrong = set(expected)-{"source","view.exe"}
+    gc = guard["calls"]
+    require(set(gc)==wrong|{"noBuild","noExport","occupied","header","interrupted","extra"}
+            and all(gc[k]["exit"]==(9 if k in ("noBuild","noExport") else 2) and not gc[k]["output"]
+                    for k in gc if k!="extra") and gc["extra"]["output"]==seq and gc["extra"]["exit"]==0
+            and "bin/unlisted" in guard["reads"]["extra"]["before"], "rejection or unlisted-file boundary")
+    for key in wrong:
+        observed = guard["reads"][key]["before"]
+        require({k for k in expected if observed.get("bin/"+k)!=expected[k]}=={key}, "corruption isolation")
 
 
 def check_seed(raw):
@@ -2658,6 +2896,18 @@ def navigation(raw, rows, spans, decisions):
         routes[key]["bootstrap_root"] = BOOT_ROOT
     for key in ("N06", "N11", "N13", "N20", "C1"):
         routes[key]["recovery_observer"] = WITNESS
+        routes[key]["bound_compiler"] = BINDKIT
+    for key in ("N06", "N11", "N13", "N14", "N15", "N20", "C1"):
+        routes[key]["station"] = STATION
+    for key in ("N06", "N07", "N11", "N13", "N14", "N20", "C1"):
+        routes[key]["pulse"] = PULSE
+        routes[key]["tally"] = TALLY
+        routes[key]["stride"] = STRIDE
+        routes[key]["weave"] = WEAVE
+        routes[key]["proofpath"] = PROOFPATH
+        routes[key]["latch"] = LATCH
+    for key in ("N05", "N11", "N13", "N14", "N20"):
+        routes[key]["splice"] = SPLICE
     manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
     followups = {}
     for key, manifest in manifests.items():
@@ -2720,6 +2970,17 @@ def render(root):
     check_suite(raw)
     check_boot_root(raw)
     check_witness(raw)
+    check_bindkit(raw)
+    check_station(raw)
+    if set(json.loads(raw[PULSE])["sha256"]) != set(probe_files(PULSE)):
+        raise ValueError("pulse inventory")
+    pulse_audit.check(raw)
+    tally_audit.check(raw)
+    stride_audit.check(raw)
+    weave_audit.check(raw)
+    proofpath_audit.check(raw)
+    latch_audit.check(raw)
+    splice_audit.check(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24

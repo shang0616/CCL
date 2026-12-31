@@ -1,0 +1,99 @@
+{
+  "id": "latch.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 671,
+    "simulated": true,
+    "candidate_executed": false,
+    "learned": false,
+    "authenticated_archive": false,
+    "independent_backend": false
+  },
+  "usage": {
+    "calls": 81,
+    "elapsed_ms": 5275,
+    "cpu_direct_ms": 718.75,
+    "scratch_snapshot_bytes": 6601417
+  },
+  "comparison": {
+    "1": {
+      "archive": 35087,
+      "image": 48640,
+      "candidate_calls_cpu_wall": [
+        3,
+        46.875,
+        142
+      ],
+      "direct_calls_cpu_wall": [
+        1,
+        15.625,
+        28
+      ],
+      "verify_calls_cpu_wall": [
+        1,
+        0.0,
+        30
+      ]
+    },
+    "2": {
+      "archive": 29594,
+      "image": 22016,
+      "candidate_calls_cpu_wall": [
+        3,
+        15.625,
+        63
+      ],
+      "direct_calls_cpu_wall": [
+        1,
+        15.625,
+        25
+      ],
+      "verify_calls_cpu_wall": [
+        1,
+        15.625,
+        24
+      ]
+    },
+    "3": {
+      "archive": 113156,
+      "image": 75264,
+      "candidate_calls_cpu_wall": [
+        2,
+        0.0,
+        46
+      ],
+      "direct_calls_cpu_wall": [
+        1,
+        0.0,
+        28
+      ],
+      "verify_calls_cpu_wall": [
+        1,
+        0.0,
+        25
+      ]
+    }
+  },
+  "failures": {},
+  "sha256": {
+    "docs/evidence/latch/b01/result.json": "6e6c2c357862a5a79a9106c734c5d6d1d0e60445e9076ab2ba21aa50de0e5059",
+    "docs/evidence/latch/inputs.zip": "fe57e6e13598954e110d20f8d15f12260e64eac2318030b592cf866aac7605d5",
+    "docs/evidence/latch/v01/result.json": "3fb3b78b682a193c2a4aef3fc6d90b0d6b15bcafe64edb5df0cd0cdd2df8e617",
+    "docs/evidence/latch/v02/result.json": "7cb0dc0c4c7d38f405d89557d06fc19bf28f363e010070db9d64c3fdbf96660e",
+    "docs/evidence/latch/v03/CCL-Latch-1.zip": "cbe18a7d52eb03a1115905abaf2de81a274a3ac9a711c0d5a3b4a877dd5ed739",
+    "docs/evidence/latch/v03/result.json": "d19fba91637960b78b19b5ca12dca45715ba1d4093e1c5abb63def33a8a8068d",
+    "docs/evidence/latch/v04/result.json": "df33c69fc3255485d77ba451185f31f48be1a680baca9d36edaf287966d71a36",
+    "experiments/latch/build.ps1": "88359487eebb1f0c3f77539eda470706fb06e0ecd41088f238480a052ff6a080",
+    "experiments/latch/contract.json": "50c729b7b121bc49cac82f32c28b7754b2c43e2112be6a142470ee5dbc1bda8f",
+    "experiments/latch/drop.ps1": "731307098b5aa571fadca4d53454cb80584ab20f16a4030e9c48a03c0b826853",
+    "experiments/latch/fixture.ps1": "3dd33ff7287a9af34b7e1e899f85bfdabb058d05a47b59ae7815b895b545e04c",
+    "experiments/latch/negative.ps1": "efe7c971830e79a31d0f60932af00894d32989f85593f09be3deddcfb3a4450b",
+    "experiments/latch/ship.ps1": "0857a52ea4aaccc4e83e17fb0435f6885208577cc2c301043acb4a199270e0f6",
+    "experiments/latch/support.ps1": "addd0e231fe2d9055d2ca89deee4bc57892b9eea1471d71ce824657ed79bf1c4",
+    "experiments/latch/trial.ps1": "4fe6cacf87567081a61328e97c161a6d54159e5bce80dd6d244c6e3d096d36dd",
+    "latch/flush.cclng": "b7430190dce85e00c0a197183802448433b9dddcff5c39ac7c986552a3c588fa",
+    "latch/main.cclng": "2a6686565a691c688d6a10b34fa31f140d2f7ab2fc1b1f461da852d821aaffe6",
+    "latch/main.plan": "c38f8beb37554c2192885bb78aca8c19aa594a2aa568d4dc225d44e3a6960fc2",
+    "latch/使用说明.txt": "0af14e821c15a302c5db45c5bc89490560e7b5d7ee6b10e61f3c516170d10c3e"
+  }
+}

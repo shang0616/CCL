@@ -1,0 +1,70 @@
+# Bind 1. Compiler role only. Rebuild from ordinary, independently read
+# declarations. Slots 0..2 and 4 retain the Root seed's layout.
+fn own(mut buf: Array<I64>) -> I64:
+    var n = part(mut buf,0,0,0,3533111458280)
+    n = part(mut buf,n,0,31114951028,230192366)
+    n = part(mut buf,n,1,0,0)
+    n = part(mut buf,n,2,0,439250031737317)
+    n = part(mut buf,n,4,0,230192366)
+    n = part(mut buf,n,3,0,3464364767207)
+    n = part(mut buf,n,5,0,0)
+    return part(mut buf,n,4,230192366,0)
+
+fn tool(a: Array<I64>, n: I64, mut w: Array<I64>) -> I64:
+    let total = assemble(a,n,mut w,1)
+    let data = total-2048
+    for i in data+192..total:
+        set(mut w,10000+i,0)
+    patch(mut w,data+192,32777938125616500,7)  # turn\stream.cclng
+    patch(mut w,data+199,27975073749099890,7)
+    patch(mut w,data+206,6778476,3)
+    patch(mut w,data+256,32752688112956787,7)  # suite\target.cclng
+    patch(mut w,data+263,27917100146717281,7)
+    patch(mut w,data+270,1735289955,4)
+    patch(mut w,data+320,27686138314649446,7)  # suite\build.cclng
+    patch(mut w,data+327,27975073598826869,7)
+    patch(mut w,data+334,6778476,3)
+    patch(mut w,data+384,1851878512,4)  # plan
+    for i in 0..9:
+        patch(mut w,data+448+i*64,97+i,1)
+    patch(mut w,data+1024,13058235685562732,7)  # linked.exe
+    patch(mut w,data+1031,6649957,3)
+    return total
+
+fn deliver(w: Array<I64>, total: I64):
+    ensure(total>0 and total<=131072)
+    var out = 0..total
+    for j in 0..total:
+        set(mut out,j,w[10000+j])
+    ensure(slotio(1,16,mut out,total)==total)
+    ensure(slotio(0,16,mut out,0)==total)
+    for j in 0..total:
+        ensure(out[j]==w[10000+j])
+
+fn main():
+    var d = 0..8192
+    let size = slotio(0,6,mut d,0)
+    ensure(size>=4 and d[1]==32 and d[3]==10)
+    let role = d[0]-48
+    let count = d[2]-48
+    ensure(role>=0 and role<=3)
+    var buf = 0..69000
+    var n = 0
+    var at = 4
+    if role==1:
+        ensure(count==0 and size==4)
+        n = own(mut buf)
+    else:
+        ensure(count>=1 and count<=9)
+        for i in 0..count:
+            var low = 0
+            var high = 0
+            if at<size and d[at]==58:
+                var info = 0..3
+                bounds(d,size,at,mut info)
+                at = info[0]
+                low = info[1]
+                high = info[2]
+            n = part(mut buf,n,i+7,low,high)
+    ensure(at==size or role>=2)
+    publish(buf,n,role,d,size,at)

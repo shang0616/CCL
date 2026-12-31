@@ -1,0 +1,80 @@
+# Anchor format: ASCII WB1 LF, counts, w marker + rows, p marker + rows.
+# The envelope checks framing and chain order only. Original owners must
+# validate the meaning separately. A caller, not this file, supplies trust.
+fn check(ok: Bool):
+    if not ok:
+        let invalid = 1/0
+
+fn word(b: Array<I64>, pos: I64) -> I64:
+    var v = 0
+    for i in 0..4:
+        v = v*256+b[pos+3-i]
+    return v
+
+fn length(b: Array<I64>) -> I64:
+    return 15+56*b[4]+184*b[5]
+
+fn valid(b: Array<I64>, size: I64):
+    check(size>=15 and b[0]==87 and b[1]==66 and b[2]==49 and b[3]==10)
+    check(b[4]<=240 and b[5]<=64 and length(b)==size)
+    check(b[6]==48 and b[7]==10 and b[8]==48 and b[9]==10)
+    var roll = 0
+    for i in 0..b[4]:
+        let at = 10+i*56
+        check(word(b,at)==422 and word(b,at+4)==i+2)
+        for j in 1..13:
+            let x = word(b,at+j*4)
+            check(x<=1000000)
+            roll = (roll*257+x+1)%1000000007
+        check(word(b,at+52)==roll+1)
+    let start = 10+b[4]*56
+    check(b[start]==67 and b[start+1]==67 and b[start+2]==76 and b[start+3]==49 and b[start+4]==10)
+    var prior = 0
+    var end = 0
+    for i in 0..b[5]:
+        let pos = start+5+i*184
+        check(word(b,pos)==422 and word(b,pos+4)==i+1 and word(b,pos+176)==prior)
+        check(word(b,pos+8)==end)
+        let next = word(b,pos+12)
+        check(next>end and next<=64)
+        end = next
+        var code = 0
+        for j in 0..45:
+            let y = word(b,pos+4*j)
+            check(y<1000000007)
+            code = (code*257+y+2)%1000000007
+        check(word(b,pos+180)==code)
+        prior = code
+
+fn readset(mut b: Array<I64>, pos: I64, base: I64, cap: I64, width: I64, marker: I64) -> I64:
+    var row = 0..184
+    check(slotio(0,base,mut row,0)==marker)
+    for j in 0..marker:
+        set(mut b,pos+j,row[j])
+    var n = 0
+    for i in 1..cap+1:
+        if slotio(2,base+i,mut row,0)==1:
+            check(i==n+1 and slotio(0,base+i,mut row,0)==width)
+            for k in 0..width:
+                set(mut b,pos+marker+n*width+k,row[k])
+            n = n+1
+    return n
+
+fn capture(mut b: Array<I64>) -> I64:
+    set(mut b,0,87)
+    set(mut b,1,66)
+    set(mut b,2,49)
+    set(mut b,3,10)
+    let w = readset(mut b,6,0,240,56,4)
+    let p = readset(mut b,10+w*56,241,64,184,5)
+    set(mut b,4,w)
+    set(mut b,5,p)
+    let n = length(b)
+    valid(b,n)
+    return n
+
+fn same(a: Array<I64>, x: I64, b: Array<I64>, y: I64, n: I64) -> Bool:
+    for j in 0..n:
+        if a[x+j]!=b[y+j]:
+            return false
+    return true

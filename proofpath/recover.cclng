@@ -1,0 +1,53 @@
+# Restore an input into a private, empty compiler slot. No access to
+# the original function, graph, source block or proof files.
+fn main():
+    var rule = 0..6
+    require(numbers(0,mut rule)==6)
+    require(rule[0]==665 and rule[1]==1 and rule[2]>=0 and rule[2]<16)
+    require(rule[3]>0 and rule[3]<=16384 and rule[4]>=0 and rule[5]>=0 and rule[5]<100000)
+    var output = 0..16384
+    require(slotio(2,10,mut output,0)== -1)
+    var cursor = slotio(0,1,mut output,0)
+    require(cursor>=0 and cursor<rule[3])
+    var stream = 0..2048
+    let limit = slotio(0,2,mut stream,0)
+    require(limit>0)
+    var d = 0..16384
+    var i = 0
+    while i<limit:
+        let tag = stream[i]
+        i = i+1
+        if tag<128:
+            require(tag>0 and tag<=98 and i+tag<=limit and cursor+tag<=rule[3])
+            for k in 0..tag:
+                set(mut output,cursor+k,stream[i+k])
+            cursor = cursor+tag
+            i = i+tag
+        else:
+            require(tag<=131 and i+4<=limit)
+            let root = tag-128
+            var bits = rule[2]
+            for j in 0..root:
+                bits = bits/2
+            require(bits%2==1)
+            let begin = stream[i]+256*stream[i+1]
+            let n = stream[i+2]+256*stream[i+3]
+            require(n>0 and cursor+n<=rule[3])
+            require(slotio(0,3+root,mut d,0)>=begin+n)
+            for j in 0..n:
+                set(mut output,cursor+j,d[begin+j])
+            cursor = cursor+n
+            i = i+4
+    require(cursor==rule[3])
+    var sum = 0
+    for j in 0..cursor:
+        sum = add_word(sum,output[j])
+    require(sum==rule[4]*100000+rule[5])
+    require(slotio(1,10,mut output,cursor)==cursor)
+    require(slotio(0,10,mut d,0)==cursor)
+    for i1 in 0..cursor:
+        require(output[i1]==d[i1])
+    digits(666)
+    field(limit)
+    field(cursor)
+    print(10)

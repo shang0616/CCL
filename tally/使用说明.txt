@@ -1,0 +1,69 @@
+CCL Tally 1 · Windows x64 · 协议修订 2（632）
+
+只在全新、可信、单写者、无别名及链接的本地 NTFS 目录使用。仅限模拟。先从独立来源核准整个包及 station.exe 与 source。此处的“计费”指模拟端写入一条不可覆盖的 bill。无网络、真实付费或自动重试。不接入旧工作目录，不用先行协议 631 的记录。工作区须排他使用，包括 meter 与 live。没有认证或系统级沙箱。
+
+一、从源生成
+
+在解压根目录用 cmd.exe 逐行运行，不需要安装编译器。每步检查 echo %ERRORLEVEL% 为 0。非零时暂停使用并隔离该副本，先核对已写入内容。解压时若未保留空目录，创建空 bin 和 work 下空的 ask、end、bill。保留原始 work\w\000 和三个 sample。以下命令只执行一次。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\live
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\meter
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\view
+..\prep\linked.exe < make.ints
+..\prep\linked.exe < check.ints
+..\bin\ccl.exe < nul
+cd ..\save
+..\bin\ccl.exe < nul
+cd ..\restore
+..\bin\ccl.exe < nul
+cd ..\work
+
+两次 station 输出应均为 3、2、4、5、6、7、8、9、10、11、12，各占一行。每个项目的 make、check 输出长度序列须相同。编译器成功时无输出。各目录 linked.exe 应在首次使用前核准，SHA-256 如下。
+
+prep     3ec7343133b5516777c837e041a5e554a74a29f4e1e12441c9721e42487bed61
+live     b430314308493705ccd3ab9e78a04881183c2a3180ef37fdd122e3357715a11d
+meter    e0cdcf8d90375de96df54019b1ebd3faff66eb2570f03258f54dfd73a7edaf89
+view     9a6a02ac6d5c193cf81c51f4a6115c092e713d5ba5c74ae658cf153ff6cfc209
+save     e7a5f75ab55c26d8b0c629e9181eca31b8f6644f646ce1262a5070359878e4c6
+restore  e131b0836a7631cbb4de21c83232312bab98c12ced35b9c1531e8f16f0e4570d
+
+二、试一次未结请求
+
+在 work 下运行。每行输入单空格分隔的 ASCII 十进制整数，以 LF 或 CRLF 结束。不要把多条反馈提前作为许可。
+
+..\live\linked.exe < ..\open.txt
+echo 6|..\live\linked.exe > ticket1.txt
+type ticket1.txt
+echo 5|..\view\linked.exe
+
+第一步开立两个任务。请求行形如 61 1 2 t1 t2 t3 t4 t5 t6 t7 t8 9 1 1。八个 t 是实际返回的八个整数，后续替换为本次原数。状态行以 62 1 1 7 2 开始，表示已占用一次额度、尚无到账证明。可在此关闭并重开窗口，进入原工作目录查询，不能凭没有回执就认定从未送达。
+
+..\meter\linked.exe < ticket1.txt
+echo 60 1|..\meter\linked.exe
+echo 5|..\view\linked.exe
+echo 0 9 1|..\view\linked.exe
+
+首次执行返回 71 和请求号、六个读数。60 加请求号只查账，70 表示无账，72 返回旧账。同一原请求重复送达也返回 72。此时状态为 2，查询证据仍为未知。先核对任务、来源及读数，决定是否核准。以下例子只对第一条读数成立。
+
+echo 8 1 t1 t2 t3 t4 t5 t6 t7 t8 1 2 3 4 5 17|..\live\linked.exe
+echo 5|..\view\linked.exe
+echo 9 1 t1 t2 t3 t4 t5 t6 t7 t8 1 2 3 4 5 17|..\live\linked.exe
+echo 0 9 1|..\view\linked.exe
+
+8 核准后进入状态 3，9 才正式提交。必须带上核对过的原向量。最终查询为 3 0 9 1 0 0 7 1 7 2 17 1。重新发起 6 时另存 ticket2.txt，再下一次另存 ticket3.txt。第二个任务优先初查，随后第一个任务补查，两个最大值虽同为 17，向量不同，结论应为冲突。每个请求都重新取八个整数和六个读数。在三次提交后可用 3 5 9 1 2 撤回第二来源，再用 4 6 9 1 2 恢复。
+
+三、边界和恢复
+
+62 后依次为阶段、已用额度、余额、当前事件数、任务号、版本、来源、八个关联字节，有账时追加六个读数。阶段 0 空，1 送达未知，2 已计费待核准，3 已核准待提交，4 已提交，5 已取消。阶段 1 或 2 下可发 7 请求号 八个关联字节取消。取消保留历史和已占额度。再次申请是另一项可能计费的动作。额度每目录 8 次，事件上限 32，单进程上限 32 行。一条短错误行的第二列为 4 无权、5 格式、6 冲突或过期、8 已满、10 无待办。非零退出和断流时先核对，不能按失败推断没有产生效果。
+
+静止时先用 view 输入 5 检查记录，再在 work 中执行 echo 1|..\save\linked.exe，保存唯一 anchor，另行可信保管。echo 0|..\save\linked.exe 核对，成功返回相同长度。恢复只在全新目录进行，放入核准的 anchor，建立空 w、ask、bill、end，执行 echo 2|..\restore\linked.exe，再执行上述核对并用 view 输入 5 重放。按实际路径定位程序。恢复不包含 sample、显示文本或重定向文件。若仍需后续模拟读数，单独核准相应 sample，不得把旧命令当新授权。核准前不接续。只保存一方或双方连同锚点一起回退都可能失去最新信息。不能由本地记录证明外部动作恰好一次。

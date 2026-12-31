@@ -1,0 +1,267 @@
+# Station 1. No process primitive. A verifier only reads the candidate.
+fn unite(mut data: Array<I64>, base: I64) -> I64:
+    set(mut data,0,67)
+    set(mut data,1,67)
+    set(mut data,2,83)
+    set(mut data,3,49)
+    var end = 88
+    var buf = 0..69000
+    for i in 0..28:
+        let n = slotio(0,base+i,mut buf,0)
+        ensure(n>0 and buf[n-1]==10 and end+n<=len(data))
+        for j in 0..n:
+            set(mut data,end+j,buf[j])
+        set(mut data,4+3*i,n%256)
+        set(mut data,5+3*i,n/256%256)
+        set(mut data,6+3*i,n/65536)
+        end = end+n
+    return end
+
+fn indexof(s: Array<I64>, size: I64, mut offs: Array<I64>):
+    ensure(size>=88 and s[0]==67 and s[1]==67 and s[2]==83 and s[3]==49)
+    var end = 88
+    for i in 0..28:
+        set(mut offs,i,end)
+        let k = 4+i*3
+        let n = s[k]+256*s[k+1]+65536*s[k+2]
+        end = end+n
+        ensure(n>0 and n<=69000 and end<=size and s[end-1]==10)
+    ensure(end==size)
+    set(mut offs,28,end)
+
+fn take(s: Array<I64>, o: Array<I64>, id: I64, mut dst: Array<I64>) -> I64:
+    let n = o[id+1]-o[id]
+    ensure(n<=len(dst))
+    for i in 0..n:
+        set(mut dst,i,s[o[id]+i])
+    return n
+
+fn join(s: Array<I64>, o: Array<I64>, mut buf: Array<I64>, at: I64, id: I64, left: I64, right: I64) -> I64:
+    var z = 0..69000
+    let n = take(s,o,id,mut z)
+    var lo = 0
+    var hi = n
+    if left>0:
+        lo = boundary(z,n,left)
+    if right>0:
+        hi = boundary(z,n,right)
+    ensure(lo<hi and at+hi-lo<=len(buf))
+    for i in lo..hi:
+        set(mut buf,at+i-lo,z[i])
+    return at+hi-lo
+
+fn engine(s: Array<I64>, o: Array<I64>, mut buf: Array<I64>, compiler: Bool) -> I64:
+    let mainid = 230192366
+    var n = join(s,o,mut buf,0,0,0,3533111458280)
+    n = join(s,o,mut buf,n,0,31114951028,mainid)
+    n = join(s,o,mut buf,n,1,0,0)
+    if compiler:
+        n = join(s,o,mut buf,n,2,0,439250031737317)
+        n = join(s,o,mut buf,n,3,0,mainid)
+    else:
+        n = join(s,o,mut buf,n,2,0,236484980)
+        n = join(s,o,mut buf,n,3,245102572,443304197862130)
+    n = join(s,o,mut buf,n,4,0,3464364767207)
+    if compiler:
+        n = join(s,o,mut buf,n,5,0,0)
+        return join(s,o,mut buf,n,3,mainid,0)
+    n = join(s,o,mut buf,n,5,0,496627833534952)
+    n = join(s,o,mut buf,n,5,3397297877619,0)
+    return join(s,o,mut buf,n,6,0,0)
+
+# Shared inputs for view/observe and save/check/restore. All declaration
+# boundaries and application grants still come from the original plans.
+fn app(s: Array<I64>, o: Array<I64>, mut buf: Array<I64>, id: I64, mut d: Array<I64>, mut meta: Array<I64>) -> I64:
+    var plan = id+16
+    if id==6:
+        plan = 23
+    let size = take(s,o,plan,mut d)
+    let count = d[2]-48
+    ensure(d[1]==32 and d[3]==10 and ((id==8 and d[0]==51) or (id!=8 and d[0]==50)))
+    var n = 0
+    var at = 4
+    for i in 0..count:
+        var k = 7+i
+        if id<8:
+            ensure(count==7)
+            if i>2 or (id==7 and i==2):
+                k = k+1
+        else:
+            if id==8:
+                ensure(count==4)
+                k = 15+i
+            else:
+                ensure(count==2)
+                k = 19+i*(id-8)
+        var a = 0
+        var b = 0
+        if at<size and d[at]==58:
+            var info = 0..3
+            bounds(d,size,at,mut info)
+            at = info[0]
+            a = info[1]
+            b = info[2]
+        n = join(s,o,mut buf,n,k,a,b)
+    set(mut meta,0,size)
+    set(mut meta,1,at)
+    return n
+
+fn putname(mut v: Array<I64>, pos: I64, name: I64) -> I64:
+    var x = name
+    var j = pos
+    while x>0:
+        set(mut v,j,x%256)
+        x = x/256
+        j = j+1
+    return j
+
+# Closed ABI. 0 and 1 are retained parent inputs. 2..12 are the child.
+# 13..40 are optional readback of individual source units, never executable.
+fn ports(mut names: Array<I64>):
+    for i in 0..688:
+        set(mut names,i,0)
+    var keys = 0..13
+    set(mut keys,0,111477796466547)
+    set(mut keys,1,31084746152965235)
+    set(mut keys,2,111477796466547)
+    set(mut keys,3,31084746152965235)
+    set(mut keys,4,499984397665)
+    set(mut keys,5,7103331)
+    set(mut keys,6,2003134838)
+    set(mut keys,7,28559206348186223)
+    set(mut keys,8,1885693291)
+    set(mut keys,9,1702257011)
+    set(mut keys,10,461229090915)
+    set(mut keys,11,28554795668432242)
+    set(mut keys,12,521375147378)
+    for i in 0..13:
+        var k = i*16
+        if i>=2:
+            k = putname(mut names,k,1550739810)
+        k = putname(mut names,k,keys[i])
+        if i==1 or (i>=3 and i<=11):
+            k = putname(mut names,k,1702389038)
+        ensure(k<i*16+16)
+    for i in 0..2:
+        var t = putname(mut names,(41+i)*16,1551463028)
+        t = putname(mut names,t,keys[i])
+        if i==1:
+            t = putname(mut names,t,1702389038)
+        ensure(t<(42+i)*16)
+    for i in 0..28:
+        let p = putname(mut names,(13+i)*16,1550021235)
+        set(mut names,p,48)
+        set(mut names,p+1,48+i/10)
+        set(mut names,p+2,48+i%10)
+
+fn comparefile(id: I64, bytes: Array<I64>, n: I64):
+    var v = 0..131072
+    ensure(slotio(0,id,mut v,0)==n)
+    for j in 0..n:
+        ensure(bytes[j]==v[j])
+
+fn sendfile(id: I64, mut v: Array<I64>, n: I64, create: Bool):
+    if create:
+        ensure(slotio(1,id,mut v,n)==n)
+    comparefile(id,v,n)
+    print(id)
+
+fn product(s: Array<I64>, o: Array<I64>, id: I64, create: Bool, target: I64):
+    var buf = 0..69000
+    var d = 0..8192
+    var meta = 0..2
+    var n = 0
+    if id<=5:
+        n = engine(s,o,mut buf,id==5)
+    else:
+        n = app(s,o,mut buf,id,mut d,mut meta)
+    ensure(n>=8)
+    var a = 0..n+2
+    for i in 0..n:
+        set(mut a,i,buf[i])
+    set(mut a,n,10)
+    set(mut a,n+1,0)
+    var w = 0..540000
+    var total = 0
+    if id==5:
+        total = tool(a,n,mut w)
+    else:
+        var names = 0..8192
+        var limits = 0..2
+        if id<5:
+            ports(mut names)
+            set(mut limits,0,43)
+            set(mut limits,1,2)
+            if id==4:
+                set(mut limits,1,43)
+        else:
+            grants(d,meta[0],meta[1],mut names,mut limits)
+        total = bound(a,n,mut w,names,limits[0],limits[1],id==8)
+    ensure(total>0 and total<=131072)
+    var bytes = 0..total
+    for j in 0..total:
+        set(mut bytes,j,w[10000+j])
+    if id==3 and target==3:
+        comparefile(1,bytes,total)
+    sendfile(target,mut bytes,total,create)
+
+fn vacant(lo: I64, hi: I64):
+    var b = 0..1
+    for i in lo..hi:
+        ensure(slotio(2,i,mut b,0)<0)
+
+fn draft(s: Array<I64>, o: Array<I64>, create: Bool):
+    if create:
+        vacant(41,43)
+    var data = 0..131072
+    let size = unite(mut data,13)
+    var loc = 0..29
+    indexof(data,size,mut loc)
+    for i in 0..28:
+        let n = o[i+1]-o[i]
+        var equal = n==loc[i+1]-loc[i]
+        var j = 0
+        while equal and j<n:
+            equal = s[o[i]+j]==data[loc[i]+j]
+            j = j+1
+        if not equal:
+            print(100+i)
+    sendfile(41,mut data,size,create)
+    product(data,loc,3,create,42)
+
+fn main():
+    let r = read_ints()
+    ensure(len(r)==1)
+    let mode = r[0]
+    var s = 0..131072
+    let size = slotio(0,0,mut s,0)
+    var o = 0..29
+    indexof(s,size,mut o)
+    if mode==7:
+        vacant(1,2)
+        product(s,o,3,true,1)
+        return
+    if mode==3 or mode==4:
+        draft(s,o,mode==3)
+        return
+    if mode==2:
+        vacant(13,41)
+        var unit = 0..69000
+        for i in 0..28:
+            let n = take(s,o,i,mut unit)
+            sendfile(i+13,mut unit,n,true)
+        return
+    ensure(mode==0 or mode==1)
+    let create = mode==1
+    if create:
+        vacant(2,13)
+    product(s,o,3,create,3)
+    sendfile(2,mut s,size,create)
+    for id in 4..12:
+        product(s,o,id,create,id)
+    var seal = 0..4
+    set(mut seal,0,83)
+    set(mut seal,1,84)
+    set(mut seal,2,49)
+    set(mut seal,3,10)
+    sendfile(12,mut seal,4,create)

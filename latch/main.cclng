@@ -1,0 +1,170 @@
+# Latch 1. No success line from the producer enters this program.
+# An archive is owner-supplied, not a program-provided capability.
+fn tell(op: I64, status: I64, want: I64, have: I64, size: I64):
+    print(672)
+    print(op)
+    print(status)
+    print(want)
+    print(have)
+    print(size)
+
+fn size3(b: Array<I64>, at: I64) -> I64:
+    return b[at]+256*b[at+1]+65536*b[at+2]
+
+fn gather(mut dst: Array<I64>, n: I64, src: Array<I64>, begin: I64, end: I64) -> I64:
+    ensure(begin>=0 and end>=begin and end<=len(src) and n+end-begin<=len(dst))
+    for i in begin..end:
+        set(mut dst,n+i-begin,src[i])
+    return n+end-begin
+
+# Edit coordinates always refer to the old unit. Never read the candidate
+# while computing the expected contents.
+fn rebuild(b: Array<I64>, size: I64, mut loc: Array<I64>, mut dst: Array<I64>) -> I64:
+    let count = b[5]
+    let item = b[6]
+    ensure(count>=1 and count<=9 and item<count and b[7]<=32)
+    var p = 10+b[8]+256*b[9]
+    ensure(p>=14 and p<=8202 and p<size)
+    for i in 0..count:
+        ensure(p+3<=size)
+        let n = size3(b,p)
+        set(mut loc,i,p+3)
+        p = p+3+n
+        ensure(n>0 and n<=69000 and p<=size and b[p-1]==10)
+    let base = loc[item]
+    let end = base+size3(b,base-3)
+    var cursor = base
+    var used = 0
+    for i in 0..b[7]:
+        ensure(p+9<=size)
+        let startat = base+size3(b,p)
+        let cut = size3(b,p+3)
+        let add = size3(b,p+6)
+        ensure(startat>=cursor and startat+cut<=end and p+9+add<=size)
+        used = gather(mut dst,used,b,cursor,startat)
+        used = gather(mut dst,used,b,p+9,p+9+add)
+        cursor = startat+cut
+        p = p+9+add
+    ensure(p==size)
+    used = gather(mut dst,used,b,cursor,end)
+    ensure(used>0 and dst[used-1]==10)
+    return used
+
+# The compiler consumes the bytes just compared, not a path reopened later.
+fn emitjob(b: Array<I64>, loc: Array<I64>, target: Array<I64>, total: I64, mut w: Array<I64>) -> I64:
+    var plan = 0..8192
+    let length = gather(mut plan,0,b,10,10+b[8]+256*b[9])
+    let role = plan[0]-48
+    ensure((role==2 or role==3) and plan[1]==32 and plan[2]==48+b[5] and plan[3]==10)
+    var body = 0..69000
+    var unit = 0..69000
+    var at = 4
+    var n = 0
+    for i in 0..b[5]:
+        var span = 0
+        if i==b[6]:
+            span = gather(mut unit,0,target,0,total)
+        else:
+            let k = loc[i]
+            span = gather(mut unit,0,b,k,k+size3(b,k-3))
+        var left = 0
+        var right = span
+        if at<length and plan[at]==58:
+            var info = 0..3
+            bounds(plan,length,at,mut info)
+            at = info[0]
+            if info[1]>0:
+                left = boundary(unit,span,info[1])
+            if info[2]>0:
+                right = boundary(unit,span,info[2])
+        ensure(right>left)
+        n = gather(mut body,n,unit,left,right)
+    var names = 0..8192
+    var meta = 0..2
+    grants(plan,length,at,mut names,mut meta)
+    var src = 0..n+2
+    let used = gather(mut src,0,body,0,n)
+    set(mut src,n,10)
+    set(mut src,n+1,0)
+    return bound(src,used,mut w,names,meta[0],meta[1],role==3)
+
+fn storepe(w: Array<I64>, n: I64, op: I64) -> I64:
+    ensure(n>0 and n<=131072)
+    var out = 0..131072
+    var state = 10
+    if slotio(2,6,mut out,0)== -1:
+        if op==3:
+            return 9
+        for i in 0..n:
+            set(mut out,i,w[10000+i])
+        ensure(slotio(1,6,mut out,n)==n)
+        state = 11
+    if slotio(0,6,mut out,0)!=n:
+        return 8
+    for i in 0..n:
+        if out[i]!=w[10000+i]:
+            return 8
+    if op==3:
+        return 12
+    return state
+
+fn main():
+    let req = read_ints()
+    ensure(len(req)==5 and req[0]==671)
+    for j in 1..4:
+        ensure(req[j]>0 and req[j]<=255)
+    let op = req[4]
+    ensure(op>=0 and op<=3)
+    var g = 0..7
+    let m = slotio(0,0,mut g,0)
+    if m<0:
+        tell(op,1,0,0,0)
+        return
+    ensure(m==7 and g[0]==76 and g[1]==71 and g[2]==49 and g[6]<16)
+    if g[3]!=req[1] or g[4]!=req[2] or g[5]!=req[3]:
+        tell(op,2,0,0,0)
+        return
+    var rights = g[6]
+    for j in 0..op:
+        rights = rights/2
+    if rights%2==0:
+        tell(op,3,0,0,0)
+        return
+    var b = 0..131072
+    let size = slotio(0,1,mut b,0)
+    if size<0:
+        tell(op,4,0,0,0)
+        return
+    ensure(size>=14 and b[0]==76 and b[1]==65 and b[2]==49)
+    if b[3]!=req[1] or b[4]!=req[2]:
+        tell(op,5,0,0,0)
+        return
+    var loc = 0..9
+    var expected = 0..69000
+    let need = rebuild(b,size,mut loc,mut expected)
+    var actual = 0..131072
+    var have = 0
+    if op<=1:
+        have = slotio(0,5,mut actual,0)
+        if have<0:
+            tell(op,6,need,0,0)
+            return
+        var same = need==have
+        var j = 0
+        while same and j<need:
+            same = expected[j]==actual[j]
+            j = j+1
+        if not same:
+            tell(op,7,need,have,0)
+            return
+        if op==0:
+            tell(op,0,need,have,0)
+            return
+    var w = 0..540000
+    var bytes = 0
+    if op==1:
+        bytes = emitjob(b,loc,actual,have,mut w)
+    else:
+        bytes = emitjob(b,loc,expected,need,mut w)
+    let state = storepe(w,bytes,op)
+    tell(op,state,need,have,bytes)

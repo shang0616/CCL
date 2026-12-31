@@ -1,0 +1,8 @@
+fn main():
+    var b = 0..25231
+    let size = capture(mut b)
+    check(slotio(1,306,mut b,size)==size)
+    var test = 0..25231
+    check(slotio(0,306,mut test,0)==size and same(b,0,test,0,size))
+    print(b[4])
+    print(b[5])

@@ -1,0 +1,15 @@
+3 8
+:- advance
+:require stamp
+:decode error
+:unpack loadlog
+:numbers policy
+:seal baseof
+:- -
+:- -
+r permit 12
+r end 12
+r block 0
+r lib 4
+w data 12
+w packed 12

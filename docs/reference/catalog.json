@@ -349,6 +349,69 @@
       "goal": "N11",
       "contract": "experiments/witness/contract.json",
       "evidence": "docs/evidence/witness/index.json"
+    },
+    {
+      "id": "bindkit.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/bindkit/contract.json",
+      "evidence": "docs/evidence/bindkit/index.json"
+    },
+    {
+      "id": "station.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/station/contract.json",
+      "evidence": "docs/evidence/station/index.json"
+    },
+    {
+      "id": "pulse.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/pulse/contract.json",
+      "evidence": "docs/evidence/pulse/index.json"
+    },
+    {
+      "id": "tally.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N06",
+      "contract": "experiments/tally/contract.json",
+      "evidence": "docs/evidence/tally/index.json"
+    },
+    {
+      "id": "stride.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N11",
+      "contract": "experiments/stride/contract.json",
+      "evidence": "docs/evidence/stride/index.json"
+    },
+    {
+      "id": "weave.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N07",
+      "contract": "experiments/weave/contract.json",
+      "evidence": "docs/evidence/weave/index.json"
+    },
+    {
+      "id": "proofpath.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N07",
+      "contract": "experiments/proofpath/contract.json",
+      "evidence": "docs/evidence/proofpath/index.json"
+    },
+    {
+      "id": "latch.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/latch/contract.json",
+      "evidence": "docs/evidence/latch/index.json"
+    },
+    {
+      "id": "splice.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/splice/contract.json",
+      "evidence": "docs/evidence/splice/index.json"
     }
   ]
 }
