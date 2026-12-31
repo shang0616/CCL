@@ -1,0 +1,191 @@
+{
+  "id": "triage.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 690,
+    "simulated": true,
+    "learned": false,
+    "automatic_repair": false,
+    "independent_compiler": false,
+    "authenticated_roots": false
+  },
+  "usage": {
+    "calls": 198,
+    "elapsed_ms": 23220,
+    "cpu_ms": 4562.5,
+    "native_ms": 8716,
+    "scratch_snapshot_bytes": 10766137
+  },
+  "comparison": {
+    "build": {
+      "0": {
+        "n": 26,
+        "restored": 4,
+        "left": 44,
+        "new_errors": 0,
+        "reads": 52,
+        "unchanged": 48,
+        "ref_bytes": 198692,
+        "reread_bytes": 36234,
+        "tie_expected": "4",
+        "cpu_ms": 703.125,
+        "wall_ms": 1296
+      },
+      "1": {
+        "n": 26,
+        "restored": 6,
+        "left": 41,
+        "new_errors": 0,
+        "reads": 52,
+        "unchanged": 46,
+        "ref_bytes": 241466,
+        "reread_bytes": 66694,
+        "tie_expected": "6",
+        "cpu_ms": 609.375,
+        "wall_ms": 1333
+      },
+      "2": {
+        "n": 26,
+        "restored": 19,
+        "left": 17,
+        "new_errors": 0,
+        "reads": 52,
+        "unchanged": 33,
+        "ref_bytes": 196948,
+        "reread_bytes": 145877,
+        "tie_expected": "94/5",
+        "cpu_ms": 687.5,
+        "wall_ms": 1276
+      },
+      "3": {
+        "n": 26,
+        "restored": 19,
+        "left": 18,
+        "new_errors": 0,
+        "reads": 52,
+        "unchanged": 33,
+        "ref_bytes": 203545,
+        "reread_bytes": 154663,
+        "tie_expected": "19",
+        "cpu_ms": 875.0,
+        "wall_ms": 1412
+      },
+      "4": {
+        "n": 13,
+        "restored": 13,
+        "left": 0,
+        "new_errors": 0,
+        "reads": 156,
+        "unchanged": 143,
+        "ref_bytes": 564070,
+        "reread_bytes": 110554,
+        "tie_expected": "13",
+        "cpu_ms": 453.125,
+        "wall_ms": 781
+      }
+    },
+    "trail": {
+      "0": {
+        "n": 8,
+        "restored": 1,
+        "left": 9,
+        "new_errors": 0,
+        "reads": 16,
+        "unchanged": 13,
+        "ref_bytes": 64,
+        "reread_bytes": 16,
+        "tie_expected": "1",
+        "cpu_ms": 140.625,
+        "wall_ms": 212
+      },
+      "1": {
+        "n": 8,
+        "restored": 4,
+        "left": 6,
+        "new_errors": 0,
+        "reads": 16,
+        "unchanged": 10,
+        "ref_bytes": 64,
+        "reread_bytes": 32,
+        "tie_expected": "4",
+        "cpu_ms": 125.0,
+        "wall_ms": 184
+      },
+      "2": {
+        "n": 8,
+        "restored": 5,
+        "left": 3,
+        "new_errors": 0,
+        "reads": 16,
+        "unchanged": 9,
+        "ref_bytes": 64,
+        "reread_bytes": 44,
+        "tie_expected": "37/6",
+        "cpu_ms": 109.375,
+        "wall_ms": 176
+      },
+      "3": {
+        "n": 8,
+        "restored": 6,
+        "left": 2,
+        "new_errors": 0,
+        "reads": 16,
+        "unchanged": 8,
+        "ref_bytes": 64,
+        "reread_bytes": 52,
+        "tie_expected": "193/30",
+        "cpu_ms": 31.25,
+        "wall_ms": 177
+      },
+      "4": {
+        "n": 8,
+        "restored": 8,
+        "left": 0,
+        "new_errors": 0,
+        "reads": 64,
+        "unchanged": 54,
+        "ref_bytes": 256,
+        "reread_bytes": 60,
+        "tie_expected": "8",
+        "cpu_ms": 46.875,
+        "wall_ms": 172
+      }
+    },
+    "posthoc_build": {
+      "presentations": 26,
+      "groups": 12,
+      "best_fixed_pair_per_group": 20
+    }
+  },
+  "failures": {
+    "v01": "original-3 exit 2"
+  },
+  "sha256": {
+    "docs/evidence/triage/b01/result.json": "924b2cec96dfc0e9237c2c63562243891d1bbad225feb82ff971cd7afa64e13a",
+    "docs/evidence/triage/b02/result.json": "ba058de545750ccbbb9e9d38a4126451615b171744775f8758176c0bf2888896",
+    "docs/evidence/triage/inputs.zip": "6169d41f9a94d88bd8ebcc11f83d84ba72979b426da5b3d73460d25d614fa81b",
+    "docs/evidence/triage/v01/result.json": "88c060bcfda9dad8abb3b7a88c8745fc06bb2d1c051858a399224eed0923b6bd",
+    "docs/evidence/triage/v02/result.json": "fe8bf01cde78dd4cefc45bf34d97517de06e4d27ff23511a4f5b014f6774d873",
+    "docs/evidence/triage/v03/result.json": "7aa4ab64511675fe517e93c16abe5fbd0d10a4bf897eb3d6d97c2f66335bcf76",
+    "docs/evidence/triage/v04/result.json": "0120272992e734b198a286abb2ee50936b6a3ee15ad68bd6e1739b0e3355dcd6",
+    "docs/evidence/triage/v05/result.json": "2d6df77b69ee31687b064e7bba5481df491abb78ec84eea240c1d2a97046ffb8",
+    "docs/evidence/triage/v06/CCL-Triage-1.zip": "914281f13d0370a5f3e8d4c801499976c0d6d96f4eb8eed270b283075cf4b1a2",
+    "docs/evidence/triage/v06/result.json": "2445611eb12ceef2f8c8bd2f48babc28cac3bf0fda409afc74651f067ccf1dbb",
+    "experiments/triage/build.ps1": "f90372d5ec96e52928189a6a28d6cca8e3301a84319018ef62b25612f584662d",
+    "experiments/triage/compare.ps1": "dc077f5a30d218385fff6245c9a02f1b753a02a61baf2977d76313ca9c3f3abb",
+    "experiments/triage/contract.json": "8b842478eb3cc81ca92344afd4174b2f67d6a8b4ac8076c922b75d227617fcac",
+    "experiments/triage/control.ps1": "703a49e69406b742035fb9e4fd2a385010e50c3a17faa772ba7e2750ef7833dc",
+    "experiments/triage/edges.ps1": "1d4df6ff95a597a4abe63c5a1c4aa11fdea736f84036907082156ee8eb294e8f",
+    "experiments/triage/fixture.ps1": "7fe1e79aa81d3cd5de45028c0c26eaf10058a845774d61b7bf75e85426a3e43a",
+    "experiments/triage/ship.ps1": "70bb109a25c4576a24f004b405ac2ab1b15e03fa46a4b0ae4d068e95a5ffff9e",
+    "experiments/triage/support.ps1": "fc909586c47262b330d204f77fcc37923c4ddc5b7e772ffe3dcb4f654e18d6fc",
+    "experiments/triage/trails.ps1": "6bd9c5f85df6c02d13c32bf0abbe8e0baee56076c685326e381ec6cb9e9ceb5a",
+    "experiments/triage/transfer.ps1": "75df5c67a2223e9e1cb2e5e8a8917eebf8bed83dd1414a26324936652013bb0c",
+    "triage/build.cclng": "ec19acdf393470911cfc549833a8af1b34d7e0c56370721418e4e02a3148f5c9",
+    "triage/build.plan": "77205f3e8848c39961856c3956493d5c43da735932f4288361c95c3ec732564c",
+    "triage/choose.cclng": "ff1c7ac2c08913ed8da0a89d5e95ea9b0905b42dbf19aa437cb250569dad6c38",
+    "triage/trail.cclng": "606c53219f12027f6e3470e547aa8093a5f6c803a5a4f5498f5afe37f1d55c1c",
+    "triage/trail.plan": "f2942447a4fae249036bb9c2de0fd0e02967396400f09b80bbfde2cbd17c99b5",
+    "triage/使用说明.txt": "8b1577a3675ec89ec1c9aa64276e022a5c0f9dbc7f811705894482614b88dbcd"
+  }
+}

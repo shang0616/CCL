@@ -1,0 +1,66 @@
+fn save(p: Array<I64>, mut out: Array<I64>) -> I64:
+    let mode = p[5]
+    let pos = p[4]*2
+    var row = 0..4
+    if mode==4 or mode==5:
+        for i in 0..8:
+            ensure(slotio(0,1+i,mut row,0)==4)
+            if mode==4:
+                set(mut out,6+i,cell(row[pos],row[pos+1]))
+            else:
+                for j in 0..4:
+                    set(mut out,6+4*i+j,row[j])
+        if mode==4:
+            return 14
+        return 38
+    var k = p[3]
+    var value = 0
+    var count = 0
+    var posmask = 0
+    var negmask = 0
+    var seen = 0
+    while k!=16 and (value!=3 or mode==3 or mode==6):
+        ensure(k<8 and seen/bit(k)%2==0)
+        seen = seen+bit(k)
+        ensure(slotio(0,1+k,mut row,0)==4)
+        let s = row[pos]
+        let entry = cell(s,row[pos+1])
+        value = unite(value,s)
+        if mode==6:
+            if s%2==1:
+                posmask = posmask+bit(k)
+            if s>=2:
+                negmask = negmask+bit(k)
+        if mode==1:
+            set(mut out,6+count,cell(value,row[pos+1]))
+        if mode==2 or mode==3:
+            set(mut out,6+count,entry)
+        k = row[pos+1]
+        count = count+1
+    if mode==6:
+        set(mut out,6,posmask)
+        set(mut out,7,negmask)
+        return 8
+    if mode==0:
+        set(mut out,6,value)
+        return 7
+    return 6+count
+
+fn main():
+    let r = read_ints()
+    var p = 0..8
+    ensure(len(r)==2 and r[0]==720)
+    if allowed(mut p,r[1],1)==false:
+        print(727)
+        return
+    var out = 0..38
+    var check = 0..38
+    ensure(slotio(2,9,mut check,0)== -1)
+    for i in 0..6:
+        set(mut out,i,p[i])
+    let n = save(p,mut out)
+    ensure(slotio(1,9,mut out,n)==n and slotio(0,9,mut check,0)==n)
+    for i in 0..n:
+        ensure(out[i]==check[i])
+    print(721)
+    print(n)

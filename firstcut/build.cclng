@@ -1,0 +1,56 @@
+# Read declaration cuts exactly as Bind does. Record how many top-level
+# functions each slice supplies. No lookup by file name, edit or job id.
+fn compute(slots: I64, use: Array<I64>, mut w: Array<I64>, mut map: Array<I64>) -> I64:
+    var d = 0..8210
+    let m = slotio(0,1,mut d,0)
+    ensure(m>=6 and d[0]>0 and d[0]<=9)
+    let first = 1+d[0]
+    ensure(m>=first+4 and (d[first]==50 or d[first]==51))
+    ensure(d[first+1]==32 and d[first+2]==48+d[0] and d[first+3]==10)
+    var at = first+4
+    var u = 0..69000
+    var body = 0..69000
+    var used = 0
+    var funcs = d[first]-49
+    set(mut map,0,d[0])
+    for i in 0..d[0]:
+        let k = d[i+1]
+        ensure(k<slots)
+        let n = slotio(0,3+k+16*use[k],mut u,0)
+        ensure(n>=4 and u[n-1]==10)
+        var a = 0
+        var b = n
+        if at<m and d[at]==58:
+            var pair = 0..3
+            bounds(d,m,at,mut pair)
+            at = pair[0]
+            if pair[1]>0:
+                a = boundary(u,n,pair[1])
+            if pair[2]>0:
+                b = boundary(u,n,pair[2])
+        ensure(a<b and used+b-a<=69000)
+        set(mut map,1+i,k)
+        set(mut map,20+i,funcs)
+        for p in a..b:
+            if (p==a or u[p-1]==10) and p+3<b and u[p]==102 and u[p+1]==110 and u[p+2]==32:
+                funcs = funcs+1
+            set(mut body,used+p-a,u[p])
+        used = used+b-a
+        ensure(funcs>map[20+i])
+    var text = 0..used+2
+    for i in 0..used:
+        set(mut text,i,body[i])
+    set(mut text,used,10)
+    set(mut text,used+1,0)
+    var names = 0..8192
+    var meta = 0..2
+    grants(d,m,at,mut names,mut meta)
+    let size = bound(text,used,mut w,names,meta[0],meta[1],d[first]==51)
+    ensure(funcs==w[2])
+    # Entry addresses are the actual emitter cursor, before the binding table.
+    for j in 0..d[0]:
+        let pos = w[1025+16*map[20+j]]
+        ensure(pos>=512 and pos<size)
+        set(mut map,20+j,pos)
+    set(mut map,20+d[0],w[0]-16*meta[0])
+    return size

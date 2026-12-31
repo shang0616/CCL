@@ -1,0 +1,30 @@
+# Two contexts per object. A report supplies positive and/or negative
+# support and a pointer to another report. Stop on conflict or sentinel.
+fn evaluate(j: I64, slots: I64, swaps: Array<I64>, mut t: Array<I64>) -> I64:
+    var job = 0..2
+    ensure(slotio(0,1+j,mut job,0)==2 and job[0]<slots and job[1]<2)
+    var k = job[0]
+    let p = job[1]*2
+    var a = 0
+    var b = 0
+    var item = 0..4
+    while k!=16 and a+b<2:
+        ensure(k<slots and t[32*j+2*k+1]==0)
+        ensure(slotio(0,9+k+16*swaps[k],mut item,0)==4)
+        set(mut t,32*j+2*k,p)
+        set(mut t,32*j+2*k+1,p+2)
+        let value = item[p]
+        ensure(value<=3)
+        if value%2==1:
+            a = 1
+        if value>=2:
+            b = 1
+        k = item[p+1]
+    var ref = 0..2
+    ensure(slotio(0,5+j,mut ref,0)==2 and ref[0]<=1 and ref[1]<=1)
+    print(2)
+    print(a)
+    print(b)
+    if a==ref[0] and b==ref[1]:
+        return 0
+    return 1

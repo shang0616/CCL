@@ -1,0 +1,28 @@
+CCL FirstCut 1 | Windows x64 | 在全新目录解压，使用 cmd.exe 逐行运行。每步仅在退出码为 0 时继续。
+仅限包内预置样本。两个诊断只读，生成的候选映像仅在内存中比较，不启动、不部署。
+需要随包的 Station 种子、CCS1 和 Windows。bin 为空目录。不要用 PowerShell 的 echo 替换 cmd 管道。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..
+copy /b source build\source
+copy /b source capture\source
+copy /b source trail\source
+cd build
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+cd ..\capture
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+copy /b gold ..\trail\gold
+cd ..\trail
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+
+build 在真实编译时定位输出前缀差异。capture 对旧证据链生成 16 字节记录（705 16，只可新建），trail 在改道后主动核对该记录。
+702 后为版本、策略、预算、参照长度。每次计算列出长度、访问数与各槽位的起止偏移。710 为检查的边界序号、字节偏移和相等位（-1 相同）。712 为取副本的槽号、两份长度及比较码。713 之后为是否代入及重算。两次诊断各选择槽 1，最后两数分别为 -1 8、-1 7，表示与保留记录一致及合成费用。记录可能错误，一致不证明真值。

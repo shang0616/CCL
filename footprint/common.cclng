@@ -1,0 +1,23 @@
+# Polarity and successor are independent. The next field is never a vote.
+fn unite(x: I64, y: I64) -> I64:
+    var z = 0
+    if x%2==1 or y%2==1:
+        z = 1
+    if x>=2 or y>=2:
+        z = z+2
+    return z
+
+fn bit(k: I64) -> I64:
+    var n = 1
+    for i in 0..k:
+        n = n*2
+    return n
+
+fn cell(s: I64, k: I64) -> I64:
+    ensure(s>=0 and s<4 and ((k>=0 and k<8) or k==16))
+    return k*4+s
+
+fn allowed(mut p: Array<I64>, epoch: I64, role: I64) -> Bool:
+    if slotio(0,0,mut p,0)!=8:
+        return false
+    return p[0]==81 and p[1]==1 and p[2]==epoch and epoch>0 and p[3]<8 and p[4]<2 and p[5]<7 and p[6]<=2 and p[7]==role

@@ -1,0 +1,35 @@
+# Trace of cumulative support in a chosen context, optionally with routing.
+# Never regenerate the old result by following today's route.
+fn compute(slots: I64, use: Array<I64>, mut w: Array<I64>, mut map: Array<I64>) -> I64:
+    var d = 0..3
+    ensure(slotio(0,1,mut d,0)==3 and d[0]<slots and d[1]<2 and d[2]<=1)
+    var k = d[0]
+    let p = d[1]*2
+    var a = 0
+    var b = 0
+    var v = 0
+    var n = 0
+    var item = 0..4
+    while k!=16 and a+b<2:
+        ensure(k<slots and v<slots)
+        for j in 0..v:
+            ensure(map[1+j]!=k)
+        set(mut map,1+v,k)
+        set(mut map,20+v,n)
+        ensure(slotio(0,3+k+16*use[k],mut item,0)==4)
+        let sign = item[p]
+        ensure(sign<4)
+        if sign%2==1:
+            a = 1
+        if sign>1:
+            b = 1
+        k = item[p+1]
+        set(mut w,10000+n,a+2*b)
+        n = n+1
+        if d[2]==1:
+            set(mut w,10000+n,k)
+            n = n+1
+        v = v+1
+    set(mut map,0,v)
+    set(mut map,20+v,n)
+    return n

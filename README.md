@@ -6,13 +6,16 @@
 
 ## 当前能做什么
 
-[Splice 1 源包](docs/evidence/splice/v05/CCL-Splice-1.zip) 在 Windows x64 上用一份受信父代、原始模块和局部变更重建核准编译器与 Tally 主程序。按[操作说明](splice/使用说明.txt)在新目录运行。包内没有新版目标单元全文或成品。核准只对指定范围有效，其他输入出错仍可能改变成品。
+[Footprint 1 源包](docs/evidence/footprint/v04/CCL-Footprint-1.zip) 在 Windows x64 上重建两个 CCL 程序。一个保存推导记录，另一个在新进程中定位变化，模拟撤回，并在证据不足时按许可补查。按[操作说明](footprint/使用说明.txt)可复现一次补查和一次改道定位。
 
 在 **Windows x64** 上，[Station 1](#运行-station-1) 只需可信的 `station.exe` 与 `source`，一次调用就能重建下一代工作目录。新一代可以继续重建和编译，也能接续上一代的模拟任务和中文约定。原生包重建与运行无需 Python、Rust、C++、GCC 或 LLVM。初始信任与外部核验见[自举记录](docs/research/bootstrap.md#由-ccl-组装并核对下一代)。
 
 |想验证的问题|试验包与操作|实际结果|
 |---|---|---|
-|局部修改后哪些结论仍然有效？|[Splice 实测](docs/research/bootstrap.md#父代与局部变更) · [换入独立副本](docs/evidence/splice/v07/result.json)|同一处修改改变主程序镜像，取证端镜像保持不变。另一个被引用模块出错时，单查改动模块会漏检。|
+|哪些历史值得保留？|[Footprint 对照](docs/research/fidelity.md#哪些历史足以复查) · [账本](docs/evidence/footprint/index.json)|同样 40 B 净记录，保留本行贡献比累计值多答对 54 个撤回问题。错误补充材料仍可误导复核。|
+|同样显示失败，怎样区分？|[FirstCut 源包](docs/evidence/firstcut/v06/CCL-FirstCut-1.zip) · [对照](docs/research/bootstrap.md#按差异选择下一次检查) · [账本](docs/evidence/firstcut/index.json)|逐次选前缀在两组单处改动中恢复 7/7、8/8。直接获准读取首差位置时更省。|
+|只有两次复查机会，先查什么？|[Triage 源包](docs/evidence/triage/v06/CCL-Triage-1.zip) · [实测](docs/research/bootstrap.md#按实际依赖选择复查) · [原始账本](docs/evidence/triage/index.json)|26 个构建呈现中，按序恢复 4 个，按单元或区间计分各恢复 19 个。|
+|局部修改后哪些结论仍然有效？|[Splice 源包](docs/evidence/splice/v05/CCL-Splice-1.zip) · [操作](splice/使用说明.txt) · [实测](docs/research/bootstrap.md#父代与局部变更)|同一处修改改变主程序镜像，取证端镜像保持不变。单查改动模块会漏检其他依赖错误。|
 |没有成功回执还能继续吗？|[Latch 源包](docs/evidence/latch/v03/CCL-Latch-1.zip) · [操作](latch/使用说明.txt) · [实际断流](docs/evidence/latch/v04/result.json)|两个进程均以 9 退出。重新核对后，一处镜像完整，另一处没有产物。|
 |旧依据失效，还能保留答案吗？|[ProofPath 源包](docs/evidence/proofpath/v08/CCL-ProofPath-1.zip) · [操作](proofpath/使用说明.txt) · [对照](docs/research/bootstrap.md#旧证明与新许可)|34 个请求中，10 次复核原路径，11 次换路径，13 次全算。未证明提速。|
 |一项待批会拖住哪些任务？|[Weave 源包](docs/evidence/weave/v07/CCL-Weave-1.zip) · [操作](weave/使用说明.txt) · [对照](docs/research/bootstrap.md#未结任务与实际依据)|六项示例中，整队停等、等齐全部输入、按充分依据放行分别完成 0、2、4 项。|
@@ -77,6 +80,9 @@ echo 0|station.exe
 在下载目录可用 `Get-FileHash .\CCL-Root-1.zip -Algorithm SHA256` 核对摘要。下方的 `Root/`、`Renew/` 分别代表各自的解压根目录。换代时另核对生成的 `old/start.exe`，再决定是否复制。
 
 ```text
+2c5e80c479e0ec1d978f59a0020d13b6cba36274780c26f313c60999f819baa2  CCL-Footprint-1.zip
+11ae7679a03eaeeca67ff6b49256d31d9d6258c8d5517853b61191c44afb4b7f  CCL-FirstCut-1.zip
+914281f13d0370a5f3e8d4c801499976c0d6d96f4eb8eed270b283075cf4b1a2  CCL-Triage-1.zip
 dad374432b793e20a8e82dc7e3c1705f96c7f6812980f009d92f2696a304cd43  CCL-Splice-1.zip
 cbe18a7d52eb03a1115905abaf2de81a274a3ac9a711c0d5a3b4a877dd5ed739  CCL-Latch-1.zip
 6e8991247c708ba6198032fd2a85d2df687cbf117914904a04a36666930a990f  CCL-ProofPath-1.zip

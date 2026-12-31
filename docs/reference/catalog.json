@@ -412,6 +412,27 @@
       "goal": "N13",
       "contract": "experiments/splice/contract.json",
       "evidence": "docs/evidence/splice/index.json"
+    },
+    {
+      "id": "triage.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N08",
+      "contract": "experiments/triage/contract.json",
+      "evidence": "docs/evidence/triage/index.json"
+    },
+    {
+      "id": "firstcut.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N08",
+      "contract": "experiments/firstcut/contract.json",
+      "evidence": "docs/evidence/firstcut/index.json"
+    },
+    {
+      "id": "footprint.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N20",
+      "contract": "experiments/footprint/contract.json",
+      "evidence": "docs/evidence/footprint/index.json"
     }
   ]
 }

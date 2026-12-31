@@ -1,0 +1,31 @@
+CCL Footprint 1 · Windows x64
+解压到新目录，在 cmd.exe 逐行运行。每步仅在退出码 0 时继续。只用包内样本。capture 写一次新记录，review 只读。
+默认信任 Station 和给定来源。模拟撤回不改变现实证据，标识匹配无法防止内容错误。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..
+copy /b source capture\source
+copy /b source review\source
+cd capture
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+copy /b record ..\review\record
+cd ..\review
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+cd ..\reroute\before
+..\..\capture\linked.exe < query.ints
+copy /b record ..\after\record
+cd ..\after
+..\..\review\linked.exe < query.ints
+
+第一个例子原先遇到冲突就停。撤去 5 号贡献后，旧记录缺失后半段，review 按需查 2、7 两行，末尾为 725 2 725 7 726 0 3 2。
+第二个例子两次终值相同。review 找到 1 号去向变化，在内存换回旧去向再走，前十数为 724 2 1 1 1 1 2 1 1 -2。
+
+721 后是含头长度。724 后依次为保留方案、旧值、现值、首次累计或去向差异、首次原始差异、变更种类（贡献 1，去向 2，两者 3）、试换结果、原始路径恢复标志、旧版另一语境结果。位置 -1 表示相同，-2 表示无结论。
+随后为单撤 0 至 7、双撤按编号字典序的 36 个结果。仅取消该点正负贡献，保留去向。0 无支持，1 正，2 负，3 冲突。725 为补查槽，726 后为状态、模拟结果、补查次数。状态 0 算完，1 不完整，2 缺件，3 标识或内容格式异常。727 拒绝。

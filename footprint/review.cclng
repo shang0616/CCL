@@ -1,0 +1,212 @@
+# Map the saved rows back to source ids. -1 explicitly means unrecorded.
+fn decode(r: Array<I64>, n: I64, mut old: Array<I64>):
+    let m = r[5]
+    for i in 0..8:
+        set(mut old,i,-1)
+    if m==0 or m==6:
+        ensure((m==0 and n==7 and r[6]<4) or (m==6 and n==8))
+        return
+    if m==4 or m==5:
+        ensure((m==4 and n==14) or (m==5 and n==38))
+        for i in 0..8:
+            if m==4:
+                let v = r[6+i]
+                set(mut old,i,cell(v%4,v/4))
+            else:
+                let j = 6+4*i+2*r[4]
+                set(mut old,i,cell(r[j],r[j+1]))
+        return
+    ensure(n>=7 and n<=14)
+    var k = r[3]
+    var value = 0
+    for i in 6..n:
+        ensure(k<8 and old[k]== -1 and (value!=3 or m==3))
+        let v = r[i]
+        value = unite(value,v%4)
+        ensure(m!=1 or value==v%4)
+        set(mut old,k,cell(v%4,v/4))
+        k = v/4
+    ensure(k==16 or (m!=3 and value==3 and old[k]== -1))
+
+fn score(rows: Array<I64>, root: I64) -> I64:
+    var k = root
+    var z = 0
+    var visits = 0
+    while k!=16 and z!=3:
+        ensure(visits<8 and rows[k]>=0)
+        z = unite(z,rows[k]%4)
+        k = rows[k]/4
+        visits = visits+1
+    return z
+
+# Compare only the common prefix through the original decision.
+# A matching verdict alone never establishes equality of old observations.
+fn first(a: Array<I64>, b: Array<I64>, root: I64, raw: Bool) -> I64:
+    var k = root
+    var z = 0
+    while k!=16 and z!=3:
+        let x = a[k]
+        let y = b[k]
+        ensure(x>=0 and y>=0)
+        if x/4!=y/4 or (raw and x!=y) or unite(z,x%4)!=unite(z,y%4):
+            return k
+        z = unite(z,x%4)
+        k = x/4
+    return -1
+
+fn diagnose(old: Array<I64>, mut now: Array<I64>, root: I64, m: I64):
+    var visible = -2
+    var local = -2
+    var kind = 0
+    var answer = -2
+    var same = -2
+    if m>=1 and m<=5:
+        visible = first(old,now,root,false)
+    if m>=2 and m<=5:
+        local = first(old,now,root,true)
+        if local>=0:
+            let x = old[local]
+            let y = now[local]
+            if x%4!=y%4:
+                kind = 1
+            if x/4!=y/4:
+                kind = kind+2
+            set(mut now,local,x)
+            answer = score(now,root)
+            same = 0
+            if first(old,now,root,true)== -1:
+                same = 1
+            set(mut now,local,y)
+    print(visible)
+    print(local)
+    print(kind)
+    print(answer)
+    print(same)
+
+# An unseen suffix may restore support. A cumulative step can hide a backup.
+# For each polarity, compare mandatory with possible surviving support.
+fn removevotes(r: Array<I64>, old: Array<I64>, a: I64, b: I64) -> I64:
+    let m = r[5]
+    if m==0:
+        if r[6]==0 or a<0:
+            return r[6]
+        return -2
+    var low = 0
+    if m==6:
+        for i in 0..8:
+            if i!=a and i!=b:
+                low = unite(low,r[6]/bit(i)%2+2*(r[7]/bit(i)%2))
+        return low
+    var high = 0
+    var k = r[3]
+    var prior = 0
+    var visits = 0
+    while k!=16 and low!=3:
+        if old[k]<0:
+            return -2
+        ensure(visits<8)
+        let s = old[k]%4
+        if k!=a and k!=b:
+            high = unite(high,s)
+            if m==1:
+                low = unite(low,s-prior)
+            else:
+                low = high
+        prior = s
+        k = old[k]/4
+        visits = visits+1
+    if low!=high:
+        return -2
+    return low
+
+# Only the truncated raw record may request a missing suffix. Read the next
+# old row, never today's interpretation. A failed request also consumes credit.
+fn finishquery(r: Array<I64>, old: Array<I64>, a: I64, credit: I64):
+    var value = removevotes(r,old,a,-1)
+    var used = 0
+    var status = 0
+    if value<0:
+        status = 1
+    if status==1 and r[5]==2:
+        var k = r[3]
+        var seen = 0
+        var z = 0
+        var row = 0..5
+        while k!=16 and z!=3 and status==1:
+            ensure(k<8 and seen/bit(k)%2==0)
+            seen = seen+bit(k)
+            var v = old[k]
+            if v<0:
+                if used==credit:
+                    print(726)
+                    print(1)
+                    print(-2)
+                    print(used)
+                    return
+                print(725)
+                print(k)
+                used = used+1
+                let count = slotio(0,10+k,mut row,0)
+                if count!=5:
+                    status = 2
+                else:
+                    if row[0]!=r[2] or row[1]!=r[4] or row[2]!=k or row[3]>3 or (row[4]>=8 and row[4]!=16):
+                        status = 3
+                    else:
+                        v = cell(row[3],row[4])
+            if status==1:
+                if k!=a:
+                    z = unite(z,v%4)
+                k = v/4
+        if status==1:
+            value = z
+            status = 0
+    print(726)
+    print(status)
+    print(value)
+    print(used)
+
+fn main():
+    let q = read_ints()
+    ensure(len(q)==3 and q[0]==722 and q[2]>=0 and q[2]<8)
+    var p = 0..8
+    if not allowed(mut p,q[1],2):
+        print(727)
+        return
+    var r = 0..38
+    let n = slotio(0,1,mut r,0)
+    if n<7:
+        print(727)
+        return
+    for i in 0..6:
+        if r[i]!=p[i]:
+            print(727)
+            return
+    var old = 0..8
+    decode(r,n,mut old)
+    var now = 0..8
+    let j = 2*p[4]
+    var row = 0..4
+    var other = 0..8
+    for i in 0..8:
+        ensure(slotio(0,2+i,mut row,0)==4)
+        set(mut now,i,cell(row[j],row[j+1]))
+        if r[5]==5:
+            let h = 6+4*i+2-j
+            set(mut other,i,cell(r[h],r[h+1]))
+    print(724)
+    print(p[5])
+    print(removevotes(r,old,-1,-1))
+    print(score(now,p[3]))
+    diagnose(old,mut now,p[3],p[5])
+    if r[5]==5:
+        print(score(other,p[3]))
+    else:
+        print(-2)
+    for i in 0..8:
+        print(removevotes(r,old,i,-1))
+    for i in 0..8:
+        let start = i+1
+        for k in start..8:
+            print(removevotes(r,old,i,k))
+    finishquery(r,old,q[2],p[6])

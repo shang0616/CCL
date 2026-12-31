@@ -1,0 +1,110 @@
+# Identical selector in both applications. Only the failed bits,
+# observed intervals, budget and declared root classes affect ranking.
+fn strength(jobs: I64, slot: I64, pos: I64, t: Array<I64>) -> I64:
+    var f = 0
+    var n = 0
+    for j in 0..jobs:
+        let z = 32*j+2*slot
+        if t[z+1]>0 and (pos<0 or (pos>=t[z] and pos<t[z+1])):
+            n = n+1
+            f = f+t[128+j]
+    if n==0:
+        return 0
+    return 12*f*f/n
+
+fn rating(jobs: I64, slot: I64, mode: I64, t: Array<I64>) -> I64:
+    if mode==0:
+        return 1
+    let value = strength(jobs,slot,-1,t)
+    if mode==1 and value>0:
+        return 1
+    if mode<3:
+        return value
+    var best = 0
+    for j in 0..jobs:
+        for side in 0..2:
+            let at = t[32*j+2*slot+side]
+            let v = strength(jobs,slot,at,t)
+            if v>best:
+                best = v
+    return best
+
+fn observeall(jobs: I64, slots: I64, swaps: Array<I64>, mut t: Array<I64>) -> I64:
+    # A CCL range initially contains its indices.
+    for i in 0..132:
+        set(mut t,i,0)
+    var count = 0
+    for j in 0..jobs:
+        let v = evaluate(j,slots,swaps,mut t)
+        print(v)
+        count = count+v
+        set(mut t,128+j,v)
+        for p in 0..32:
+            print(t[32*j+p])
+    return count
+
+fn consult(k: I64) -> I64:
+    var a = 0..69000
+    var b = 0..69000
+    let n = slotio(0,9+k,mut a,0)
+    let m = slotio(0,25+k,mut b,0)
+    print(k)
+    print(n)
+    print(m)
+    ensure(n>=1)
+    if m<1:
+        return 0
+    if n!=m:
+        return 2
+    for i in 0..n:
+        if a[i]!=b[i]:
+            return 2
+    return 1
+
+fn main():
+    let r = read_ints()
+    ensure(len(r)==4 and r[0]==690 and r[2]>=0 and r[2]<=3 and r[3]>=0)
+    var d = 0..22
+    let m = slotio(0,0,mut d,0)
+    ensure(m>=7 and d[0]==69 and d[1]==1 and d[2]>0)
+    let jobs = d[3]
+    let slots = d[4]
+    ensure(jobs>0 and jobs<=4 and slots>0 and slots<=16 and m==6+slots and d[5]<=slots)
+    if r[1]!=d[2] or r[3]>d[5]:
+        print(693)
+        return
+    for i in 0..slots:
+        ensure(d[6+i]<=2)
+    print(691)
+    print(r[1])
+    print(r[2])
+    print(r[3])
+    var t = 0..132
+    var swaps = 0..16
+    for i in 0..16:
+        set(mut swaps,i,0)
+    let count = observeall(jobs,slots,swaps,mut t)
+    var changed = 0
+    if count>0:
+        for q in 0..r[3]:
+            var best = 0
+            var k = -1
+            for i in 0..slots:
+                if d[6+i]==2:
+                    let v = rating(jobs,i,r[2],t)
+                    if v>best:
+                        best = v
+                        k = i
+            if k>=0:
+                set(mut d,6+k,0)
+                let action = consult(k)
+                print(action)
+                if action==2:
+                    set(mut swaps,k,1)
+                    changed = 1
+    print(-1)
+    print(changed)
+    if changed==1:
+        var after = 0..132
+        let residual = observeall(jobs,slots,swaps,mut after)
+        print(residual)

@@ -1,0 +1,561 @@
+{
+  "id": "firstcut.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 701,
+    "simulated": true,
+    "learned": false,
+    "automatic_repair": false,
+    "independent_compiler": false,
+    "authenticated_roots": false,
+    "blind": false
+  },
+  "usage": {
+    "calls": 173,
+    "elapsed_ms": 20758,
+    "cpu_ms": 3250.0,
+    "native_ms": 7847,
+    "scratch_snapshot_bytes": 5379562
+  },
+  "comparison": {
+    "meter": {
+      "order": {
+        "recovered": 2,
+        "fee": 51,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 14,
+        "copy_bytes": 73325,
+        "reference_bytes": 154112,
+        "cases": 7,
+        "cpu_ms": 140.625,
+        "wall_ms": 454
+      },
+      "fixed": {
+        "recovered": 4,
+        "fee": 53,
+        "extra_tests": 21,
+        "prefix_span_bytes": 179683,
+        "copies": 7,
+        "copy_bytes": 36157,
+        "reference_bytes": 154112,
+        "cases": 7,
+        "cpu_ms": 203.125,
+        "wall_ms": 349
+      },
+      "adaptive": {
+        "recovered": 7,
+        "fee": 55,
+        "extra_tests": 20,
+        "prefix_span_bytes": 191908,
+        "copies": 7,
+        "copy_bytes": 29301,
+        "reference_bytes": 154112,
+        "cases": 7,
+        "cpu_ms": 156.25,
+        "wall_ms": 292
+      },
+      "offset": {
+        "recovered": 7,
+        "fee": 42,
+        "extra_tests": 7,
+        "prefix_span_bytes": 0,
+        "copies": 7,
+        "copy_bytes": 29301,
+        "reference_bytes": 154112,
+        "cases": 7,
+        "cpu_ms": 125.0,
+        "wall_ms": 303
+      },
+      "all": {
+        "recovered": 7,
+        "fee": 161,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 49,
+        "copy_bytes": 205107,
+        "reference_bytes": 154112,
+        "cases": 7,
+        "cpu_ms": 171.875,
+        "wall_ms": 337
+      }
+    },
+    "reader": {
+      "order": {
+        "recovered": 1,
+        "fee": 15,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 4,
+        "copy_bytes": 71438,
+        "reference_bytes": 26624,
+        "cases": 2,
+        "cpu_ms": 46.875,
+        "wall_ms": 71
+      },
+      "fixed": {
+        "recovered": 2,
+        "fee": 14,
+        "extra_tests": 4,
+        "prefix_span_bytes": 12262,
+        "copies": 2,
+        "copy_bytes": 3903,
+        "reference_bytes": 26624,
+        "cases": 2,
+        "cpu_ms": 46.875,
+        "wall_ms": 88
+      },
+      "adaptive": {
+        "recovered": 2,
+        "fee": 14,
+        "extra_tests": 4,
+        "prefix_span_bytes": 12262,
+        "copies": 2,
+        "copy_bytes": 3903,
+        "reference_bytes": 26624,
+        "cases": 2,
+        "cpu_ms": 46.875,
+        "wall_ms": 85
+      },
+      "offset": {
+        "recovered": 2,
+        "fee": 12,
+        "extra_tests": 2,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 3903,
+        "reference_bytes": 26624,
+        "cases": 2,
+        "cpu_ms": 31.25,
+        "wall_ms": 85
+      },
+      "all": {
+        "recovered": 2,
+        "fee": 22,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 6,
+        "copy_bytes": 77382,
+        "reference_bytes": 26624,
+        "cases": 2,
+        "cpu_ms": 31.25,
+        "wall_ms": 89
+      }
+    },
+    "layout": {
+      "order": {
+        "recovered": 0,
+        "fee": 7,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 10475,
+        "reference_bytes": 22016,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 34
+      },
+      "fixed": {
+        "recovered": 0,
+        "fee": 7,
+        "extra_tests": 3,
+        "prefix_span_bytes": 25703,
+        "copies": 1,
+        "copy_bytes": 5067,
+        "reference_bytes": 22016,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 33
+      },
+      "adaptive": {
+        "recovered": 0,
+        "fee": 6,
+        "extra_tests": 2,
+        "prefix_span_bytes": 13599,
+        "copies": 1,
+        "copy_bytes": 5067,
+        "reference_bytes": 22016,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 33
+      },
+      "offset": {
+        "recovered": 0,
+        "fee": 2,
+        "extra_tests": 1,
+        "prefix_span_bytes": 0,
+        "copies": 0,
+        "copy_bytes": 0,
+        "reference_bytes": 22016,
+        "cases": 1,
+        "cpu_ms": 0.0,
+        "wall_ms": 35
+      },
+      "all": {
+        "recovered": 1,
+        "fee": 23,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 7,
+        "copy_bytes": 29301,
+        "reference_bytes": 22016,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 38
+      }
+    },
+    "support": {
+      "order": {
+        "recovered": 2,
+        "fee": 58,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 16,
+        "copy_bytes": 64,
+        "reference_bytes": 64,
+        "cases": 8,
+        "cpu_ms": 140.625,
+        "wall_ms": 366
+      },
+      "fixed": {
+        "recovered": 4,
+        "fee": 60,
+        "extra_tests": 24,
+        "prefix_span_bytes": 96,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 64,
+        "cases": 8,
+        "cpu_ms": 156.25,
+        "wall_ms": 373
+      },
+      "adaptive": {
+        "recovered": 8,
+        "fee": 64,
+        "extra_tests": 24,
+        "prefix_span_bytes": 96,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 64,
+        "cases": 8,
+        "cpu_ms": 156.25,
+        "wall_ms": 492
+      },
+      "offset": {
+        "recovered": 8,
+        "fee": 48,
+        "extra_tests": 8,
+        "prefix_span_bytes": 0,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 64,
+        "cases": 8,
+        "cpu_ms": 203.125,
+        "wall_ms": 330
+      },
+      "all": {
+        "recovered": 8,
+        "fee": 208,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 64,
+        "copy_bytes": 256,
+        "reference_bytes": 64,
+        "cases": 8,
+        "cpu_ms": 125.0,
+        "wall_ms": 300
+      }
+    },
+    "link": {
+      "order": {
+        "recovered": 1,
+        "fee": 8,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 8,
+        "reference_bytes": 16,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 41
+      },
+      "fixed": {
+        "recovered": 1,
+        "fee": 8,
+        "extra_tests": 3,
+        "prefix_span_bytes": 12,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 16,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 37
+      },
+      "adaptive": {
+        "recovered": 1,
+        "fee": 7,
+        "extra_tests": 2,
+        "prefix_span_bytes": 6,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 16,
+        "cases": 1,
+        "cpu_ms": 0.0,
+        "wall_ms": 31
+      },
+      "offset": {
+        "recovered": 1,
+        "fee": 6,
+        "extra_tests": 1,
+        "prefix_span_bytes": 0,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 16,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 38
+      },
+      "all": {
+        "recovered": 1,
+        "fee": 26,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 16,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 35
+      }
+    },
+    "mask": {
+      "order": {
+        "recovered": 1,
+        "fee": 8,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 8,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 55
+      },
+      "fixed": {
+        "recovered": 0,
+        "fee": 7,
+        "extra_tests": 3,
+        "prefix_span_bytes": 12,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 32
+      },
+      "adaptive": {
+        "recovered": 1,
+        "fee": 8,
+        "extra_tests": 3,
+        "prefix_span_bytes": 7,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 42
+      },
+      "offset": {
+        "recovered": 1,
+        "fee": 6,
+        "extra_tests": 1,
+        "prefix_span_bytes": 0,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 31
+      },
+      "all": {
+        "recovered": 1,
+        "fee": 26,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 37
+      }
+    },
+    "double": {
+      "order": {
+        "recovered": 0,
+        "fee": 7,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 8,
+        "reference_bytes": 7,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 37
+      },
+      "fixed": {
+        "recovered": 0,
+        "fee": 8,
+        "extra_tests": 3,
+        "prefix_span_bytes": 12,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 7,
+        "cases": 1,
+        "cpu_ms": 0.0,
+        "wall_ms": 30
+      },
+      "adaptive": {
+        "recovered": 0,
+        "fee": 8,
+        "extra_tests": 3,
+        "prefix_span_bytes": 9,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 7,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 29
+      },
+      "offset": {
+        "recovered": 0,
+        "fee": 6,
+        "extra_tests": 1,
+        "prefix_span_bytes": 0,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 7,
+        "cases": 1,
+        "cpu_ms": 0.0,
+        "wall_ms": 34
+      },
+      "all": {
+        "recovered": 1,
+        "fee": 26,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 7,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 32
+      }
+    },
+    "jump": {
+      "order": {
+        "recovered": 1,
+        "fee": 8,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 2,
+        "copy_bytes": 8,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 43
+      },
+      "fixed": {
+        "recovered": 0,
+        "fee": 7,
+        "extra_tests": 3,
+        "prefix_span_bytes": 6,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 34
+      },
+      "adaptive": {
+        "recovered": 0,
+        "fee": 6,
+        "extra_tests": 2,
+        "prefix_span_bytes": 5,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 0.0,
+        "wall_ms": 32
+      },
+      "offset": {
+        "recovered": 0,
+        "fee": 5,
+        "extra_tests": 1,
+        "prefix_span_bytes": 0,
+        "copies": 1,
+        "copy_bytes": 4,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 31.25,
+        "wall_ms": 37
+      },
+      "all": {
+        "recovered": 1,
+        "fee": 26,
+        "extra_tests": 0,
+        "prefix_span_bytes": 0,
+        "copies": 8,
+        "copy_bytes": 32,
+        "reference_bytes": 8,
+        "cases": 1,
+        "cpu_ms": 15.625,
+        "wall_ms": 45
+      }
+    },
+    "posthoc_fixed_unions": {
+      "meter": {
+        "cases": 7,
+        "signatures": 7,
+        "span_bytes": 133462
+      },
+      "support": {
+        "cases": 8,
+        "signatures": 1,
+        "span_bytes": 96
+      }
+    }
+  },
+  "failures": {},
+  "sha256": {
+    "docs/evidence/firstcut/b01/result.json": "6558e33f6fa20780e5414956a2d356c2e185673e2eb99cba535d3aa21e403bd0",
+    "docs/evidence/firstcut/inputs.zip": "d7ad6ae0df543e616f527f3659d62a5bfc182324c36183c7615dd170f7cc3636",
+    "docs/evidence/firstcut/v01/result.json": "bef239ff00f565ef5fdade3bc3fa2c6220dde63dc82b2ca9b4530b4b90c65e3e",
+    "docs/evidence/firstcut/v02/result.json": "23f4c25f945ae0c63bf39911f442e16bf5bb640c7550431bfbe280cce8d466bf",
+    "docs/evidence/firstcut/v03/result.json": "5b8b9c81c54438e92004eb47fabc707dc6b550ecd78b7edabecf7a29f5be6a34",
+    "docs/evidence/firstcut/v04/result.json": "02897b9f975b1fb05a27a31ebf2c6150aa3ea20248dc39905839eca053fff52f",
+    "docs/evidence/firstcut/v05/result.json": "6a77bfcf1f12dd54fa53af288b88e15cd4051b07491a5e68ceda0f4fcd4c3cd7",
+    "docs/evidence/firstcut/v06/CCL-FirstCut-1.zip": "11ae7679a03eaeeca67ff6b49256d31d9d6258c8d5517853b61191c44afb4b7f",
+    "docs/evidence/firstcut/v06/result.json": "dbdd688109a17d8bc5c05ca386d1f9fcf32b4ce3b2a225ff771f74101dfe96b2",
+    "experiments/firstcut/build.ps1": "15d4bc8338ceac02ee67998c9e410b9157a2edfe7bb5e3d905763d8ff8a68e53",
+    "experiments/firstcut/compare.ps1": "54f8372fc18e3d9731c1e126486a8f6beb938f01255b64f61cc0b3fbe19e4052",
+    "experiments/firstcut/contract.json": "9e946961eaadfd8540f1156c21878bfb639ee78624a7463926a98fe3ada527b0",
+    "experiments/firstcut/control.ps1": "d5d144791a2083fee1293ec0c124dd451937425b29c5f5674b886d1496a6ca52",
+    "experiments/firstcut/history.ps1": "10fea3584ab7b4f3f30af3c41356e2c3308b781520e1b92634b0007f22f0fa28",
+    "experiments/firstcut/limits.ps1": "7c9377ec3605188faf122e1bac2a9ef7724189ccdba196b5dcdc8bfe1ae615d5",
+    "experiments/firstcut/material.ps1": "c06b25ade0d7a3b27088523f7ea21e33e95773738d57b359f9d35bbcafd959e4",
+    "experiments/firstcut/record.ps1": "d7f84a89144e4786fe886ea12872af5621205e11aa3fcb71ffdcca89460ee185",
+    "experiments/firstcut/ship.ps1": "299e006f9f711018bd988aff64f25eb39dd87cc829c739b277daeceae6843620",
+    "experiments/firstcut/support.ps1": "ad2163dfe1ff2cf3beffcad4c91cbfdebb734d1c4bee0c9a579906c50d186e7c",
+    "experiments/firstcut/transfer.ps1": "a28cfa1badf3675c902d516548f3f8733935b90048c52e5967af0ff9b41ff259",
+    "firstcut/build.cclng": "83fda9cc8bb56da33b5d7fc9c109c5e760d3129c724549c4c322649c8c10ccf6",
+    "firstcut/build.plan": "38ffbbe883363b2096613aa32514b51d04f0aaac4235157931c0b9fa783d12de",
+    "firstcut/capture.cclng": "87cdd7958e028e6d797ea3c220e69cf0fdba2f98a1569416b9ce6744d8026eb3",
+    "firstcut/capture.plan": "e54c8d8a55de6a41ae617b5e368dc88e48ede86d72079c13570d2af484b43c26",
+    "firstcut/kernel.cclng": "f75a2ae18b71657cc5eba74835aa3a195fc7bc408a38733ace01c066efd1a4bf",
+    "firstcut/trail.cclng": "bb0ba8a7226df5087c873f94acb7a7376687b3d1eac476d1b6d690f767ab3409",
+    "firstcut/trail.plan": "eed47a25596d1bd2648b432a82e2ba3ac4458da7ef7c7b889e57be5b17d536c6",
+    "firstcut/使用说明.txt": "93c50c85ceaedd5f5753d6955437eb88f3165fd8c6e9dcc22435165b1217327a"
+  }
+}

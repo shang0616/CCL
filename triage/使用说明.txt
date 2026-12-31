@@ -1,0 +1,31 @@
+CCL Triage 1 · Windows x64 · 只读对照
+
+核对外部摘要，在新的私有本地 NTFS 目录解压，保留空 bin 目录。要求可信输入、无链接或并发写入。
+下面是 cmd.exe 逐行命令，每步单独核对退出码。异常即停止，不能把部分回执当作成功。
+只有引导和构建会写文件。不要执行 gold 中的对照材料。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..
+copy /b source build\source
+copy /b source trail\source
+cd build
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+cd ..\trail
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+linked.exe < query.ints
+
+每次查询都在原始副本上开始，四个输入依次为 690、版本、策略、最多可查副本数，每行一个整数。
+两例都只查两份。策略 3 按取用区间排序。另有 0 按序、1 仅失败任务读过的单元、2 按整个单元计分。
+输出每行一个整数。691 后为版本、策略和额度。693 表示请求被拒。
+build 的三个结果各有 34 项，依次是镜像长度、是否不符（1 表示不符）、16 对半开区间。0 0 表示未用。
+trail 的四个结果各有 36 项，在长度之后多两个整数，分别表示正、负支持。
+随后每次查证四项，依次是槽号、本地长度、副本长度、结果（0 缺件、1 相同、2 模拟替换）。
+-1 结束查证，后接 0 表示没有替换，1 表示跟随新一组结果和不符数。未复算时以第一组为准。
+本包 build 示例选 6、9，最后不符数 0。trail 示例选 0、1，只改一处，最后不符数 1。
+不要将模拟恢复解释为事实鉴真或实际修复。授权和独立来源由环境声明，两个入口没有写端口。

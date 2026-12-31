@@ -6,6 +6,9 @@
 |---|---|---|
 |目标、规范何时取代旧要求|[需求矩阵](../traceability/requirements.md)|[切换决定](../adr/0015-machine-native.md)与[旧版目录](../history/README.md)|
 |能否换一种程序表示|[五条架构路线](machine-native.md#真正不同的执行假说)|[同一干预的对照](machine-native.md#同一次局部干预怎样检验五条路线)与 [M0 勘误](../evidence/m0/review.json)|
+|历史压缩、撤回模拟、晚到回执|[Footprint](fidelity.md#哪些历史足以复查) · [操作](../../footprint/使用说明.txt)|[证据](../evidence/footprint/index.json) · [离线核查](../../tools/footprint_audit.py)|
+|首个差异、主动核对、历史记录粒度|[FirstCut](bootstrap.md#按差异选择下一次检查) · [操作](../../firstcut/使用说明.txt)|[原始回执与费用](../evidence/firstcut/index.json) · [重建与反例](../../tools/firstcut_audit.py)|
+|有限复查、共同错误、跨任务复用|[Triage](bootstrap.md#按实际依赖选择复查) · [操作](../../triage/使用说明.txt)|[构建](../evidence/triage/v03/result.json) · [证据](../evidence/triage/v04/result.json) · [核查](../../tools/triage_audit.py)|
 |局部变更、编译范围与共同错误|[Splice](bootstrap.md#父代与局部变更) · [运行](../../splice/使用说明.txt)|[父代干预](../evidence/splice/v06/result.json) · [独立副本复查](../evidence/splice/v07/result.json) · [核查](../../tools/splice_audit.py)|
 |无回执、编译许可、源与产物身份|[Latch](bootstrap.md#无回执时核准编译输入) · [运行](../../latch/使用说明.txt)|[断流](../evidence/latch/v04/result.json) · [共同错误](../evidence/latch/v02/result.json) · [核查](../../tools/latch_audit.py)|
 |旧证明替换、重新取证、恢复编译输入|[ProofPath](bootstrap.md#旧证明与新许可) · [运行](../../proofpath/使用说明.txt)|[总账](../evidence/proofpath/index.json) · [无回执](../evidence/proofpath/v10/result.json) · [独立核查](../../tools/proofpath_audit.py)|

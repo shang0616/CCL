@@ -251,6 +251,114 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_footprint_distinguishes_hidden_support_and_preserves_wrong_reply(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.footprint_audit
+        for goal in ("N06","N07","N13","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(goal)["footprint"],tr.FOOTPRINT)
+        audit.check(raw)
+        for batch,key,pos in (("b01","failed",0),("v01","backup-2",0),("v02","jump-2",5),
+                              ("v02","second-4",8),("v02","backup-1",12),("v02","short-6",15),
+                              ("v03","stale",-3),("v03","wrong",-2),("v03","tail",47),
+                              ("v04","reroute/after",0)):
+            path = audit.HERE+batch+"/result.json"
+            r = json.loads(raw[path])
+            if batch=="b01":
+                r["ok"] = True
+            elif batch=="v01":
+                r["records"][key] = r["records"]["single-2"]
+            elif batch=="v04":
+                del r["states"][key+"-before"]["record"]
+            else:
+                c = r["calls"][key]
+                fields = c["stdout"].splitlines()
+                fields[pos] = str(int(fields[pos])+1)
+                c["stdout"] = audit.lines(*fields)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.FOOTPRINT])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError,"footprint"):
+                audit.check({**raw,path:blob,tr.FOOTPRINT:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.FOOTPRINT])
+        idx["comparison"]["followup"]["incorrect"] = 0
+        with self.assertRaisesRegex(ValueError,"footprint analysis"):
+            audit.check({**raw,tr.FOOTPRINT:json.dumps(idx).encode()})
+
+    def test_firstcut_rederives_local_probes_history_and_cost(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        for goal in ("N07","N08","N11","N13","N19","N20","C1"):
+            self.assertEqual(tr.lookup(goal)["firstcut"],tr.FIRSTCUT)
+        audit = tr.firstcut_audit
+        audit.check(raw)
+        for n,tag,field in (("v01","meter-2",8),("v02","site5-2",32),("v02","site9-3",-2),
+                            ("v03","link",None),("v04","jump-2",-2),("v04","link-2",-1),
+                            ("v05","scope-3",0),("v05","blind-2",-2),("v06","trail",None)):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            if n=="v03":
+                r["tapes"][tag] = r["tapes"]["past5"]
+            elif n=="v06":
+                del r["states"]["trail-before"]["gold"]
+            else:
+                c = r["calls"][tag]
+                fields = c["stdout"].splitlines()
+                fields[field] = str(int(fields[field])+1)
+                c["stdout"] = audit.lines(*fields)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            revised = json.dumps(r).encode()
+            idx = json.loads(raw[tr.FIRSTCUT])
+            idx["sha256"][path] = tr.digest(revised)
+            with self.subTest(tag=tag), self.assertRaisesRegex(ValueError,"firstcut"):
+                audit.check({**raw,path:revised,tr.FIRSTCUT:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.FIRSTCUT])
+        idx["comparison"]["layout"]["adaptive"]["recovered"] = 1
+        with self.assertRaisesRegex(ValueError,"firstcut analysis"):
+            audit.check({**raw,tr.FIRSTCUT:json.dumps(idx).encode()})
+
+    def test_triage_replays_both_domains_and_distrusts_shared_evidence(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        for goal in ("N07","N08","N13","N20","C1"):
+            self.assertEqual(tr.lookup(goal)["triage"],tr.TRIAGE)
+        audit = tr.triage_audit
+        audit.check(raw)
+        for name,case in (("v01","failure"),("v02","witness"),("v03","span"),
+                          ("v03","mirror"),("v04","reroute"),("v05","missing"),
+                          ("v05","blocked"),("v05","silent"),("v06","cold")):
+            path = audit.HERE+name+"/result.json"
+            r = json.loads(raw[path])
+            if case=="failure":
+                r["ok"] = True
+            elif case=="witness":
+                r["gold"][1] = r["gold"][0]
+            elif case=="mirror":
+                r["states"]["unit7-r1"] = r["states"]["unit7-r0"]
+            elif case=="cold":
+                r["states"]["trail-after"].pop("copy/000")
+            else:
+                tag,index = {"span":("unit12-r0-3",25),"reroute":("trail0-2",-1),
+                             "missing":("missing-2",150),"blocked":("blocked-4",148),
+                             "silent":("silent-2",7)}[case]
+                c = r["calls"][tag]
+                fields = c["stdout"].splitlines()
+                fields[index] = str(int(fields[index])+1)
+                c["stdout"] = audit.lines(*fields)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            revised = json.dumps(r).encode()
+            idx = json.loads(raw[tr.TRIAGE])
+            idx["sha256"][path] = tr.digest(revised)
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError,"triage"):
+                audit.check({**raw,path:revised,tr.TRIAGE:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.TRIAGE])
+        self.assertEqual(idx["usage"]["calls"],198)
+        self.assertEqual(idx["comparison"]["posthoc_build"]["best_fixed_pair_per_group"],20)
+        idx["comparison"]["trail"]["3"]["restored"] = 8
+        with self.assertRaisesRegex(ValueError,"triage analysis"):
+            audit.check({**raw,tr.TRIAGE:json.dumps(idx).encode()})
+
     def test_splice_separates_edit_projection_and_dependencies(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         for goal in ("N05","N11","N13","N14","N20"):

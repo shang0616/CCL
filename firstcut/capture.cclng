@@ -1,0 +1,22 @@
+# Separate capture role. Only a new gold slot may be published.
+fn main():
+    let r = read_ints()
+    var d = 0..23
+    let m = slotio(0,0,mut d,0)
+    ensure(m>=8 and d[0]==71 and d[1]==1 and d[3]>0 and d[3]<=16 and m==7+d[3])
+    ensure(len(r)==2 and r[0]==704 and r[1]==d[2] and d[5]==3)
+    var use = 0..16
+    for i in 0..16:
+        set(mut use,i,0)
+    var w = 0..10032
+    var map = 0..40
+    let n = compute(d[3],use,mut w,mut map)
+    var buf = 0..32
+    ensure(slotio(2,19,mut buf,0)== -1)
+    for i in 0..n:
+        set(mut buf,i,w[10000+i])
+    ensure(slotio(1,19,mut buf,n)==n and slotio(0,19,mut buf,0)==n)
+    for i in 0..n:
+        ensure(w[10000+i]==buf[i])
+    print(705)
+    print(n)
