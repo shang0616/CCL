@@ -233,7 +233,8 @@
       "decision": "docs/adr/0015-machine-native.md",
       "probe": "M0",
       "status": "OPEN",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N02": {
       "file": "SPEC.md",
@@ -246,7 +247,8 @@
       "probe": "M0",
       "status": "OPEN",
       "batchlink": "docs/evidence/batchlink/index.json",
-      "custody": "docs/evidence/custody/index.json"
+      "custody": "docs/evidence/custody/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N03": {
       "file": "SPEC.md",
@@ -316,7 +318,8 @@
       "footprint": "docs/evidence/footprint/index.json",
       "crosscheck": "docs/evidence/crosscheck/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N07": {
       "file": "SPEC.md",
@@ -350,7 +353,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N08": {
       "file": "SPEC.md",
@@ -425,7 +429,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N12": {
       "file": "SPEC.md",
@@ -476,7 +481,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N14": {
       "file": "SPEC.md",
@@ -498,7 +504,8 @@
       "splice": "docs/evidence/splice/index.json",
       "custody": "docs/evidence/custody/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N15": {
       "file": "SPEC.md",
@@ -567,7 +574,8 @@
       "standalone_core": "docs/evidence/suite/index.json",
       "firstcut": "docs/evidence/firstcut/index.json",
       "rebind": "docs/evidence/rebind/index.json",
-      "batchlink": "docs/evidence/batchlink/index.json"
+      "batchlink": "docs/evidence/batchlink/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "N20": {
       "file": "SPEC.md",
@@ -600,7 +608,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "M0": {
       "file": "docs/history/m0.md",
@@ -624,7 +633,8 @@
       "kind": "plan",
       "shared_probe": "docs/evidence/reuse/index.json",
       "rebind": "docs/evidence/rebind/index.json",
-      "batchlink": "docs/evidence/batchlink/index.json"
+      "batchlink": "docs/evidence/batchlink/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "Q1": {
       "file": "docs/planning/m0.md",
@@ -644,7 +654,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "P1": {
       "file": "docs/planning/m0.md",
@@ -688,7 +699,8 @@
       "custody": "docs/evidence/custody/index.json",
       "pairstep": "docs/evidence/pairstep/index.json",
       "shutter": "docs/evidence/shutter/index.json",
-      "ground": "docs/evidence/ground/index.json"
+      "ground": "docs/evidence/ground/index.json",
+      "pivot": "docs/evidence/pivot/index.json"
     },
     "X1": {
       "file": "docs/planning/m0.md",
@@ -1242,10 +1254,10 @@
     "docs/history/b25-27.md": "64de80dd2c4ba7c16028812ebdcbec82bda8123cb6d844b1f69a928dcbdac76e",
     "docs/research/knowledge.md": "953f40d86a81e2b6bcb210054331699455dc7d0a1ec1b051aca8ef18e86d6941",
     "docs/research/machine-native.md": "b1914831eb820fc5fb36ed23fdeae38b5829ff4d49e279405cf39d5c3098091f",
-    "docs/research/bootstrap.md": "8c506514ec1ffe62e0a3a9012b08a8052cf73f7499fd7fe1fa86fc551b740002",
-    "docs/research/reading-guide.md": "238f52aec7807f92cdfc1d57aa0ef331276d6bed6873fad6f14b44c56f8762f1",
-    "docs/planning/current.md": "4ba13808a0bd8134d3dc0aba94f85095951513fe37b94731c7411e621e1182b3",
-    "docs/reference/catalog.json": "6faa59b0de2772f174f8b6de44d2aa1b5caa76db96c8da141f4aa45f6beb8a74",
+    "docs/research/bootstrap.md": "c4a25b5eb07d13b2d0afd05930a1d3ed6d1300f8660736d31496d029c131791d",
+    "docs/research/reading-guide.md": "d2a88cb3257a362add70c090a3484d7d9625f8ae4155b77d2730cdd02be04eaa",
+    "docs/planning/current.md": "3929f6d45720e12387d1b92a8aeeda4c730f43c8af2fe4cb23e988828392d7b4",
+    "docs/reference/catalog.json": "e638de2bbe53cf99a5ef5fa5d63371032fd87ceeb28829fbe27cdd6367489467",
     "docs/reference/receipts/s0-sum-01.json": "babdc0ff44f20651306aa8ab77ec7104fd46e2037ace18b78f4d96a1e35538be",
     "docs/reference/receipts/s0-catalog-01.json": "16e63f84dde5438227bd0ccf4117d784ad731939db72f6e0fb7cb4bcf00a0281",
     "docs/evidence/m0/index.json": "562d2810a59367f43108cd353c1048f2481a7ceab79653d87ee442da036ac84c",
@@ -2689,6 +2701,39 @@
     "ground/match.plan": "7be647f7d8529dfcd278bf444326475ce0678c609da9a3843a599d6a85a62ea5",
     "ground/verify.cclng": "b5c649f0fffaf251ad6ee7c8a26bce4cfe92248c7ac44a78f82a331d496a26b8",
     "ground/使用说明.txt": "42489953db239ffb47faaab403c9fd203d2d95b1950c9e8162f4bd58e2197f9c",
+    "docs/evidence/pivot/index.json": "d52fce39865b446fb39ca265f6a2f4a48682671665caa6c6709a0b588bec8082",
+    "docs/evidence/pivot/b01/result.json": "0fee9754ee57d2d6878408f0cc3bb241f1699c7d9fef8c8c0c7c44334b4731a6",
+    "docs/evidence/pivot/b02/result.json": "232f809d0964e495448c3263eb52ece39d796e66efc4c07a72775bc95ec3c90a",
+    "docs/evidence/pivot/records.zip": "416ca2d85e32542644afa90dcf87b15b4d9cf6581c1a5390b4f06a5959ae3afe",
+    "docs/evidence/pivot/v01/result.json": "758ca633d099f9d0654a102594674c30303457bbdf61aee295a5013f7b8454c9",
+    "docs/evidence/pivot/v02/result.json": "13ca9f70736a99b96c090a1c47aa288ac16a8d63ff57ab5d3ffcafc5e3ab1367",
+    "docs/evidence/pivot/v03/result.json": "1889a0f69ecf29e7d65d46ece33d8c461226b95ebd06bfe6e01495ef1776ebae",
+    "docs/evidence/pivot/v04/result.json": "35f70f5a8c9b7945328eaeb3cba2d2f2bfb11fddfcf3c3998e3ea21e3c9d624c",
+    "docs/evidence/pivot/v05/result.json": "611874a8e4b13fc94434545a16cdc5a6d0bf1c9471fcec621286fa5dfbe5e318",
+    "docs/evidence/pivot/v06/result.json": "64004a9e12583c1d14da51773aa667ac082e1e4bcfe14ab0cc13eefea16a360a",
+    "docs/evidence/pivot/v07/CCL-Pivot-1.zip": "5d6666467096558ab95c3ccbe945f86d78ce3f8712b1920e852463444fa39be2",
+    "docs/evidence/pivot/v07/result.json": "613468518363b56bb80cdc8c593b3ba9f781b07e6af667d4b24b641b4f231c8b",
+    "experiments/pivot/boundary.ps1": "aa59e0fc4b110cc3818262ab60a57ae7613825ecc3b613f1fb7533fdbe9a8e78",
+    "experiments/pivot/build.ps1": "abb411dd2cc0e7093fbe604dc63a302c397865bce5d3be0ea8bbf05b45233e54",
+    "experiments/pivot/challenge.ps1": "4675488df2dde67fff56a89403d0935e60d4e9a116b461a81690623ad7f8ec05",
+    "experiments/pivot/contract.json": "b33728aa4f0697b1b97da4e88149855b1020a5699f2966af4ad9fb804ad7dd6d",
+    "experiments/pivot/kit.ps1": "c33217829fa417c096ad24a5f5d1b82887b67271f2fca184fc414f4dad9a1696",
+    "experiments/pivot/live.ps1": "50d4f125c5ebe50a4db55b065fb7523aec773b7e3b9101849850ad6004cd95c1",
+    "experiments/pivot/resume.ps1": "27c1e26eb6170a6a3d7b6442e0e5e4e80a8cd1979eaefb4961be441bc315fab4",
+    "experiments/pivot/stream.ps1": "25d042fe6c88089268b30e2ae2b8c3a007912240941a63f7473b6d88a3ebb0b9",
+    "experiments/pivot/support.ps1": "e8bb2d28502f878346c8f99d1fc37baab39c3829d23d7e4c3a68559ff03fed52",
+    "experiments/pivot/tasks.json": "07c1f974c7745c0723dc776c10c431139c9e7f3fe7ab3f4f34222eb45fd5cf14",
+    "pivot/dispatch.cclng": "17c7773ad07f4e87157b03dd4eefccdddd534fee958b2a457ba6abf9d1d4444d",
+    "pivot/full.cclng": "afa79bedec586a32ddadc80e9b940df9f4cff2d46edaa68df7f2f97208a047ca",
+    "pivot/live.plan": "35da85b5b8192df6828d979e39ddc5b1196173f1d7ff5ad625ae9a7a9d091673",
+    "pivot/loop.cclng": "e396ccaf1b09025d798bb0e5afdfa8f299986faf86827a30faba9c10e7880c29",
+    "pivot/need.cclng": "c6e3886b83f6cc9527aede0164a4751224b9c25e0b73bd03c9b093b3de8bb82b",
+    "pivot/pivot.cclng": "4638cfffbdc2bf894f10545a5bf4d3135e3f08d2d692c6c130b49241e9fc3dd3",
+    "pivot/program.cclng": "74993e921e1ef1255e25477122b9931a47994eeadfdd08734b4ee2458fea81e6",
+    "pivot/review.cclng": "c71812cad35dc7d3f254c928ea9fb18dac296edfe5f0ec0efcec761b73cda74e",
+    "pivot/review.plan": "ada097579e1abae583112ca4c9f993916aa06393687d853eec9f6143e338cbc3",
+    "pivot/slice.cclng": "f0ff16d0cec1194f4f37bed67c9a1401f89eefc7defd3c5becbf7e1f1a9c8635",
+    "pivot/使用说明.txt": "24c9472508483a3da57d76e0d3984bc3415b9ba6f3da74ed39eab4b50b59a500",
     "docs/evidence/b1/index.json": "cfddad11ad654b6ffb2059085f1cf912ccd1e5544f9ad053409504f4f4a24b9b",
     "docs/evidence/b1/audit-meter.jsonl": "e3362fbd3c333c36192a55eb2ce47b418d7f360841155942ac59230c691cf901",
     "docs/evidence/b1/public-01/final.json": "f51888309388735d330d32ed47f2d73e124168e5b88bc58ebe8e139ccbde254f",
@@ -3526,6 +3571,7 @@
     "tools/pairstep_audit.py": "6974142f290d6726cb256be6a4cc6394fb2dfee931fff6ee08069b016693b370",
     "tools/shutter_audit.py": "241a9226cdd15232d84987cd000a353b95d2ed0e99e4b2be43c139a24c052367",
     "tools/ground_audit.py": "0c1f8dadacc2d47c81408640d975f77f2769d9063d7a433f7e6d85efff0be669",
+    "tools/pivot_audit.py": "3f58482e822b5e8bd7a1e4430cb5848eed6c1ac7746cd56fbe54f2c3c0bd7ac9",
     "experiments/e1/v1/meter.py": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",
     "experiments/native-core/v2/emit_c.py": "8e3c342e467be7ae453d0c12b6a52eeb8f6292ab7156affd8965fdd8d7094466",
     "experiments/native-core/v2/runtime.h": "4ba235a704f702fadc4f6936f6bc7a1d0315f778f15ff89cc201c7abd58300e4",

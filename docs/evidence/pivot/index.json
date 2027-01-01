@@ -1,0 +1,173 @@
+{
+  "id": "pivot.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "resident": true,
+    "dynamic_support": true,
+    "guarded_delivery": true,
+    "authenticated": false,
+    "retained_input_required": true,
+    "common_compiler": true,
+    "external_actions": false,
+    "learned": false
+  },
+  "usage": {
+    "calls": 122,
+    "elapsed_ms": 14483,
+    "cpu_ms": 2625.0,
+    "native_ms": 5844,
+    "scratch_snapshot_bytes": 3670017
+  },
+  "comparison": {
+    "live": {
+      "switch": {
+        "events": 16,
+        "attempts": 27,
+        "work": {
+          "pivot": 21,
+          "full": 48,
+          "need": 27
+        },
+        "issued": 5,
+        "stored": 218
+      },
+      "chain": {
+        "events": 7,
+        "attempts": 7,
+        "work": {
+          "pivot": 21,
+          "full": 21,
+          "need": 21
+        },
+        "issued": 4,
+        "stored": 128
+      },
+      "routing": {
+        "events": 20,
+        "attempts": 20,
+        "work": {
+          "pivot": 44,
+          "full": 160,
+          "need": 104
+        },
+        "issued": 5,
+        "stored": 325
+      }
+    },
+    "boundaries": {
+      "all": {
+        "events": 64,
+        "attempts": 66,
+        "work": {
+          "pivot": 1536,
+          "full": 1536,
+          "need": 1536
+        },
+        "issued": 24,
+        "stored": 976
+      },
+      "deep": {
+        "events": 64,
+        "attempts": 66,
+        "work": {
+          "pivot": 1984,
+          "full": 1984,
+          "need": 1984
+        },
+        "issued": 59,
+        "stored": 1081
+      },
+      "root": {
+        "events": 64,
+        "attempts": 66,
+        "work": {
+          "pivot": 0,
+          "full": 0,
+          "need": 0
+        },
+        "issued": 7,
+        "stored": 664
+      }
+    },
+    "challenge": {
+      "local_rejections": 9,
+      "retained_input_rejections": 11,
+      "jointly_accepted": [
+        "fork",
+        "rollback"
+      ]
+    },
+    "roles": {
+      "pivot": {
+        "processes": 3,
+        "cpu_ms": 93.75,
+        "native_ms": 226
+      },
+      "full": {
+        "processes": 3,
+        "cpu_ms": 78.125,
+        "native_ms": 158
+      },
+      "need": {
+        "processes": 3,
+        "cpu_ms": 109.375,
+        "native_ms": 172
+      },
+      "review": {
+        "processes": 3,
+        "cpu_ms": 31.25,
+        "native_ms": 78
+      }
+    },
+    "switch_resident": {
+      "processes": 1,
+      "cpu_ms": 62.5,
+      "native_ms": 129
+    },
+    "switch_restarts": {
+      "processes": 27,
+      "cpu_ms": 234.375,
+      "native_ms": 597
+    },
+    "switch_work_with_restarts": 267,
+    "turns_before_eof": 27
+  },
+  "failures": {
+    "b01": "pivot-build exit 2",
+    "v03": "reply before next event"
+  },
+  "sha256": {
+    "docs/evidence/pivot/b01/result.json": "0fee9754ee57d2d6878408f0cc3bb241f1699c7d9fef8c8c0c7c44334b4731a6",
+    "docs/evidence/pivot/b02/result.json": "232f809d0964e495448c3263eb52ece39d796e66efc4c07a72775bc95ec3c90a",
+    "docs/evidence/pivot/records.zip": "416ca2d85e32542644afa90dcf87b15b4d9cf6581c1a5390b4f06a5959ae3afe",
+    "docs/evidence/pivot/v01/result.json": "758ca633d099f9d0654a102594674c30303457bbdf61aee295a5013f7b8454c9",
+    "docs/evidence/pivot/v02/result.json": "13ca9f70736a99b96c090a1c47aa288ac16a8d63ff57ab5d3ffcafc5e3ab1367",
+    "docs/evidence/pivot/v03/result.json": "1889a0f69ecf29e7d65d46ece33d8c461226b95ebd06bfe6e01495ef1776ebae",
+    "docs/evidence/pivot/v04/result.json": "35f70f5a8c9b7945328eaeb3cba2d2f2bfb11fddfcf3c3998e3ea21e3c9d624c",
+    "docs/evidence/pivot/v05/result.json": "611874a8e4b13fc94434545a16cdc5a6d0bf1c9471fcec621286fa5dfbe5e318",
+    "docs/evidence/pivot/v06/result.json": "64004a9e12583c1d14da51773aa667ac082e1e4bcfe14ab0cc13eefea16a360a",
+    "docs/evidence/pivot/v07/CCL-Pivot-1.zip": "5d6666467096558ab95c3ccbe945f86d78ce3f8712b1920e852463444fa39be2",
+    "docs/evidence/pivot/v07/result.json": "613468518363b56bb80cdc8c593b3ba9f781b07e6af667d4b24b641b4f231c8b",
+    "experiments/pivot/boundary.ps1": "aa59e0fc4b110cc3818262ab60a57ae7613825ecc3b613f1fb7533fdbe9a8e78",
+    "experiments/pivot/build.ps1": "abb411dd2cc0e7093fbe604dc63a302c397865bce5d3be0ea8bbf05b45233e54",
+    "experiments/pivot/challenge.ps1": "4675488df2dde67fff56a89403d0935e60d4e9a116b461a81690623ad7f8ec05",
+    "experiments/pivot/contract.json": "b33728aa4f0697b1b97da4e88149855b1020a5699f2966af4ad9fb804ad7dd6d",
+    "experiments/pivot/kit.ps1": "c33217829fa417c096ad24a5f5d1b82887b67271f2fca184fc414f4dad9a1696",
+    "experiments/pivot/live.ps1": "50d4f125c5ebe50a4db55b065fb7523aec773b7e3b9101849850ad6004cd95c1",
+    "experiments/pivot/resume.ps1": "27c1e26eb6170a6a3d7b6442e0e5e4e80a8cd1979eaefb4961be441bc315fab4",
+    "experiments/pivot/stream.ps1": "25d042fe6c88089268b30e2ae2b8c3a007912240941a63f7473b6d88a3ebb0b9",
+    "experiments/pivot/support.ps1": "e8bb2d28502f878346c8f99d1fc37baab39c3829d23d7e4c3a68559ff03fed52",
+    "experiments/pivot/tasks.json": "07c1f974c7745c0723dc776c10c431139c9e7f3fe7ab3f4f34222eb45fd5cf14",
+    "pivot/dispatch.cclng": "17c7773ad07f4e87157b03dd4eefccdddd534fee958b2a457ba6abf9d1d4444d",
+    "pivot/full.cclng": "afa79bedec586a32ddadc80e9b940df9f4cff2d46edaa68df7f2f97208a047ca",
+    "pivot/live.plan": "35da85b5b8192df6828d979e39ddc5b1196173f1d7ff5ad625ae9a7a9d091673",
+    "pivot/loop.cclng": "e396ccaf1b09025d798bb0e5afdfa8f299986faf86827a30faba9c10e7880c29",
+    "pivot/need.cclng": "c6e3886b83f6cc9527aede0164a4751224b9c25e0b73bd03c9b093b3de8bb82b",
+    "pivot/pivot.cclng": "4638cfffbdc2bf894f10545a5bf4d3135e3f08d2d692c6c130b49241e9fc3dd3",
+    "pivot/program.cclng": "74993e921e1ef1255e25477122b9931a47994eeadfdd08734b4ee2458fea81e6",
+    "pivot/review.cclng": "c71812cad35dc7d3f254c928ea9fb18dac296edfe5f0ec0efcec761b73cda74e",
+    "pivot/review.plan": "ada097579e1abae583112ca4c9f993916aa06393687d853eec9f6143e338cbc3",
+    "pivot/slice.cclng": "f0ff16d0cec1194f4f37bed67c9a1401f89eefc7defd3c5becbf7e1f1a9c8635",
+    "pivot/使用说明.txt": "24c9472508483a3da57d76e0d3984bc3415b9ba6f3da74ed39eab4b50b59a500"
+  }
+}

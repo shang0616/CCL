@@ -6,12 +6,13 @@
 
 ## 当前能做什么
 
-[Ground 1 源包](docs/evidence/ground/v05/CCL-Ground-1.zip) 在 Windows x64 上从包内种子重建三个原生 CCL 程序。按[操作说明](ground/使用说明.txt)输入规则和事件，观察支持、冲突、撤回和恢复。可用自己的小型规则集替换样例，无需改源码。
+[Pivot 1 源包](docs/evidence/pivot/v07/CCL-Pivot-1.zip) 在 Windows x64 上重建一个常驻计算程序和一个只读复核程序。按[操作说明](pivot/使用说明.txt)逐行更改输入、撤回依据或停止订阅。CCL 自行选择需要重算的分支，重启后可续接。
 
 在 **Windows x64** 上，[Station 1](#运行-station-1) 只需可信的 `station.exe` 与 `source`，一次调用就能重建下一代工作目录。新一代可以继续重建和编译，也能接续上一代的模拟任务和中文约定。原生包重建与运行无需 Python、Rust、C++、GCC 或 LLVM。初始信任与外部核验见[自举记录](docs/research/bootstrap.md#由-ccl-组装并核对下一代)。
 
 |想验证的问题|试验包与操作|实际结果|
 |---|---|---|
+|持续输入时何时需要重算？|[Pivot 对照](docs/research/bootstrap.md#原生常驻执行与按需重算) · [账本](docs/evidence/pivot/index.json)|同值换源后按新依据响应撤回。稀疏场景减少节点求值，未证实整体提速。|
 |怎样核对历史而只交付结论？|[Ground 原理与限制](docs/research/bootstrap.md#核对完整历史并只交付结论) · [账本](docs/evidence/ground/index.json)|CCL 核对每一步依据。连续交付仍可能透露事件，成套替换仍需独立原件。|
 |谁决定可以调阅哪一步？|[Shutter 对照](docs/research/bootstrap.md#由-ccl-决定可交付的观察) · [账本](docs/evidence/shutter/index.json)|CCL 选择和核准调阅。少看可以保护内部状态，也可能漏掉整段轨迹的矛盾。|
 |更新正确，观察也可靠吗？|[PairStep 源包](docs/evidence/pairstep/v04/CCL-PairStep-1.zip) · [操作](pairstep/使用说明.txt) · [对照](docs/research/fidelity.md#更新正确能否保证观察正确)|七个程序的 896 项状态更新均符合预测。一个改错的观察器仍报错 56/128 项。|
@@ -87,6 +88,7 @@ echo 0|station.exe
 在下载目录可用 `Get-FileHash .\CCL-Root-1.zip -Algorithm SHA256` 核对摘要。下方的 `Root/`、`Renew/` 分别代表各自的解压根目录。换代时另核对生成的 `old/start.exe`，再决定是否复制。
 
 ```text
+5d6666467096558ab95c3ccbe945f86d78ce3f8712b1920e852463444fa39be2  CCL-Pivot-1.zip
 fe1d596853f169d6aa30a56effa86a2e87f25ce298cbaeb256ce788647ad7908  CCL-Ground-1.zip
 c686af0db10c74b2a3bc9ed752ad0fcf96ea161393ad1c34d680673ae70806d2  CCL-Shutter-1.zip
 3a04a8bef2c75d9fb4f53c45b1fd9031b4fed3ff3a077a7a3ddbda4990b89c17  CCL-PairStep-1.zip

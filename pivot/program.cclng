@@ -1,0 +1,81 @@
+# Read configuration from the owner's two read-only slots. The journal
+# stores the canonical numeric form, including the release limit.
+fn readrow(slot: I64, mut d: Array<I64>) -> I64:
+    var b = 0..1200
+    let n = slotio(0,slot,mut b,0)
+    if n<2 or b[n-1]!=10:
+        return 0
+    var wire = 0..1608
+    for i in 0..n:
+        set(mut wire,8+i,b[i])
+    return decode(wire,n-1,mut d)
+
+fn program(mut g: Array<I64>) -> I64:
+    let n = readrow(0,mut g)
+    var p = 0..3
+    if n<4 or n>128 or readrow(1,mut p)!=3:
+        return 0
+    for i in 0..n:
+        if g[i]<0 or g[i]>255:
+            return 0
+    let r = g[1]
+    if g[0]<1 or r<1 or r>8 or g[2]<r or g[2]>32 or g[3]>=g[2] or n!=4+4*(g[2]-r):
+        return 0
+    if p[0]!=g[0] or p[1]!=g[3] or p[2]<0 or p[2]>64:
+        return 0
+    for node in r..g[2]:
+        let i = 4+4*(node-r)
+        if g[i]<1 or g[i]>4 or g[i+1]>=node or g[i+2]>=node or g[i+3]>=node:
+            return 0
+        if g[i]<4 and g[i+3]!=0:
+            return 0
+    set(mut g,n,p[2])
+    return n+1
+
+fn unit(j: I64) -> I64:
+    var v = 1
+    for k in 0..j:
+        v = v*2
+    return v
+
+fn merge(a: I64, b: I64) -> I64:
+    var u = 0
+    var f = 1
+    for k in 0..8:
+        if a/f%2==1 or b/f%2==1:
+            u = u+f
+        f = f*2
+    return u
+
+# Pack support in the high byte. Unknown is not arithmetic zero.
+fn combine(op: I64, a: I64, b: I64) -> I64:
+    let m = merge(a/256,b/256)*256
+    let x = a%256
+    let y = b%256
+    if x==251 or (op!=4 and y==251):
+        return m+251
+    if op==4:
+        return m+y
+    if op==1:
+        return m+(x+y)%251
+    if op==2:
+        return m+x*y%251
+    if x<y:
+        return m+1
+    return m
+
+fn eager(g: Array<I64>, h: Array<I64>) -> I64:
+    var b = 0..32
+    for j in 0..g[1]:
+        set(mut b,j,unit(j)*256+h[j])
+    for j in g[1]..g[2]:
+        let p = 4+4*(j-g[1])
+        let a = b[g[p+1]]
+        var y = b[g[p+2]]
+        if g[p]==4:
+            if a%256==0:
+                y = b[g[p+3]]
+            if a%256==251:
+                y = 251
+        set(mut b,j,combine(g[p],a,y))
+    return b[g[3]]

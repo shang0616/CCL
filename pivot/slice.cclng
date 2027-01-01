@@ -1,0 +1,32 @@
+# A per-wake memo, never carried across edits. Only a sink receipt survives.
+fn visit(g: Array<I64>, h: Array<I64>, j: I64, mut memo: Array<I64>) -> I64:
+    if j<g[1]:
+        return unit(j)*256+h[j]
+    if memo[j]>=0:
+        return memo[j]
+    let p = 4+4*(j-g[1])
+    let a = visit(g,h,g[p+1],mut memo)
+    var y = 251
+    if g[p]!=4 or a%256!=251:
+        var other = g[p+2]
+        if g[p]==4 and a%256==0:
+            other = g[p+3]
+        y = visit(g,h,other,mut memo)
+    let result = combine(g[p],a,y)
+    set(mut memo,j,result)
+    let counted = memo[32]+1
+    set(mut memo,32,counted)
+    return result
+
+fn rungraph(g: Array<I64>, mut h: Array<I64>) -> I64:
+    let old = h[22]
+    if mode()!=2:
+        set(mut h,22,old+g[2]-g[1])
+        return eager(g,h)
+    var memo = 0..33
+    for j in 0..32:
+        set(mut memo,j,-1)
+    set(mut memo,32,0)
+    let pair = visit(g,h,g[3],mut memo)
+    set(mut h,22,old+memo[32])
+    return pair

@@ -1,0 +1,63 @@
+# h: eight values, eight revisions, interest and revision, receipt
+# (status, value, actual support, issue serial), operator counter.
+fn admissible(g: Array<I64>, h: Array<I64>, d: Array<I64>, n: I64) -> Bool:
+    if d[0]!=g[0] or d[1]!=n+1 or n>=64 or d[4]<=0 or d[4]>255:
+        return false
+    if d[2]==3:
+        return d[3]==0 and d[4]>h[17] and d[5]>=0 and d[5]<=1
+    if d[3]<0 or d[3]>=g[1] or d[4]<=h[8+d[3]]:
+        return false
+    return (d[2]==2 and d[5]==0) or (d[2]==1 and d[5]>=0 and d[5]<=250)
+
+fn commit(g: Array<I64>, mut h: Array<I64>, mut d: Array<I64>):
+    let j = d[3]
+    let rev = d[4]
+    let watch = d[2]==3
+    if watch:
+        set(mut h,16,d[5])
+        set(mut h,17,rev)
+    else:
+        var value = d[5]
+        if d[2]==2:
+            value = 251
+        set(mut h,j,value)
+        set(mut h,8+j,rev)
+    let expired = d[1]>g[4+4*(g[2]-g[1])]
+    let active = h[16]==1 and not expired
+    let wake = watch or h[20]/unit(j)%2==1
+    var pair = 0
+    if mode()==0 or (active and (mode()==1 or wake)):
+        pair = rungraph(g,mut h)
+    if not active:
+        set(mut h,18,0)
+        if expired:
+            set(mut h,18,3)
+        set(mut h,19,251)
+        set(mut h,20,0)
+        set(mut h,21,0)
+    else:
+        if mode()!=2 or wake:
+            set(mut h,19,pair%256)
+            set(mut h,20,pair/256)
+            if pair%256==251:
+                set(mut h,18,1)
+                set(mut h,21,0)
+            else:
+                set(mut h,18,2)
+                if wake:
+                    set(mut h,21,d[1])
+    for k in 0..4:
+        set(mut d,k+6,h[k+18])
+
+fn reply(n: I64, code: I64, h: Array<I64>):
+    digits(n)
+    field(code)
+    if code==3:
+        field(0)
+        field(251)
+        field(0)
+    else:
+        field(h[18])
+        field(h[19])
+        field(h[21])
+    print(10)

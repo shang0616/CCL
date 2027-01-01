@@ -251,6 +251,50 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_pivot_observes_authority_replay_and_dynamic_dependencies(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.pivot_audit
+        audit.check(raw)
+        for key in ("N01","N02","N06","N07","N11","N13","N14","N19","N20","C1","I1","Q1"):
+            self.assertEqual(tr.lookup(key)["pivot"],tr.PIVOT)
+        for n,key in (("v01","switch-full"),("v02","switch-11"),("v03","duplex"),("v04","retry"),
+                      ("v05","fork-original"),("v05","aligned"),("v06","deep-review"),("v07","later")):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            c = r["calls"][key]
+            c["stdout"] = "0 8\n" if c["stdout"]!="0 8\n" else "16 7\n"
+            c["stdout_sha"] = audit.sha(c["stdout"].encode())
+            c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.PIVOT])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(n=n,key=key), self.assertRaisesRegex(ValueError,"pivot wire"):
+                audit.check({**raw,path:blob,tr.PIVOT:json.dumps(idx).encode()})
+        path = audit.HERE+"v04/result.json"
+        r = json.loads(raw[path])
+        r["arrivals"][3][0] += 1
+        blob = json.dumps(r).encode()
+        idx = json.loads(raw[tr.PIVOT])
+        idx["sha256"][path] = tr.digest(blob)
+        with self.assertRaisesRegex(ValueError,"pivot turn"):
+            audit.check({**raw,path:blob,tr.PIVOT:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.PIVOT])
+        idx["comparison"]["live"]["chain"]["work"]["pivot"] -= 1
+        with self.assertRaisesRegex(ValueError,"pivot analysis"):
+            audit.check({**raw,tr.PIVOT:json.dumps(idx).encode()})
+
+    def test_pivot_matches_conditional_support_with_same_output(self):
+        audit = tr.pivot_audit
+        task = json.loads((ROOT/"experiments/pivot/tasks.json").read_bytes())["switch"]
+        files,replies,n,work = audit.simulate(task,audit.requests(task))
+        self.assertEqual((n,len(replies),work["pivot"]),(16,27,21))
+        # Equal values, distinct read sets, only one follows the retraction.
+        self.assertEqual(list(files["book/005"][6:]),[2,81,11,5])
+        self.assertEqual(list(files["book/006"][6:]),[2,81,13,6])
+        self.assertEqual(files["book/006"][6:],files["book/007"][6:])
+        self.assertEqual(list(files["book/008"][6:]),[1,251,13,0])
+        self.assertEqual(list(files["book/015"][6:]),[3,251,0,0])
+
     def test_ground_protects_live_history_release_and_recovery(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         audit = tr.ground_audit
