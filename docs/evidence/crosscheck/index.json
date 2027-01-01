@@ -1,0 +1,273 @@
+{
+  "id": "crosscheck.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 732,
+    "simulated": true,
+    "learned": false,
+    "authenticated": false,
+    "decision_only": true,
+    "fixed_routes": true
+  },
+  "usage": {
+    "calls": 214,
+    "elapsed_ms": 26698,
+    "cpu_ms": 2359.375,
+    "native_ms": 6293,
+    "scratch_snapshot_bytes": 2981252
+  },
+  "comparison": {
+    "local": {
+      "prefix": {
+        "exact": 751,
+        "single": 51,
+        "pair": 138,
+        "stored": 66,
+        "payload": 18,
+        "old_rows": 18,
+        "cpu_ms": 109.375,
+        "wall_ms": 395
+      },
+      "suffix": {
+        "exact": 1358,
+        "single": 64,
+        "pair": 188,
+        "stored": 73,
+        "payload": 25,
+        "old_rows": 38,
+        "cpu_ms": 125.0,
+        "wall_ms": 345
+      },
+      "path": {
+        "exact": 2040,
+        "single": 64,
+        "pair": 224,
+        "stored": 86,
+        "payload": 38,
+        "old_rows": 38,
+        "cpu_ms": 234.375,
+        "wall_ms": 399
+      },
+      "masks": {
+        "exact": 2040,
+        "single": 64,
+        "pair": 224,
+        "stored": 64,
+        "payload": 16,
+        "old_rows": 38,
+        "cpu_ms": 140.625,
+        "wall_ms": 457
+      }
+    },
+    "feedback": {
+      "first": {
+        "correct": 5,
+        "wrong": 5,
+        "incomplete": 6,
+        "inconsistent": 0,
+        "local": 1,
+        "reads": 25,
+        "read_bytes": 120,
+        "memo_bytes": 130,
+        "cpu_ms": 140.625,
+        "wall_ms": 462,
+        "errors": [
+          "wrong",
+          "copies",
+          "split",
+          "shared",
+          "sameor"
+        ]
+      },
+      "ports": {
+        "correct": 6,
+        "wrong": 3,
+        "incomplete": 7,
+        "inconsistent": 0,
+        "local": 1,
+        "reads": 48,
+        "read_bytes": 230,
+        "memo_bytes": 130,
+        "cpu_ms": 203.125,
+        "wall_ms": 409,
+        "errors": [
+          "copies",
+          "shared",
+          "sameor"
+        ]
+      },
+      "roots": {
+        "correct": 6,
+        "wrong": 2,
+        "incomplete": 8,
+        "inconsistent": 0,
+        "local": 1,
+        "reads": 50,
+        "read_bytes": 240,
+        "memo_bytes": 130,
+        "cpu_ms": 187.5,
+        "wall_ms": 395,
+        "errors": [
+          "shared",
+          "sameor"
+        ]
+      },
+      "origin": {
+        "correct": 10,
+        "wrong": 1,
+        "incomplete": 5,
+        "inconsistent": 0,
+        "local": 1,
+        "reads": 26,
+        "read_bytes": 125,
+        "memo_bytes": 130,
+        "cpu_ms": 187.5,
+        "wall_ms": 412,
+        "errors": [
+          "sameor"
+        ]
+      },
+      "suffix_origin": {
+        "correct": 12,
+        "wrong": 1,
+        "incomplete": 2,
+        "inconsistent": 1,
+        "local": 12,
+        "reads": 6,
+        "read_bytes": 30,
+        "memo_bytes": 145,
+        "cpu_ms": 78.125,
+        "wall_ms": 370,
+        "errors": [
+          "sameor"
+        ]
+      },
+      "path": {
+        "correct": 16,
+        "wrong": 0,
+        "incomplete": 0,
+        "inconsistent": 0,
+        "local": 16,
+        "reads": 0,
+        "read_bytes": 0,
+        "memo_bytes": 174,
+        "cpu_ms": 125.0,
+        "wall_ms": 376,
+        "errors": []
+      },
+      "masks": {
+        "correct": 16,
+        "wrong": 0,
+        "incomplete": 0,
+        "inconsistent": 0,
+        "local": 16,
+        "reads": 0,
+        "read_bytes": 0,
+        "memo_bytes": 128,
+        "cpu_ms": 156.25,
+        "wall_ms": 462,
+        "errors": []
+      }
+    },
+    "challenge": {
+      "memoepoch": [
+        736
+      ],
+      "root": [
+        736
+      ],
+      "context": [
+        736
+      ],
+      "mode": [
+        736
+      ],
+      "cost": [
+        736
+      ],
+      "denied": [
+        735,
+        2,
+        -2,
+        0
+      ],
+      "loop": [
+        735,
+        3,
+        -2,
+        2
+      ],
+      "rowid": [
+        735,
+        2,
+        -2,
+        2
+      ],
+      "version": [
+        735,
+        2,
+        -2,
+        2
+      ],
+      "bad": [
+        735,
+        2,
+        -2,
+        2
+      ],
+      "epoch": [
+        736
+      ],
+      "live": [
+        735,
+        2,
+        -2,
+        0
+      ],
+      "truncated": [
+        736
+      ],
+      "substitute": [
+        735,
+        0,
+        2,
+        0
+      ],
+      "copied": [
+        735,
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  "failures": {
+    "v01": "Exception calling \"Copy\" with \"2\" argument(s): \"Could not find a part of the path 'D:\\ccl\\target\\crosscheck\\System.Management.Automation.OrderedHashtable\\tail-0\\memo'.\"",
+    "v06": "budget"
+  },
+  "sha256": {
+    "crosscheck/decide.cclng": "e8900b94e4fe79b8e5c59ef3899a384b733a7f2fcd03b5c8717d45303badf27f",
+    "crosscheck/decide.plan": "4da2f5c8ab10cfd00a74c15867b15559d44095c183137b8605590027c7e48112",
+    "crosscheck/keep.cclng": "1a59fc309eccd867fbff9359251dae00a9a2309213c3d2ad4ee6e474cd4cda6a",
+    "crosscheck/keep.plan": "52d1b651642bf1c5fa45a4457f2d638bcea10028a7826c78b02844dc8116b074",
+    "crosscheck/使用说明.txt": "a1072d9256e78e1b64f42569c685861a6426cd111352d37fcf0fd2f11dc3f217",
+    "docs/evidence/crosscheck/b01/result.json": "66e9de1a914bea274a2aaeeaf1c2ad7dc4e8b188c7d4650bc878234764dbcc79",
+    "docs/evidence/crosscheck/inputs.zip": "c81517a5a4192aded6153a04cc0eefeb62f79d4bf93eab2987857a722120961b",
+    "docs/evidence/crosscheck/v01/result.json": "558c077aa3464e79f88e866a597c9935fde3c5eb9124f7895af8a2808889ca14",
+    "docs/evidence/crosscheck/v02/result.json": "c7dac94adc2811270eb04177aadb136fe51dd8514adc4a89823c6f16d716f91c",
+    "docs/evidence/crosscheck/v03/result.json": "387a1ac14cdc8d819f271d84530cb4f8296e62925d9e7ee8116a349b9c0f8c52",
+    "docs/evidence/crosscheck/v04/result.json": "8049b3e335869b237f363d1225a0410a8bf123816fc49a7e84551910eccd5351",
+    "docs/evidence/crosscheck/v05/result.json": "2bb05335121aa2e3939403bd1535da7c53c4dc370429cd30941f3f37f611a2f6",
+    "docs/evidence/crosscheck/v06/CCL-Crosscheck-1.zip": "ba1d26ce4af0da4523adb13fcea49401e215a990e8d31833aafeb46c2838751a",
+    "docs/evidence/crosscheck/v06/result.json": "cc0e04501d96384fb52673a041e3c687776139d7a5261111e8a1666d6d9eb876",
+    "docs/evidence/crosscheck/v07/result.json": "961cbfeae7528e9871a6ce1012aaf4dd8d82973d2810a8dc2b583d058e3d688e",
+    "experiments/crosscheck/build.ps1": "2d75c8ee8731803a57371ee5a3310829f04a7205f3009cd5606233e0f460d02f",
+    "experiments/crosscheck/cases.json": "eb1558ca9eebd6f34455411e9f8d61f3f51b43f64630951a536a7f0a58c0b63e",
+    "experiments/crosscheck/challenge.ps1": "c76b885636270a0f576dacb30fa03d7deda56afa838e7371b3ee29cb62260139",
+    "experiments/crosscheck/contract.json": "d4243e251cdc84437c0e56ddacbdc6fb30401e005438f5cb664917e89e2c1529",
+    "experiments/crosscheck/late.ps1": "990e480e714dddcfc60c8ae8c77732274aeab3b20799bd483c729d2890aa6049",
+    "experiments/crosscheck/local.ps1": "c0d8ef67aa74c7971be6d84e20b86cb189f17cb0b4b07f4f95e0322f94848909",
+    "experiments/crosscheck/ship.ps1": "ba2e4f11a0ebdd8e22203b66ad47746c241aea9925156961571c249ad045035b",
+    "experiments/crosscheck/support.ps1": "ce1dbf1542e3d7f281327c943fec09871b2dffefabf593ae64925aeeeb9b8986"
+  }
+}

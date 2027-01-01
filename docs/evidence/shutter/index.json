@@ -1,0 +1,156 @@
+{
+  "id": "shutter.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "replay": true,
+    "ccl_disclosure": true,
+    "authenticated": false,
+    "isolation_by_os": false,
+    "live_execution_of_subjects": false,
+    "learned": false
+  },
+  "usage": {
+    "calls": 74,
+    "elapsed_ms": 4752,
+    "cpu_ms": 1046.875,
+    "native_ms": 2148,
+    "scratch_snapshot_bytes": 2698662
+  },
+  "comparison": {
+    "released": [
+      "roots",
+      "other",
+      "swap",
+      "mixed",
+      "joint"
+    ],
+    "outcomes": {
+      "roots": [
+        784,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "other": [
+        784,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swap": [
+        784,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "loss": [
+        784,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "recent": [
+        784,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "stale": [
+        784,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "observer": [
+        785
+      ],
+      "limited": [
+        784,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "mixed": [
+        784,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "joint": [
+        784,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "refusals": {
+      "epoch": 2,
+      "slot": 2,
+      "events": 2,
+      "short": 1,
+      "trailing": 3,
+      "revoked": 6,
+      "index": 6,
+      "count": 5,
+      "seat": 5,
+      "extra": 5
+    },
+    "original_subjects": 7,
+    "new_subject_calls": 0,
+    "wire_bytes": 770
+  },
+  "failures": {},
+  "sha256": {
+    "docs/evidence/shutter/b01/result.json": "286f4d0bde879097c7f51425a5038f9e9342ff12c29d8e796a2193f9deee6a9e",
+    "docs/evidence/shutter/records.zip": "39336cb967a8356d11755c7ce46dbdd515ade1aef123de4ba05d4511a3748ceb",
+    "docs/evidence/shutter/v01/result.json": "baf81154104864079a18b25041ee98e73c970d048a230085066dc3135a020dd7",
+    "docs/evidence/shutter/v02/result.json": "ebcfd860c2055da63cd73f21440c03015d2091b124191e45f71577b09c540521",
+    "docs/evidence/shutter/v03/CCL-Shutter-1.zip": "c686af0db10c74b2a3bc9ed752ad0fcf96ea161393ad1c34d680673ae70806d2",
+    "docs/evidence/shutter/v03/result.json": "7e045b40403052e0ab35329658c3723ad315c0960ffbd300379a761d1e03cc0f",
+    "experiments/shutter/build.ps1": "969c2ec59071f61bda24002cce421642d1b0fdcb8d69ec27bfd4890eb9c847ff",
+    "experiments/shutter/challenge.ps1": "b33b946bdb527ec7fe0fecea80214b81c7f8b0a76a7494ae5bbb14dc27b00329",
+    "experiments/shutter/contract.json": "ba81a3deb614abfeefff3e0744bde6015f49c58246e691e2855c0b7b0b77e2ba",
+    "experiments/shutter/kit.ps1": "26de9f1c2a85d1f2c8a31881b10c69e79157f618ad58283c3c3bcf1858f7fa2f",
+    "experiments/shutter/replay.ps1": "fec41e61929270d0d48e0f706e7584ba862abdc0db5bb9a121141b3c826db666",
+    "experiments/shutter/support.ps1": "403f9ad211559be61307f75a8d28774614288d5710dcf90e07237cf4f4517553",
+    "shutter/guard.cclng": "3063cc92d47c3d4649251c0bdc32acbf87371e07a4b6917af62e9f0cb26edc4d",
+    "shutter/guard.plan": "25562dd9eee532bc072b403244ec2c3dfdc7940fdd9e3028522d21e6c53ecad9",
+    "shutter/使用说明.txt": "1256ed48341b89b6f003e753581ba654cbfdeff56a3b5298367cb65602bbbe26"
+  }
+}

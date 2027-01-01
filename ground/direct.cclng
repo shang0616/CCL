@@ -1,0 +1,35 @@
+# No view or table granted. Plain iteration from the live roots.
+fn solve(epoch: I64, count: I64) -> I64:
+    var g = 0..78
+    let n = slotio(0,0,mut g,0)
+    if valid(g,n)==false or g[1]!=epoch or prefix(0,count)==false:
+        return -1
+    var live = 0..24
+    for i in 0..g[3]:
+        set(mut live,i,0)
+    var b = 0..19
+    for i in 1..count+1:
+        let width = slotio(0,i,mut b,0)
+        if batch(b,width,epoch,i,g[2])==false:
+            return -1
+        for j in 3..width:
+            let x = b[j]
+            set(mut live,x%g[2],1-x/g[2])
+    var changed = true
+    while changed:
+        changed = false
+        var pos = n
+        while pos>6:
+            pos = pos-3
+            let dest = g[pos+2]
+            if live[dest]==0 and live[g[pos]]+live[g[pos+1]]==2:
+                set(mut live,dest,1)
+                changed = true
+    return live[g[4]]+2*live[g[5]]
+
+fn main():
+    let q = read_ints()
+    if token(q)==false:
+        print(815)
+        return
+    release(solve(q[1],q[2]))

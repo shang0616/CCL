@@ -1,0 +1,97 @@
+{
+  "id": "custody.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 760,
+    "read_only": true,
+    "external_execution": true,
+    "source_recalculation": true,
+    "owner_authentication": false,
+    "execution_proof": false,
+    "independent_backend": false,
+    "learned": false
+  },
+  "usage": {
+    "calls": 138,
+    "elapsed_ms": 21576,
+    "cpu_ms": 1828.125,
+    "native_ms": 4282,
+    "scratch_snapshot_bytes": 14808060
+  },
+  "comparison": {
+    "full": {
+      "processes": 52,
+      "cpu_ms": 625.0,
+      "native_ms": 1549,
+      "issued": 48,
+      "reused": 0,
+      "record_bytes": 402,
+      "historical_reply_bytes": 129412,
+      "source_only": {
+        "processes": 2,
+        "cpu_ms": 15.625,
+        "native_ms": 92
+      }
+    },
+    "shared": {
+      "processes": 12,
+      "cpu_ms": 171.875,
+      "native_ms": 397,
+      "issued": 8,
+      "reused": 40,
+      "record_bytes": 67,
+      "historical_reply_bytes": 21577,
+      "source_only": {
+        "processes": 2,
+        "cpu_ms": 15.625,
+        "native_ms": 72
+      }
+    },
+    "restart_checks": {
+      "processes": 3,
+      "cpu_ms": 62.5,
+      "native_ms": 112
+    },
+    "challenges": {
+      "rejected": [
+        "single",
+        "uniform",
+        "shared",
+        "swapped",
+        "duplicate",
+        "held",
+        "changed"
+      ],
+      "synthetic_matches_live": true,
+      "coherent_wrong": 6
+    }
+  },
+  "failures": {
+    "b01": "gate-build exit 2"
+  },
+  "sha256": {
+    "custody/eval.cclng": "40812c696d8649ec35089a5b1086e5e8552f153e3007e8761e0c6b74277bae4e",
+    "custody/gate.cclng": "5eb0bb139b4c688dfaca0e9a19710e5ad1fa9a7302f387ae77c152fdc03c85eb",
+    "custody/gate.plan": "b71942e82916066b7c887d500608e2450062d222171055b463fd3dc1d46007cc",
+    "custody/使用说明.txt": "933f0a89acd8d850967e293ce264f6094a6ffb61aad16f42677bcdc39f198e08",
+    "docs/evidence/custody/b01/result.json": "4cec97fba103bcc808b7eaa60c19f37c234713b060a024ba62142c96e5fc6c75",
+    "docs/evidence/custody/b02/result.json": "a9ddcbf657bbfe3bf66fdf6bcae8b22190442250642f9207043b4a5e69bdbc5b",
+    "docs/evidence/custody/inputs.zip": "19a1f6a2573f8ee057f92b18bc016cd79d56c7290fb1d1c50a293a2abbf8e98f",
+    "docs/evidence/custody/records.zip": "849cf4d43158d6a60842da22a2eab94314ca1f859d449d6e492f21a39ab9f03d",
+    "docs/evidence/custody/v01/result.json": "122a87ccec7d7913ad8d138663a9f62ebed8cbbe542c50bbc193fbccd9a45dd7",
+    "docs/evidence/custody/v02/result.json": "8258f4ff9d13e2c176093f5e6579045988fa671656c84607f255d1f7b0ba5f91",
+    "docs/evidence/custody/v03/result.json": "4447fec7a8832d771ee2e4710db5f6dc02dfd497ae8c4906ad7e87020ba5516b",
+    "docs/evidence/custody/v04/result.json": "784646a3b13c95bf28beafc80b8b44b777131baa1c58a200506f00ee25fcdafb",
+    "docs/evidence/custody/v05/CCL-Custody-1.zip": "4b42a87991c5d93e6b56f741e10d03723dd95074e16eecb8f3ac437b965abc70",
+    "docs/evidence/custody/v05/result.json": "5e00101034d239dcaec8861e72c1fc26fa35879d02ded2dc6cbf72957a06bceb",
+    "experiments/custody/build.ps1": "99b1e708cbbf89f340a71c514be176915662cae996e497f015e5b3dd3d96c472",
+    "experiments/custody/challenge.ps1": "23c5cbd37a64f32e385db52ea64a6e08a5ca3c986e98e74679097450a77d7053",
+    "experiments/custody/contract.json": "bfbe60f263dfc3c11f1052f8673835d514ca48307a00dc3d0b89184297653091",
+    "experiments/custody/kit.ps1": "d2ae78f0d870d7a41ea30a2bf39bd7a07b7ec847b1983f481f82800ad334ddc6",
+    "experiments/custody/live.ps1": "a2879aee99c5c92bb8ee69e1652a0547602570776bc593e0a38680fbd5f5d925",
+    "experiments/custody/precheck.ps1": "c75de7f38d1af2ed1f21ce5743cb97d2e2a20561ea3bb12963006656cd21dbb3",
+    "experiments/custody/probes.json": "a6e3878e73f4bc0b8a4747833f2428538349be0d1d1094caf7934d36d66aafbf",
+    "experiments/custody/refuse.ps1": "24d7e8cd0059b911aa2354b3998512104f62bbbbb2f1576f098a32902708f18c",
+    "experiments/custody/support.ps1": "60f5091ca6d57d885da1e177155b45b5302606c32113ec2702fc0185bd605f09"
+  }
+}

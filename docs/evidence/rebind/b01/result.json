@@ -1,0 +1,108 @@
+{
+  "run": "b01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": true,
+  "calls": {
+    "build": {
+      "exe": "station.exe",
+      "image": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 116,
+      "cpu_ms": 78.125,
+      "stdin_sha": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865",
+      "stdout_sha": "62C44040CAA0CFBBA8DCB0166AD826925EF221C5D8C6898DB71080BB11FBA042",
+      "size": 25,
+      "stderr": "",
+      "stdin": "1\n",
+      "stdout": "3\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n"
+    },
+    "verify": {
+      "exe": "station.exe",
+      "image": "89BB44658D08A22694A8CC4C2185CBEA139A2987BF1BEC4BCFD43D68A3AD0082",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 52,
+      "cpu_ms": 31.25,
+      "stdin_sha": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA",
+      "stdout_sha": "62C44040CAA0CFBBA8DCB0166AD826925EF221C5D8C6898DB71080BB11FBA042",
+      "size": 25,
+      "stderr": "",
+      "stdin": "0\n",
+      "stdout": "3\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n"
+    },
+    "prep": {
+      "exe": "ccl.exe",
+      "image": "3D28E8692969E8AFF117FA6D4BC5E55CA2AF6A8230B200F0F3972B688A06D688",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 37,
+      "cpu_ms": 15.625,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    },
+    "lab-make": {
+      "exe": "linked.exe",
+      "image": "3EC7343133B5516777C837E041A5E554A74A29F4E1E12441C9721E42487BED61",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 41,
+      "cpu_ms": 15.625,
+      "stdin_sha": "65E2C40857A4BB46E613B1358C8B8146972999AD89B5C2B4273DAE65DB1FDB12",
+      "stdout_sha": "476D0AC113A2B333D1CF12AE6C80DC13C17EEDFC8EFC1B65F4F16C104EB60FE9",
+      "size": 14,
+      "stderr": "",
+      "stdin": "1\n0\n28\n",
+      "stdout": "34788\n4000\n38\n"
+    },
+    "lab-check": {
+      "exe": "linked.exe",
+      "image": "3EC7343133B5516777C837E041A5E554A74A29F4E1E12441C9721E42487BED61",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 28,
+      "cpu_ms": 31.25,
+      "stdin_sha": "99A082D17F18D2E5E5AECCDCF66FFF8C0CAF7C3A893949F7172A35651356820C",
+      "stdout_sha": "476D0AC113A2B333D1CF12AE6C80DC13C17EEDFC8EFC1B65F4F16C104EB60FE9",
+      "size": 14,
+      "stderr": "",
+      "stdin": "0\n0\n28\n",
+      "stdout": "34788\n4000\n38\n"
+    },
+    "lab-build": {
+      "exe": "ccl.exe",
+      "image": "3D28E8692969E8AFF117FA6D4BC5E55CA2AF6A8230B200F0F3972B688A06D688",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 154,
+      "cpu_ms": 46.875,
+      "stdin_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "",
+      "stdout": ""
+    }
+  },
+  "inputs": {
+    "digits.cclng": "E597F9AB91112DF63761A6EA4B6854FA6F125CF10ACC2C391DEAADFB68B5E5AF",
+    "lab.plan": "0D40FB94A66E2C25E3B53E5E3976224465974E90213682A0736EA696F2F0296C",
+    "search.cclng": "B33160B06D241E7E7D89287FB162D6B8E5E4DE83BE3315C6EA49BDD532A4DB30",
+    "sum.cclng": "04B7AD116615B0FD361C7DF0BEE665FFD6420DC005343E5BF758E2C9AE4FDBF9",
+    "build.ps1": "6D6984EB69574050E8D1F7853E7D39C9AD8EA74267352C7042CC7D46874831D3",
+    "contract.json": "DC5D37ADEDC98F6969E49A37B1D3B925D08F4CCDBC00F206ECAA6CE0E2FFFE3E",
+    "support.ps1": "CEEA655983BA642771B52CFF8BDEBCF0D81F763829DF1656C316BCCDF65E6936"
+  },
+  "images": {
+    "lab": "EEE9963BF772D3D455797CB1620457E9C56B54DBA1F4141993EDE88DAAF86A20"
+  },
+  "states": {},
+  "priorCalls": 0,
+  "wall_ms": 795,
+  "scratch_bytes": 932014.0
+}

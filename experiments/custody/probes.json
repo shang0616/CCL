@@ -1,0 +1,38 @@
+{
+  "precedence": [
+    "fn r() -> I64:\n    return 12\nfn main():\n    print(3+r()*7+4)\n",
+    91
+  ],
+  "order": [
+    "fn z() -> I64:\n    return 4\nfn h() -> I64:\n    return 17\nfn main():\n    print(h()*h()+z()*2+1)\n",
+    298
+  ],
+  "zero": [
+    "fn m() -> I64:\n    return 0\nfn main():\n    print(999999999*m()+2)\n",
+    2
+  ],
+  "unknown": [
+    "fn q() -> I64:\n    return 2\nfn main():\n    print(x()+1)\n",
+    null
+  ],
+  "collision": [
+    "fn v() -> I64:\n    return 4\nfn v() -> I64:\n    return 3\nfn main():\n    print(v())\n",
+    null
+  ],
+  "leading": [
+    "fn x() -> I64:\n    return 01\nfn main():\n    print(x())\n",
+    null
+  ],
+  "overflow": [
+    "fn z() -> I64:\n    return 999999999\nfn main():\n    print(z()+1)\n",
+    null
+  ],
+  "extra": [
+    "fn w() -> I64:\n    return 8\nfn main():\n    print(w())\n    print(w())\n",
+    null
+  ],
+  "negative": [
+    "fn k() -> I64:\n    return 2\nfn main():\n    print(1-k())\n",
+    null
+  ]
+}

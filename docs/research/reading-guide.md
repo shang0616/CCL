@@ -6,6 +6,13 @@
 |---|---|---|
 |目标、规范何时取代旧要求|[需求矩阵](../traceability/requirements.md)|[切换决定](../adr/0015-machine-native.md)与[旧版目录](../history/README.md)|
 |能否换一种程序表示|[五条架构路线](machine-native.md#真正不同的执行假说)|[同一干预的对照](machine-native.md#同一次局部干预怎样检验五条路线)与 [M0 勘误](../evidence/m0/review.json)|
+|怎样从变动的证据复核每一步并限制答复内容|[Ground](bootstrap.md#核对完整历史并只交付结论) · [操作](../../ground/使用说明.txt)|[证据](../evidence/ground/index.json) · [独立算法复核](../../tools/ground_audit.py)|
+|哪些状态可以交付，少看会遗漏什么|[Shutter](bootstrap.md#由-ccl-决定可交付的观察) · [操作](../../shutter/使用说明.txt)|[证据](../evidence/shutter/index.json) · [离线核查](../../tools/shutter_audit.py)|
+|整件重建、有限验译与主动选择区分性输入|[PairStep](fidelity.md#更新正确能否保证观察正确) · [操作](../../pairstep/使用说明.txt)|[证据](../evidence/pairstep/index.json) · [离线核查](../../tools/pairstep_audit.py)|
+|谁决定待办，怎样识别一致错报|[Custody](bootstrap.md#只读准入与源程序复算) · [操作](../../custody/使用说明.txt)|[证据](../evidence/custody/index.json) · [离线核查](../../tools/custody_audit.py)|
+|批内编译、复用、错件与回执|[BatchLink](bootstrap.md#由-ccl-生成并复核一批试改) · [操作](../../batchlink/使用说明.txt)|[证据](../evidence/batchlink/index.json) · [离线核查](../../tools/batchlink_audit.py)|
+|改名、产物相同与后续修改|[Rebind](fidelity.md#同一产物能否支持同一次修改) · [操作](../../rebind/使用说明.txt)|[证据](../evidence/rebind/index.json) · [离线核查](../../tools/rebind_audit.py)|
+|晚到材料、同根转载、摘要漏检|[Crosscheck](fidelity.md#晚到材料能否改变旧判断) · [操作](../../crosscheck/使用说明.txt)|[证据](../evidence/crosscheck/index.json) · [离线核查](../../tools/crosscheck_audit.py)|
 |历史压缩、撤回模拟、晚到回执|[Footprint](fidelity.md#哪些历史足以复查) · [操作](../../footprint/使用说明.txt)|[证据](../evidence/footprint/index.json) · [离线核查](../../tools/footprint_audit.py)|
 |首个差异、主动核对、历史记录粒度|[FirstCut](bootstrap.md#按差异选择下一次检查) · [操作](../../firstcut/使用说明.txt)|[原始回执与费用](../evidence/firstcut/index.json) · [重建与反例](../../tools/firstcut_audit.py)|
 |有限复查、共同错误、跨任务复用|[Triage](bootstrap.md#按实际依赖选择复查) · [操作](../../triage/使用说明.txt)|[构建](../evidence/triage/v03/result.json) · [证据](../evidence/triage/v04/result.json) · [核查](../../tools/triage_audit.py)|

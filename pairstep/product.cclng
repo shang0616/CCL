@@ -1,0 +1,74 @@
+# Compare finite updates, keeping the two roots distinct. The public
+# projection is computed without calling the subject's unite routine.
+fn public(s: I64) -> I64:
+    var v = 0
+    if s%2+s/4%2>0:
+        v = 1
+    if s/2%2+s/8>0:
+        v = v+2
+    return v
+
+# One external policy bit: replace a specified root, or retain two newest.
+fn policy(task: I64, state: I64, event: I64) -> I64:
+    var a = state%4
+    var b = state/4
+    if task==1:
+        b = a
+        a = event%4
+    else:
+        if event<4:
+            a = event
+        else:
+            b = event-4
+    return a+4*b
+
+fn path(parent: Array<I64>, via: Array<I64>, last: I64):
+    var rev = 0..256
+    var k = last
+    var n = 0
+    while k>0:
+        set(mut rev,n,via[k])
+        n = n+1
+        k = parent[k]
+    print(n)
+    for i in 0..n:
+        print(rev[n-i-1])
+
+# Reachable product. BFS predecessor edges are the proposed experiments.
+# A missing witness means no distinction from zero under THIS projection.
+fn compare(a: Array<I64>, b: Array<I64>):
+    var count = 0
+    for i in 0..128:
+        if a[i]!=b[i]:
+            count = count+1
+    var parent = 0..256
+    var via = 0..256
+    var q = 0..256
+    for i in 0..256:
+        set(mut parent,i,-1)
+    set(mut parent,0,0)
+    set(mut q,0,0)
+    var last = 1
+    var head = 0
+    var state = -1
+    var answer = -1
+    while head<last:
+        let pair = q[head]
+        for e in 0..8:
+            let x = a[pair/16*8+e]
+            let y = b[pair%16*8+e]
+            let k = x*16+y
+            if parent[k]<0:
+                set(mut parent,k,pair)
+                set(mut via,k,e)
+                set(mut q,last,k)
+                last = last+1
+                if state<0 and x!=y:
+                    state = k
+                if answer<0 and public(x)!=public(y):
+                    answer = k
+        head = head+1
+    print(count)
+    print(last)
+    path(parent,via,state)
+    path(parent,via,answer)

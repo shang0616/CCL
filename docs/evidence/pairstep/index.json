@@ -1,0 +1,351 @@
+{
+  "id": "pairstep.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 770,
+    "finite_step": true,
+    "whole_translation": false,
+    "external_execution": true,
+    "independent_backend": false,
+    "learned": false,
+    "held_out": false
+  },
+  "usage": {
+    "calls": 87,
+    "elapsed_ms": 5650,
+    "cpu_ms": 1203.125,
+    "native_ms": 2770,
+    "scratch_snapshot_bytes": 3553505
+  },
+  "comparison": {
+    "pairs": {
+      "roots": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 0
+      },
+      "other": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 0
+      },
+      "swap": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 120,
+        "image_policy_errors": 120
+      },
+      "loss": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 48,
+        "image_policy_errors": 48
+      },
+      "recent": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 0
+      },
+      "stale": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 4,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 96,
+        "image_policy_errors": 96
+      },
+      "equal": {
+        "same_build": false,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 0
+      },
+      "mirror": {
+        "same_build": false,
+        "different_steps": 120,
+        "reachable_pairs": 16,
+        "state_witness": [
+          1
+        ],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 120
+      },
+      "forget": {
+        "same_build": false,
+        "different_steps": 48,
+        "reachable_pairs": 28,
+        "state_witness": [
+          5,
+          0
+        ],
+        "public_witness": [
+          5,
+          0
+        ],
+        "source_policy_errors": 0,
+        "image_policy_errors": 48
+      },
+      "short": {
+        "same_build": false,
+        "different_steps": 96,
+        "reachable_pairs": 16,
+        "state_witness": [
+          1,
+          0
+        ],
+        "public_witness": [
+          1,
+          0
+        ],
+        "source_policy_errors": 0,
+        "image_policy_errors": 96
+      },
+      "adapter": {
+        "same_build": false,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 0,
+        "image_policy_errors": 0,
+        "wrong_observations": 56,
+        "first_observation_error": [
+          0,
+          5
+        ]
+      },
+      "wrongtask": {
+        "same_build": true,
+        "different_steps": 0,
+        "reachable_pairs": 16,
+        "state_witness": [],
+        "public_witness": [],
+        "source_policy_errors": 96,
+        "image_policy_errors": 96
+      }
+    },
+    "feedback": {
+      "events": [
+        1,
+        2,
+        5,
+        0
+      ],
+      "unique_models": 5,
+      "fixed_score": 4,
+      "maximums": [
+        0,
+        6,
+        8,
+        9
+      ],
+      "ties": [
+        8,
+        7,
+        27,
+        104
+      ],
+      "score_sums": [
+        0,
+        126,
+        1933,
+        20876
+      ],
+      "outcomes": {
+        "roots": {
+          "public": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "initial": [
+            "roots",
+            "other",
+            "swap"
+          ],
+          "inspect": 0,
+          "remaining": [
+            "roots",
+            "other"
+          ]
+        },
+        "other": {
+          "public": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "initial": [
+            "roots",
+            "other",
+            "swap"
+          ],
+          "inspect": 0,
+          "remaining": [
+            "roots",
+            "other"
+          ]
+        },
+        "swap": {
+          "public": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "initial": [
+            "roots",
+            "other",
+            "swap"
+          ],
+          "inspect": 0,
+          "remaining": [
+            "swap"
+          ]
+        },
+        "loss": {
+          "public": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "initial": [
+            "loss"
+          ],
+          "inspect": null,
+          "remaining": [
+            "loss"
+          ]
+        },
+        "recent": {
+          "public": [
+            1,
+            3,
+            3,
+            1
+          ],
+          "initial": [
+            "recent"
+          ],
+          "inspect": null,
+          "remaining": [
+            "recent"
+          ]
+        },
+        "stale": {
+          "public": [
+            1,
+            2,
+            1,
+            0
+          ],
+          "initial": [
+            "stale"
+          ],
+          "inspect": null,
+          "remaining": [
+            "stale"
+          ]
+        },
+        "observer": {
+          "public": [
+            1,
+            2,
+            2,
+            0
+          ],
+          "initial": [],
+          "inspect": null,
+          "remaining": []
+        }
+      }
+    },
+    "phases": {
+      "b01": {
+        "processes": 13,
+        "cpu_ms": 203.125,
+        "native_ms": 527
+      },
+      "v01": {
+        "processes": 17,
+        "cpu_ms": 156.25,
+        "native_ms": 405
+      },
+      "v02": {
+        "processes": 13,
+        "cpu_ms": 187.5,
+        "native_ms": 523
+      },
+      "b02": {
+        "processes": 6,
+        "cpu_ms": 203.125,
+        "native_ms": 251
+      },
+      "v03": {
+        "processes": 22,
+        "cpu_ms": 156.25,
+        "native_ms": 463
+      },
+      "v04": {
+        "processes": 16,
+        "cpu_ms": 296.875,
+        "native_ms": 601
+      }
+    }
+  },
+  "failures": {},
+  "sha256": {
+    "docs/evidence/pairstep/b01/result.json": "9ff28b12241c1c3e158054452aff2114ed7b17cbc33b8aa5325345b84956399b",
+    "docs/evidence/pairstep/b02/result.json": "074f831bd4bbb1355d6239bf32acbe6d26958d0520a9d164b2ad720e3c0b8ea9",
+    "docs/evidence/pairstep/records.zip": "29b297680bef9aeb94dd0374c1a12bb05f39321156b3a5b80afcef99842fd554",
+    "docs/evidence/pairstep/v01/result.json": "aeff7c832f56d4629d10db9dc6c21aae5b8cb5fb07c1c01949924f30beab2ba9",
+    "docs/evidence/pairstep/v02/result.json": "d08d17f7da867c7662708b3cc833bac0e6fd4bb31ea00a706454fee5beb5a237",
+    "docs/evidence/pairstep/v03/result.json": "75cd9e25f68e86cb05a518aeadb62db3b44fd00b23f51eb4169e2836b18151f5",
+    "docs/evidence/pairstep/v04/CCL-PairStep-1.zip": "3a04a8bef2c75d9fb4f53c45b1fd9031b4fed3ff3a077a7a3ddbda4990b89c17",
+    "docs/evidence/pairstep/v04/result.json": "36d3e655e51c35cff051584c9dcf2bee4821057525b6e7d0e8fe6f8c3d2d1467",
+    "experiments/pairstep/build.ps1": "b3930dba8134df364795649191d1c0592c119f8e1bff8c6a1b5fc7075c75ebf4",
+    "experiments/pairstep/contract.json": "f7dff0067d1cedeb0b2cbf13701a2977f4a4803931e257ce562b6a7fe4fd120c",
+    "experiments/pairstep/feedback.json": "3ac941c6b03ac6609babbedbfa749c4c7558c3ffb719a1eb50e7d398ab8bdb98",
+    "experiments/pairstep/feedback.ps1": "249eeca01a6389f42a4864ce26403962c711c861535c77dbe8168e6fd3727bf3",
+    "experiments/pairstep/kit.ps1": "dd5700bf8fd5528bf7184dddf2d8f076eea212fc034f6bfef3b58f9dc6ed8f3b",
+    "experiments/pairstep/live.ps1": "2e61fdccefe61e870faaa9ff18e5d056c37435d46c3c8c3ae99dd23ea2756cc7",
+    "experiments/pairstep/preflight.ps1": "3871b016acdb9994365e0c642b46cbee51a509b689d6384005dbb38d636b983c",
+    "experiments/pairstep/rules.json": "6fa95a4d0434fee259f6e24790f72cab9e3af005376b8ed12e834ae6e144c319",
+    "experiments/pairstep/selector.ps1": "1d8685288ad1df4582ce97bcbaa3a4b4a79655a3a9d6351d93fe3c7e77cd5360",
+    "experiments/pairstep/support.ps1": "1620303818c6c6c3100711f55d8e30787eb709079f10b31c318dcd950c24f44e",
+    "pairstep/arith.cclng": "3c626398bc379e6ff17f7f5cf92d87ebcfa3207b2f5333e6f073215c9240d421",
+    "pairstep/check.cclng": "8da26392029f402295c9b7a56cdc6c1135f49e0937f8d4e59ff42f60bbe358c2",
+    "pairstep/check.plan": "a5da76f4a1ef0dbf1cc1ae752b3ef57dd134d2f257c68b47bfc1fdfe2707902e",
+    "pairstep/choose.cclng": "0071c6c84d88b5d4c346cfad445cdb8883b7aa41c9ab2a788c998af38712e80b",
+    "pairstep/choose.plan": "7cd46484d5b5ef061007d10b90997eec17285301ec2d15c8b4cd727a797b765a",
+    "pairstep/product.cclng": "58e41b9e42514fa2fd9ca3af5ee7719b46a3ea8f6c3c6719340d19eafec558ca",
+    "pairstep/stream.cclng": "cff8420ab75846fc4e267ad70358126ca63141df3cacceceabd06b66310c3b7f",
+    "pairstep/使用说明.txt": "305492bfb5c3cfa356bf212a1048c142896c0dc06879451ebb03be0731b97d75"
+  }
+}

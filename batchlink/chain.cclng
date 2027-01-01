@@ -1,0 +1,193 @@
+# Two entries, fixed slot grants. No launcher or arbitrary filenames.
+fn stopwhy(code: I64, unit: I64):
+    print(754)
+    print(code)
+    print(unit)
+
+fn same(a: Array<I64>, p: I64, b: Array<I64>, q: I64, n: I64) -> Bool:
+    for i in 0..n:
+        if a[p+i]!=b[q+i]:
+            return false
+    return true
+
+fn report(t: Array<I64>):
+    print(744)
+    print(6)
+    for i in 0..24:
+        print(t[i])
+    for q in 0..5:
+        review(t,6,q)
+
+# Decode only the fixed, externally admitted Rebind grammar. Substitution
+# uses the unedited source, so declaration and uses move together.
+fn locate(p: Array<I64>, n: I64, mut marks: Array<I64>):
+    var names = 0
+    var values = 0
+    for i in 8..n-2:
+        if p[i-3]==102 and p[i-2]==110 and p[i-1]==32 and p[i+1]==40:
+            ensure(names<3)
+            set(mut marks,names,p[i])
+            names = names+1
+        if p[i-2]==110 and p[i-1]==32 and p[i]>=48 and p[i]<=56 and p[i+1]==10:
+            ensure(values<3)
+            set(mut marks,3+values,i)
+            values = values+1
+    ensure(names==3 and values==3)
+
+# Return the next offset. The compiler's workspace dies with this call.
+# Preserve all sources even when different histories share one artifact.
+fn lower(p: Array<I64>, n: I64, marks: Array<I64>, i: I64, mut b: Array<I64>, at: I64, mut offsets: Array<I64>, mut t: Array<I64>) -> I64:
+    let h = i/4
+    let op = i%4
+    let size = n-5
+    var a = 0..size+2
+    set(mut b,at,i)
+    set(mut b,at+1,op)
+    var pos = -1
+    var name = 0
+    if op>0:
+        pos = place(h,op-1)
+        name = marks[op-1]
+    set(mut b,at+2,pos+1)
+    set(mut b,at+3,name)
+    set(mut b,at+6,size)
+    for j in 5..n:
+        var v = p[j]
+        if pos>=0 and j==marks[3+pos]:
+            v = 57
+        if j+2<n and p[j+1]==40 and p[j+2]==41 and (p[j-1]<97 or p[j-1]>122):
+            for k in 0..3:
+                if p[j]==marks[k]:
+                    v = marks[label(h,k)]
+        set(mut a,j-5,v)
+        set(mut b,at+7+j-5,v)
+    set(mut a,size,10)
+    set(mut a,size+1,0)
+    var w = 0..540000
+    let m = assemble(a,size,mut w,0)
+    let addr = at+7+size
+    ensure(m>0 and m<65536 and addr+2+m<=len(b))
+    var rep = i
+    var k = 0
+    while k<i and rep==i:
+        let off = offsets[k]
+        if b[off]+256*b[off+1]==m and same(w,10000,b,off+2,m):
+            rep = k
+        k = k+1
+    set(mut t,i,rep)
+    set(mut b,at+4,rep)
+    set(mut b,at+5,0)
+    set(mut b,addr,0)
+    set(mut b,addr+1,0)
+    set(mut offsets,i,addr)
+    if p[3]==1 and rep<i:
+        return addr+2
+    set(mut b,at+5,1)
+    set(mut b,addr,m%256)
+    set(mut b,addr+1,m/256)
+    for j in 0..m:
+        set(mut b,addr+2+j,w[10000+j])
+    return addr+2+m
+
+fn decimal(r: Array<I64>, at: I64, n: I64) -> I64:
+    if n<2 or n>10 or r[at+n-1]!=10 or (n>2 and r[at]==48):
+        return -1
+    var v = 0
+    for i in at..at+n-1:
+        if r[i]<48 or r[i]>57:
+            return -1
+        v = 10*v+r[i]-48
+    return v
+
+# Responses are claims from the execution owner. They carry the entire
+# issued record. Matching identities alone do not prove the reported value.
+fn judge(b: Array<I64>, end: I64, t: Array<I64>):
+    var r = 0..131072
+    let n = slotio(0,2,mut r,0)
+    if n<5:
+        stopwhy(4,-1)
+        return
+    if same(b,0,r,0,5)==false:
+        stopwhy(5,-1)
+        return
+    var obs = 0..24
+    var cls = 0..24
+    var a = 5
+    var c = 5
+    var ran = 0
+    for i in 0..24:
+        let addr = a+7+b[a+6]
+        let next = addr+2+b[addr]+256*b[addr+1]
+        let rep = t[i]
+        var v = -1
+        if b[a+5]==1:
+            let tail = c+next-a
+            if tail+2>n:
+                stopwhy(4,i)
+                return
+            if same(b,a,r,c,next-a)==false:
+                stopwhy(5,i)
+                return
+            let length = r[tail+1]
+            if tail+2+length>n:
+                stopwhy(4,i)
+                return
+            v = decimal(r,tail+2,length)
+            if r[tail]!=0 or v<0:
+                stopwhy(6,i)
+                return
+            if rep<i and obs[rep]!=v:
+                stopwhy(7,i)
+                return
+            ran = ran+1
+            c = tail+2+length
+        else:
+            ensure(rep<i)
+            v = obs[rep]
+        set(mut obs,i,v)
+        var j = 0
+        while j<i and obs[j]!=v:
+            j = j+1
+        set(mut cls,i,j)
+        a = next
+    ensure(a==end)
+    if c!=n:
+        stopwhy(8,-1)
+        return
+    print(753)
+    print(ran)
+    print(24-ran)
+    report(cls)
+
+fn drive(writer: Bool):
+    let q = read_ints()
+    var p = 0..260
+    let n = slotio(0,0,mut p,0)
+    if len(q)!=2 or (writer and q[0]!=750) or (writer==false and q[0]!=751) or n<13 or p[0]!=75 or p[1]!=1 or p[2]==0 or p[2]!=q[1] or p[3]>1 or p[4]!=1 or p[n-1]!=10:
+        stopwhy(1,-1)
+        return
+    var hold = 0..131072
+    if writer and slotio(2,1,mut hold,0)!= -1:
+        stopwhy(2,-1)
+        return
+    var b = 0..131072
+    var marks = 0..6
+    var offsets = 0..24
+    var t = 0..24
+    locate(p,n,mut marks)
+    for i in 0..5:
+        set(mut b,i,p[i])
+    var used = 5
+    for i in 0..24:
+        used = lower(p,n,marks,i,mut b,used,mut offsets,mut t)
+    if writer:
+        ensure(slotio(1,1,mut b,used)==used)
+    if slotio(0,1,mut hold,0)!=used or same(b,0,hold,0,used)==false:
+        stopwhy(3,-1)
+        return
+    if writer:
+        print(752)
+        print(used)
+        report(t)
+    else:
+        judge(b,used,t)

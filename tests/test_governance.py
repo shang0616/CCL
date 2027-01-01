@@ -251,6 +251,253 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_ground_protects_live_history_release_and_recovery(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.ground_audit
+        audit.check(raw)
+        for key in ("N01","N06","N07","N11","N13","N14","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(key)["ground"],tr.GROUND)
+        for n,key in (("v01","mixed"),("v02","evidence-0-inspect"),("v03","cycle"),
+                      ("v03","alternate"),("v03","contrary"),("v04","resume-intake"),
+                      ("v05","cold-2-inspect"),("v06","routes-4-direct"),("v07","hidden")):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            c = r["calls"][key]
+            c["stdout"] = "815\n" if c["stdout"]!="815\n" else "814\n0\n"
+            c["stdout_sha"] = audit.sha(c["stdout"].encode())
+            c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.GROUND])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(n=n,key=key), self.assertRaisesRegex(ValueError,"ground wire"):
+                audit.check({**raw,path:blob,tr.GROUND:json.dumps(idx).encode()})
+        path = audit.HERE+"v03/result.json"
+        r = json.loads(raw[path])
+        r["states"]["hidden"] = r["states"]["stale"]
+        blob = json.dumps(r).encode()
+        idx = json.loads(raw[tr.GROUND])
+        idx["sha256"][path] = tr.digest(blob)
+        with self.assertRaisesRegex(ValueError,"ground (records|intervention)"):
+            audit.check({**raw,path:blob,tr.GROUND:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.GROUND])
+        self.assertEqual(idx["comparison"]["exposure"]["paths_for_1320"],[[2,3,6,7]])
+        idx["comparison"]["exposure"]["singleton_sequences"] = 0
+        with self.assertRaisesRegex(ValueError,"ground analysis"):
+            audit.check({**raw,tr.GROUND:json.dumps(idx).encode()})
+
+    def test_shutter_reconstructs_private_and_visible_channels(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.shutter_audit
+        audit.check(raw)
+        for key in ("N07","N11","N13","N14","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(key)["shutter"],tr.SHUTTER)
+        for n,key,field in (("v01","mixed","tape"),("v01","limited","permit"),
+                            ("v01","roots-1","stdin"),("v01","observer-0","stdout"),
+                            ("v01","limited-2","stdout"),("v02","index","stdin"),
+                            ("v02","revoked","stdout"),("v03","roots-2","stdout")):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            if field in ("tape","permit"):
+                self.assertNotEqual(r["states"][key][field],r["states"]["roots"][field])
+                r["states"][key][field] = r["states"]["roots"][field]
+            else:
+                c = r["calls"][key]
+                c[field] += "0\n1\n"
+                c[field+"_sha"] = audit.sha(c[field].encode())
+                c["size"] = len(c["stdout"])
+            idx = json.loads(raw[tr.SHUTTER])
+            blob = json.dumps(r).encode()
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(n=n,key=key), self.assertRaisesRegex(ValueError,"shutter"):
+                audit.check({**raw,path:blob,tr.SHUTTER:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.SHUTTER])
+        idx["comparison"]["outcomes"]["mixed"] = idx["comparison"]["outcomes"]["roots"]
+        with self.assertRaisesRegex(ValueError,"shutter analysis"):
+            audit.check({**raw,tr.SHUTTER:json.dumps(idx).encode()})
+
+    def test_pairstep_separates_build_transition_observation_and_permission(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.pairstep_audit
+        audit.check(raw)
+        for k in ("N06","N07","N08","N11","N13","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(k)["pairstep"],tr.PAIRSTEP)
+        for n,tag,field in (("v01","mirror","image"),("v01","equal","stdout"),
+                            ("v01","truncated","stdout"),("v02","observer","stdout"),
+                            ("v02","forget-state-b","stdout"),("v03","normal","model/001"),
+                            ("v03","reverse","stdout"),("v03","limited","stdout"),
+                            ("v03","misbound","stdout"),("v03","swap-audit","stdin"),
+                            ("v04","public","stdout")):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            if field in ("stdin","stdout"):
+                c = r["calls"][tag]
+                w = c[field].splitlines()
+                i = 1 if tag=="equal" else -1
+                w[i] = str(int(w[i])^1)
+                c[field] = audit.lines(*w)
+                c[field+"_sha"] = audit.sha(c[field].encode())
+                c["size"] = len(c["stdout"])
+            else:
+                # 000 and 001 are distinct sources with identical reports.
+                alternative = (r["states"]["roots"]["image"] if field=="image"
+                               else r["states"][tag]["model/002"])
+                self.assertNotEqual(r["states"][tag][field],alternative)
+                r["states"][tag][field] = alternative
+            idx = json.loads(raw[tr.PAIRSTEP])
+            blob = json.dumps(r).encode()
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(n=n,tag=tag), self.assertRaisesRegex(ValueError,"pairstep"):
+                audit.check({**raw,path:blob,tr.PAIRSTEP:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.PAIRSTEP])
+        idx["comparison"]["pairs"]["adapter"]["wrong_observations"] = 0
+        with self.assertRaisesRegex(ValueError,"pairstep analysis"):
+            audit.check({**raw,tr.PAIRSTEP:json.dumps(idx).encode()})
+
+    def test_custody_reconstructs_decisions_and_keeps_counterexamples(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.custody_audit
+        for key in ("N02","N07","N11","N13","N14","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(key)["custody"],tr.CUSTODY)
+        audit.check(raw)
+        for stage,key,field in (("b01","gate-build","exit"),("v01","old-uniform","stdout"),
+                                ("v02","denied","policy"),("v03","blocked","stdout"),
+                                ("v03","partial","done/000"),("v03","digits-1-001","image"),
+                                ("v04","coherent","src/004"),("v04","synthetic","stdout"),
+                                ("v05","coherent","stdout")):
+            path = audit.HERE+stage+"/result.json"
+            r = json.loads(raw[path])
+            c = r["calls"][key]
+            if field=="stdout":
+                if key=="coherent":
+                    c[field] = r["calls"]["checked"]["stdout"]
+                else:
+                    c[field] = audit.lines(761,1,1)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            elif field=="image":
+                c[field] = r["calls"]["digits-1-000"]["image"]
+            elif field=="exit":
+                c[field] = 0
+            else:
+                r["states"][key][field] = r["states"][key]["bundle"]
+            idx = json.loads(raw[tr.CUSTODY])
+            blob = json.dumps(r).encode()
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(stage=stage,key=key), self.assertRaisesRegex(ValueError,"custody"):
+                audit.check({**raw,path:blob,tr.CUSTODY:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.CUSTODY])
+        idx["comparison"]["challenges"]["coherent_wrong"] = 0
+        with self.assertRaisesRegex(ValueError,"custody analysis"):
+            audit.check({**raw,tr.CUSTODY:json.dumps(idx).encode()})
+
+    def test_batchlink_reconstructs_custody_and_distinguishes_reuse(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.batchlink_audit
+        for key in ("N02","N05","N11","N13","N19","N20","I1","Q1"):
+            self.assertEqual(tr.lookup(key)["batchlink"],tr.BATCHLINK)
+        audit.check(raw)
+        for batch,key,field in (("v01","digits-0","bundle"),("v02","digits-1-001","image"),
+                                ("v03","sum-1","stdout"),("v04","shared","stdout"),
+                                ("v04","alias","reply"),("v04","edit","bundle"),
+                                ("v05","digits-1-check","reply"),("v06","position","bundle")):
+            path = audit.HERE+batch+"/result.json"
+            r = json.loads(raw[path])
+            if field=="stdout":
+                c = r["calls"][key]
+                if batch=="v03":
+                    c["stdout"] = r["calls"]["sum-0"]["stdout"]
+                else:
+                    # Alter one class while preserving all five review summaries.
+                    rows = c["stdout"].splitlines()
+                    self.assertEqual(rows[6],"0")
+                    rows[6] = "1"
+                    c["stdout"] = audit.lines(*rows)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            elif field=="image":
+                r["calls"][key][field] = r["calls"]["digits-1-000"]["image"]
+            else:
+                state = r["states"][key+"-after" if batch=="v01" else key]
+                state[field] = state["order"]
+            idx = json.loads(raw[tr.BATCHLINK])
+            blob = json.dumps(r).encode()
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(batch=batch,key=key), self.assertRaisesRegex(ValueError,"batchlink"):
+                audit.check({**raw,path:blob,tr.BATCHLINK:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.BATCHLINK])
+        idx["comparison"]["shared"]["inferred"] = 0
+        with self.assertRaisesRegex(ValueError,"batchlink analysis"):
+            audit.check({**raw,tr.BATCHLINK:json.dumps(idx).encode()})
+
+    def test_rebind_separates_image_equivalence_from_edit_and_output(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.rebind_audit
+        for goal in ("N05","N08","N11","N13","N19","N20","I1","Q1"):
+            self.assertEqual(tr.lookup(goal)["rebind"],tr.REBIND)
+        audit.check(raw)
+        for batch,key,pos in (("v01","absent",0),("v02","sum",5),
+                              ("v03","digits-cut",10),("v03","digits",26),
+                              ("v04","digits-009",0),("v04","sum",62),
+                              ("v05","digits-001",0)):
+            path = audit.HERE+batch+"/result.json"
+            r = json.loads(raw[path])
+            c = r["calls"][key]
+            if batch=="v01":
+                c["exit"] = 0
+            elif batch=="v05":
+                c["image"] = r["images"]["lab"]
+            else:
+                fields = c["stdout"].splitlines()
+                fields[pos] = str(int(fields[pos])+1)
+                c["stdout"] = audit.lines(*fields)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.REBIND])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(batch=batch,key=key), self.assertRaisesRegex(ValueError,"rebind"):
+                audit.check({**raw,path:blob,tr.REBIND:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.REBIND])
+        idx["comparison"]["sum"]["reply"]["questions"]["any"][0] = 1
+        with self.assertRaisesRegex(ValueError,"rebind analysis"):
+            audit.check({**raw,tr.REBIND:json.dumps(idx).encode()})
+
+    def test_crosscheck_retains_dissent_and_same_summary_counterexample(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.crosscheck_audit
+        for goal in ("N06","N07","N08","N11","N13","N20","C1","Q1"):
+            self.assertEqual(tr.lookup(goal)["crosscheck"],tr.CROSSCHECK)
+        audit.check(raw)
+        for batch,key,pos in (("v02","tail-1",0),("v03","tail-1",34),
+                              ("v04","copies-2",-1),("v04","shared-2",-2),
+                              ("v04","veto-4",-3),("v04","sameor-4",-2),
+                              ("v05","substitute",-2),("v06","failed",0),
+                              ("v07","single-before",0)):
+            path = audit.HERE+batch+"/result.json"
+            r = json.loads(raw[path])
+            if batch=="v02":
+                r["memos"][key] = r["memos"]["short-1"]
+            elif batch=="v06":
+                r["ok"] = True
+            elif batch=="v07":
+                del r["states"][key]["memo"]
+            else:
+                c = r["calls"][key]
+                fields = c["stdout"].splitlines()
+                fields[pos] = str(int(fields[pos])+1)
+                c["stdout"] = audit.lines(*fields)
+                c["stdout_sha"] = audit.sha(c["stdout"].encode())
+                c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.CROSSCHECK])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError,"crosscheck"):
+                audit.check({**raw,path:blob,tr.CROSSCHECK:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.CROSSCHECK])
+        idx["comparison"]["feedback"]["roots"]["wrong"] = 0
+        with self.assertRaisesRegex(ValueError,"crosscheck analysis"):
+            audit.check({**raw,tr.CROSSCHECK:json.dumps(idx).encode()})
+
     def test_footprint_distinguishes_hidden_support_and_preserves_wrong_reply(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         audit = tr.footprint_audit

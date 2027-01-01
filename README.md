@@ -6,13 +6,20 @@
 
 ## 当前能做什么
 
-[Footprint 1 源包](docs/evidence/footprint/v04/CCL-Footprint-1.zip) 在 Windows x64 上重建两个 CCL 程序。一个保存推导记录，另一个在新进程中定位变化，模拟撤回，并在证据不足时按许可补查。按[操作说明](footprint/使用说明.txt)可复现一次补查和一次改道定位。
+[Ground 1 源包](docs/evidence/ground/v05/CCL-Ground-1.zip) 在 Windows x64 上从包内种子重建三个原生 CCL 程序。按[操作说明](ground/使用说明.txt)输入规则和事件，观察支持、冲突、撤回和恢复。可用自己的小型规则集替换样例，无需改源码。
 
 在 **Windows x64** 上，[Station 1](#运行-station-1) 只需可信的 `station.exe` 与 `source`，一次调用就能重建下一代工作目录。新一代可以继续重建和编译，也能接续上一代的模拟任务和中文约定。原生包重建与运行无需 Python、Rust、C++、GCC 或 LLVM。初始信任与外部核验见[自举记录](docs/research/bootstrap.md#由-ccl-组装并核对下一代)。
 
 |想验证的问题|试验包与操作|实际结果|
 |---|---|---|
-|哪些历史值得保留？|[Footprint 对照](docs/research/fidelity.md#哪些历史足以复查) · [账本](docs/evidence/footprint/index.json)|同样 40 B 净记录，保留本行贡献比累计值多答对 54 个撤回问题。错误补充材料仍可误导复核。|
+|怎样核对历史而只交付结论？|[Ground 原理与限制](docs/research/bootstrap.md#核对完整历史并只交付结论) · [账本](docs/evidence/ground/index.json)|CCL 核对每一步依据。连续交付仍可能透露事件，成套替换仍需独立原件。|
+|谁决定可以调阅哪一步？|[Shutter 对照](docs/research/bootstrap.md#由-ccl-决定可交付的观察) · [账本](docs/evidence/shutter/index.json)|CCL 选择和核准调阅。少看可以保护内部状态，也可能漏掉整段轨迹的矛盾。|
+|更新正确，观察也可靠吗？|[PairStep 源包](docs/evidence/pairstep/v04/CCL-PairStep-1.zip) · [操作](pairstep/使用说明.txt) · [对照](docs/research/fidelity.md#更新正确能否保证观察正确)|七个程序的 896 项状态更新均符合预测。一个改错的观察器仍报错 56/128 项。|
+|相符的回执能证明程序运行过吗？|[Custody 源包](docs/evidence/custody/v05/CCL-Custody-1.zip) · [操作](custody/使用说明.txt) · [对照](docs/research/bootstrap.md#只读准入与源程序复算)|CCL 按源复算检出了六项一致错报。仅用旧输出补齐记录仍会通过。实际启动和记录来源须另核。|
+|编译与复核还需逐份调度吗？|[BatchLink 源包](docs/evidence/batchlink/v05/CCL-BatchLink-1.zip) · [操作](batchlink/使用说明.txt) · [对照](docs/research/bootstrap.md#由-ccl-生成并复核一批试改)|48 份样本逐份执行时，主流程从 102 个进程降到 52 个。批内复用只实跑 8 份，一条错误回执也能影响六项。|
+|产物相同，改后也相同吗？|[Rebind 源包](docs/evidence/rebind/v05/CCL-Rebind-1.zip) · [操作](rebind/使用说明.txt) · [对照](docs/research/fidelity.md#同一产物能否支持同一次修改) · [账本](docs/evidence/rebind/index.json)|第一组改后输出 923 和 193。第二组改后产物不同，却都输出 13。|
+|补查会不会误导修订？|[Crosscheck 源包](docs/evidence/crosscheck/v06/CCL-Crosscheck-1.zip) · [操作](crosscheck/使用说明.txt) · [对照](docs/research/fidelity.md#晚到材料能否改变旧判断) · [账本](docs/evidence/crosscheck/index.json)|按来源去重挡住同根转载，仍有两例条件误答。固定去向且只问结论时，提前读全路径并保留两组支持者即可。|
+|哪些历史值得保留？|[Footprint 源包](docs/evidence/footprint/v04/CCL-Footprint-1.zip) · [对照](docs/research/fidelity.md#哪些历史足以复查) · [账本](docs/evidence/footprint/index.json)|同样 40 B 净记录，保留本行贡献比累计值多答对 54 个撤回问题。错误补充材料仍可误导复核。|
 |同样显示失败，怎样区分？|[FirstCut 源包](docs/evidence/firstcut/v06/CCL-FirstCut-1.zip) · [对照](docs/research/bootstrap.md#按差异选择下一次检查) · [账本](docs/evidence/firstcut/index.json)|逐次选前缀在两组单处改动中恢复 7/7、8/8。直接获准读取首差位置时更省。|
 |只有两次复查机会，先查什么？|[Triage 源包](docs/evidence/triage/v06/CCL-Triage-1.zip) · [实测](docs/research/bootstrap.md#按实际依赖选择复查) · [原始账本](docs/evidence/triage/index.json)|26 个构建呈现中，按序恢复 4 个，按单元或区间计分各恢复 19 个。|
 |局部修改后哪些结论仍然有效？|[Splice 源包](docs/evidence/splice/v05/CCL-Splice-1.zip) · [操作](splice/使用说明.txt) · [实测](docs/research/bootstrap.md#父代与局部变更)|同一处修改改变主程序镜像，取证端镜像保持不变。单查改动模块会漏检其他依赖错误。|
@@ -80,6 +87,13 @@ echo 0|station.exe
 在下载目录可用 `Get-FileHash .\CCL-Root-1.zip -Algorithm SHA256` 核对摘要。下方的 `Root/`、`Renew/` 分别代表各自的解压根目录。换代时另核对生成的 `old/start.exe`，再决定是否复制。
 
 ```text
+fe1d596853f169d6aa30a56effa86a2e87f25ce298cbaeb256ce788647ad7908  CCL-Ground-1.zip
+c686af0db10c74b2a3bc9ed752ad0fcf96ea161393ad1c34d680673ae70806d2  CCL-Shutter-1.zip
+3a04a8bef2c75d9fb4f53c45b1fd9031b4fed3ff3a077a7a3ddbda4990b89c17  CCL-PairStep-1.zip
+4b42a87991c5d93e6b56f741e10d03723dd95074e16eecb8f3ac437b965abc70  CCL-Custody-1.zip
+b25478cb61d1a2512481bbdf9e180ba7f99b60f6e34fd3ac95ab68f6fe429149  CCL-BatchLink-1.zip
+b019b959046fdaadfa3e73ebfca74743d4b055dd56c33df19c510c46661e3e21  CCL-Rebind-1.zip
+ba1d26ce4af0da4523adb13fcea49401e215a990e8d31833aafeb46c2838751a  CCL-Crosscheck-1.zip
 2c5e80c479e0ec1d978f59a0020d13b6cba36274780c26f313c60999f819baa2  CCL-Footprint-1.zip
 11ae7679a03eaeeca67ff6b49256d31d9d6258c8d5517853b61191c44afb4b7f  CCL-FirstCut-1.zip
 914281f13d0370a5f3e8d4c801499976c0d6d96f4eb8eed270b283075cf4b1a2  CCL-Triage-1.zip

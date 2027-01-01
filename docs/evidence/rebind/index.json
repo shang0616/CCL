@@ -1,0 +1,228 @@
+{
+  "id": "rebind.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 740,
+    "exhaustive_permutations": 6,
+    "automatic_witness": true,
+    "generated_grammar": false,
+    "learned": false,
+    "independent_backend": false
+  },
+  "usage": {
+    "calls": 126,
+    "elapsed_ms": 10577,
+    "cpu_ms": 1593.75,
+    "native_ms": 4508,
+    "scratch_snapshot_bytes": 2725463
+  },
+  "comparison": {
+    "digits": {
+      "binary": {
+        "classes": 4,
+        "questions": {
+          "first": [
+            1,
+            0,
+            2,
+            12,
+            1
+          ],
+          "second": [
+            1,
+            0,
+            1,
+            12,
+            2
+          ],
+          "third": [
+            1,
+            0,
+            1,
+            12,
+            4
+          ],
+          "any": [
+            1,
+            0,
+            1,
+            15,
+            3
+          ],
+          "ordinal": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      },
+      "reply": {
+        "classes": 4,
+        "questions": {
+          "first": [
+            1,
+            0,
+            2,
+            12,
+            1
+          ],
+          "second": [
+            1,
+            0,
+            1,
+            12,
+            2
+          ],
+          "third": [
+            1,
+            0,
+            1,
+            12,
+            4
+          ],
+          "any": [
+            1,
+            0,
+            1,
+            15,
+            3
+          ],
+          "ordinal": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      },
+      "first_pair_outputs": [
+        [
+          123,
+          923
+        ],
+        [
+          123,
+          193
+        ]
+      ]
+    },
+    "sum": {
+      "binary": {
+        "classes": 4,
+        "questions": {
+          "first": [
+            1,
+            0,
+            2,
+            12,
+            1
+          ],
+          "second": [
+            1,
+            0,
+            1,
+            12,
+            2
+          ],
+          "third": [
+            1,
+            0,
+            1,
+            12,
+            4
+          ],
+          "any": [
+            1,
+            0,
+            1,
+            15,
+            3
+          ],
+          "ordinal": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      },
+      "reply": {
+        "classes": 2,
+        "questions": {
+          "first": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "second": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "third": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "any": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ],
+          "ordinal": [
+            0,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        }
+      },
+      "first_pair_outputs": [
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          13
+        ]
+      ]
+    }
+  },
+  "failures": {
+    "v01": "absent exit 9"
+  },
+  "sha256": {
+    "docs/evidence/rebind/b01/result.json": "8d4f33a2cff9cdbf417f795b38f77dc472a7bc4aa052aa0a34c63e3e1e0b2c20",
+    "docs/evidence/rebind/inputs.zip": "ee59fa0a45ca61b1565c143449b1e2b2222126736d3af242b897474044a47696",
+    "docs/evidence/rebind/v01/result.json": "6e7d07148906924cf573418f213e8c0f6bbffa1b7bbbb25758297ecb0a8339e8",
+    "docs/evidence/rebind/v02/result.json": "460db46e57284d55bfdeedbfca7e68f967db73e433407ff591f6d2d3c7f38ae1",
+    "docs/evidence/rebind/v03/result.json": "8be845ecb485030f9c4a10881167cc5ef146cc2a4e2dcdc7996a665b31752a11",
+    "docs/evidence/rebind/v04/result.json": "f1907463e9b7ad0b505ced51fae2ef03bfddfd8bd9bdf51a592997bf53f269f3",
+    "docs/evidence/rebind/v05/CCL-Rebind-1.zip": "b019b959046fdaadfa3e73ebfca74743d4b055dd56c33df19c510c46661e3e21",
+    "docs/evidence/rebind/v05/result.json": "da69b14a2176f8fa19e4d505d1949859df1b8d4951e375ace5566607e8c20bcb",
+    "experiments/rebind/build.ps1": "6d6984eb69574050e8d1f7853e7d39c9ad8ea74267352c7042cc7d46874831d3",
+    "experiments/rebind/contract.json": "dc5d37adedc98f6969e49a37b1d3b925d08f4ccdbc00f206ecaa6ce0e2fffe3e",
+    "experiments/rebind/kit.ps1": "33386c115c9e63c365f36fd3ba813c1d4df1de56bad673f6464f194564a533ff",
+    "experiments/rebind/support.ps1": "ceea655983ba642771b52cff8bdebcf0d81f763829df1656c316bccdf65e6936",
+    "experiments/rebind/test.ps1": "69ce18786c00009f2116fe7261943bd72f59157c5bc8a628ca9e70f377370985",
+    "rebind/digits.cclng": "e597f9ab91112df63761a6ea4b6854fa6f125cf10acc2c391deaadfb68b5e5af",
+    "rebind/lab.plan": "0d40fb94a66e2c25e3b53e5e3976224465974e90213682a0736ea696f2f0296c",
+    "rebind/search.cclng": "b33160b06d241e7e7d89287fb162d6b8e5e4de83be3315c6ea49bdd532a4db30",
+    "rebind/sum.cclng": "04b7ad116615b0fd361c7df0bee665ffd6420dc005343e5bf758e2c9ae4fdbf9",
+    "rebind/使用说明.txt": "1aa8204b2720e67a47756a04ecf2bf740e6da52758cd3c59ba47a7d504fc6c86"
+  }
+}

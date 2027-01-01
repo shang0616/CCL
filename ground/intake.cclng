@@ -1,0 +1,50 @@
+# Only this fixed owner entry can append original inputs. An 812 resume
+# request never appends anything, even if a previous call was interrupted.
+fn intake(q: Array<I64>) -> Bool:
+    let n = len(q)
+    if n<3 or n>78 or q[1]<=0 or q[1]>255:
+        return false
+    for i in 1..n:
+        if q[i]<0 or q[i]>255:
+            return false
+    let epoch = q[1]
+    var g = 0..78
+    if q[0]==810:
+        for i in 1..n:
+            set(mut g,i,q[i])
+        set(mut g,0,81)
+        if valid(g,n)==false:
+            return false
+        for i in 0..34:
+            if present(i):
+                return false
+        if put(17,mut g,n)==false:
+            return false
+        ack(epoch,0)
+        return true
+    let k = q[2]
+    if k>16:
+        return false
+    let size = slotio(0,17,mut g,0)
+    if valid(g,size)==false or g[1]!=epoch or prefix(17,k)==false:
+        return false
+    if q[0]==812 and n==3:
+        ack(epoch,k)
+        return true
+    if q[0]!=811 or k>=16 or n<4 or n>19 or inspect(epoch,k)<0:
+        return false
+    var b = 0..19
+    set(mut b,0,82)
+    set(mut b,1,epoch)
+    set(mut b,2,k+1)
+    for j in 3..n:
+        set(mut b,j,q[j])
+    if batch(b,n,epoch,k+1,g[2])==false or put(18+k,mut b,n)==false:
+        return false
+    ack(epoch,k+1)
+    return true
+
+fn main():
+    let q = read_ints()
+    if intake(q)==false:
+        print(815)

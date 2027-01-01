@@ -1,0 +1,8 @@
+fn s() -> I64:
+    return 2
+fn k() -> I64:
+    return 2
+fn p() -> I64:
+    return 2
+fn main():
+    print(s()+k()+p())

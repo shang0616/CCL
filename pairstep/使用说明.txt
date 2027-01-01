@@ -1,0 +1,43 @@
+PairStep 1 · Windows x64 · 只读复核
+只在新的私有目录解压。逐行用 cmd.exe 运行，任何非零退出都须停止。信任根为 Station 和原包材料。
+image 是对照数据。本重放只构建并执行两个核查工具，不启动被检样本。实验实跑与冷重放分别记账。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\check
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\choose
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\equal
+..\check\linked.exe < query
+cd ..\mirror
+..\check\linked.exe < query
+cd ..\forget
+..\check\linked.exe < query
+cd ..\short
+..\check\linked.exe < query
+cd ..\adapter
+..\check\linked.exe < query
+cd ..\lab
+..\choose\linked.exe < ask
+..\choose\linked.exe < public
+..\choose\linked.exe < audit
+..\choose\linked.exe < outside
+
+query 为 770 加任务号。771 后为整件重建是否逐字节相同、首函数偏移、重建及实件大小。
+随后三组依次比较源与实件、任务与源、任务与实件。每组先报告 128 项中的差数和可达状态对数，
+再分别给出区分完整状态、区分公开结论的最短事件序列，各以长度开头。零长表示从零态无此见证。
+末尾 128 对数值是源和实件的更新预测。774 是拒绝。只解释首函数限定的算术段。
+equal 的两个写法更新一致。mirror 的公开结果永远分不开两种根归属。forget 和 short 的撤回或空读会暴露遗失。
+adapter 的更新相同，观察函数却错了。不要把局部结论当作整个程序的证明。
+
+lab/model 存六份配对报告。780 请求选择一次试验。782 后为长度、事件、各长度的最大区分对数、并列数及总分。
+781 提供查看内部状态的许可位、事件和公开回执，可附一项已请求的下标和值。783 请求调阅该下标，无需重跑。
+784 停止。随后为仍相容的不同转移表数量和六个原始席位。零表示无相容模型。785 表示格式或授权不符。
+后三个输入为原实验收到的公开回执、附带经许可的首个状态、以及观察器异常的回执。不能证明回执来源。

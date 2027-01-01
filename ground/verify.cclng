@@ -1,0 +1,79 @@
+# Never run the builder. Positive ranks with strictly smaller witnesses
+# exclude circular self-support. Closure also excludes missing consequences.
+fn certified(g: Array<I64>, n: I64, t: Array<I64>, size: I64) -> Bool:
+    let m = g[3]
+    let r = g[2]
+    let rows = bit(r)
+    if size!=n+rows*m:
+        return false
+    for i in 0..n:
+        if g[i]!=t[i]:
+            return false
+    for mask in 0..rows:
+        let at = n+mask*m
+        var founded = 0..24
+        for d in r..m:
+            set(mut founded,d,0)
+        for i in 0..r:
+            if t[at+i]!=mask/bit(i)%2:
+                return false
+        for j in 2..n/3:
+            let l = t[at+g[3*j]]
+            let v = t[at+g[3*j+1]]
+            let c = g[3*j+2]
+            if l>0 and v>0:
+                let h = t[at+c]
+                if h==0:
+                    return false
+                if h>l and h>v:
+                    set(mut founded,c,1)
+        for k in r..m:
+            if t[at+k]>m or (t[at+k]>0 and founded[k]!=1):
+                return false
+    return true
+
+# Audit the exact prefix, including hidden and subsequently superseded steps.
+# Reconstruct root membership independently of the worker's bit updates.
+fn inspect(epoch: I64, count: I64) -> I64:
+    var g = 0..78
+    let n = slotio(0,17,mut g,0)
+    if valid(g,n)==false or g[1]!=epoch or prefix(17,count)==false or prefix(0,count)==false:
+        return -1
+    var t = 0..1614
+    let size = slotio(0,0,mut t,0)
+    if certified(g,n,t,size)==false:
+        return -1
+    let r = g[2]
+    let m = g[3]
+    var active = 0..6
+    for i in 0..r:
+        set(mut active,i,0)
+    var b = 0..19
+    var v = 0..435
+    var answer = 0
+    for i in 1..count+1:
+        let width = slotio(0,17+i,mut b,0)
+        let used = slotio(0,i,mut v,0)
+        if batch(b,width,epoch,i,r)==false or used!=3+(width-3)*(m+3) or v[0]!=83 or v[1]!=epoch or v[2]!=i:
+            return -1
+        for j in 3..width:
+            if b[j]<r:
+                set(mut active,b[j],1)
+            else:
+                set(mut active,b[j]-r,0)
+            var mask = 0
+            for h in 0..r:
+                mask = 2*mask+active[r-1-h]
+            let start = n+m*mask
+            let pos = 3+(j-3)*(m+3)
+            answer = 0
+            if t[start+g[4]]>0:
+                answer = 1
+            if t[start+g[5]]>0:
+                answer = answer+2
+            if v[pos]!=b[j] or v[pos+1]!=mask or v[pos+2]!=answer:
+                return -1
+            for k in 0..m:
+                if (t[start+k]>0)!=(v[pos+3+k]==1) or v[pos+3+k]>1:
+                    return -1
+    return answer

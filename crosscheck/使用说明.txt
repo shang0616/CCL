@@ -1,0 +1,42 @@
+CCL Crosscheck 1 · Windows x64
+解压到新的私有目录，使用 cmd.exe 逐行运行。每步仅在退出码为 0 时继续。仅针对包内样本。
+信任随包 Station、原始捕获环境与许可。保留程序只新建 memo，复核程序只读。未认证文件来源。结果都属于模拟。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..
+copy /b source keep\source
+copy /b source decide\source
+cd keep
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\decide
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\prefix
+..\keep\linked.exe < query.ints
+copy /b memo ..\first\memo
+copy /b memo ..\archive\memo
+cd ..\first
+..\decide\linked.exe < query.ints
+cd ..\archive
+..\decide\linked.exe < query.ints
+cd ..\extra
+..\keep\linked.exe < query.ints
+copy /b memo ..\single\memo
+copy /b memo ..\reject\memo
+copy /b memo ..\ambig\memo
+cd ..\single
+..\decide\linked.exe < query.ints
+cd ..\reject
+..\decide\linked.exe < query.ints
+cd ..\ambig
+..\decide\linked.exe < query.ints
+
+731 后为保留记录总长。734 后为所查端口（3 为原档）、编号、4×去向+正负贡献。735 后为依据状态、结果和读取次数。736 拒绝。
+状态 0 仅依赖本地捕获，1 有条件地依赖外部档案，2 未决，3 检出矛盾。结果 0 无支持，1 仅正，2 仅负，3 冲突，-2 未决。
+first 和 archive 分别以 735 1 2 2 与 735 1 3 2 结束。同样撤去 5 号，首份回执错误，原档对照正确。
+single 用此前额外保留的一字节支持摘要，结果为 735 0 3 0。
+同时撤去 5 和 7 时，reject 检出冲突，输出 735 3 -2 3。ambig 中错误的档案也能通过摘要检查，输出 735 1 3 3，实际仅负。有条件的结果不可直接用于事实修订。

@@ -1,0 +1,21 @@
+# Input 0 enumerates the transition table. Input 1 carries one history.
+fn observe(x: I64):
+    print(x)
+    print(unite(x%4,x/4))
+
+fn main():
+    let q = read_ints()
+    if len(q)==1 and q[0]==0:
+        for i in 0..128:
+            observe(step(i/8,i%8))
+        return
+    if len(q)<2 or len(q)>257 or q[0]!=1:
+        print(-1)
+        return
+    var x = 0
+    for j in 1..len(q):
+        if q[j]<0 or q[j]>=8:
+            print(-1)
+            return
+        x = step(x,q[j])
+        observe(x)

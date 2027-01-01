@@ -6,6 +6,8 @@
 
 **已有局部证据。** [B13](../history/b13-15.md#b13-局部编辑时复用哪些结果)把[增量查询对依赖的显式核对](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation-in-detail.html)缩小为两个固定部件的输入比较。一次编辑中可以保留引用字节，目标偏移却要重新求。另一次编辑生成相同字节，来源版号仍须更新。此处 CCL 判断名字是否仍有效，独立程序从完整输出复算偏移。一次读入整条序列，尚未检验逐次到达、异步过期或首次反馈延迟。I1 保持候选。
 
+[Rebind 的对照](fidelity.md#同一产物能否支持同一次修改)进一步区分了按名称和按声明位置编辑。后续反馈应标明操作所指的对象，并把产物差异与实际行为差异分开。
+
 ## 新增项与旧依据
 
 **局部实测，未验收实时性。** [事前合同](../../experiments/reuse/contract.json) · [完整索引](../evidence/reuse/index.json) · [独立复算](../evidence/reuse/audit/result.json) · [事后交叉试验](../evidence/reuse/contrast-audit/result.json)。[同值换源](fidelity.md#同值换源的有限预检)只检验旧证明还能否成立。这次直接让[上界计算](../../examples/bound-input/statistics-en.cclng)和 [E1](../../examples/e1/lineage.cclng)的两个问题共同约束[实际数组写入](../../examples/reuse/use.cclng)。只在有正支持且无反证时试算。新增更大需求或负观察时，旧行都还在。

@@ -1,0 +1,6 @@
+fn main():
+    let q = read_ints()
+    if token(q)==false:
+        print(815)
+        return
+    release(inspect(q[1],q[2]))

@@ -1,0 +1,139 @@
+# Finite grammar from the two admitted source units. A history maps each
+# declaration (index) to its label. Keep uses aligned with declarations.
+fn label(h: I64, pos: I64) -> I64:
+    let first = h/2
+    if pos==0:
+        return first
+    var other = (pos-1+h%2)%2
+    if other>=first:
+        other = other+1
+    return other
+
+fn place(h: I64, name: I64) -> I64:
+    for k in 0..3:
+        if label(h,k)==name:
+            return k
+    return -1
+
+fn generate():
+    var a = 0..512
+    let n = slotio(0,0,mut a,0)
+    ensure(n>=8 and n<512 and a[n-1]==10)
+    var names = 0..3
+    var digits = 0..3
+    var defs = 0
+    var found = 0
+    for i in 3..n-2:
+        if a[i-3]==102 and a[i-2]==110 and a[i-1]==32 and a[i+1]==40:
+            ensure(defs<3)
+            set(mut names,defs,a[i])
+            defs = defs+1
+        if a[i-2]==110 and a[i-1]==32 and a[i]>=48 and a[i]<=56 and a[i+1]==10:
+            ensure(found<3)
+            set(mut digits,found,i)
+            found = found+1
+    ensure(defs==3 and found==3)
+    print(743)
+    for h in 0..6:
+        for op in 0..4:
+            print(n)
+            for i in 0..n:
+                var v = a[i]
+                for k in 0..3:
+                    if i==digits[k] and label(h,k)+1==op:
+                        v = 57
+                    if i>0 and i+2<n and a[i+1]==40 and a[i+2]==41 and a[i]==names[k] and (a[i-1]<97 or a[i-1]>122):
+                        v = names[label(h,k)]
+                print(v)
+
+# Use the entire observation, including its length. No digest, timing or
+# source label can resolve two observations that are byte-for-byte equal.
+fn group(i: I64, mut raw: Array<I64>, mut sizes: Array<I64>) -> I64:
+    var data = 0..16384
+    let n = slotio(0,1+i,mut data,0)
+    if n<1:
+        return -1
+    set(mut sizes,i,n)
+    for k in 0..n:
+        set(mut raw,i*16384+k,data[k])
+    for j in 0..i:
+        if sizes[j]==n:
+            var k = 0
+            while k<n and data[k]==raw[j*16384+k]:
+                k = k+1
+            if k==n:
+                return j
+    return i
+
+fn changes(t: Array<I64>, i: I64, j: I64, q: I64) -> Bool:
+    if t[4*i]!=t[4*j]:
+        return false
+    if q==4:
+        return t[4*i+1+label(i,0)]!=t[4*j+1+label(j,0)]
+    for k in 0..3:
+        if (q==3 or q==k) and t[4*i+1+k]!=t[4*j+1+k]:
+            return true
+    return false
+
+fn review(t: Array<I64>, n: I64, q: I64):
+    var smallest = -1
+    var cost = 4
+    for mask in 0..8:
+        var left = -1
+        var right = -1
+        var count = 0
+        for i in 0..n:
+            for j in i+1..n:
+                if changes(t,i,j,q):
+                    var keep = true
+                    var b = 1
+                    for k in 0..3:
+                        if mask/b%2==1 and place(i,k)!=place(j,k):
+                            keep = false
+                        b = b*2
+                    if keep:
+                        if left<0:
+                            left = i
+                            right = j
+                        count = count+1
+        if mask==0:
+            var status = -1
+            if count>0:
+                status = 1
+            else:
+                if n==6:
+                    status = 0
+            print(status)
+            print(left)
+            print(right)
+        print(count)
+        let weight = mask%2+mask/2%2+mask/4
+        if n==6 and count==0 and weight<cost:
+            smallest = mask
+            cost = weight
+    print(smallest)
+
+fn main():
+    let r = read_ints()
+    if len(r)!=2 or r[0]<740 or r[0]>742 or r[1]<1 or r[1]>6 or (r[0]==740 and r[1]!=6):
+        print(745)
+        return
+    if r[0]==740:
+        generate()
+        return
+    let n = r[1]
+    var raw = 0..393216
+    var sizes = 0..24
+    var t = 0..24
+    for i in 0..4*n:
+        let v = group(i,mut raw,mut sizes)
+        if v<0:
+            print(745)
+            return
+        set(mut t,i,v)
+    print(744)
+    print(n)
+    for i in 0..4*n:
+        print(t[i])
+    for q in 0..5:
+        review(t,n,q)

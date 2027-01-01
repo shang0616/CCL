@@ -1,0 +1,112 @@
+{
+  "run": "v01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": true,
+  "calls": {
+    "digits-0": {
+      "exe": "linked.exe",
+      "image": "5D5A08470EBFEF520023A898EF609BAC56DE0FFEB7FA71BEEF5B90BAAFB61D81",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 57,
+      "cpu_ms": 31.25,
+      "stdin_sha": "4D1AC54E588BF01617D5F62B4DBCFC81E7C1E27091B67C51625760E56CF6ECDC",
+      "stdout_sha": "054E3C7C48E759BE20BDEA22DAEAC3268B0FF01EDF00AD5C12A5416A6BB6034F",
+      "size": 190,
+      "stderr": "",
+      "stdin": "750\n31\n",
+      "stdout": "752\n64661\n744\n6\n0\n1\n2\n3\n0\n1\n3\n2\n0\n2\n1\n3\n0\n3\n1\n2\n0\n2\n3\n1\n0\n3\n2\n1\n1\n0\n2\n12\n0\n3\n0\n3\n0\n0\n0\n1\n1\n0\n1\n12\n3\n0\n0\n3\n0\n0\n0\n2\n1\n0\n1\n12\n3\n3\n0\n0\n0\n0\n0\n4\n1\n0\n1\n15\n3\n3\n0\n3\n0\n0\n0\n3\n0\n-1\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+    },
+    "digits-1": {
+      "exe": "linked.exe",
+      "image": "5D5A08470EBFEF520023A898EF609BAC56DE0FFEB7FA71BEEF5B90BAAFB61D81",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 30,
+      "cpu_ms": 0.0,
+      "stdin_sha": "9053F4FED16AF02F2078BBF990B1A620A58EA5F32E326429AE631CAF573EAF4D",
+      "stdout_sha": "1F471D3ADE28368FEBB8EA0040208547E0C7393AE32CC0EA6B618D2ABF03E8D5",
+      "size": 190,
+      "stderr": "",
+      "stdin": "750\n32\n",
+      "stdout": "752\n13461\n744\n6\n0\n1\n2\n3\n0\n1\n3\n2\n0\n2\n1\n3\n0\n3\n1\n2\n0\n2\n3\n1\n0\n3\n2\n1\n1\n0\n2\n12\n0\n3\n0\n3\n0\n0\n0\n1\n1\n0\n1\n12\n3\n0\n0\n3\n0\n0\n0\n2\n1\n0\n1\n12\n3\n3\n0\n0\n0\n0\n0\n4\n1\n0\n1\n15\n3\n3\n0\n3\n0\n0\n0\n3\n0\n-1\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+    },
+    "sum-0": {
+      "exe": "linked.exe",
+      "image": "5D5A08470EBFEF520023A898EF609BAC56DE0FFEB7FA71BEEF5B90BAAFB61D81",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 30,
+      "cpu_ms": 31.25,
+      "stdin_sha": "3899555D9DEEA4AB0B6E5D9361D23245D9C7064D760D89A9BAFD4CB369D79185",
+      "stdout_sha": "942E4DCB10A69705906B4A7A1856225DE9AA108B40EBE58AFBFE55643DDA68AA",
+      "size": 190,
+      "stderr": "",
+      "stdin": "750\n33\n",
+      "stdout": "752\n64493\n744\n6\n0\n1\n2\n3\n0\n1\n3\n2\n0\n2\n1\n3\n0\n3\n1\n2\n0\n2\n3\n1\n0\n3\n2\n1\n1\n0\n2\n12\n0\n3\n0\n3\n0\n0\n0\n1\n1\n0\n1\n12\n3\n0\n0\n3\n0\n0\n0\n2\n1\n0\n1\n12\n3\n3\n0\n0\n0\n0\n0\n4\n1\n0\n1\n15\n3\n3\n0\n3\n0\n0\n0\n3\n0\n-1\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+    },
+    "sum-1": {
+      "exe": "linked.exe",
+      "image": "5D5A08470EBFEF520023A898EF609BAC56DE0FFEB7FA71BEEF5B90BAAFB61D81",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 29,
+      "cpu_ms": 0.0,
+      "stdin_sha": "7EFB7829B5048D7E57FF6DA5CBBB80177E24C7EBE98F8FF37BBF9C4FAF19ADA8",
+      "stdout_sha": "0C04C0EAA809BBD62C8815384A22C148E4D1337CFE30B8DC60033217C01E01F9",
+      "size": 190,
+      "stderr": "",
+      "stdin": "750\n34\n",
+      "stdout": "752\n13293\n744\n6\n0\n1\n2\n3\n0\n1\n3\n2\n0\n2\n1\n3\n0\n3\n1\n2\n0\n2\n3\n1\n0\n3\n2\n1\n1\n0\n2\n12\n0\n3\n0\n3\n0\n0\n0\n1\n1\n0\n1\n12\n3\n0\n0\n3\n0\n0\n0\n2\n1\n0\n1\n12\n3\n3\n0\n0\n0\n0\n0\n4\n1\n0\n1\n15\n3\n3\n0\n3\n0\n0\n0\n3\n0\n-1\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+    }
+  },
+  "inputs": {
+    "chain.cclng": "02C3E03DB04B6DD706C32A3EE2A17A01EC2FC95CBE4DF4E2818F04EDC5EF899E",
+    "check.cclng": "E8B7E7F589CDE70902EBD3FA18A957567B98EDF37E6E21935D1E05D786F9BF12",
+    "check.plan": "E51899D2E8B34A4CC353C76E47DBDE4D1C9020F99C395A8B809FE500F71A4119",
+    "draft.cclng": "4ADE90E5300299780B29C345E7A8A3AC29F10EC4D800709E7B8081665106D31E",
+    "draft.plan": "EF73D46F6316853B7E6A6400F6AB592F664DCA682760CEF0909E36C29C4A64D1",
+    "build.ps1": "887A5D6D1A32EF6335E63C2B5BD32151336D790382D0524C652B37AE9311C30F",
+    "contract.json": "7FB4AED3E903472B5F85346B129E32554A2754CB56DB257178134CB3A5AA92FF",
+    "draft.ps1": "FB4C9A89207D517F732FECD3FF888440E545499B351272CD5FA3FD8DE4891772",
+    "support.ps1": "CCB51A9FFECB2525AA89F8CB0F076B1728D6CDFA4F14DA299742BEAB5E066F98"
+  },
+  "images": {
+    "draft": "5D5A08470EBFEF520023A898EF609BAC56DE0FFEB7FA71BEEF5B90BAAFB61D81",
+    "check": "BA436F2644A07F4B74ABBEA6AA46D619CF9AFE80DFA86093C78C6E34C9220DD1"
+  },
+  "states": {
+    "digits-0": {
+      "order": "9806AB3509ABFA34BB9F3FAA671D5105CC476712D75D8D076626A71D498021CE"
+    },
+    "digits-0-after": {
+      "bundle": "77937946963EA3C433A440177F8E8DA8EABED949547BB7FC660A957CE9CE4A1B",
+      "order": "9806AB3509ABFA34BB9F3FAA671D5105CC476712D75D8D076626A71D498021CE"
+    },
+    "digits-1": {
+      "order": "07F10E6D7490364AF819098A9309CCCF123743DA86C9DE4D7458AD1F0CEF7BAD"
+    },
+    "digits-1-after": {
+      "bundle": "8C90116B569A9E3B4CD1D1F2F62A9660E999579EBF49503A2FFEDBB871138EC3",
+      "order": "07F10E6D7490364AF819098A9309CCCF123743DA86C9DE4D7458AD1F0CEF7BAD"
+    },
+    "sum-0": {
+      "order": "17DC8D31D5DDC014328E1056256803741FA43C64690A86B1D9A5C0483E14EE2C"
+    },
+    "sum-0-after": {
+      "bundle": "BDC98F75A296BCB4F83686FF88858416613E89DE74B4BF29AF5E2718B8D6FD02",
+      "order": "17DC8D31D5DDC014328E1056256803741FA43C64690A86B1D9A5C0483E14EE2C"
+    },
+    "sum-1": {
+      "order": "4DEAB7B3E0673005FB0887801071695D00FE00876379E1793B3CBC1D06A1B991"
+    },
+    "sum-1-after": {
+      "bundle": "0C8B9CEEA4CD64E4AB304D015890DEAD3DDD99A97E2785D86F15EF6EB8478C9D",
+      "order": "4DEAB7B3E0673005FB0887801071695D00FE00876379E1793B3CBC1D06A1B991"
+    }
+  },
+  "priorCalls": 9,
+  "wall_ms": 352,
+  "scratch_bytes": 156414.0
+}

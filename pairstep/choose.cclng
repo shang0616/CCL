@@ -1,0 +1,178 @@
+# Read only the two matching transition columns of each sealed report.
+# Earlier fields describe the test, never the identity of a live subject.
+fn loadtable(mut t: Array<I64>, j: I64) -> Bool:
+    var buf = 0..2048
+    let n = slotio(0,j,mut buf,0)
+    if n<274:
+        return false
+    var fields = 0
+    for i in 0..n:
+        if buf[i]==10:
+            fields = fields+1
+    if fields<273 or buf[n-1]!=10:
+        return false
+    var x = 0
+    var count = 0
+    var digits = 0
+    for i in 0..n:
+        if buf[i]==10:
+            if digits==0 or (count==0 and x!=771) or (count==1 and x!=1):
+                return false
+            let k = count+256-fields
+            if k>=0:
+                if x>15:
+                    return false
+                let pos = j*128+k/2
+                if k%2==0:
+                    set(mut t,pos,x)
+                else:
+                    if t[pos]!=x:
+                        return false
+            digits = 0
+            count = count+1
+            x = 0
+        else:
+            if buf[i]<48 or buf[i]>57 or digits>=6 or (digits>0 and x==0):
+                return false
+            x = x*10+buf[i]-48
+            digits = digits+1
+    return true
+
+fn identical(t: Array<I64>, i: I64, j: I64) -> Bool:
+    for k in 0..128:
+        if t[128*i+k]!=t[128*j+k]:
+            return false
+    return true
+
+# Keep only one vote per transition function while retaining every index.
+fn distinct(t: Array<I64>, mut use: Array<I64>):
+    for j in 0..6:
+        set(mut use,j,1)
+        for i in 0..j:
+            if identical(t,i,j):
+                set(mut use,j,0)
+
+fn score(values: Array<I64>, use: Array<I64>) -> I64:
+    var z = 0
+    for i in 0..6:
+        if use[i]==1:
+            for j in 0..i:
+                if use[j]==1 and values[i]!=values[j]:
+                    z = z+1
+    return z
+
+fn predict(t: Array<I64>, events: Array<I64>, n: I64, mut values: Array<I64>, mut path: Array<I64>):
+    for j in 0..6:
+        var state = 0
+        var code = 0
+        for k in 0..n:
+            state = t[j*128+state*8+events[k]]
+            code = code*4+public(state)
+            set(mut path,j*4+k,state)
+        set(mut values,j,code)
+
+fn choose(t: Array<I64>, use: Array<I64>, mut best: Array<I64>, mut info: Array<I64>) -> I64:
+    var path = 0..24
+    var values = 0..6
+    var events = 0..4
+    var limit = 1
+    var max = -1
+    var length = 0
+    for n in 1..5:
+        limit = limit*8
+        var top = -1
+        var ties = 0
+        var total = 0
+        for i in 0..limit:
+            var word = i
+            for k in 0..n:
+                set(mut events,n-1-k,word%8)
+                word = word/8
+            predict(t,events,n,mut values,mut path)
+            let z = score(values,use)
+            total = total+z
+            if z>top:
+                top = z
+                ties = 0
+            if z==top:
+                ties = ties+1
+            if z>max:
+                length = n
+                max = z
+                for k in 0..n:
+                    set(mut best,k,events[k])
+        set(mut info,3*n-3,top)
+        set(mut info,3*n-2,ties)
+        set(mut info,3*n-1,total)
+    return length
+
+fn main():
+    let q = read_ints()
+    var t = 0..768
+    for j in 0..6:
+        if loadtable(mut t,j)==false:
+            print(785)
+            return
+    var use = 0..6
+    distinct(t,mut use)
+    var info = 0..12
+    var best = 0..4
+    let n = choose(t,use,mut best,mut info)
+    if len(q)==1 and q[0]==780:
+        print(782)
+        print(n)
+        for i in 0..n:
+            print(best[i])
+        for i in 0..12:
+            print(info[i])
+        return
+    let end = 2+2*n
+    if (len(q)!=end and len(q)!=end+2) or q[0]!=781 or q[1]<0 or q[1]>1:
+        print(785)
+        return
+    var answer = 0
+    for i in 0..n:
+        let v = q[2+n+i]
+        if q[2+i]!=best[i] or v<0 or v>3:
+            print(785)
+            return
+        answer = 4*answer+v
+    var path = 0..24
+    var values = 0..6
+    var keep = 0..6
+    predict(t,best,n,mut values,mut path)
+    for i in 0..6:
+        set(mut keep,i,1)
+        if values[i]!=answer:
+            set(mut keep,i,0)
+            set(mut use,i,0)
+    var ask = -1
+    var gain = 0
+    if q[1]==1:
+        for k in 0..n:
+            for j in 0..6:
+                set(mut values,j,path[j*4+k])
+            let z = score(values,use)
+            if z>gain:
+                ask = k
+                gain = z
+    if len(q)>end:
+        if ask<0 or q[end]!=ask or q[end+1]<0 or q[end+1]>=16:
+            print(785)
+            return
+        for j in 0..6:
+            if path[j*4+ask]!=q[end+1]:
+                set(mut keep,j,0)
+                set(mut use,j,0)
+        ask = -1
+    var count = 0
+    for i in 0..6:
+        count = count+use[i]
+    if ask>=0:
+        print(783)
+        print(ask)
+    else:
+        print(784)
+    print(count)
+    for i in 0..6:
+        print(keep[i])

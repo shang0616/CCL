@@ -19,6 +19,13 @@ import splice_audit
 import triage_audit
 import firstcut_audit
 import footprint_audit
+import crosscheck_audit
+import rebind_audit
+import batchlink_audit
+import custody_audit
+import pairstep_audit
+import shutter_audit
+import ground_audit
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path("docs/traceability")
@@ -89,7 +96,15 @@ SPLICE = splice_audit.INDEX
 TRIAGE = triage_audit.INDEX
 FIRSTCUT = firstcut_audit.INDEX
 FOOTPRINT = footprint_audit.INDEX
-NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS, BINDKIT, STATION, PULSE, TALLY, STRIDE, WEAVE, PROOFPATH, LATCH, SPLICE, TRIAGE, FIRSTCUT, FOOTPRINT)
+CROSSCHECK = crosscheck_audit.INDEX
+REBIND = rebind_audit.INDEX
+BATCHLINK = batchlink_audit.INDEX
+CUSTODY = custody_audit.INDEX
+PAIRSTEP = pairstep_audit.INDEX
+SHUTTER = shutter_audit.INDEX
+GROUND = ground_audit.INDEX
+NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS, BINDKIT, STATION, PULSE, TALLY, STRIDE, WEAVE, PROOFPATH, LATCH, SPLICE, TRIAGE,
+          FIRSTCUT, FOOTPRINT, CROSSCHECK, REBIND, BATCHLINK, CUSTODY, PAIRSTEP, SHUTTER, GROUND)
 PRE_SEED = "docs/history/pre-seed/"
 REPLACED_LAUNCHERS = {"tools/core.ps1", "启动初知.cmd", "启动CCL.cmd"}
 PROBE_LOGS = {"M0": M0, "B1": B1}
@@ -134,6 +149,8 @@ def input_files():
             "examples/e1/lineage.cclng", "tools/pulse_audit.py", "tools/tally_audit.py",
             "tools/stride_audit.py", "tools/weave_audit.py", "tools/proofpath_audit.py", "tools/latch_audit.py",
             "tools/splice_audit.py", "tools/triage_audit.py", "tools/firstcut_audit.py", "tools/footprint_audit.py",
+            "tools/crosscheck_audit.py", "tools/rebind_audit.py", "tools/batchlink_audit.py", "tools/custody_audit.py",
+            "tools/pairstep_audit.py", "tools/shutter_audit.py", "tools/ground_audit.py",
             "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
             "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
 
@@ -210,7 +227,8 @@ def check_reference(raw, root):
         spec = json.loads(raw[path])
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
         goal = {CELL:"N06", WITNESS:"N11", TALLY:"N06", STRIDE:"N11", WEAVE:"N07",
-                PROOFPATH:"N07", TRIAGE:"N08", FIRSTCUT:"N08", FOOTPRINT:"N20"}.get(manifest, "N13")
+                PROOFPATH:"N07", TRIAGE:"N08", FIRSTCUT:"N08", FOOTPRINT:"N20",
+                CROSSCHECK:"N20", REBIND:"N20", PAIRSTEP:"N20"}.get(manifest, "N13")
         expected.append(dict(id=key, scope="PROBE_ONLY", goal=goal, contract=path, evidence=manifest))
     if proposals != expected:
         raise ValueError("experimental reference drift")
@@ -2921,6 +2939,19 @@ def navigation(raw, rows, spans, decisions):
         routes[key]["firstcut"] = FIRSTCUT
     for key in ("N06", "N07", "N08", "N11", "N13", "N20", "C1", "Q1"):
         routes[key]["footprint"] = FOOTPRINT
+        routes[key]["crosscheck"] = CROSSCHECK
+    for key in ("N05", "N08", "N11", "N13", "N19", "N20", "I1", "Q1"):
+        routes[key]["rebind"] = REBIND
+    for key in ("N02", "N05", "N11", "N13", "N19", "N20", "I1", "Q1"):
+        routes[key]["batchlink"] = BATCHLINK
+    for key in ("N02", "N07", "N11", "N13", "N14", "N20", "C1", "Q1"):
+        routes[key]["custody"] = CUSTODY
+    for key in ("N06", "N07", "N08", "N11", "N13", "N20", "C1", "Q1"):
+        routes[key]["pairstep"] = PAIRSTEP
+    for key in ("N07", "N11", "N13", "N14", "N20", "C1", "Q1"):
+        routes[key]["shutter"] = SHUTTER
+    for key in ("N01", "N06", "N07", "N11", "N13", "N14", "N20", "C1", "Q1"):
+        routes[key]["ground"] = GROUND
     manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
     followups = {}
     for key, manifest in manifests.items():
@@ -2997,6 +3028,13 @@ def render(root):
     triage_audit.check(raw)
     firstcut_audit.check(raw)
     footprint_audit.check(raw)
+    crosscheck_audit.check(raw)
+    rebind_audit.check(raw)
+    batchlink_audit.check(raw)
+    custody_audit.check(raw)
+    pairstep_audit.check(raw)
+    shutter_audit.check(raw)
+    ground_audit.check(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24

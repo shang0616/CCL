@@ -1,0 +1,119 @@
+# Owner-only. No raw response, event id or model labels cross the pipe.
+fn refuse(k: I64):
+    print(799)
+    print(k)
+
+fn project(s: I64) -> I64:
+    var z = 0
+    if s%2==1 or s%8>=4:
+        z = 1
+    if s%4>=2 or s>=8:
+        z = z+2
+    return z
+
+# Four events and exactly four (packed state, public answer) lines.
+fn openview(mut a: Array<I64>) -> I64:
+    var p = 0..32
+    var r = 0..96
+    let n = slotio(0,6,mut p,0)
+    let m = slotio(0,7,mut r,0)
+    if n!=15 or m<30 or p[0]!=79 or p[1]!=1 or p[2]==0 or p[3]==0 or p[4]>1:
+        return 1
+    for i in 0..4:
+        if p[i]!=r[i]:
+            return 2
+    for j in 4..14:
+        if p[j+1]!=r[j]:
+            return 2
+    if r[4]!=49 or r[5]!=10:
+        return 3
+    set(mut a,0,p[4])
+    var at = 14
+    for k in 0..4:
+        let e = r[6+2*k]-48
+        if e<0 or e>7 or r[7+2*k]!=10 or at+4>m:
+            return 3
+        var s = r[at]-48
+        if s<0 or s>9:
+            return 3
+        at = at+1
+        if r[at]!=10:
+            if s!=1 or r[at]<48 or r[at]>53 or at+4>m:
+                return 3
+            s = r[at]-38
+            at = at+1
+        if r[at]!=10 or r[at+2]!=10 or r[at+1]<48 or r[at+1]>51:
+            return 3
+        if project(s)!=r[at+1]-48:
+            return 4
+        set(mut a,k+1,e)
+        set(mut a,k+5,r[at+1]-48)
+        set(mut a,k+9,s)
+        at = at+3
+    if at!=m:
+        return 3
+    return 0
+
+# Do not use the applicant's ranking or a supplied survivor count.
+# A release must split every distinct surviving pair at a single position.
+fn certify(q: Array<I64>, a: Array<I64>) -> I64:
+    if len(q)==1 and q[0]==790:
+        return -1
+    if (len(q)!=9 or q[0]!=783) and (len(q)!=8 or q[0]!=784):
+        return -5
+    var t = 0..768
+    for j in 0..6:
+        if loadtable(mut t,j)==false:
+            return -5
+    var use = 0..6
+    distinct(t,mut use)
+    var path = 0..24
+    var count = 0
+    for i in 0..6:
+        var s = 0
+        var ok = 1
+        for k in 0..4:
+            s = t[128*i+8*s+a[1+k]]
+            set(mut path,4*i+k,s)
+            if project(s)!=a[5+k]:
+                ok = 0
+        if q[len(q)-6+i]!=ok:
+            return -5
+        if ok==0:
+            set(mut use,i,0)
+        count = count+use[i]
+    if count!=q[len(q)-7]:
+        return -5
+    if count<=1 or a[0]==0:
+        if q[0]==784:
+            return -1
+        return -6
+    for k in 0..4:
+        var split = true
+        for i in 0..6:
+            for j in 0..i:
+                if use[i]==1 and use[j]==1 and path[4*i+k]==path[4*j+k]:
+                    split = false
+        if split:
+            if q[0]==783 and q[1]==k:
+                return k
+            return -6
+    return -6
+
+fn main():
+    let q = read_ints()
+    var a = 0..13
+    let bad = openview(mut a)
+    if bad!=0:
+        refuse(bad)
+        return
+    let k = certify(q,a)
+    if k< -1:
+        refuse(0-k)
+        return
+    print(781)
+    for i in 0..9:
+        print(a[i])
+    if k>=0:
+        print(k)
+        print(a[9+k])

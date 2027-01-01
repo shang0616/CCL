@@ -1,0 +1,27 @@
+CCL BatchLink 1 · Windows x64
+仅在新的私有目录使用受信 Station 和包内材料。在 cmd.exe 中逐行操作，退出码非零即停。
+运行下列命令会生成两份工具，重建一个批次，复核该批次保存的回执。没有启动批次中的样本。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\draft
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\check
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\digits-1
+..\draft\linked.exe < draft.ints
+..\check\linked.exe < check.ints
+
+digits-1 可换成 digits-0、sum-0 或 sum-1。每个目录仅首次允许新建 bundle。检查工具只读。
+750 轮次号生成，752 后为记录字节数。751 轮次号复核，753 后为回执条数和借用数。
+digits-1 的两段应以 752 13461 和 753 4 20 开头。digits-0 为 752 64661 和 753 24 0。
+744 后为 6 个历史、24 个相等组首项及五组分析。依次问改三个名称、任意名称和第一处声明。
+每组先给有无反例和首对历史，再给保留不同名称位置时仍有分歧的对数（掩码 0 至 7）和最少字段掩码。
+754 后给拒绝原因和下标，原因 1 许可或请求、2 已有记录、3 包不符、4 回执不全、5 绑定不符、6 失败或格式、7 同产物矛盾、8 多余数据。
+753 仅说明结构相符。外部执行者一致误报时仍可通过。回放无法证明真实性，也没有授权执行其他程序。

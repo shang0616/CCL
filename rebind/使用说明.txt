@@ -1,0 +1,30 @@
+CCL Rebind 1 · Windows x64
+仅使用受信的随包 Station 与本包封闭样例。在新目录用 cmd.exe 逐行执行，每步退出码为零才继续。
+本包可重建分析程序、重放记录及比对原生编译结果。item 中是原始字节，重放无需运行样本程序。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\lab
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\digits
+..\lab\linked.exe < generate.ints
+cd binary
+..\..\lab\linked.exe < read.ints
+cd ..\reply
+..\..\lab\linked.exe < read.ints
+
+740 生成六种同步改名，每种含原程序和分别按三个名称改常数为 9 的程序。743 后每个单元为长度和逐字节十进制内容。
+741 比较编译产物，742 比较真实输出。调用者负责提供正确目录和协议。744 后为历史数、每项首个相等的下标。
+随后五组各 12 个整数，依次问三个名称、任意名称和第一处声明。每组先给判定（1 有反例，0 小域恒定，-1 未穷尽），首对编号，按掩码 0..7 统计尚有分歧的对数，最后给所需字段最少的掩码。第 i 位保留原第 i 个名称的声明位置。745 拒绝。
+在 sum 下用相同命令重放。两个样本的第一组都在历史 0 与 2 发现产物差异，sum 实际输出不变。
+
+以下从解压根目录核对一个见证。目录 000、008 为两份原始程序，001、009 各改同一名称。每个目录的 plan 为只核对模式。其余项目可照此逐个核对。
+cd digits\units\001
+copy /b ..\..\binary\item\001 linked.exe
+..\..\..\bin\ccl.exe < nul
+
+重放只验证给定文件。完整实测的外层布置与采集另见仓库 experiments/rebind，不能从重放推断历史资料真实。

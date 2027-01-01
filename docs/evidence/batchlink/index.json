@@ -1,0 +1,212 @@
+{
+  "id": "batchlink.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "wire": 750,
+    "internal_compilation": true,
+    "external_execution": true,
+    "owner_authentication": false,
+    "independent_backend": false,
+    "learned": false
+  },
+  "usage": {
+    "calls": 113,
+    "elapsed_ms": 8959,
+    "cpu_ms": 1468.75,
+    "native_ms": 3809,
+    "scratch_snapshot_bytes": 7395436
+  },
+  "comparison": {
+    "full": {
+      "processes": 52,
+      "cpu_ms": 453.125,
+      "native_ms": 1476,
+      "issued": 48,
+      "inferred": 0,
+      "bundle_bytes": 129154,
+      "reply_bytes": 129412
+    },
+    "shared": {
+      "processes": 12,
+      "cpu_ms": 78.125,
+      "native_ms": 342,
+      "issued": 8,
+      "inferred": 40,
+      "bundle_bytes": 26754,
+      "reply_bytes": 21577
+    },
+    "historical_rebind": {
+      "processes": 102,
+      "cpu_ms": 1140.625,
+      "native_ms": 3419
+    },
+    "challenges": {
+      "rejected": 19,
+      "conditional": {
+        "shared": {
+          "changed_logical_answers": 6,
+          "same_five_reviews": true,
+          "same_partition": false,
+          "changed_in_issued": 1,
+          "questions": {
+            "first": [
+              1,
+              0,
+              2,
+              12,
+              1
+            ],
+            "second": [
+              1,
+              0,
+              1,
+              12,
+              2
+            ],
+            "third": [
+              1,
+              0,
+              1,
+              12,
+              4
+            ],
+            "any": [
+              1,
+              0,
+              1,
+              15,
+              3
+            ],
+            "ordinal": [
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          }
+        },
+        "uniform": {
+          "changed_logical_answers": 6,
+          "same_five_reviews": true,
+          "same_partition": false,
+          "changed_in_issued": 6,
+          "questions": {
+            "first": [
+              1,
+              0,
+              2,
+              12,
+              1
+            ],
+            "second": [
+              1,
+              0,
+              1,
+              12,
+              2
+            ],
+            "third": [
+              1,
+              0,
+              1,
+              12,
+              4
+            ],
+            "any": [
+              1,
+              0,
+              1,
+              15,
+              3
+            ],
+            "ordinal": [
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          }
+        },
+        "restore": {
+          "changed_logical_answers": 0,
+          "same_five_reviews": true,
+          "same_partition": true,
+          "changed_in_issued": 0,
+          "questions": {
+            "first": [
+              1,
+              0,
+              2,
+              12,
+              1
+            ],
+            "second": [
+              1,
+              0,
+              1,
+              12,
+              2
+            ],
+            "third": [
+              1,
+              0,
+              1,
+              12,
+              4
+            ],
+            "any": [
+              1,
+              0,
+              1,
+              15,
+              3
+            ],
+            "ordinal": [
+              0,
+              -1,
+              -1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "field_rejections": [
+      "position",
+      "representative",
+      "launch"
+    ],
+    "erratum": "v04/edit changed source offset 2707, not the intended declaration position at 2701. v06/position covers the missing case."
+  },
+  "failures": {},
+  "sha256": {
+    "batchlink/chain.cclng": "02c3e03db04b6dd706c32a3ee2a17a01ec2fc95cbe4df4e2818f04edc5ef899e",
+    "batchlink/check.cclng": "e8b7e7f589cde70902ebd3fa18a957567b98edf37e6e21935d1e05d786f9bf12",
+    "batchlink/check.plan": "e51899d2e8b34a4cc353c76e47dbde4d1c9020f99c395a8b809fe500f71a4119",
+    "batchlink/draft.cclng": "4ade90e5300299780b29c345e7a8a3ac29f10ec4d800709e7b8081665106d31e",
+    "batchlink/draft.plan": "ef73d46f6316853b7e6a6400f6ab592f664dca682760cef0909e36c29c4a64d1",
+    "batchlink/使用说明.txt": "bb1d12e376dd791df06d55741e501f8fd6653d6edce4cdbf9fc14b27a4cf634a",
+    "docs/evidence/batchlink/b01/result.json": "fe99c7990fa2a5f3f66c1cb8b1cff095dff4e108a689c14874d9b50655a04808",
+    "docs/evidence/batchlink/inputs.zip": "95df02e9fc5c51d425512c16bb21862da0a17681d2976f1dc736a3714782c7ce",
+    "docs/evidence/batchlink/records.zip": "a33a00f5cf2e8b1d7c329c991c395fd21f91a2c6b0e44f1fe8ae5e465ad90d53",
+    "docs/evidence/batchlink/v01/result.json": "f932af70f9282e23de58be685e1e233eba3492738b495937e87a1da620b59d9e",
+    "docs/evidence/batchlink/v02/result.json": "5b11fb46f1a391858293a28b9986122d8cdb6f19a7d7edebb56d39cea46b961e",
+    "docs/evidence/batchlink/v03/result.json": "e9e4e0329fc215ba668bb95425b3fb13030bc5f91199cb3e90eaa0a14e3d484e",
+    "docs/evidence/batchlink/v04/result.json": "c06991c5e8815884b58261d07271847fbadd5ac513483a5199e1ca695ab79237",
+    "docs/evidence/batchlink/v05/CCL-BatchLink-1.zip": "b25478cb61d1a2512481bbdf9e180ba7f99b60f6e34fd3ac95ab68f6fe429149",
+    "docs/evidence/batchlink/v05/result.json": "725932bf327153ff38f377ef80c62be8d9436a1186edc788a049a2b486b4e1ff",
+    "docs/evidence/batchlink/v06/result.json": "00e1c11d57cecd3ba63e6ee0123da3fa5d4f0f061983b899a541fdddad864e3c",
+    "experiments/batchlink/build.ps1": "887a5d6d1a32ef6335e63c2b5bd32151336d790382d0524c652b37ae9311c30f",
+    "experiments/batchlink/challenge.ps1": "f9b85fd5885049a48c5130d56f6c3b653050e5a265cf047e196c234ed2f910be",
+    "experiments/batchlink/check.ps1": "87a48d72ad4ec8ff11abd9c464e31e04634c534e32aeefd1469dc9a2654c41e2",
+    "experiments/batchlink/contract.json": "7fb4aed3e903472b5f85346b129e32554a2754cb56db257178134cb3a5aa92ff",
+    "experiments/batchlink/draft.ps1": "fb4c9a89207d517f732fecd3ff888440e545499b351272cd5fa3fd8de4891772",
+    "experiments/batchlink/execute.ps1": "e3240e0d0e82b71a134b6265892419044f771c1371a04214e71481ca2a3b68dd",
+    "experiments/batchlink/fields.ps1": "268fe8e55da8a89a66b4a723a541d9fe2f69fca80913e2064c57cd707ab18bbd",
+    "experiments/batchlink/kit.ps1": "5186d9a03064393b9119a6ea2f5b0fb625b84e59b4d3ad93a6c722e75b20cdb5",
+    "experiments/batchlink/support.ps1": "ccb51a9ffecb2525aa89f8cb0f076b1728d6cdfa4f14da299742beab5e066f98"
+  }
+}

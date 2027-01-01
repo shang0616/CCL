@@ -1,0 +1,50 @@
+Ground 1 · Windows x64 · 可变证据与有限规则的本机演示
+
+只在可信的全新私有目录解压，保持单写者。在包的根目录用 cmd.exe 逐行执行。
+每个步骤须正常退出。构建有误立即停止。首两步均应依次输出 3 2 4 5 6 7 8 9 10 11 12。
+不需要安装 Python、Rust、C++ 编译器或另取源码。保留包中的空目录。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\intake
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\derive
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\inspect
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\demo
+
+依次执行，每次等上一条完成。最后一个程序返回两行整数 814 和状态码。
+七次状态应当依次为 0 1 1 3 2 0 1。815 表示不可交付，不能当作未知。
+标准输出只传整数行。这里用管道演示，项目复核逐进程传相同字节并检查每次退出。
+
+..\intake\linked.exe < ..\case\0.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\1.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\2.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\3.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\4.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\5.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+..\intake\linked.exe < ..\case\6.ints | ..\derive\linked.exe | ..\inspect\linked.exe
+
+0 无依据，1 仅支持，2 仅反对，3 冲突。问题的正面由 A 与 B 或独立的 C 支持，反面由 D 支持。
+先加入 A 和 B。再加入 C 并撤 A。加入 D。撤 C。撤 D。恢复 A。循环引用本身不能维持支持。
+
+可在另一全新目录创建 raw、view 两个空子目录后换用自己的输入。每个整数一行，文件末尾换行。
+810 版本 R N 正面编号 反面编号，后跟 1..24 组三元组 左 右 结论。两前提均成立才推出结论。
+版本 1..255。R 为 1..6 个根，R<N<=24。编号从 0 到 N-1，前 R 个是根，结论不能写根。
+正反编号须不同。同一前提重复表示复制，多条规则指向同一结论表示任选。初始根全空。
+811 版本 已接受批数，后跟 1..16 个事件。0 到 R-1 加根，R 到 2R-1 撤对应根。最多 16 批。
+812 版本 当前批数，用于已接收完整批、尚未生成最后一份派生记录或尚未取回答复时继续。
+原始批 raw/001 对应 view/000，以此类推。813 仅供内部转交。空输出、异常退出或损坏均须停止。
+不要覆盖旧文件或在未核对原件时强制续写。可在新目录从另存的可信输入按顺序重建。
+
+固定程序和私有目录由保管方控制。外部接收者只接触最后的答复。信任原件、身份和调用顺序。
+核验只证明与所给原件相容。成套替换、权限隔离、断电写入和并发不在保证范围内。

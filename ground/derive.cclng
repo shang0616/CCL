@@ -1,0 +1,103 @@
+# Compile one finite program into an indexed table of grounded support.
+# New facts fire uses of either premise. A present fact is queued once.
+fn compile(g: Array<I64>, n: I64, mut t: Array<I64>):
+    let m = g[3]
+    for i in 0..n:
+        set(mut t,i,g[i])
+    # Range literals contain increasing values. Zero every absent rank.
+    for cellIndex in n..n+m*bit(g[2]):
+        set(mut t,cellIndex,0)
+    var q = 0..24
+    for mask in 0..bit(g[2]):
+        let at = n+m*mask
+        var tail = 0
+        for i in 0..g[2]:
+            if mask/bit(i)%2==1:
+                set(mut t,at+i,1)
+                set(mut q,tail,i)
+                tail = tail+1
+        var head = 0
+        while head<tail:
+            let x = q[head]
+            head = head+1
+            for j in 2..n/3:
+                let a = g[3*j]
+                let b = g[3*j+1]
+                let h = g[3*j+2]
+                if (x==a or x==b) and t[at+h]==0 and t[at+a]!=0 and t[at+b]!=0:
+                    var rank = t[at+a]
+                    if t[at+b]>rank:
+                        rank = t[at+b]
+                    set(mut t,at+h,rank+1)
+                    set(mut q,tail,h)
+                    tail = tail+1
+
+fn derive(epoch: I64, count: I64) -> Bool:
+    var g = 0..78
+    let n = slotio(0,0,mut g,0)
+    if valid(g,n)==false or g[1]!=epoch or prefix(0,count)==false:
+        return false
+    let m = g[3]
+    let r = g[2]
+    var t = 0..1614
+    let size = n+m*bit(r)
+    if present(17)==false:
+        if count!=0 or prefix(17,0)==false:
+            return false
+        compile(g,n,mut t)
+        return put(17,mut t,size)
+    if slotio(0,17,mut t,0)!=size:
+        return false
+    for i in 0..n:
+        if g[i]!=t[i]:
+            return false
+    var b = 0..19
+    var v = 0..435
+    var mask = 0
+    for i in 1..count+1:
+        let width = slotio(0,i,mut b,0)
+        if batch(b,width,epoch,i,r)==false:
+            return false
+        var pos = 3
+        set(mut v,0,83)
+        set(mut v,1,epoch)
+        set(mut v,2,i)
+        for j in 3..width:
+            let e = b[j]
+            let flag = bit(e%r)
+            if e<r and mask/flag%2==0:
+                mask = mask+flag
+            if e>=r and mask/flag%2==1:
+                mask = mask-flag
+            set(mut v,pos,e)
+            set(mut v,pos+1,mask)
+            var out = 0
+            for k in 0..m:
+                var value = 0
+                if t[n+mask*m+k]>0:
+                    value = 1
+                    if k==g[4]:
+                        out = out+1
+                    if k==g[5]:
+                        out = out+2
+                set(mut v,pos+3+k,value)
+            set(mut v,pos+2,out)
+            pos = pos+3+m
+        if present(17+i)==false:
+            if count!=i or prefix(17,i-1)==false or put(17+i,mut v,pos)==false:
+                return false
+        else:
+            var seen = 0..435
+            if slotio(0,17+i,mut seen,0)!=pos:
+                return false
+            for k in 0..pos:
+                if seen[k]!=v[k]:
+                    return false
+    return prefix(17,count)
+
+fn main():
+    let q = read_ints()
+    if token(q) and derive(q[1],q[2]):
+        ack(q[1],q[2])
+    else:
+        print(815)

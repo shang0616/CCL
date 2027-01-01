@@ -1,0 +1,635 @@
+{
+  "run": "v03",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": true,
+  "calls": {
+    "tail-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 44,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6452175FDB3100A6DE5E1C4D799D241F95C00ABEEF411F249CAB2BB3F6C0E4B2",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "tail-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6EDBC18FF9BD540552172B591CD406301B023E5FFDB46745D2296B26EBEA4582",
+      "size": 642,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "tail-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "1EF2DB9E568B6AE970D0BB8DD0682B7F1A65D8F307E20F07C4D98E307948A60D",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "tail-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "18AED5323D50C84F35C4D8980351D7668C4561B550C3F774D233C14E67857714",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "short-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 20,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6452175FDB3100A6DE5E1C4D799D241F95C00ABEEF411F249CAB2BB3F6C0E4B2",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "short-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "4CC1F6FF3F8F43B60B3513035AE9431A2F73DCE47873F0D8053A97C05A2B39BB",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "short-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "A38C1CF1D8270DCADF1C1C9BA060838F81EFE45E08F41D0908C1BB3336763B10",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "short-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "672069474701819AB8C02EE0316FE64878FD436E20A9DB1F889F2E4CA105AAEF",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "minus-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6452175FDB3100A6DE5E1C4D799D241F95C00ABEEF411F249CAB2BB3F6C0E4B2",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "minus-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "3570049A0C2FE0972A8174912F2B51FB8DE507E19E504C13E98C60F879D54CC9",
+      "size": 642,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n3\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n2\n2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "minus-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "91213650E1167EDDDBB2CBA60DFBFC9F069FD4A99E3CEE25B1AE62858DAB491F",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "minus-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "69D1126D2F5A18379EE0778927A40244264F4D81E67EC3B99102368C32515DCC",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "both-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6452175FDB3100A6DE5E1C4D799D241F95C00ABEEF411F249CAB2BB3F6C0E4B2",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "both-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "84B6502BA2CF782C22472ADC7D74077EED764916645134EB1AAF504432E3650A",
+      "size": 704,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n3\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "both-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 21,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "3637592B184C19FCB4AF98C8B04DE6AA1D02AA680661AF78F159839DF010A261",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "both-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "D716A3679DB0FC186771AA1915DACBEFF76D6B5502C255B01C8067D5C7A0DA94",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "shift-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6452175FDB3100A6DE5E1C4D799D241F95C00ABEEF411F249CAB2BB3F6C0E4B2",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "shift-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "6EDBC18FF9BD540552172B591CD406301B023E5FFDB46745D2296B26EBEA4582",
+      "size": 642,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n0\n",
+      "verified": true
+    },
+    "shift-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 20,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "374F2B1EB7E89122E5735FE41DA0027B3363B4C5C44457D7B7D465CE53E9BFA3",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "shift-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "D3C14FC8375EAB51723F77BFE11F00BC788A0FB04F2FDA6E12710BD593AD94C1",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n3\n1\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n2\n0\n",
+      "verified": true
+    },
+    "quiet-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "B51783BC21673D441A6C378ECB4528A07A7DB5AFBE10CFBC95A0B41EBBA8E062",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "verified": true
+    },
+    "quiet-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "0C01849B2D5509C10C8FC12DD262E96366CAFA5AD4E4D28518CDC1AB337BD52B",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "verified": true
+    },
+    "quiet-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "021C47A706753EEC2DB668335ECE0BA25D9A46FEA6304C4B59D7AF2F31D2F4C9",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "verified": true
+    },
+    "quiet-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "41577787A4D7B2D16C6E1FECBE61E9C205DA57437720B537FE7132D885E8511B",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n",
+      "verified": true
+    },
+    "second-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "7BE56C440495ED65610ABEFF2B1E58395DDF04309F07E5FDCDA8921AFD896881",
+      "size": 673,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n2\n3\n-2\n3\n-2\n3\n-2\n3\n2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n-2\n3\n-2\n3\n-2\n3\n2\n-2\n-2\n-2\n-2\n-2\n-2\n1\n0\n",
+      "verified": true
+    },
+    "second-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 17,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "C62A5B6854BE4CB57FE296790E8CFBF94573BEA1870216C7D425B5302EBD5DAD",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n",
+      "verified": true
+    },
+    "second-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "816BA3330B9E95AE6733FF6A6606B1CFF0643C0E3026BBEBE0BF78AA287CA9B6",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n",
+      "verified": true
+    },
+    "second-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 22,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "9EF89C98559EF5AEB511F902397A538A485CDE0E0F0E7BFC1F4C4B6C09E969C4",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n3\n2\n3\n2\n3\n2\n3\n2\n1\n0\n1\n0\n1\n0\n1\n0\n",
+      "verified": true
+    },
+    "reverse-0": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "B5096E646D4ADAD5CD6E10DF3EF09FCAC574C8C4C87CBC0EEC691367493C37E7",
+      "size": 707,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n0\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n0\n",
+      "verified": true
+    },
+    "reverse-1": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 19,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "0EBF02A96279236772B1453CD1AF82CE3B89E313F83AF6536FDBD95C816F4E63",
+      "size": 642,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n1\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n1\n-2\n-2\n-2\n-2\n-2\n-2\n-2\n0\n",
+      "verified": true
+    },
+    "reverse-2": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 22,
+      "cpu_ms": 15.625,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "C688EA535F8E98126A306C18C25738DBF5385A370D44E91B1D02006E7330BC6D",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n",
+      "verified": true
+    },
+    "reverse-3": {
+      "exe": "linked.exe",
+      "image": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC",
+      "exit": 0,
+      "timeout": false,
+      "wall_ms": 18,
+      "cpu_ms": 0.0,
+      "stdin_sha": "C6303050280799B9AFB357231EBE69F1672FC4C4C7866115AC62D272285E2D2E",
+      "stdout_sha": "386C6D2E625A321F330BE20E765AB5163967A374AEE37280E6D9C1621A6D4AF7",
+      "size": 518,
+      "stderr": "",
+      "stdin": "732\n11\n-1\n",
+      "stdout": "733\n3\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n3\n3\n3\n3\n3\n3\n2\n2\n2\n2\n2\n2\n2\n2\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n3\n3\n1\n1\n3\n3\n1\n1\n2\n2\n0\n0\n2\n2\n0\n0\n",
+      "verified": true
+    }
+  },
+  "inputs": {
+    "decide.cclng": "E8900B94E4FE79B8E5C59EF3899A384B733A7F2FCD03B5C8717D45303BADF27F",
+    "decide.plan": "4DA2F5C8AB10CFD00A74C15867B15559D44095C183137B8605590027C7E48112",
+    "keep.cclng": "1A59FC309ECCD867FBFF9359251DAE00A9A2309213C3D2AD4EE6E474CD4CDA6A",
+    "keep.plan": "52D1B651642BF1C5FA45A4457F2D638BCEA10028A7826C78B02844DC8116B074",
+    "build.ps1": "2D75C8EE8731803A57371EE5A3310829F04A7205F3009CD5606233E0F460D02F",
+    "cases.json": "EB1558CA9EEBD6F34455411E9F8D61F3F51B43F64630951A536A7F0A58C0B63E",
+    "contract.json": "D4243E251CDC84437C0E56DDACBDC6FB30401E005438F5CB664917E89E2C1529",
+    "local.ps1": "C0D8EF67AA74C7971BE6D84E20B86CB189F17CB0B4B07F4F95E0322F94848909",
+    "support.ps1": "61AE4CBB6C7AFCAC3A99340CD736AC5C0313BE4F9E802E0753EE530F8A69AD74"
+  },
+  "images": {
+    "keep": "409253F474DA484092F5C3EC4D499CDBA067DE1B8332A71E9D29D2ABCF31C589",
+    "decide": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC"
+  },
+  "states": {
+    "tail-0": {
+      "memo": "9FF502BDA325284CE00A1BDDD03F8122BCBF2530C8387BE27367226DE1615071",
+      "permit": "412A4B311A1C580AD09CC7523FA982AC60C3DBE094C2CD12910141DBFD9E9B77"
+    },
+    "tail-1": {
+      "memo": "C91990BA0D1C8477D97859E6E13ADC0BED5E604A038995AD8D619520BE0FC5AB",
+      "permit": "8F7D5C2DF115800FDC657999AA6003372E375FC0DD094ABE5E2430371882321E"
+    },
+    "tail-2": {
+      "memo": "15C61C6419F946F43DDD335BA990795FC7563EF51A824FE154D24F7203BEB2BA",
+      "permit": "C93B898559D00DD78D3FA636EB56683144F3BCD1A591CA375F94F2677ACB163F"
+    },
+    "tail-3": {
+      "memo": "335971C30342950F47C67DBACD46B074F379899280FF1C1C40A3D9CBEA329504",
+      "permit": "5DF72C8000F55448BF43EF38D542ACEF9AF2959300A5E06C0FD5BFC7135222B5"
+    },
+    "short-0": {
+      "memo": "9FF502BDA325284CE00A1BDDD03F8122BCBF2530C8387BE27367226DE1615071",
+      "permit": "412A4B311A1C580AD09CC7523FA982AC60C3DBE094C2CD12910141DBFD9E9B77"
+    },
+    "short-1": {
+      "memo": "268BE0971C783FF181CF6A48562B20D175C8284F7B11304465CB28D997106CF7",
+      "permit": "8F7D5C2DF115800FDC657999AA6003372E375FC0DD094ABE5E2430371882321E"
+    },
+    "short-2": {
+      "memo": "C4466E7D76E09824B7B7858A2FA032A318A9CA7EEECEF55A0C5F6299976733AB",
+      "permit": "C93B898559D00DD78D3FA636EB56683144F3BCD1A591CA375F94F2677ACB163F"
+    },
+    "short-3": {
+      "memo": "D4E156ED4B0D8290C2063C96036592E4E5C6F5493FA18A1C75F6130627F3C9AF",
+      "permit": "5DF72C8000F55448BF43EF38D542ACEF9AF2959300A5E06C0FD5BFC7135222B5"
+    },
+    "minus-0": {
+      "memo": "9FF502BDA325284CE00A1BDDD03F8122BCBF2530C8387BE27367226DE1615071",
+      "permit": "412A4B311A1C580AD09CC7523FA982AC60C3DBE094C2CD12910141DBFD9E9B77"
+    },
+    "minus-1": {
+      "memo": "9835A1318A8B18A2B37C86381C8BEB1B9444A87F4F7EE4F390314DE88658BC56",
+      "permit": "8F7D5C2DF115800FDC657999AA6003372E375FC0DD094ABE5E2430371882321E"
+    },
+    "minus-2": {
+      "memo": "59D89C92A002B9F22D1352EE6EEC980088A49987C7A52A83A60B15584EF7A62F",
+      "permit": "C93B898559D00DD78D3FA636EB56683144F3BCD1A591CA375F94F2677ACB163F"
+    },
+    "minus-3": {
+      "memo": "C3F50FC37F175B90F4FC306776062E43812C8849F9DE438CD0873A4ECAA5D83E",
+      "permit": "5DF72C8000F55448BF43EF38D542ACEF9AF2959300A5E06C0FD5BFC7135222B5"
+    },
+    "both-0": {
+      "memo": "9FF502BDA325284CE00A1BDDD03F8122BCBF2530C8387BE27367226DE1615071",
+      "permit": "412A4B311A1C580AD09CC7523FA982AC60C3DBE094C2CD12910141DBFD9E9B77"
+    },
+    "both-1": {
+      "memo": "78A32DE63A4F91F1E7D9A6ED4D039EA7C517A2A11DD9A6E3054EBFF17BC7D3A3",
+      "permit": "8F7D5C2DF115800FDC657999AA6003372E375FC0DD094ABE5E2430371882321E"
+    },
+    "both-2": {
+      "memo": "CE502FCA2B4140F55BD70369DB68BD3D750DE24AB040A9D5541D4DD010567529",
+      "permit": "C93B898559D00DD78D3FA636EB56683144F3BCD1A591CA375F94F2677ACB163F"
+    },
+    "both-3": {
+      "memo": "88B16152B1FC129EAC999DBD352A95C9C5B0C46FBDFC18FF668DE7E73E2C5D78",
+      "permit": "5DF72C8000F55448BF43EF38D542ACEF9AF2959300A5E06C0FD5BFC7135222B5"
+    },
+    "shift-0": {
+      "memo": "9FF502BDA325284CE00A1BDDD03F8122BCBF2530C8387BE27367226DE1615071",
+      "permit": "412A4B311A1C580AD09CC7523FA982AC60C3DBE094C2CD12910141DBFD9E9B77"
+    },
+    "shift-1": {
+      "memo": "C91990BA0D1C8477D97859E6E13ADC0BED5E604A038995AD8D619520BE0FC5AB",
+      "permit": "8F7D5C2DF115800FDC657999AA6003372E375FC0DD094ABE5E2430371882321E"
+    },
+    "shift-2": {
+      "memo": "BCD537B6C1465E65FA20F8DA3FE759819884B913953A067BDA40CD84672EA0FB",
+      "permit": "C93B898559D00DD78D3FA636EB56683144F3BCD1A591CA375F94F2677ACB163F"
+    },
+    "shift-3": {
+      "memo": "686BAFEE5D5ACED6DE34B3B0FBB8C1CC46406E7427D8E18B13936D2A054D8C0D",
+      "permit": "5DF72C8000F55448BF43EF38D542ACEF9AF2959300A5E06C0FD5BFC7135222B5"
+    },
+    "quiet-0": {
+      "memo": "AB5EA18E97A34C0C8A9DE39A502DD2098D6068029491A14B19A8BD7C2D0AACCC",
+      "permit": "6AF4143E91C91924F51DB290B9CD568143F7AFEDA379F5CE661EED59E134D858"
+    },
+    "quiet-1": {
+      "memo": "143A92968B0CD05376C7E4B5B665DFCF2E501597134A79F7BAE2F6303FC7DEA4",
+      "permit": "84C4E88EC09267CC651DCCF0DE4B04FD4DD8591E9518CCDAAD138B7B3B7E01D7"
+    },
+    "quiet-2": {
+      "memo": "967EEB70CC17329203BB9FD01CC304DC56FDD186A3A0D5B53A28DD7AA1C34829",
+      "permit": "F3D5D573227379A53B1CE0D54546F3DC9BB505E433416BC24D43401A2476AED2"
+    },
+    "quiet-3": {
+      "memo": "EA699D4C86443D4724B2B0362C4E70C6839FECB9D919D5D26222F9834FB895BB",
+      "permit": "9FFA6292ADCEA4143EDF335C14123F3FF2F58D6C245D61404AA7FF2B214148E4"
+    },
+    "second-0": {
+      "memo": "7B3695C346A459E18FE7EA5836D1DB87C6488FBF07F13C3F55D3217255571674",
+      "permit": "83E66C469E1C45088CE029C7A3C6DA4669F8B9497A998BDB3A23ABD146C2F977"
+    },
+    "second-1": {
+      "memo": "240AAF5342C6184B7EFA90A8245A49C693FC8E123EBD844FAF09782E0E747AAF",
+      "permit": "443101F9655C71DB88D917C063F86B471F0AFE921E725A04D02CFD0D72CE8CAD"
+    },
+    "second-2": {
+      "memo": "DC27CAF073E5EAD3454A4D07D78CE7FEDB7D0377CB129933761DAA02A4FF3DC2",
+      "permit": "5EC82986B88A4BB8993AB8EC0006A315A5730935B1691F6236D5DFDA28F95CB2"
+    },
+    "second-3": {
+      "memo": "985E69728B3B721232F367FA09DDD187751E674CCAD271C68ACD3FBA70DC029C",
+      "permit": "02F54351A11BDC6AAC16D368B4AA6887A0003E726BEEE60BE9546E5841F43497"
+    },
+    "reverse-0": {
+      "memo": "341FF00E87AE1ABA0978A7A4D51A68C7FA2D8BD0949930CF12FB2D321A927B8B",
+      "permit": "83E66C469E1C45088CE029C7A3C6DA4669F8B9497A998BDB3A23ABD146C2F977"
+    },
+    "reverse-1": {
+      "memo": "D2E7E004F19BC2DE463BF2EE31F8A596F9DAB66D26672970E721669B686CD297",
+      "permit": "443101F9655C71DB88D917C063F86B471F0AFE921E725A04D02CFD0D72CE8CAD"
+    },
+    "reverse-2": {
+      "memo": "F2307BE9C9D266A84BA773109F4B9E153BB71F27F2D909C30BDE9864DFD8970B",
+      "permit": "5EC82986B88A4BB8993AB8EC0006A315A5730935B1691F6236D5DFDA28F95CB2"
+    },
+    "reverse-3": {
+      "memo": "AD8BF2F8241357150FCE2E6B07458F28A6CB22041B2757365CC18964C8A36DA5",
+      "permit": "02F54351A11BDC6AAC16D368B4AA6887A0003E726BEEE60BE9546E5841F43497"
+    }
+  },
+  "wall_ms": 1458,
+  "scratch_bytes": 16545.0
+}

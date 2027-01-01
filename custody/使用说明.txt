@@ -1,0 +1,32 @@
+CCL Custody 1 · Windows x64
+将包解压到新的私有目录。仅使用受信 Station 与随包材料，cmd.exe 逐行执行，各步退出码为零才继续。
+示例重建只读检查程序及重放已保存的记录，不启动任何待检样本。包内 image 目录供比对，不能当作新执行许可。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\gate
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\derived
+..\gate\linked.exe < read.ints
+cd ..\ready
+..\gate\linked.exe < read.ints
+cd ..\blocked
+..\gate\linked.exe < read.ints
+cd ..\checked
+..\gate\linked.exe < read.ints
+cd ..\wrong
+..\gate\linked.exe < read.ints
+cd ..\coherent
+..\gate\linked.exe < read.ints
+
+derived 的 767 只表示源文本演算。ready 的 761 列出四个仍待办的槽号，不是进程启动许可。
+blocked 的 764 8 1 表示已登记启动、回执未到，不得自动重做。
+checked 的 762 4 20 表示四条相符回执与二十项复用。后接 24 个值及 744 分组和五项编辑对照。
+wrong 导入 BatchLink 原错报，764 10 0 表示第 0 项与重算不符。
+coherent 刻意将批准源、候选源和回执一并改错，产物不变。仍报 762，首值为 923。这里没有发生新执行。
+762 只证明给定材料满足限定检查。实际历史仍须另查可信运行日志。缺目录、空文件及超大文件可能在文件层故障，非零退出均不接受。
+完整合同、错例和实跑日志在仓库 experiments/custody 和 docs/evidence/custody。

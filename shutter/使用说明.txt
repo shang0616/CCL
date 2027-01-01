@@ -1,0 +1,29 @@
+Shutter 1 · Windows x64 · 受限的回执重放
+在新的私有目录解压已核准包。用 cmd.exe 逐行运行，构建中出现非零退出即停止。
+假设 Station、程序、目录及输入静止且受信，管道只传递整数行。演示中没有运行任何原实验对象。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\guard
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\choose
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\roots
+..\guard\linked.exe < begin | ..\choose\linked.exe | ..\guard\linked.exe | ..\choose\linked.exe
+cd ..\limited
+..\guard\linked.exe < begin | ..\choose\linked.exe | ..\guard\linked.exe | ..\choose\linked.exe
+
+roots 应返回 784 1 1 1 0 0 0 0，两个代码版本保留，共一种相容的更新。
+limited 应返回 784 2 1 1 1 0 0 0，禁止调阅时还存在两种相容的更新。
+标准输出每个整数独占一行。管道用于演示，正式复核须逐个检查进程退出、输入输出和文件身份。
+
+两次 guard 都有权读取原始回执。choose 的六个只读槽仅包含候选报告。
+790 请求初始公开视图。783 申请核对下标。784 给出相容集合。799 和 785 表示拒绝。
+完整的根状态只在获准且能够分开全部相容转移表时返回一项。授权针对静止材料，不保证只读一次。
+观察内容自洽不能证明来源真实。见仓库 docs/evidence/shutter 下 mixed 和 joint 两个反例。

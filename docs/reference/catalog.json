@@ -433,6 +433,55 @@
       "goal": "N20",
       "contract": "experiments/footprint/contract.json",
       "evidence": "docs/evidence/footprint/index.json"
+    },
+    {
+      "id": "crosscheck.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N20",
+      "contract": "experiments/crosscheck/contract.json",
+      "evidence": "docs/evidence/crosscheck/index.json"
+    },
+    {
+      "id": "rebind.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N20",
+      "contract": "experiments/rebind/contract.json",
+      "evidence": "docs/evidence/rebind/index.json"
+    },
+    {
+      "id": "batchlink.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/batchlink/contract.json",
+      "evidence": "docs/evidence/batchlink/index.json"
+    },
+    {
+      "id": "custody.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/custody/contract.json",
+      "evidence": "docs/evidence/custody/index.json"
+    },
+    {
+      "id": "pairstep.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N20",
+      "contract": "experiments/pairstep/contract.json",
+      "evidence": "docs/evidence/pairstep/index.json"
+    },
+    {
+      "id": "shutter.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/shutter/contract.json",
+      "evidence": "docs/evidence/shutter/index.json"
+    },
+    {
+      "id": "ground.win64@1",
+      "scope": "PROBE_ONLY",
+      "goal": "N13",
+      "contract": "experiments/ground/contract.json",
+      "evidence": "docs/evidence/ground/index.json"
     }
   ]
 }

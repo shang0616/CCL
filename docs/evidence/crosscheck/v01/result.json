@@ -1,0 +1,27 @@
+{
+  "run": "v01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": false,
+  "calls": {},
+  "inputs": {
+    "decide.cclng": "E8900B94E4FE79B8E5C59EF3899A384B733A7F2FCD03B5C8717D45303BADF27F",
+    "decide.plan": "4DA2F5C8AB10CFD00A74C15867B15559D44095C183137B8605590027C7E48112",
+    "keep.cclng": "1A59FC309ECCD867FBFF9359251DAE00A9A2309213C3D2AD4EE6E474CD4CDA6A",
+    "keep.plan": "52D1B651642BF1C5FA45A4457F2D638BCEA10028A7826C78B02844DC8116B074",
+    "build.ps1": "2D75C8EE8731803A57371EE5A3310829F04A7205F3009CD5606233E0F460D02F",
+    "cases.json": "EB1558CA9EEBD6F34455411E9F8D61F3F51B43F64630951A536A7F0A58C0B63E",
+    "contract.json": "D4243E251CDC84437C0E56DDACBDC6FB30401E005438F5CB664917E89E2C1529",
+    "local.ps1": "F2F537A96478F59739979682AA1560F4C5109129BD14B0C4176939F1A30E92D1",
+    "support.ps1": "61AE4CBB6C7AFCAC3A99340CD736AC5C0313BE4F9E802E0753EE530F8A69AD74"
+  },
+  "images": {
+    "keep": "409253F474DA484092F5C3EC4D499CDBA067DE1B8332A71E9D29D2ABCF31C589",
+    "decide": "C716B651501D193A168A8B511EF9E12ECFFB2A726691FE2B3434E34726401FFC"
+  },
+  "states": {},
+  "failure": "Exception calling \"Copy\" with \"2\" argument(s): \"Could not find a part of the path 'D:\\ccl\\target\\crosscheck\\System.Management.Automation.OrderedHashtable\\tail-0\\memo'.\"",
+  "where": "at Copy-Input, D:\\ccl\\experiments\\direct\\audit.ps1: line 15\r\nat <ScriptBlock>, D:\\ccl\\experiments\\crosscheck\\local.ps1: line 18",
+  "wall_ms": 186,
+  "scratch_bytes": 15884.0
+}

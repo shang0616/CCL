@@ -1,0 +1,46 @@
+# Call Footprint's save with either the original stop or authority to
+# follow the historical path to its end. No future query is available.
+fn compact(mut data: Array<I64>, n: I64) -> I64:
+    var first = n
+    var total = 0
+    var rest = 0
+    for i in 6..n:
+        if total==3:
+            if i<first:
+                first = i
+            rest = unite(rest,data[i]%4)
+        else:
+            total = unite(total,data[i]%4)
+    if first<n:
+        set(mut data,first,rest)
+        return first+1
+    return n
+
+fn main():
+    let q = read_ints()
+    ensure(len(q)==2 and q[0]==730)
+    var p = 0..6
+    if slotio(0,0,mut p,0)!=6 or p[0]!=82 or p[1]!=1 or p[2]!=q[1] or p[2]==0 or p[3]>=8 or p[4]>=2 or p[5]>3:
+        print(736)
+        return
+    var data = 0..38
+    var check = 0..38
+    ensure(slotio(2,9,mut check,0)== -1)
+    for i in 0..6:
+        set(mut data,i,p[i])
+    let mode = p[5]
+    if mode==0:
+        set(mut p,5,2)
+    else:
+        if mode==3:
+            set(mut p,5,6)
+        else:
+            set(mut p,5,3)
+    var n = save(p,mut data)
+    if mode==1:
+        n = compact(mut data,n)
+    ensure(slotio(1,9,mut data,n)==n and slotio(0,9,mut check,0)==n)
+    for i in 0..n:
+        ensure(data[i]==check[i])
+    print(731)
+    print(n)

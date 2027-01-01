@@ -1,0 +1,56 @@
+# Byte slots. Raw 0 fixes one program and one permitted public question.
+fn present(slot: I64) -> Bool:
+    var b = 0..1
+    return slotio(2,slot,mut b,0)==1
+
+fn valid(g: Array<I64>, n: I64) -> Bool:
+    if n<9 or n>78 or n%3!=0 or g[0]!=81 or g[1]==0:
+        return false
+    let r = g[2]
+    let m = g[3]
+    if r==0 or r>6 or m<=r or m>24 or g[4]>=m or g[5]>=m or g[4]==g[5]:
+        return false
+    for i in 6..n:
+        if g[i]>=m or (i%3==2 and g[i]<r):
+            return false
+    return true
+
+fn batch(b: Array<I64>, n: I64, epoch: I64, k: I64, r: I64) -> Bool:
+    if n<4 or n>19 or b[0]!=82 or b[1]!=epoch or b[2]!=k:
+        return false
+    for i in 3..n:
+        if b[i]>=2*r:
+            return false
+    return true
+
+fn prefix(base: I64, count: I64) -> Bool:
+    for k in 1..17:
+        if present(base+k)!=(k<=count):
+            return false
+    return true
+
+fn token(q: Array<I64>) -> Bool:
+    return len(q)==3 and q[0]==813 and q[1]>0 and q[1]<256 and q[2]>=0 and q[2]<=16
+
+fn ack(epoch: I64, k: I64):
+    print(813)
+    print(epoch)
+    print(k)
+
+fn release(z: I64):
+    if z>=0 and z<=3:
+        print(814)
+        print(z)
+    else:
+        print(815)
+
+fn put(slot: I64, mut b: Array<I64>, n: I64) -> Bool:
+    if present(slot) or slotio(1,slot,mut b,n)!=n:
+        return false
+    var copy = 0..1614
+    if slotio(0,slot,mut copy,0)!=n:
+        return false
+    for i in 0..n:
+        if copy[i]!=b[i]:
+            return false
+    return true

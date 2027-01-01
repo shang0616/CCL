@@ -1,0 +1,87 @@
+# Read only. A shell is the complete trusted source with a single '?' hole.
+fn reject(code: I64):
+    print(774)
+    print(code)
+
+fn main():
+    let q = read_ints()
+    if len(q)!=2 or q[0]!=770 or q[1]<0 or q[1]>1:
+        reject(1)
+        return
+    var shell = 0..2048
+    var src = 0..2200
+    var b = 0..32768
+    let m = slotio(0,0,mut shell,0)
+    let n = slotio(0,1,mut src,0)
+    let size = slotio(0,2,mut b,0)
+    if m<2 or n<m or n-m>=128 or size<512:
+        reject(2)
+        return
+    var first = -1
+    var delta = 0
+    for i in 0..m:
+        if shell[i]==63:
+            if first>=0:
+                reject(3)
+                return
+            first = i
+            delta = n-m
+        else:
+            if src[i+delta]!=shell[i]:
+                reject(3)
+                return
+    if first<0:
+        reject(3)
+        return
+    var cursor = 0..1
+    var a = 0..128
+    var want = 0..128
+    var got = 0..128
+    for i in 0..128:
+        set(mut cursor,0,first)
+        let end = first+delta+1
+        let v = tree(src,mut cursor,end,i/8,i%8,0)
+        if cursor[0]!=end or v<0 or v>=16:
+            reject(4)
+            return
+        set(mut a,i,v)
+        set(mut want,i,policy(q[1],i/8,i%8))
+    var unit = 0..n+2
+    for i in 0..n:
+        set(mut unit,i,src[i])
+    set(mut unit,n,10)
+    set(mut unit,n+1,0)
+    var w = 0..540000
+    let length = assemble(unit,n,mut w,0)
+    var exact = 1
+    if length!=size:
+        exact = 0
+    else:
+        for i in 0..size:
+            if w[10000+i]!=b[i]:
+                exact = 0
+    let entry = w[1025]
+    if entry<512 or entry+31>=size:
+        reject(5)
+        return
+    for i in entry..entry+31:
+        if w[10000+i]!=b[i]:
+            reject(5)
+            return
+    for i in 0..128:
+        let v = stack(b,size,entry+31,w[12],w[13],i/8,i%8)
+        if v<0 or v>=16:
+            reject(6)
+            return
+        set(mut got,i,v)
+    print(771)
+    print(exact)
+    print(entry)
+    print(length)
+    print(size)
+    compare(a,got)
+    compare(want,a)
+    compare(want,got)
+    for i in 0..128:
+        print(a[i])
+        print(got[i])

@@ -1,0 +1,92 @@
+# Independent interpreter, no compiler scanner or generated code.
+# Literals below are 1..7 ASCII bytes packed least-significant byte first.
+fn token(a: Array<I64>, at: I64, n: I64, text: I64) -> Bool:
+    var i = at
+    var x = text
+    while x>0:
+        if i>=n or a[i]!=x%256:
+            return false
+        x = x/256
+        i = i+1
+    return true
+
+fn digit(c: I64) -> Bool:
+    return c>=48 and c<=57
+
+fn numeral(a: Array<I64>, at: I64, n: I64) -> I64:
+    if at>=n or n-at>9 or (a[at]==48 and n-at>1):
+        return -1
+    var v = 0
+    for i in at..n:
+        v = v*10+a[i]-48
+    return v
+
+# info: count, declaration names in order, then the declared values.
+fn interpret(a: Array<I64>, n: I64, mut info: Array<I64>) -> I64:
+    if n<1 or n>512:
+        return -1
+    var at = 0
+    var count = 0
+    var env = 0..26
+    for i in 0..26:
+        set(mut env,i,-1)
+    while token(a,at,n,2125414):
+        at = at+3
+        if token(a,at,n,45253627830637):
+            if count==0 or token(a,at+6,n,35322350012986)==false or token(a,at+12,n,44480533721712)==false:
+                return -1
+            set(mut info,0,count)
+            at = at+18
+            var sum = 0
+            var term = 1
+            while at<n:
+                var v = -1
+                if digit(a[at]):
+                    let begin = at
+                    while at<n and digit(a[at]):
+                        at = at+1
+                    v = numeral(a,begin,at)
+                else:
+                    if a[at]<97 or a[at]>122 or token(a,at+1,n,10536)==false:
+                        return -1
+                    v = env[a[at]-97]
+                    at = at+3
+                if v<0 or at>=n:
+                    return -1
+                term = term*v
+                if term>999999999:
+                    return -1
+                if a[at]!=42:
+                    sum = sum+term
+                    if sum>999999999:
+                        return -1
+                    term = 1
+                    if at+2==n and a[at]==41 and a[at+1]==10:
+                        return sum
+                    if a[at]!=43:
+                        return -1
+                at = at+1
+            return -1
+        # Single-letter nullary function returning one unsigned constant.
+        if count>=8 or at>=n or a[at]<97 or a[at]>122 or env[a[at]-97]>=0:
+            return -1
+        let symbol = a[at]
+        at = at+1
+        if token(a,at,n,35451417143592)==false or token(a,at+6,n,43926173257)==false:
+            return -1
+        at = at+11
+        if token(a,at,n,538976288)==false or token(a,at+4,n,9128637130630514)==false:
+            return -1
+        at = at+11
+        let first = at
+        while at<n and digit(a[at]):
+            at = at+1
+        let num = numeral(a,first,at)
+        if num<0 or at>=n or a[at]!=10:
+            return -1
+        set(mut env,symbol-97,num)
+        set(mut info,1+count,symbol)
+        set(mut info,9+count,num)
+        count = count+1
+        at = at+1
+    return -1

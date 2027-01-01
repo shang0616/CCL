@@ -1,0 +1,126 @@
+# Direct source semantics, deliberately separate from the compiler scanner.
+# Grammar: x | y | digit | (expr op expr). Numeric domain is checked.
+fn tree(a: Array<I64>, mut p: Array<I64>, end: I64, x: I64, y: I64, depth: I64) -> I64:
+    let at = p[0]
+    if at>=end or depth>16:
+        return -1
+    let k = a[at]
+    set(mut p,0,at+1)
+    if k==120:
+        return x
+    if k==121:
+        return y
+    if k>=48 and k<=57:
+        return k-48
+    if k!=40:
+        return -1
+    let l = tree(a,mut p,end,x,y,depth+1)
+    let j = p[0]
+    if l<0 or j>=end:
+        return -1
+    let op = a[j]
+    set(mut p,0,j+1)
+    let r = tree(a,mut p,end,x,y,depth+1)
+    let i = p[0]
+    if r<0 or i>=end or a[i]!=41:
+        return -1
+    set(mut p,0,i+1)
+    var v = -1
+    if op==43:
+        v = l+r
+    if op==45:
+        v = l-r
+    if op==42:
+        v = l*r
+    if r>0 and op==47:
+        v = l/r
+    if r>0 and op==37:
+        v = l%r
+    if v>999999:
+        return -1
+    return v
+
+# Only the first pure expression in the local Forge ABI. Reject unknown
+# fragments. The startup, function placement, frame and traps are trusted.
+fn le(b: Array<I64>, n: I64, i: I64, k: I64) -> I64:
+    if i<0 or i+k>n:
+        return -1
+    var z = 0
+    for j in 0..k:
+        z = z*256+b[i+k-j-1]
+    return z
+
+fn trap(b: Array<I64>, n: I64, i: I64, target: I64) -> Bool:
+    let d = le(b,n,i,4)
+    return d>=2147483648 and d-4294967296+i+4==target
+
+# Execute recognized stack operations on a private value stack. No CPU
+# instruction in the input image is ever launched by this program.
+fn stack(b: Array<I64>, n: I64, startat: I64, zero: I64, ov: I64, x: I64, y: I64) -> I64:
+    var i = startat
+    var a = 0..32
+    var top = 0
+    while i<n and top<32:
+        if le(b,n,i,6)==81331606998104 and le(b,n,i+6,4)==3284780543:
+            if top==1:
+                return a[0]
+            return -1
+        if b[i]==104:
+            let v = le(b,n,i+1,4)
+            if v<0 or v>9:
+                return -1
+            set(mut a,top,v)
+            top = top+1
+            i = i+5
+        else:
+            if le(b,n,i,2)==46591:
+                let slot = le(b,n,i+2,4)
+                if slot!=16 and slot!=24:
+                    return -1
+                if slot==16:
+                    set(mut a,top,y)
+                else:
+                    set(mut a,top,x)
+                top = top+1
+                i = i+6
+            else:
+                if top<2 or le(b,n,i,2)!=22617:
+                    return -1
+                i = i+2
+                let rc = a[top-1]
+                let ra = a[top-2]
+                var result = -1
+                let op = le(b,n,i,3)
+                if op==13206856:
+                    # Divisor > 0, so the zero and minus-one branches never fire.
+                    if rc==0 or le(b,n,i+3,2)!=33807 or trap(b,n,i+5,zero)==false:
+                        return -1
+                    if le(b,n,i+9,6)!=146303765545800 or le(b,n,i+15,4)!=12:
+                        return -1
+                    if le(b,n,i+19,5)!=550021691208 or trap(b,n,i+24,ov)==false or le(b,n,i+28,3)!=14219080:
+                        return -1
+                    if le(b,n,i+31,5)!=1073595586888:
+                        return -1
+                    i = i+36
+                    result = ra/rc
+                    if le(b,n,i,3)==13666632:
+                        result = ra-rc*result
+                        i = i+3
+                else:
+                    if op==13107528:
+                        result = ra+rc
+                    if op==13117768:
+                        result = ra-rc
+                    if le(b,n,i,4)==3249475400:
+                        result = rc*ra
+                        i = i+1
+                    i = i+3
+                    if le(b,n,i,2)!=32783 or trap(b,n,i+2,ov)==false:
+                        return -1
+                    i = i+6
+                if i>=n or b[i]!=80 or result<0 or result>999999:
+                    return -1
+                set(mut a,top-2,result)
+                top = top-1
+                i = i+1
+    return -1

@@ -1,0 +1,40 @@
+{
+  "run": "v01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "path": "",
+  "ok": false,
+  "calls": {
+    "absent": {
+      "exe": "linked.exe",
+      "image": "EEE9963BF772D3D455797CB1620457E9C56B54DBA1F4141993EDE88DAAF86A20",
+      "exit": 9,
+      "timeout": false,
+      "wall_ms": 58,
+      "cpu_ms": 31.25,
+      "stdin_sha": "A257D84806D24B162CAA74344A52870D12B9D6E6BB876C0E19851821CB454E78",
+      "stdout_sha": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "size": 0,
+      "stderr": "",
+      "stdin": "741\n6\n",
+      "stdout": ""
+    }
+  },
+  "inputs": {
+    "digits.cclng": "E597F9AB91112DF63761A6EA4B6854FA6F125CF10ACC2C391DEAADFB68B5E5AF",
+    "lab.plan": "0D40FB94A66E2C25E3B53E5E3976224465974E90213682A0736EA696F2F0296C",
+    "search.cclng": "B33160B06D241E7E7D89287FB162D6B8E5E4DE83BE3315C6EA49BDD532A4DB30",
+    "sum.cclng": "04B7AD116615B0FD361C7DF0BEE665FFD6420DC005343E5BF758E2C9AE4FDBF9",
+    "build.ps1": "6D6984EB69574050E8D1F7853E7D39C9AD8EA74267352C7042CC7D46874831D3",
+    "contract.json": "DC5D37ADEDC98F6969E49A37B1D3B925D08F4CCDBC00F206ECAA6CE0E2FFFE3E",
+    "support.ps1": "CEEA655983BA642771B52CFF8BDEBCF0D81F763829DF1656C316BCCDF65E6936",
+    "test.ps1": "52718DDC25F53CDCD6D6CFE390EB9D3C03677C9C248592B72208E431467370EA"
+  },
+  "images": {},
+  "states": {},
+  "priorCalls": 6,
+  "stage": "generate",
+  "failure": "absent exit 9",
+  "where": "at Confirm-Condition, D:\\ccl\\experiments\\direct\\audit.ps1: line 7\r\nat Invoke-Native, D:\\ccl\\experiments\\direct\\audit.ps1: line 82\r\nat Run-Image, D:\\ccl\\experiments\\pulse\\support.ps1: line 35\r\nat <ScriptBlock>, D:\\ccl\\experiments\\rebind\\test.ps1: line 26",
+  "wall_ms": 315,
+  "scratch_bytes": null
+}

@@ -1,0 +1,24 @@
+# Use all private observations in one place. A single fixed hypothesis
+# must explain every position. No state or model index is returned.
+fn main():
+    let q = read_ints()
+    var a = 0..13
+    if len(q)!=1 or q[0]!=800 or openview(mut a)!=0 or a[0]!=1:
+        print(815)
+        return
+    var t = 0..768
+    var yes = 0
+    for j in 0..6:
+        if loadtable(mut t,j)==false:
+            print(815)
+            return
+        var s = 0
+        var compatible = 1
+        for i in 0..4:
+            s = t[j*128+8*s+a[1+i]]
+            if s!=a[9+i]:
+                compatible = 0
+        if compatible==1:
+            yes = 1
+    print(801)
+    print(yes)

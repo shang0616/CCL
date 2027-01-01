@@ -1,0 +1,8 @@
+fn x() -> I64:
+    return 1
+fn y() -> I64:
+    return 2
+fn z() -> I64:
+    return 3
+fn main():
+    print(100*x()+10*y()+z())
