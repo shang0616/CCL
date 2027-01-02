@@ -1,0 +1,1453 @@
+{
+  "id": "duet.win64@1",
+  "platform": "Windows x64",
+  "claims": {
+    "shared_calculation": true,
+    "experience_dependent_choice": true,
+    "conditional_transfer": true,
+    "beyond_ordinal_lookup": false,
+    "autonomous_representation": false,
+    "online_adaptation": false,
+    "authenticated": false,
+    "real_effects": false,
+    "independent_person": false
+  },
+  "usage": {
+    "calls": 129,
+    "elapsed_ms": 41768,
+    "cpu_ms": 33359.375,
+    "native_ms": 61175,
+    "scratch_snapshot_bytes": 3831834,
+    "metered_calls": 127,
+    "cmd_pair_ms": 616
+  },
+  "failures": {
+    "b01": "worker-build exit 2"
+  },
+  "sha256": {
+    "docs/evidence/duet/b01/inputs.zip": "446cacb4847a8722317d7eae3a9ab6daade9a41beabe18e9ed77abb8ab082618",
+    "docs/evidence/duet/b01/result.json": "a978ccb46692b676f895e43a1071f8ab6abbdf7e59d7f2dc34d523dc330d8d0b",
+    "docs/evidence/duet/b02/result.json": "186a62994d135fe3e55c4aa2acca063e1913abb1207b6fa16c06e140052c84f5",
+    "docs/evidence/duet/v01/result.json": "576b959fb15b99f40aaeb201865caeb5b65b29ae1b402e1d2908516b23278fb9",
+    "docs/evidence/duet/v02/result.json": "fd26278f991f297e73d5654f0678475587071ae8f08361d3d8904abb01a46227",
+    "docs/evidence/duet/v03/result.json": "79c12c9ca80893255da9443f2cf2595e67e215ba2629ba3afabfd48908e577e3",
+    "docs/evidence/duet/v04/CCL-Duet-1.zip": "527156e64ac34f34a479ba0fe79c29f9210ee62452875ba6c4c9e5451d3c8fd3",
+    "docs/evidence/duet/v04/result.json": "8a7b9392748baf54b347e9c56aa9bfafad0571a609aab56c0c8bc596acb69e02",
+    "duet/client.cclng": "2748c8af514f0eb8d3a3c4d6cffc15fd12ab4c54895849ab64d7f1d6447fccf4",
+    "duet/client.plan": "aab15871d294a1ee6dd94b8fde52a54b93aaa324fb5e7861aea38f2d98c63f3c",
+    "duet/end.cclng": "933e43ea4620b8fb9f7832c03bdcb7e47d0174679a067b1189860ed57b73834c",
+    "duet/learn.cclng": "7eaf1f359ed3c12c4410a79307ba7abb86a8c76e6261cc448f95e9d8cd318bfc",
+    "duet/worker.cclng": "eebd02c7fefba3ed1c32ba8f0f2e42fdd6c989f313f6167cd5f757e02f75115b",
+    "duet/worker.plan": "a0799dc03874785d264bdd42ae9801dc3e07eac4ca4752a6e10c61fa8579faea",
+    "duet/使用说明.txt": "53dc4ed7d953b9a7d1034cd3aa6c98deb4f352595854a0541945df955856ddf0",
+    "experiments/duet/contract.json": "0dd04a56b20d0ee53e9fb6a79122f3048a6503c19d8f35ed7c8596a2bff2ef5f",
+    "experiments/duet/inputs.json": "ff04fe50174b10aed92d261764c16eeb0b8748236cfecc36e379bf6e4c7b5046",
+    "experiments/duet/kit.ps1": "1efc63f524962fc7166ce9195900a3bf94d53d0e2e4ca6aff20f030ffcda424b",
+    "experiments/duet/run.ps1": "67821c18b76472c5d0b5a9cbc1e5768d31b02d6f64d0aff6913b36c8a7578fef",
+    "experiments/duet/worlds.py": "86c3f887fe97f04144f024e2f16561629c35d632bbbe66ddf2d90c19f024dddb"
+  },
+  "comparison": {
+    "public": {
+      "wait": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "ties": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "transfer": {
+              "ready": 0,
+              "paid": 0,
+              "net": 0
+            },
+            "partition": 0
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 0,
+            "ready": 0,
+            "net": 0
+          },
+          "ties": {
+            "paid": 0,
+            "ready": 0,
+            "net": 0
+          },
+          "transfer": {
+            "paid": 0,
+            "ready": 0,
+            "net": 0
+          }
+        },
+        "cpu_ms": 4843.75,
+        "process_ms": 8696
+      },
+      "first": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 6,
+              "paid": 12,
+              "net": 0
+            },
+            "ties": {
+              "ready": 4,
+              "paid": 12,
+              "net": -4
+            },
+            "transfer": {
+              "ready": 10,
+              "paid": 24,
+              "net": -4
+            },
+            "partition": 0
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 6,
+              "paid": 12,
+              "net": 0
+            },
+            "ties": {
+              "ready": 4,
+              "paid": 12,
+              "net": -4
+            },
+            "transfer": {
+              "ready": 10,
+              "paid": 24,
+              "net": -4
+            },
+            "partition": 0
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 6,
+              "paid": 12,
+              "net": 0
+            },
+            "ties": {
+              "ready": 4,
+              "paid": 12,
+              "net": -4
+            },
+            "transfer": {
+              "ready": 10,
+              "paid": 24,
+              "net": -4
+            },
+            "partition": 0
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 54,
+            "net": 36
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 48,
+            "net": 24
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 102,
+            "net": 60
+          }
+        },
+        "cpu_ms": 4156.25,
+        "process_ms": 7439
+      },
+      "last": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 16,
+              "paid": 12,
+              "net": 20
+            },
+            "transfer": {
+              "ready": 28,
+              "paid": 24,
+              "net": 32
+            },
+            "partition": 0
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 72,
+            "net": 72
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 96,
+            "net": 120
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 168,
+            "net": 192
+          }
+        },
+        "cpu_ms": 3750.0,
+        "process_ms": 7147
+      },
+      "nearest": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 72,
+            "net": 72
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 48,
+            "net": 24
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 120,
+            "net": 96
+          }
+        },
+        "cpu_ms": 5265.625,
+        "process_ms": 9316
+      },
+      "partition": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 1
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 1
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 2
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 2
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 3
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 3
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 144,
+            "net": 216
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 144,
+            "net": 216
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 288,
+            "net": 432
+          }
+        },
+        "cpu_ms": 4328.125,
+        "process_ms": 7862
+      },
+      "ordinal": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "ties": {
+              "ready": 24,
+              "paid": 12,
+              "net": 36
+            },
+            "transfer": {
+              "ready": 48,
+              "paid": 24,
+              "net": 72
+            },
+            "partition": 4
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 144,
+            "net": 216
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 144,
+            "net": 216
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 288,
+            "net": 432
+          }
+        },
+        "cpu_ms": 3640.625,
+        "process_ms": 6964
+      },
+      "pooled": {
+        "laws": {
+          "w0": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w1": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          },
+          "w2": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w3": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          },
+          "w4": {
+            "calibration": {
+              "ready": 12,
+              "paid": 18,
+              "net": 6
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 8,
+              "paid": 12,
+              "net": 4
+            },
+            "transfer": {
+              "ready": 20,
+              "paid": 24,
+              "net": 16
+            },
+            "partition": 0
+          },
+          "w5": {
+            "calibration": {
+              "ready": 18,
+              "paid": 18,
+              "net": 18
+            },
+            "strict": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "ties": {
+              "ready": 12,
+              "paid": 12,
+              "net": 12
+            },
+            "transfer": {
+              "ready": 24,
+              "paid": 24,
+              "net": 24
+            },
+            "partition": 0
+          }
+        },
+        "totals": {
+          "calibration": {
+            "paid": 108,
+            "ready": 90,
+            "net": 72
+          },
+          "strict": {
+            "paid": 72,
+            "ready": 72,
+            "net": 72
+          },
+          "ties": {
+            "paid": 72,
+            "ready": 60,
+            "net": 48
+          },
+          "transfer": {
+            "paid": 144,
+            "ready": 132,
+            "net": 120
+          }
+        },
+        "cpu_ms": 4203.125,
+        "process_ms": 7612
+      }
+    },
+    "diagnostic": {
+      "no_calibration": {
+        "calibration": {
+          "ready": 0,
+          "paid": 0,
+          "net": 0
+        },
+        "strict": {
+          "ready": 6,
+          "paid": 12,
+          "net": 0
+        },
+        "ties": {
+          "ready": 4,
+          "paid": 12,
+          "net": -4
+        },
+        "transfer": {
+          "ready": 10,
+          "paid": 24,
+          "net": -4
+        },
+        "partition": 0
+      },
+      "reversed": {
+        "calibration": {
+          "ready": 12,
+          "paid": 18,
+          "net": 6
+        },
+        "strict": {
+          "ready": 0,
+          "paid": 12,
+          "net": -12
+        },
+        "ties": {
+          "ready": 0,
+          "paid": 12,
+          "net": -12
+        },
+        "transfer": {
+          "ready": 0,
+          "paid": 24,
+          "net": -24
+        },
+        "partition": 1
+      },
+      "provenance": [
+        [
+          8,
+          64,
+          9,
+          43,
+          43,
+          43,
+          3
+        ],
+        [
+          251,
+          251,
+          9,
+          0,
+          43,
+          43,
+          2
+        ],
+        [
+          8,
+          64,
+          9,
+          45,
+          43,
+          43,
+          3
+        ],
+        [
+          8,
+          64,
+          9,
+          45,
+          43,
+          0,
+          1
+        ],
+        [
+          8,
+          64,
+          252,
+          45,
+          43,
+          47,
+          3
+        ],
+        [
+          251,
+          251,
+          10,
+          0,
+          43,
+          47,
+          2
+        ]
+      ],
+      "post_hoc": {
+        "w0": {
+          "action_witness": [
+            1,
+            2,
+            8,
+            9
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            7,
+            8,
+            9
+          ],
+          "weak_twin_misses": [
+            31,
+            32,
+            41,
+            42
+          ]
+        },
+        "w1": {
+          "action_witness": [
+            1,
+            3,
+            7,
+            8
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            7,
+            8,
+            9
+          ],
+          "weak_twin_misses": [
+            31,
+            32,
+            41,
+            42
+          ]
+        },
+        "w2": {
+          "action_witness": [
+            1,
+            5,
+            11,
+            12
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            15
+          ],
+          "weak_twin_misses": [
+            33,
+            34,
+            39,
+            40
+          ]
+        },
+        "w3": {
+          "action_witness": [
+            4,
+            3,
+            10,
+            11
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            10,
+            11,
+            15
+          ],
+          "weak_twin_misses": [
+            33,
+            34,
+            39,
+            40
+          ]
+        },
+        "w4": {
+          "action_witness": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "weak_twin_misses": [
+            35,
+            36,
+            37,
+            38
+          ]
+        },
+        "w5": {
+          "action_witness": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "map_witness": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "weak_twin_misses": [
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      }
+    }
+  }
+}

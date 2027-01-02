@@ -1,10 +1,12 @@
 # CCL · 初知 CHUZHI
 
-**CCL** 研究面向 AI 与未来 AGI 的机器原生计算语言。**初知** 研究智能如何从经历中学习、发现认识缺口并验证自己的判断。两者共用一条研究路线，让计算结果和真实失败推动下一次修改。
+**CCL** 研究面向 AI 与未来 AGI 的机器原生计算语言。**[初知 CHUZHI](docs/research/knowledge.md)** 独立研究智能如何从有限初始能力出发，发现缺口、学习和创造方法。两条主线同步推进，共享实验经历，分别检验计算是否可靠、主体学到了什么。
 
 [第二代技术规范 v2.3](SPEC.md) · [当前进度与下一问](docs/planning/current.md) · [研究导航](docs/research/reading-guide.md) · [需求与反证条件](docs/traceability/requirements.md)
 
 ## 当前能做什么
+
+[Duet 1 源包](docs/evidence/duet/v04/CCL-Duet-1.zip) 在 Windows x64 上重建两个原生 CCL 程序。按[操作说明](duet/使用说明.txt)运行，可观察初知候选如何根据经历选择测量方法，以及两个目标共享一次计算后，撤回依据为什么只影响部分结论。
 
 [Fetch 1 源包](docs/evidence/fetch/v05/CCL-Fetch-1.zip) 可在 Windows x64 重建三个原生 CCL 程序。一个发现计算缺口、决定是否请求，另一个核对权限并计算，第三个用另存的输入复核。按[操作说明](fetch/使用说明.txt)可重现 15 步任务，看到一次回执如何触发下一次请求，以及条件改版后旧回执为何失效。
 
@@ -12,6 +14,7 @@
 
 |想验证的问题|试验包与操作|实际结果|
 |---|---|---|
+|能从后果学会选哪种测量吗？|[Duet 对照和反例](docs/research/knowledge.md#同一份回执能支持几个目标) · [账本](docs/evidence/duet/index.json)|六种合成设定中，按经历选择关系与次序查表打平。反转后固定旧映射失效。|
 |遇到缺口，应该立即取证还是等？|[Fetch 对照](docs/research/bootstrap.md#由计算缺口触发下一次取证) · [账本](docs/evidence/fetch/index.json)|重启后不同经历改变了请求时机。计费后立即取证和只等自然输入打平，按上次经历选择略低。|
 |持续输入时何时需要重算？|[Pivot 对照](docs/research/bootstrap.md#原生常驻执行与按需重算) · [账本](docs/evidence/pivot/index.json)|同值换源后按新依据响应撤回。稀疏场景减少节点求值，未证实整体提速。|
 |怎样核对历史而只交付结论？|[Ground 原理与限制](docs/research/bootstrap.md#核对完整历史并只交付结论) · [账本](docs/evidence/ground/index.json)|CCL 核对每一步依据。连续交付仍可能透露事件，成套替换仍需独立原件。|
@@ -89,6 +92,7 @@ echo 0|station.exe
 在下载目录可用 `Get-FileHash .\CCL-Root-1.zip -Algorithm SHA256` 核对摘要。下方的 `Root/`、`Renew/` 分别代表各自的解压根目录。换代时另核对生成的 `old/start.exe`，再决定是否复制。
 
 ```text
+527156e64ac34f34a479ba0fe79c29f9210ee62452875ba6c4c9e5451d3c8fd3  CCL-Duet-1.zip
 a3e6debfe0aa3c65020402b6cc04e1e78f73f507b977f7e2f3861b4ea9132be5  CCL-Fetch-1.zip
 5d6666467096558ab95c3ccbe945f86d78ce3f8712b1920e852463444fa39be2  CCL-Pivot-1.zip
 fe1d596853f169d6aa30a56effa86a2e87f25ce298cbaeb256ce788647ad7908  CCL-Ground-1.zip

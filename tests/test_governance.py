@@ -251,6 +251,65 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_duet_same_answer_different_support_and_competing_law(self):
+        audit = tr.duet_audit
+        data = json.loads((ROOT/audit.DATA/"inputs.json").read_bytes())["worlds"]
+        book = audit.model(data["w0"],4)[0]
+        self.assertEqual([r[17:19] for r in book[42:]],[[64,9],[251,9],[64,9],[64,9],[64,252],[251,10]])
+        self.assertEqual([r[22] for r in book[42:]],[3,2,3,1,3,2])
+        self.assertEqual([r[19] for r in book[42:]],[43,0,45,45,45,0])
+        self.assertEqual(audit.retrospective(book)["weak_twin_misses"],[31,32,41,42])
+        for name,ready in (("w0",48),("blank",10),("changed",0)):
+            self.assertEqual(audit.score(audit.model(data[name],4)[0])["transfer"]["ready"],ready)
+
+    def test_duet_witnesses_identify_actions_before_the_full_model(self):
+        # Exhaust the 3 * 3**6 deterministic descriptions directly against raw
+        # receipts. No use of the learner, world generator or audit partitioner.
+        from itertools import combinations, product
+        evidence = ROOT/"docs/evidence/duet"
+        trials = json.loads((evidence/"v02/result.json").read_bytes())["states"]
+        idx = json.loads((evidence/"index.json").read_bytes())
+        laws = list(product(combinations((2,3,4),2),product(range(3),repeat=6)))
+        def predict(row,pair,table):
+            a,b = pair
+            return table[3*int(row[a]<row[b])+row[11]-1]
+        for name,case in idx["comparison"]["diagnostic"]["post_hoc"].items():
+            book = [bytes.fromhex(s[4:]) for s in trials[name+"-4-48"]["book"]]
+            for key,count in (("action_witness",9),("map_witness",1)):
+                samples = [book[i-1] for i in case[key]]
+                matching = [law for law in laws if all(predict(r,*law)==r[12] for r in samples)]
+                self.assertEqual(len(matching),count)
+                for row in book[18:42]:
+                    self.assertEqual({predict(row,*law) for law in matching},{row[5:7].index(251)+1})
+
+    def test_duet_checks_paid_measurements_and_revision_even_if_rehashed(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.duet_audit
+        audit.check(raw)
+        for key in ("N06","N07","N11","N13","N16","N17","N20","C1","L1","Q1"):
+            self.assertEqual(tr.lookup(key)["duet"],tr.DUET)
+        for n,tag,folder,seq,offset in (("v01","smoke-48","book",42,11),
+                                        ("v02","w0-4-48","book",44,19),
+                                        ("v02","w1-4-48","book",44,19),
+                                        ("v02","w2-5-48","bill",20,12),
+                                        ("v03","split-48","book",43,22)):
+            path = audit.HERE+n+"/result.json"
+            batch = json.loads(raw[path])
+            rows = batch["states"][tag][folder]
+            buf = bytearray.fromhex(rows[seq][4:])
+            buf[offset] ^= 1
+            rows[seq] = rows[seq][:4]+buf.hex().upper()
+            blob = json.dumps(batch).encode()
+            idx = json.loads(raw[tr.DUET])
+            idx["sha256"][path] = tr.digest(blob)
+            reason = "duet cold reproduction" if tag=="w0-4-48" else "duet replay"
+            with self.subTest(tag=tag), self.assertRaisesRegex(ValueError,reason):
+                audit.check({**raw,path:blob,tr.DUET:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.DUET])
+        idx["comparison"]["public"]["ordinal"]["totals"]["transfer"]["ready"] -= 1
+        with self.assertRaisesRegex(ValueError,"duet analysis"):
+            audit.check({**raw,tr.DUET:json.dumps(idx).encode()})
+
     def test_fetch_reconstructs_both_actors_and_counts_the_failed_run(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         audit = tr.fetch_audit

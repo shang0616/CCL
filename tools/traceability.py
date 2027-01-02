@@ -28,6 +28,7 @@ import shutter_audit
 import ground_audit
 import pivot_audit
 import fetch_audit
+import duet_audit
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX = Path("docs/traceability")
@@ -107,8 +108,9 @@ SHUTTER = shutter_audit.INDEX
 GROUND = ground_audit.INDEX
 PIVOT = pivot_audit.INDEX
 FETCH = fetch_audit.INDEX
+DUET = duet_audit.INDEX
 NATIVE = (SEED, FORGE, CELL, DIRECT, TURN, SUITE, BOOT_ROOT, WITNESS, BINDKIT, STATION, PULSE, TALLY, STRIDE, WEAVE, PROOFPATH, LATCH, SPLICE, TRIAGE,
-          FIRSTCUT, FOOTPRINT, CROSSCHECK, REBIND, BATCHLINK, CUSTODY, PAIRSTEP, SHUTTER, GROUND, PIVOT, FETCH)
+          FIRSTCUT, FOOTPRINT, CROSSCHECK, REBIND, BATCHLINK, CUSTODY, PAIRSTEP, SHUTTER, GROUND, PIVOT, FETCH, DUET)
 PRE_SEED = "docs/history/pre-seed/"
 REPLACED_LAUNCHERS = {"tools/core.ps1", "启动初知.cmd", "启动CCL.cmd"}
 PROBE_LOGS = {"M0": M0, "B1": B1}
@@ -155,7 +157,7 @@ def input_files():
             "tools/splice_audit.py", "tools/triage_audit.py", "tools/firstcut_audit.py", "tools/footprint_audit.py",
             "tools/crosscheck_audit.py", "tools/rebind_audit.py", "tools/batchlink_audit.py", "tools/custody_audit.py",
             "tools/pairstep_audit.py", "tools/shutter_audit.py", "tools/ground_audit.py", "tools/pivot_audit.py",
-            "tools/fetch_audit.py",
+            "tools/fetch_audit.py", "tools/duet_audit.py",
             "experiments/e1/v1/meter.py", "experiments/native-core/v2/emit_c.py",
             "experiments/native-core/v2/runtime.h", "experiments/native-core/v2/host_input.h")
 
@@ -233,7 +235,7 @@ def check_reference(raw, root):
         key = spec["machine_reference"]["id"] if folder == "b1" else spec["id"]
         goal = {CELL:"N06", WITNESS:"N11", TALLY:"N06", STRIDE:"N11", WEAVE:"N07",
                 PROOFPATH:"N07", TRIAGE:"N08", FIRSTCUT:"N08", FOOTPRINT:"N20",
-                CROSSCHECK:"N20", REBIND:"N20", PAIRSTEP:"N20"}.get(manifest, "N13")
+                CROSSCHECK:"N20", REBIND:"N20", PAIRSTEP:"N20", DUET:"N16"}.get(manifest, "N13")
         expected.append(dict(id=key, scope="PROBE_ONLY", goal=goal, contract=path, evidence=manifest))
     if proposals != expected:
         raise ValueError("experimental reference drift")
@@ -2961,6 +2963,8 @@ def navigation(raw, rows, spans, decisions):
         routes[key]["pivot"] = PIVOT
     for key in ("N01", "N02", "N06", "N07", "N11", "N13", "N14", "N17", "N19", "N20", "C1", "I1", "Q1", "L1"):
         routes[key]["fetch"] = FETCH
+    for key in ("N06", "N07", "N11", "N13", "N16", "N17", "N20", "C1", "L1", "Q1"):
+        routes[key]["duet"] = DUET
     manifests = {Path(p).parent.name.upper(): p for p in (M0, *BOOTSTRAP)}
     followups = {}
     for key, manifest in manifests.items():
@@ -3046,6 +3050,7 @@ def render(root):
     ground_audit.check(raw)
     pivot_audit.check(raw)
     fetch_audit.check(raw)
+    duet_audit.check(raw)
     probe = json.loads(raw[M0])
     if (probe["goals"] != [r["id"] for r in rows if r["probe"] == "M0"]
             or probe["expand"] is not False or probe["study_units"] != 24

@@ -1,0 +1,56 @@
+# Only this image can read source rows. No learner code here.
+fn deliver(mut d: Array<I64>) -> Bool:
+    let k = d[0]-1
+    var src = 0..18
+    if slotio(0,k,mut src,0)!=18:
+        return false
+    for i in 0..11:
+        if src[i]!=d[i]:
+            return false
+    let m = d[11]
+    if m<0 or m>3:
+        return false
+    var kind = 0
+    var value = 251
+    if m>0:
+        if src[1]!=0 or src[8]==0 or src[10]/unit(m-1)%2==0:
+            return false
+        kind = src[10+m]
+        if kind>2:
+            return false
+        if kind>0:
+            let p = 12+kind*2
+            value = (src[p]+src[p+1])%251
+    set(mut d,12,kind)
+    set(mut d,13,value)
+    if not record(48+k,mut d,14,false):
+        return false
+    var ready = 0..1
+    set(mut ready,0,k+1)
+    return record(96+k,mut ready,1,false)
+
+fn serve() -> Bool:
+    var raw = 0..1608
+    var d = 0..14
+    var n = 0
+    var width = nextline(mut raw)
+    while width>=0:
+        let fields = decode(raw,width,mut d)
+        if fields==1 and d[0]>=100 and d[0]<=148:
+            if (n>0 and d[0]!=100+n) or nextline(mut raw)>=0:
+                return false
+            digits(d[0]-100)
+            field(7)
+            print(10)
+            return true
+        if fields!=12 or d[0]<1 or d[0]>48 or (n>0 and d[0]!=n+1):
+            return false
+        if not deliver(mut d):
+            return false
+        n = d[0]
+        digits(n)
+        field(d[12])
+        field(d[13])
+        print(10)
+        width = nextline(mut raw)
+    return false

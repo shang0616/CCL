@@ -1,0 +1,30 @@
+Duet 1 · Windows x64 · 公开合成任务 w0
+仅在全新、可信、私有 NTFS 目录中解压。确认 bin、demo\book、demo\bill 空目录存在。
+信任固定种子和两个程序，另存原始输入。每个目录仅运行一次，不使用重解析点或并发写入。
+从解压目录打开 cmd.exe 逐行执行。出错或缺失终行时停止，保留现场。
+
+echo 1|station.exe
+echo 0|station.exe
+cd prep
+..\bin\ccl.exe < nul
+cd ..\client
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\worker
+copy /b ..\source source
+..\prep\linked.exe < make.ints
+..\bin\ccl.exe < nul
+cd ..\demo
+..\client\linked.exe < ..\events | ..\worker\linked.exe
+
+应得到 48 条三列回执（序号、取得 A=1 或 B=2 或无=0、值）和终行 48 7。
+管道退出码仅代表尾端。检查 demo\book 有 000..047 共 48 条，每条 24 字节，完整核验用仓库中的 tools/duet_audit.py 对照原始输入和全部历史。该工具复核已归档的试验，不自动读取新目录。
+可在 demo 内运行以下只读命令，逐行查看最后六次的共享和、平方、平移、三项依据序号与平移证明掩码。
+
+powershell -NoProfile -Command "foreach($i in 42..47){$r=[IO.File]::ReadAllBytes(('book\{0:d3}' -f $i)); $r[16..22] -join ' '}"
+
+第 43 步得到 8、64、9，下一步撤回测量，前两项变为未知 251，独立的 9 仍有效。
+第 45 步同值改用新来源。第 47 步平方仍为 64，平移冲突 252。第 48 步只余独立的 10。
+输入首行策略 4，后续为任务或修订。账本前 11 字节为公开事件，其后按顺序记录所选方法、回执类型、值、缺口、分组、上述七项和策略。
+运行仅模拟观测，计费为实验单位。权限由编译时槽位及受信程序限制，不提供系统沙箱、来源认证或断电恢复。

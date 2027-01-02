@@ -1,0 +1,187 @@
+# Live cells A B offset goals independent-Q and the three origins.
+fn apply(mut s: Array<I64>, d: Array<I64>) -> Bool:
+    let op = d[1]
+    if op==0:
+        if d[7]>250 or d[8]<1 or d[8]>3 or d[10]>7:
+            return false
+        for i in 0..5:
+            set(mut s,i,d[i+5])
+        for j in 0..3:
+            var origin = d[0]
+            if (j<2 and s[j]==251) or (j==2 and s[4]==251):
+                origin = 0
+            set(mut s,5+j,origin)
+        return true
+    if d[0]==1 or op>5 or d[5]>250:
+        return false
+    for j in 2..11:
+        if j!=5 and d[j]!=0:
+            return false
+    if op==1:
+        for k in 0..2:
+            if s[8]==k+1:
+                set(mut s,k,251)
+                set(mut s,5+k,0)
+        set(mut s,8,0)
+    if op==2:
+        set(mut s,0,d[5])
+        set(mut s,5,d[0])
+        set(mut s,8,0)
+    if op==3:
+        set(mut s,4,251)
+        set(mut s,7,0)
+    if op==4:
+        set(mut s,4,d[5])
+        set(mut s,7,d[0])
+    if op==5:
+        set(mut s,0,251)
+        set(mut s,5,0)
+        set(mut s,8,0)
+    return true
+
+# A direct Q can discharge that goal even with no shared sum.
+fn gap(s: Array<I64>) -> I64:
+    if s[3]==2 and s[4]!=251:
+        return 0
+    for j in 0..2:
+        if s[j]==251:
+            return j+1
+    return 0
+
+fn compute(s: Array<I64>, mut d: Array<I64>):
+    var shared = 251
+    if s[0]!=251 and s[1]!=251:
+        shared = (s[0]+s[1])%251
+    var square = 253
+    var shift = 253
+    var proof = 0
+    if s[3]%2==1:
+        square = 251
+        if shared!=251:
+            square = shared*shared%251
+    if s[3]>=2:
+        shift = s[4]
+        if shift!=251:
+            proof = 2
+        if shared!=251:
+            let via = (shared+s[2])%251
+            proof = proof+1
+            if shift!=251 and shift!=via:
+                shift = 252
+            else:
+                shift = via
+    set(mut d,16,shared)
+    set(mut d,17,square)
+    set(mut d,18,shift)
+    for j in 0..3:
+        set(mut d,19+j,s[5+j])
+    set(mut d,22,proof)
+
+fn obtain(mut d: Array<I64>, old: Bool) -> Bool:
+    let k = d[0]-1
+    var flag = 0..1
+    if not old:
+        if slotio(2,k,mut flag,0)!= -1 or slotio(2,48+k,mut flag,0)!= -1:
+            return false
+        digits(d[0])
+        for j in 1..12:
+            field(d[j])
+        print(10)
+        var flush = 0..0
+        let sent = nextline(mut flush)
+    var spins = 0
+    while spins<30000 and slotio(2,48+k,mut flag,0)!=1:
+        spins = spins+1
+    var b = 0..14
+    if spins==30000 or slotio(0,k,mut b,0)!=14:
+        return false
+    if old:
+        if slotio(0,48+k,mut flag,0)!=1 or flag[0]!=k+1:
+            return false
+    for j in 0..12:
+        if d[j]!=b[j]:
+            return false
+    if b[12]>2 or b[13]>251 or (b[12]==0)!=(b[13]==251) or (d[11]==0 and b[12]!=0):
+        return false
+    set(mut d,12,b[12])
+    set(mut d,13,b[13])
+    return true
+
+fn serve() -> Bool:
+    var raw = 0..1608
+    var head = 0..1
+    let first = nextline(mut raw)
+    if first<1 or decode(raw,first,mut head)!=1 or head[0]<0 or head[0]>6:
+        return false
+    let mode = head[0]
+    var h = 0..90
+    for k in 0..90:
+        set(mut h,k,0)
+    var s = 0..9
+    set(mut s,8,0)
+    var d = 0..24
+    var n = 0
+    var existing = 0
+    var probe = 0..1
+    for k in 0..48:
+        if slotio(2,96+k,mut probe,0)==1:
+            if k!=existing:
+                return false
+            existing = existing+1
+        else:
+            if slotio(2,k,mut probe,0)!= -1 or slotio(2,k+48,mut probe,0)!= -1:
+                return false
+    var f = 0
+    var width = nextline(mut raw)
+    while width>=0 or n<existing:
+        let old = n<existing
+        if old:
+            if slotio(0,96+n,mut d,0)!=24 or d[23]!=mode:
+                return false
+        else:
+            if decode(raw,width,mut d)!=11:
+                return false
+        n = n+1
+        for k in 0..11:
+            if d[k]<0 or d[k]>251:
+                return false
+        if n>48 or d[0]!=n or not apply(mut s,d):
+            return false
+        if n==19:
+            if mode==4:
+                f = fit(h)
+            if mode==5:
+                f = 4
+        let need = gap(s)
+        let action = pick(h,d,need,mode,f)
+        set(mut d,14,need)
+        set(mut d,15,f)
+        set(mut d,11,action)
+        if not obtain(mut d,old):
+            return false
+        if d[1]==0:
+            set(mut s,8,0)
+        if d[12]>0:
+            let p = d[12]-1
+            if s[p]==251:
+                set(mut s,p,d[13])
+                set(mut s,5+p,n)
+                set(mut s,8,d[12])
+            else:
+                if s[p]!=d[13]:
+                    return false
+        if n<=18 and action>0:
+            let j = 5*(n-1)
+            for k in 0..3:
+                set(mut h,j+k,d[k+2])
+            set(mut h,j+3,action)
+            set(mut h,j+4,d[12])
+        compute(s,mut d)
+        set(mut d,23,mode)
+        if not record(95+n,mut d,24,old):
+            return false
+        if not old:
+            width = nextline(mut raw)
+    digits(100+n)
+    print(10)
+    return true
