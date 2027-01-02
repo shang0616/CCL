@@ -251,6 +251,44 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_fetch_reconstructs_both_actors_and_counts_the_failed_run(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.fetch_audit
+        audit.check(raw)
+        for key in ("N01","N02","N06","N07","N11","N13","N14","N17","N19","N20","C1","I1","Q1","L1"):
+            self.assertEqual(tr.lookup(key)["fetch"],tr.FETCH)
+        for n,key in (("v01","branch-1-worker"),("v02","stop-retry-client"),("v03","early-retry-client"),
+                      ("v03","resume-client"),("v04","same"),("v04","aligned"),("v05","cold-worker")):
+            path = audit.HERE+n+"/result.json"
+            r = json.loads(raw[path])
+            c = r["calls"][key]
+            c["stdout"] = "0 8\n" if c["stdout"]!="0 8\n" else "15 9 6\n"
+            c["stdout_sha"] = audit.sha(c["stdout"].encode())
+            c["size"] = len(c["stdout"])
+            blob = json.dumps(r).encode()
+            idx = json.loads(raw[tr.FETCH])
+            idx["sha256"][path] = tr.digest(blob)
+            with self.subTest(n=n,key=key), self.assertRaisesRegex(ValueError,"fetch wire"):
+                audit.check({**raw,path:blob,tr.FETCH:json.dumps(idx).encode()})
+        idx = json.loads(raw[tr.FETCH])
+        idx["comparison"]["public"]["3"]["totals"]["net"] += 1
+        with self.assertRaisesRegex(ValueError,"fetch analysis"):
+            audit.check({**raw,tr.FETCH:json.dumps(idx).encode()})
+
+    def test_fetch_checks_live_dependencies_before_spending_and_ingestion(self):
+        tasks = json.loads((ROOT/"experiments/fetch/tasks.json").read_bytes())
+        model = tr.fetch_audit.model
+        d,_,s = model(tasks["branch"],1)
+        self.assertEqual(s["issued"][:2],[[2,0,0],[3,1,0]])
+        self.assertEqual(list(d["book/003"][9:11]),[1,2])
+        self.assertEqual(list(d["book/004"][7:9]),[81,11])
+        self.assertEqual(list(d["book/006"][7:10]),[81,13,1])
+        self.assertEqual(list(d["book/008"][9:11]),[2,3])
+        self.assertEqual(list(d["book/011"][9:11]),[3,0])
+        early,late = (model(tasks[name],3)[0]["book/005"] for name in ("early","late"))
+        self.assertEqual(early[:10],late[:10])
+        self.assertEqual((early[10],early[15],late[10],late[15]),(0,1,1,2))
+
     def test_pivot_observes_authority_replay_and_dynamic_dependencies(self):
         raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
         audit = tr.pivot_audit

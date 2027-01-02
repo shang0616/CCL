@@ -1,0 +1,94 @@
+fn exists(slot: I64) -> Bool:
+    var b = 0..1
+    return slotio(2,slot,mut b,0)==1
+
+fn countrows() -> I64:
+    var n = -1
+    for j in 0..33:
+        if exists(book()+j):
+            if n+1!=j:
+                return -2
+            n = j
+    return n
+
+# No source grants in the client. Only the worker and reviewer can call
+# this path on an actual input. The three coordinates are not the answer.
+fn measure(d: Array<I64>) -> I64:
+    if role()==0 or d[10]<1 or d[10]>8:
+        return -1
+    var a = 0..8
+    if readrow(2+d[10],mut a)!=8 or a[0]!=d[0] or a[1]+1!=d[10]:
+        return -1
+    if a[2]<0 or a[3]<a[2] or a[3]>255 or a[4]<1 or a[4]>3:
+        return -1
+    var high = 0
+    var low = 250
+    for j in 5..8:
+        if a[j]<0 or a[j]>250:
+            return -1
+        if a[j]>high:
+            high = a[j]
+        if a[j]<low:
+            low = a[j]
+    let v = d[11]
+    if v<a[2] or v>a[3]:
+        return 251
+    if a[4]==1:
+        return (a[5]+a[6]+a[7])%251
+    if a[4]==2:
+        return ((a[5]*v+a[6])*v+a[7])%251
+    return high-low
+
+fn receive(mut prev: Array<I64>) -> Bool:
+    if prev[10]==0:
+        return true
+    let slot = bill()+prev[1]-1
+    var flag = 0..1
+    var i = 0
+    # Never open the file used for notification in a concurrent reader.
+    while i<30000 and slotio(2,slot+32,mut flag,0)!=1:
+        i = i+1
+    if i==30000:
+        return false
+    var b = 0..17
+    if slotio(0,slot,mut b,0)!=17 or b[16]>251:
+        return false
+    for j in 0..16:
+        if b[j]!=prev[j]:
+            return false
+    set(mut prev,16,b[16])
+    return true
+
+# The worker reconstructs the choice itself before using source slots.
+# Review performs the source calculation again without publishing a bill.
+fn settle(mut d: Array<I64>, fresh: Bool) -> Bool:
+    let slot = bill()+d[1]-1
+    if d[10]==0:
+        return not exists(slot) and not exists(slot+32)
+    if role()==1 and not fresh:
+        return receive(mut d)
+    let result = measure(d)
+    if result<0:
+        return false
+    set(mut d,16,result)
+    if not record(slot,mut d,17,role()==2):
+        return false
+    var mark = 0..1
+    set(mut mark,0,d[1])
+    return record(slot+32,mut mark,1,role()==2)
+
+fn copyrow(d: Array<I64>, mut prev: Array<I64>):
+    for j in 0..17:
+        set(mut prev,j,d[j])
+
+fn message(tag: I64):
+    digits(tag)
+    print(10)
+    var empty = 0..0
+    let sent = nextline(mut empty)
+
+fn emit(d: Array<I64>):
+    digits(d[1])
+    field(d[6])
+    field(d[7])
+    print(10)

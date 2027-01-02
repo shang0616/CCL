@@ -1,0 +1,96 @@
+# Immutable numeric header is a Pivot program, release limit and three
+# policy fields. Slot positions are fixed separately for the three actors.
+fn config(mut g: Array<I64>) -> I64:
+    let n = program(mut g)
+    var p = 0..4
+    if n==0 or g[2]>24 or g[n-1]>32 or readrow(2,mut p)!=4:
+        return 0
+    if p[0]!=g[0] or p[1]<0 or p[1]>3 or p[2]<0 or p[2]>16 or p[3]<0 or p[3]>=unit(g[1]):
+        return 0
+    for j in 0..3:
+        set(mut g,n+j,p[j+1])
+    return n+3
+
+fn legal(g: Array<I64>, h: Array<I64>, d: Array<I64>, n: I64) -> Bool:
+    if n>=32 or d[0]!=g[0] or d[1]!=n+1:
+        return false
+    if d[2]==4:
+        return d[3]==0 and d[4]==0 and d[5]==0
+    return admissible(g,h,d,n)
+
+# Update external facts first. A renewed watch or ANY read dependency
+# advancing its revision ends the old question, even at equal value.
+fn update(h0: Array<I64>, mut h: Array<I64>, d: Array<I64>, active: Bool) -> Bool:
+    var keep = active
+    if d[2]==3:
+        set(mut h,16,d[5])
+        set(mut h,17,d[4])
+        keep = false
+    if d[2]<3:
+        let j = d[3]
+        if h0[8]/unit(j)%2==1:
+            keep = false
+        var value = d[5]
+        if d[2]==2:
+            value = 251
+        set(mut h,j,value)
+        set(mut h,8+j,d[4])
+        set(mut h,18+j,0)
+    return keep and h[16]==1
+
+# h[0..17] holds Pivot inputs and interest. h[18..25] marks revisions
+# without coverage. h[26..33] is one previous survival per root, 34 spent.
+fn step(g: Array<I64>, size: I64, mut h: Array<I64>, prev: Array<I64>, mut d: Array<I64>):
+    let end = g[size-4]
+    let mode = g[size-3]
+    let limit = g[size-2]
+    let mask = g[size-1]
+    let keep = update(prev,mut h,d,d[1]<=end)
+    for i in 6..16:
+        set(mut d,i,0)
+    set(mut d,7,251)
+    if prev[13]>0:
+        var lived = 1
+        if keep:
+            lived = 2
+        set(mut d,14,lived)
+        set(mut h,25+prev[13],lived)
+    if prev[10]>0:
+        let j = prev[10]-1
+        if not keep:
+            set(mut d,9,2)
+        else:
+            if prev[16]==251:
+                set(mut h,j+18,1)
+                set(mut d,9,3)
+            else:
+                set(mut h,j,prev[16])
+                set(mut d,9,1)
+    if d[1]>end:
+        set(mut d,6,3)
+    else:
+        if h[16]==1:
+            let result = eager(g,h)
+            let deps = result/256
+            set(mut d,8,deps)
+            set(mut d,7,result%256)
+            if result%256!=251:
+                set(mut d,6,2)
+            else:
+                set(mut d,6,1)
+                var gap = 0
+                for k in 0..g[1]:
+                    let f = unit(k)
+                    if gap==0 and deps/f%2==1 and mask/f%2==1 and h[k]==251 and h[18+k]==0:
+                        gap = k+1
+                if gap>0 and d[1]<end and h[34]<limit:
+                    set(mut d,13,gap)
+                    let last = h[25+gap]
+                    set(mut d,15,last)
+                    let waited = keep and gap==prev[13]
+                    if mode==1 or (mode==2 and waited) or (mode==3 and (last!=1 or waited)):
+                        let cost = h[34]+1
+                        set(mut h,34,cost)
+                        set(mut d,10,gap)
+                        set(mut d,11,h[7+gap])
+    set(mut d,12,h[34])

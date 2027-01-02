@@ -1,0 +1,6 @@
+{
+  "since":"b02",
+  "reason":"v02 already has bill/004 and a matching five-row prefix, but the client exited 9 before the sixth commit. No recorded OS error code. A visible name may precede completion of rename. Do not open a just-observed bill as a synchronization primitive.",
+  "change":"Worker publishes bill, reads it back, then creates a separate one-byte marker bill/(32+index) with the serial. Client observes marker presence only before opening a bill. Read-only review checks marker contents in a static directory. Treat a bill without a marker as incomplete; no repair in place. A last reservation with no bill can be notified again only in the private single-worker pure calculation setting. Old stores are not migrated. Start from independently retained inputs.",
+  "gate":"Keep the first comparison unchanged and all failures. Same commitment semantics, no additional budget, no speed claims. Rebuild and exercise split runs, interruption before dispatch, semantic mismatches, and fresh source kit. Reject any difference in accepted history beyond the marker files."
+}

@@ -6,6 +6,7 @@
 |---|---|---|
 |目标、规范何时取代旧要求|[需求矩阵](../traceability/requirements.md)|[切换决定](../adr/0015-machine-native.md)与[旧版目录](../history/README.md)|
 |能否换一种程序表示|[五条架构路线](machine-native.md#真正不同的执行假说)|[同一干预的对照](machine-native.md#同一次局部干预怎样检验五条路线)与 [M0 勘误](../evidence/m0/review.json)|
+|缺口何时触发新计算，重启后怎样核对回执|[Fetch](bootstrap.md#由计算缺口触发下一次取证) · [操作](../../fetch/使用说明.txt)|[证据](../evidence/fetch/index.json) · [离线核对](../../tools/fetch_audit.py)|
 |持续输入、条件分支和撤回是否需要每步重算|[Pivot](bootstrap.md#原生常驻执行与按需重算) · [操作](../../pivot/使用说明.txt)|[证据](../evidence/pivot/index.json) · [离线核对](../../tools/pivot_audit.py)|
 |怎样从变动的证据复核每一步并限制答复内容|[Ground](bootstrap.md#核对完整历史并只交付结论) · [操作](../../ground/使用说明.txt)|[证据](../evidence/ground/index.json) · [独立算法复核](../../tools/ground_audit.py)|
 |哪些状态可以交付，少看会遗漏什么|[Shutter](bootstrap.md#由-ccl-决定可交付的观察) · [操作](../../shutter/使用说明.txt)|[证据](../evidence/shutter/index.json) · [离线核查](../../tools/shutter_audit.py)|

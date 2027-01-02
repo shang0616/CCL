@@ -1,0 +1,148 @@
+# On a fresh controller, rebuild only from existing receipts. One reserved
+# but not yet served pure request may be signalled again after a clean stop.
+fn client(g: Array<I64>, size: I64, mut h: Array<I64>) -> Bool:
+    let last = countrows()
+    if last< -1:
+        return false
+    var prev = 0..17
+    var d = 0..17
+    for j in 0..17:
+        set(mut prev,j,0)
+    var n = 0
+    while n<last:
+        if slotio(0,book()+n+1,mut d,0)!=16 or not legal(g,h,d,n):
+            return false
+        if not receive(mut prev):
+            return false
+        step(g,size,mut h,prev,mut d)
+        if not same(book()+n+1,d,16):
+            return false
+        copyrow(d,mut prev)
+        n = n+1
+    if n>0 and prev[10]>0 and exists(bill()+n-1)!=exists(bill()+n+31):
+        return false
+    if n>0 and prev[10]>0 and not exists(bill()+n-1):
+        message(n+40)
+    var raw = 0..1608
+    var width = nextline(mut raw)
+    var turns = 0
+    while width>=0:
+        if turns>=64 or decode(raw,width,mut d)!=6:
+            return false
+        if n>0 and d[1]==n:
+            for i in 0..6:
+                if d[i]!=prev[i]:
+                    return false
+        else:
+            if not legal(g,h,d,n) or not receive(mut prev):
+                return false
+            step(g,size,mut h,prev,mut d)
+            n = n+1
+            if not record(book()+n,mut d,16,false):
+                return false
+            copyrow(d,mut prev)
+            message(n)
+        turns = turns+1
+        width = nextline(mut raw)
+    message(100+n)
+    return true
+
+fn worker(g: Array<I64>, size: I64, mut h: Array<I64>) -> Bool:
+    var prev = 0..17
+    for j in 0..17:
+        set(mut prev,j,0)
+    var raw = 0..1608
+    var key = 0..1
+    var d = 0..17
+    var n = 0
+    var sealed = false
+    var width = nextline(mut raw)
+    if not same(book(),g,size):
+        return false
+    while width>=0:
+        if sealed or decode(raw,width,mut key)!=1:
+            return false
+        var stop = key[0]
+        let again = stop>40 and stop<=72
+        if again:
+            stop = stop-40
+            if n!=0:
+                return false
+        if stop>=100:
+            sealed = true
+            stop = stop-100
+        if stop>32 or stop<n or (not sealed and (stop==n or (n>0 and stop!=n+1))):
+            return false
+        while n<stop:
+            if slotio(0,book()+n+1,mut d,0)!=16 or not legal(g,h,d,n):
+                return false
+            step(g,size,mut h,prev,mut d)
+            n = n+1
+            if not same(book()+n,d,16) or not settle(mut d,n==stop and not sealed):
+                return false
+            copyrow(d,mut prev)
+        if not sealed and not again:
+            emit(prev)
+        width = nextline(mut raw)
+    if not sealed or countrows()!=n:
+        return false
+    digits(n)
+    field(7)
+    print(10)
+    return true
+
+fn review(g: Array<I64>, size: I64, mut h: Array<I64>) -> Bool:
+    if not same(book(),g,size):
+        return false
+    var prev = 0..17
+    for j in 0..17:
+        set(mut prev,j,0)
+    var raw = 0..1608
+    var d = 0..17
+    var n = 0
+    var width = nextline(mut raw)
+    while width>=0:
+        if decode(raw,width,mut d)!=6 or not legal(g,h,d,n):
+            return false
+        step(g,size,mut h,prev,mut d)
+        n = n+1
+        if not same(book()+n,d,16) or not settle(mut d,false):
+            return false
+        copyrow(d,mut prev)
+        width = nextline(mut raw)
+    if countrows()!=n:
+        return false
+    for j in n..32:
+        if exists(bill()+j) or exists(bill()+32+j):
+            return false
+    digits(n)
+    field(9)
+    field(h[34])
+    print(10)
+    return true
+
+fn start() -> Bool:
+    var g = 0..129
+    let size = config(mut g)
+    if size==0:
+        return false
+    var h = 0..35
+    for i in 0..35:
+        set(mut h,i,0)
+    for j in 0..8:
+        set(mut h,j,251)
+    if role()==0:
+        if not record(book(),mut g,size,exists(book())):
+            return false
+        return client(g,size,mut h)
+    if role()==1:
+        return worker(g,size,mut h)
+    return review(g,size,mut h)
+
+fn main():
+    if not start():
+        digits(0)
+        field(8)
+        print(10)
+    var flush = 0..0
+    let sent = nextline(mut flush)
