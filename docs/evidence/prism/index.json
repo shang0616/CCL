@@ -1,0 +1,453 @@
+{
+  "id": "prism.win64@1",
+  "scope": "Public synthetic Windows x64 only. Same author, separate offline algorithms. No autonomous representation or intervention.",
+  "usage": {
+    "calls": 58,
+    "elapsed_ms": 4222,
+    "cpu_ms": 890.625,
+    "native_ms": 2112,
+    "scratch_snapshot_bytes": 1826915,
+    "unmetered_launch": 1,
+    "attempts": 59
+  },
+  "failure": "Exception calling \"Write\" with \"1\" argument(s): \"管道已结束。\"",
+  "results": {
+    "A": {
+      "hit": 136,
+      "ties": 0,
+      "raw": 86,
+      "nearest": 147,
+      "left": 74,
+      "double": 133,
+      "quantized_changes": 3,
+      "wrong_confident": 7,
+      "brier": 0.132199,
+      "frozen": 0.135417,
+      "recent": 0.145313,
+      "per_sensor": [
+        {
+          "hit": 25,
+          "raw": 26,
+          "nearest": 29,
+          "left": 18
+        },
+        {
+          "hit": 25,
+          "raw": 13,
+          "nearest": 31,
+          "left": 13
+        },
+        {
+          "hit": 29,
+          "raw": 10,
+          "nearest": 28,
+          "left": 16
+        },
+        {
+          "hit": 27,
+          "raw": 22,
+          "nearest": 28,
+          "left": 14
+        },
+        {
+          "hit": 30,
+          "raw": 15,
+          "nearest": 31,
+          "left": 13
+        }
+      ],
+      "wins": 1,
+      "passed": false
+    },
+    "B": {
+      "hit": 51,
+      "ties": 0,
+      "raw": 88,
+      "nearest": 63,
+      "left": 74,
+      "double": 49,
+      "quantized_changes": 2,
+      "wrong_confident": 5,
+      "brier": 0.308605,
+      "frozen": 0.447222,
+      "recent": 0.236687,
+      "per_sensor": [
+        {
+          "hit": 11,
+          "raw": 10,
+          "nearest": 12,
+          "left": 18
+        },
+        {
+          "hit": 8,
+          "raw": 25,
+          "nearest": 10,
+          "left": 13
+        },
+        {
+          "hit": 9,
+          "raw": 27,
+          "nearest": 17,
+          "left": 16
+        },
+        {
+          "hit": 12,
+          "raw": 10,
+          "nearest": 11,
+          "left": 14
+        },
+        {
+          "hit": 11,
+          "raw": 16,
+          "nearest": 13,
+          "left": 13
+        }
+      ],
+      "wins": 0,
+      "passed": false
+    },
+    "C": {
+      "hit": 85,
+      "ties": 0,
+      "raw": 86,
+      "nearest": 98,
+      "left": 74,
+      "double": 83,
+      "quantized_changes": 2,
+      "wrong_confident": 3,
+      "brier": 0.226393,
+      "frozen": 0.230556,
+      "recent": 0.235188,
+      "per_sensor": [
+        {
+          "hit": 13,
+          "raw": 26,
+          "nearest": 13,
+          "left": 18
+        },
+        {
+          "hit": 16,
+          "raw": 13,
+          "nearest": 20,
+          "left": 13
+        },
+        {
+          "hit": 14,
+          "raw": 10,
+          "nearest": 17,
+          "left": 16
+        },
+        {
+          "hit": 13,
+          "raw": 22,
+          "nearest": 19,
+          "left": 14
+        },
+        {
+          "hit": 29,
+          "raw": 15,
+          "nearest": 29,
+          "left": 13
+        }
+      ]
+    },
+    "D": {
+      "hit": 122,
+      "ties": 0,
+      "raw": 88,
+      "nearest": 94,
+      "left": 74,
+      "double": 122,
+      "quantized_changes": 2,
+      "wrong_confident": 2,
+      "brier": 0.201795,
+      "frozen": 0.298611,
+      "recent": 0.158062,
+      "per_sensor": [
+        {
+          "hit": 27,
+          "raw": 10,
+          "nearest": 22,
+          "left": 18
+        },
+        {
+          "hit": 29,
+          "raw": 25,
+          "nearest": 23,
+          "left": 13
+        },
+        {
+          "hit": 28,
+          "raw": 27,
+          "nearest": 19,
+          "left": 16
+        },
+        {
+          "hit": 27,
+          "raw": 10,
+          "nearest": 16,
+          "left": 14
+        },
+        {
+          "hit": 11,
+          "raw": 16,
+          "nearest": 14,
+          "left": 13
+        }
+      ],
+      "wins": 4,
+      "passed": true
+    },
+    "S": {
+      "hit": 75,
+      "ties": 0,
+      "raw": 86,
+      "nearest": 76,
+      "left": 74,
+      "double": 75,
+      "quantized_changes": 2,
+      "wrong_confident": 0,
+      "brier": 0.205157,
+      "frozen": 0.21196,
+      "recent": 0.21525,
+      "per_sensor": [
+        {
+          "hit": 8,
+          "raw": 26,
+          "nearest": 19,
+          "left": 18
+        },
+        {
+          "hit": 15,
+          "raw": 13,
+          "nearest": 15,
+          "left": 13
+        },
+        {
+          "hit": 5,
+          "raw": 10,
+          "nearest": 12,
+          "left": 16
+        },
+        {
+          "hit": 22,
+          "raw": 22,
+          "nearest": 14,
+          "left": 14
+        },
+        {
+          "hit": 25,
+          "raw": 15,
+          "nearest": 16,
+          "left": 13
+        }
+      ]
+    },
+    "T": {
+      "hit": 93,
+      "ties": 0,
+      "raw": 88,
+      "nearest": 86,
+      "left": 74,
+      "double": 93,
+      "quantized_changes": 2,
+      "wrong_confident": 0,
+      "brier": 0.292718,
+      "frozen": 0.394599,
+      "recent": 0.254437,
+      "per_sensor": [
+        {
+          "hit": 23,
+          "raw": 10,
+          "nearest": 18,
+          "left": 18
+        },
+        {
+          "hit": 18,
+          "raw": 25,
+          "nearest": 17,
+          "left": 13
+        },
+        {
+          "hit": 25,
+          "raw": 27,
+          "nearest": 23,
+          "left": 16
+        },
+        {
+          "hit": 12,
+          "raw": 10,
+          "nearest": 13,
+          "left": 14
+        },
+        {
+          "hit": 15,
+          "raw": 16,
+          "nearest": 15,
+          "left": 13
+        }
+      ]
+    },
+    "E": {
+      "hit": 103,
+      "ties": 0,
+      "raw": 84,
+      "nearest": 117,
+      "left": 74,
+      "double": 105,
+      "quantized_changes": 2,
+      "wrong_confident": 12,
+      "brier": 0.24006,
+      "frozen": 0.251389,
+      "recent": 0.2445,
+      "per_sensor": [
+        {
+          "hit": 25,
+          "raw": 16,
+          "nearest": 21,
+          "left": 18
+        },
+        {
+          "hit": 17,
+          "raw": 19,
+          "nearest": 24,
+          "left": 13
+        },
+        {
+          "hit": 20,
+          "raw": 17,
+          "nearest": 26,
+          "left": 16
+        },
+        {
+          "hit": 19,
+          "raw": 16,
+          "nearest": 20,
+          "left": 14
+        },
+        {
+          "hit": 22,
+          "raw": 16,
+          "nearest": 26,
+          "left": 13
+        }
+      ]
+    },
+    "F": {
+      "hit": 119,
+      "ties": 0,
+      "raw": 84,
+      "nearest": 127,
+      "left": 74,
+      "double": 116,
+      "quantized_changes": 5,
+      "wrong_confident": 5,
+      "brier": 0.209371,
+      "frozen": 0.234722,
+      "recent": 0.216125,
+      "per_sensor": [
+        {
+          "hit": 22,
+          "raw": 16,
+          "nearest": 26,
+          "left": 18
+        },
+        {
+          "hit": 28,
+          "raw": 19,
+          "nearest": 26,
+          "left": 13
+        },
+        {
+          "hit": 21,
+          "raw": 17,
+          "nearest": 25,
+          "left": 16
+        },
+        {
+          "hit": 25,
+          "raw": 16,
+          "nearest": 24,
+          "left": 14
+        },
+        {
+          "hit": 23,
+          "raw": 16,
+          "nearest": 26,
+          "left": 13
+        }
+      ]
+    },
+    "paired": {
+      "AB": {
+        "lost": 102,
+        "gained": 17,
+        "retained": 34,
+        "both_wrong": 7
+      },
+      "AC": {
+        "lost": 68,
+        "gained": 17,
+        "retained": 68,
+        "both_wrong": 7
+      },
+      "BD": {
+        "lost": 16,
+        "gained": 87,
+        "retained": 35,
+        "both_wrong": 22
+      },
+      "CD": {
+        "lost": 28,
+        "gained": 65,
+        "retained": 57,
+        "both_wrong": 10
+      },
+      "AE": {
+        "lost": 43,
+        "gained": 10,
+        "retained": 93,
+        "both_wrong": 14
+      },
+      "BE": {
+        "lost": 10,
+        "gained": 62,
+        "retained": 41,
+        "both_wrong": 47
+      },
+      "CF": {
+        "lost": 8,
+        "gained": 42,
+        "retained": 77,
+        "both_wrong": 33
+      },
+      "DF": {
+        "lost": 23,
+        "gained": 20,
+        "retained": 99,
+        "both_wrong": 18
+      },
+      "EF": {
+        "lost": 21,
+        "gained": 37,
+        "retained": 82,
+        "both_wrong": 20
+      }
+    }
+  },
+  "sha256": {
+    "prism/probe.cclng": "26b87fce5234ace6dc9cc32983005bdbe527548b87631f82de28820a58a16369",
+    "prism/probe.plan": "19736fbf3a9476c139d0439cedd276e2513e32646be49b306f93277b4f261e5b",
+    "experiments/prism/contract.json": "5532aa0be65125deaebd02636881adfa9ef54456c218ca2ef71953c9c12c0e54",
+    "experiments/prism/run.ps1": "2d44b13465115c32d5e2fc042bf443b958ae15adaf1aca4641705176ec51724f",
+    "experiments/prism/world.py": "f1d44f3f9d05b9c9289eb61e90cd13042cb2a7aab5b72b415bafd64c4a1ea5c7",
+    "docs/evidence/prism/v01/result.json": "df93d329e082d3bb2722a1ccd0c4ec3df8990586c4b6628dc26a1a963d68c55d",
+    "docs/evidence/prism/v01/inputs.zip": "dc5d63b06b13e9982bc1af2ac7189555e7a384c469f5a8e6ed0ff12e17fd0379",
+    "docs/evidence/prism/v02/result.json": "b23fd2887279efb9ae47fab6fbd5ca84a01e078e112d9d2416753726efa7967d",
+    "docs/evidence/prism/review.json": "fe21235e481c69c4c84a06dfa0b9ba50883b942482ff972e1215ffeaee812530",
+    "experiments/prism/prepare.ps1": "f379229662e7f0ba4ca7589a78410086990c5620e1a98d701333137ffc7a5945",
+    "experiments/prism/counter.py": "8b6c5270102081306b222882cf0f6f07ac9dbb31c8140dfcf856d671d0f529c6",
+    "experiments/prism/counter.ps1": "22a5363ba010c69b821119717a4f0b8aa13bab60b38928791ad1e60f2ebfd3a5",
+    "docs/evidence/prism/v03/result.json": "3719efaac562af50facb4f8bdd152774304566adb178505bd8b025c79b7fec86"
+  }
+}

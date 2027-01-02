@@ -27,59 +27,59 @@
     ],
     "N07": [
       51,
-      53
+      55
     ],
     "N08": [
-      55,
-      57
+      57,
+      59
     ],
     "N09": [
-      59,
-      61
+      61,
+      63
     ],
     "N10": [
-      63,
-      65
+      65,
+      67
     ],
     "N11": [
-      67,
-      69
+      69,
+      71
     ],
     "N12": [
-      71,
-      73
+      73,
+      75
     ],
     "N13": [
-      75,
-      79
+      77,
+      81
     ],
     "N14": [
-      81,
-      83
+      83,
+      85
     ],
     "N15": [
-      85,
-      87
+      87,
+      89
     ],
     "N16": [
-      89,
-      93
+      91,
+      97
     ],
     "N17": [
-      95,
-      99
-    ],
-    "N18": [
-      101,
+      99,
       103
     ],
-    "N19": [
+    "N18": [
       105,
-      111
+      107
+    ],
+    "N19": [
+      109,
+      115
     ],
     "N20": [
-      113,
-      117
+      117,
+      121
     ]
   },
   "related": {
@@ -329,7 +329,7 @@
       "file": "SPEC.md",
       "lines_inclusive": [
         51,
-        53
+        55
       ],
       "title": "认知计算",
       "decision": "docs/adr/0015-machine-native.md",
@@ -360,13 +360,14 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "N08": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        55,
-        57
+        57,
+        59
       ],
       "title": "自我观察",
       "decision": "docs/adr/0015-machine-native.md",
@@ -382,8 +383,8 @@
     "N09": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        59,
-        61
+        61,
+        63
       ],
       "title": "自主创造与扩展",
       "decision": "docs/adr/0015-machine-native.md",
@@ -393,8 +394,8 @@
     "N10": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        63,
-        65
+        65,
+        67
       ],
       "title": "递归自主改进",
       "decision": "docs/adr/0015-machine-native.md",
@@ -404,8 +405,8 @@
     "N11": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        67,
-        69
+        69,
+        71
       ],
       "title": "可验证与可恢复",
       "decision": "docs/adr/0015-machine-native.md",
@@ -438,13 +439,14 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "N12": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        71,
-        73
+        73,
+        75
       ],
       "title": "架构开放性",
       "decision": "docs/adr/0015-machine-native.md",
@@ -454,8 +456,8 @@
     "N13": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        75,
-        79
+        77,
+        81
       ],
       "title": "完整自举与自主实现",
       "decision": "docs/adr/0015-machine-native.md",
@@ -492,13 +494,14 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "N14": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        81,
-        83
+        83,
+        85
       ],
       "title": "授权下的跨层控制",
       "decision": "docs/adr/0015-machine-native.md",
@@ -521,8 +524,8 @@
     "N15": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        85,
-        87
+        87,
+        89
       ],
       "title": "最小核心与可替换机制",
       "decision": "docs/adr/0015-machine-native.md",
@@ -534,20 +537,21 @@
     "N16": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        89,
-        93
+        91,
+        97
       ],
       "title": "可成长的初始能力与概念形成",
       "decision": "docs/adr/0016-knowledge.md",
       "probe": "L1",
       "status": "OPEN",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "N17": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        95,
-        99
+        99,
+        103
       ],
       "title": "计算知识、理解与自主研究",
       "decision": "docs/adr/0016-knowledge.md",
@@ -563,8 +567,8 @@
     "N18": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        101,
-        103
+        105,
+        107
       ],
       "title": "机器可用的 CCL 参考体系",
       "decision": "docs/adr/0016-knowledge.md",
@@ -574,8 +578,8 @@
     "N19": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        105,
-        111
+        109,
+        115
       ],
       "title": "交互式结构编辑与实时计算反馈",
       "decision": "docs/adr/0017-interactive-feedback.md",
@@ -595,8 +599,8 @@
     "N20": {
       "file": "SPEC.md",
       "lines_inclusive": [
-        113,
-        117
+        117,
+        121
       ],
       "title": "信息保真与可恢复边界",
       "decision": "docs/adr/0018-information-fidelity.md",
@@ -626,7 +630,8 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "M0": {
       "file": "docs/history/m0.md",
@@ -675,7 +680,8 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "P1": {
       "file": "docs/planning/m0.md",
@@ -684,7 +690,8 @@
         42
       ],
       "title": "执行与硬件",
-      "kind": "plan"
+      "kind": "plan",
+      "prism": "docs/evidence/prism/index.json"
     },
     "C1": {
       "file": "docs/planning/m0.md",
@@ -722,7 +729,8 @@
       "ground": "docs/evidence/ground/index.json",
       "pivot": "docs/evidence/pivot/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "X1": {
       "file": "docs/planning/m0.md",
@@ -767,7 +775,7 @@
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
         77,
-        82
+        84
       ],
       "title": "从计算后果形成可检验的认识",
       "kind": "plan",
@@ -776,13 +784,14 @@
       "seed_core": "docs/evidence/seed/index.json",
       "native_core": "docs/evidence/forge/index.json",
       "fetch": "docs/evidence/fetch/index.json",
-      "duet": "docs/evidence/duet/index.json"
+      "duet": "docs/evidence/duet/index.json",
+      "prism": "docs/evidence/prism/index.json"
     },
     "D1": {
       "file": "docs/planning/m0.md",
       "lines_inclusive": [
-        83,
-        85
+        85,
+        87
       ],
       "title": "参考资料与执行一致性",
       "kind": "plan"
@@ -1257,10 +1266,10 @@
     }
   },
   "sha256": {
-    "SPEC.md": "3e1a4a544537a8c9269b36da2e9a09e512d7ccd007cca85e59b3692941f55d42",
-    "docs/traceability/requirements.csv": "d52199547a525e29b2e3b9c0046dff7819167ed93895c87b1cd3dc1ddf93f0cd",
+    "SPEC.md": "b9352bc811a7c33b7f566117855b73e1578e87a0e9c62cc4e45fd2c1597fa8f0",
+    "docs/traceability/requirements.csv": "44eeaa869b5d3291496d4267d986aab46d9b493c8b8afee1378dba1511f4b1ce",
     "docs/adr/0015-machine-native.md": "921977ae918bbfcd402ddee488ac25c78a060dc675222d617c299652bdeb06e9",
-    "docs/planning/m0.md": "7a9a08a6e5a0820526fa8612e78df0bf7e7dcd26e8284855509f9b107307542b",
+    "docs/planning/m0.md": "0f2033330db2bff5dbbf4a2fb54b641d07f9cce74a819cbfd460e8cb6e324c1e",
     "docs/adr/0016-knowledge.md": "0130cfc7b0b6b3659b65847c78dc6ffcec6c43e71e74f1b2b80cb2990712b062",
     "docs/adr/0017-interactive-feedback.md": "81852fab8a380c9d5e2424c0c9736567bb23dacf98dd0fe8110e90c39159ee4f",
     "docs/research/interactive-feedback.md": "0588ca4f23f4120c2fcd25b90a10559f6cdd35a9cbad72e60172fb47c1ecd1d0",
@@ -1276,12 +1285,12 @@
     "docs/history/b16-19.md": "060702c7e6c193897370a43ed04a0213d9c4facacba7099a1f8bc59c84d185db",
     "docs/history/b20-24.md": "a709481e18f668cfc6fd055850d8cee32f80f07ec115826da4ba48ac24ab78f0",
     "docs/history/b25-27.md": "64de80dd2c4ba7c16028812ebdcbec82bda8123cb6d844b1f69a928dcbdac76e",
-    "docs/research/knowledge.md": "c854df2af29d8fc949dbfc8ae4f56229aa4f252a70622b6e51b561605dbbf650",
-    "docs/research/machine-native.md": "f41705da8ee370780b2e94dfe52a0c9c4608cacdd111e5b25a68d70eb6f8b91e",
+    "docs/research/knowledge.md": "a055ed9173d36c64a7ea78fe4d6b46f71137bce10615c7b65fcedb8f44f21bd5",
+    "docs/research/machine-native.md": "92967142792e2428ebc8b38bc6b535cf476d61bb74d5221492b47f6a00ee8006",
     "docs/research/bootstrap.md": "997f125d45f7109bac0faaf155accf167cdef03f768946d990f2cdad0d0deee7",
-    "docs/research/reading-guide.md": "b0f5de7a79b3bd9c89168fd499fc740edc17ccaf9af5198bfb852bdab21e4fa0",
-    "docs/planning/current.md": "00aaad8985068d41168d6ecd80969ee7c01ade8dc21e62d134325c5caa7fdee8",
-    "docs/reference/catalog.json": "fc867f2754513f963f69f685c98d94ba4ce02785592dddf7363940829dc1a5fa",
+    "docs/research/reading-guide.md": "b52c35fd8e27423d1795eeaedb259ab762196a08d99a0148997a7d1356e4e9e3",
+    "docs/planning/current.md": "bb0bc0c34e9d81f110ecd2d7bcc097734c0a235fdeca2b9b2ebc99ecb960bd9f",
+    "docs/reference/catalog.json": "883a70d40fde9f0938a9ef76497d0ff38e982e349fd6466011eb0f19f4c29d93",
     "docs/reference/receipts/s0-sum-01.json": "babdc0ff44f20651306aa8ab77ec7104fd46e2037ace18b78f4d96a1e35538be",
     "docs/reference/receipts/s0-catalog-01.json": "16e63f84dde5438227bd0ccf4117d784ad731939db72f6e0fb7cb4bcf00a0281",
     "docs/evidence/m0/index.json": "562d2810a59367f43108cd353c1048f2481a7ceab79653d87ee442da036ac84c",
@@ -2809,6 +2818,20 @@
     "experiments/duet/kit.ps1": "1efc63f524962fc7166ce9195900a3bf94d53d0e2e4ca6aff20f030ffcda424b",
     "experiments/duet/run.ps1": "67821c18b76472c5d0b5a9cbc1e5768d31b02d6f64d0aff6913b36c8a7578fef",
     "experiments/duet/worlds.py": "86c3f887fe97f04144f024e2f16561629c35d632bbbe66ddf2d90c19f024dddb",
+    "docs/evidence/prism/index.json": "052f1ad033c11720aeb4023fa214b7781d78d769bb76571538ee5f96681a514d",
+    "prism/probe.cclng": "26b87fce5234ace6dc9cc32983005bdbe527548b87631f82de28820a58a16369",
+    "prism/probe.plan": "19736fbf3a9476c139d0439cedd276e2513e32646be49b306f93277b4f261e5b",
+    "experiments/prism/contract.json": "5532aa0be65125deaebd02636881adfa9ef54456c218ca2ef71953c9c12c0e54",
+    "experiments/prism/run.ps1": "2d44b13465115c32d5e2fc042bf443b958ae15adaf1aca4641705176ec51724f",
+    "experiments/prism/world.py": "f1d44f3f9d05b9c9289eb61e90cd13042cb2a7aab5b72b415bafd64c4a1ea5c7",
+    "docs/evidence/prism/v01/result.json": "df93d329e082d3bb2722a1ccd0c4ec3df8990586c4b6628dc26a1a963d68c55d",
+    "docs/evidence/prism/v01/inputs.zip": "dc5d63b06b13e9982bc1af2ac7189555e7a384c469f5a8e6ed0ff12e17fd0379",
+    "docs/evidence/prism/v02/result.json": "b23fd2887279efb9ae47fab6fbd5ca84a01e078e112d9d2416753726efa7967d",
+    "docs/evidence/prism/review.json": "fe21235e481c69c4c84a06dfa0b9ba50883b942482ff972e1215ffeaee812530",
+    "experiments/prism/prepare.ps1": "f379229662e7f0ba4ca7589a78410086990c5620e1a98d701333137ffc7a5945",
+    "experiments/prism/counter.py": "8b6c5270102081306b222882cf0f6f07ac9dbb31c8140dfcf856d671d0f529c6",
+    "experiments/prism/counter.ps1": "22a5363ba010c69b821119717a4f0b8aa13bab60b38928791ad1e60f2ebfd3a5",
+    "docs/evidence/prism/v03/result.json": "3719efaac562af50facb4f8bdd152774304566adb178505bd8b025c79b7fec86",
     "docs/evidence/b1/index.json": "cfddad11ad654b6ffb2059085f1cf912ccd1e5544f9ad053409504f4f4a24b9b",
     "docs/evidence/b1/audit-meter.jsonl": "e3362fbd3c333c36192a55eb2ce47b418d7f360841155942ac59230c691cf901",
     "docs/evidence/b1/public-01/final.json": "f51888309388735d330d32ed47f2d73e124168e5b88bc58ebe8e139ccbde254f",
@@ -3649,6 +3672,8 @@
     "tools/pivot_audit.py": "3f58482e822b5e8bd7a1e4430cb5848eed6c1ac7746cd56fbe54f2c3c0bd7ac9",
     "tools/fetch_audit.py": "2f1c6619ed73dfd02d99e657dac5faea687646b04ce6c56b6d9d84cd6c4d2db7",
     "tools/duet_audit.py": "15c62e47008d88e53c40b5597bc7145d58326167e73855cf24588df74b530061",
+    "tools/prism_audit.py": "2af77534db59a45baa735ec2db2c60d05174681ee6917f4253ec7e9a7199a4cf",
+    "tools/gemini-review.ps1": "3b02592ff2551d2b836b7da3adb6093aa14f4d8b9474f178b8ca8023c433b0e3",
     "experiments/e1/v1/meter.py": "f53dcc733edb547899dcb8502d63bf5ea6c5a12900f49c54fbad2c0d30591ae1",
     "experiments/native-core/v2/emit_c.py": "8e3c342e467be7ae453d0c12b6a52eeb8f6292ab7156affd8965fdd8d7094466",
     "experiments/native-core/v2/runtime.h": "4ba235a704f702fadc4f6936f6bc7a1d0315f778f15ff89cc201c7abd58300e4",

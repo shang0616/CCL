@@ -251,6 +251,28 @@ class Governance(unittest.TestCase):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError,"live core"):
                 tr.check_live({**raw,tr.LIVE:json.dumps(data).encode()})
 
+    def test_prism_rejects_future_feedback_and_rehashed_margins(self):
+        raw = {p:(ROOT/p).read_bytes() for p in tr.input_files()}
+        audit = tr.prism_audit
+        audit.check(raw)
+        idx = json.loads(raw[tr.PRISM])
+        self.assertEqual(tr.lookup("N16")["prism"], tr.PRISM)
+        for key, result in (("A", False), ("B", False), ("D", True)):
+            self.assertIs(idx["results"][key]["passed"], result)
+        path = audit.HERE+"v02/result.json"
+        for pos in (1, 3):
+            batch = json.loads(raw[path])
+            c = batch["calls"]["A271"]
+            first, tail = c["stdout"].split("\n", 1)
+            fields = first.split()
+            fields[pos] = str(int(fields[pos])+1)
+            c["stdout"] = " ".join(fields)+"\n"+tail
+            c["stdout_sha"] = audit.sha(c["stdout"].encode())
+            blob = json.dumps(batch).encode()
+            idx["sha256"][path] = tr.digest(blob)
+            with self.assertRaisesRegex(ValueError, "prism trace A271"):
+                audit.check({**raw, path:blob, tr.PRISM:json.dumps(idx).encode()})
+
     def test_duet_same_answer_different_support_and_competing_law(self):
         audit = tr.duet_audit
         data = json.loads((ROOT/audit.DATA/"inputs.json").read_bytes())["worlds"]

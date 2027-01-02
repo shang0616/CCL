@@ -14,6 +14,7 @@
 
 |想验证的问题|试验包与操作|实际结果|
 |---|---|---|
+|感知配对靠信号还是背景？|[Prism 结果与复现](docs/research/knowledge.md#配对究竟学到了什么) · [账本](docs/evidence/prism/index.json)|共享背景下最近邻占优。交换背景后两种方法都失准，改变采样也有代价。|
 |能从后果学会选哪种测量吗？|[Duet 对照和反例](docs/research/knowledge.md#同一份回执能支持几个目标) · [账本](docs/evidence/duet/index.json)|六种合成设定中，按经历选择关系与次序查表打平。反转后固定旧映射失效。|
 |遇到缺口，应该立即取证还是等？|[Fetch 对照](docs/research/bootstrap.md#由计算缺口触发下一次取证) · [账本](docs/evidence/fetch/index.json)|重启后不同经历改变了请求时机。计费后立即取证和只等自然输入打平，按上次经历选择略低。|
 |持续输入时何时需要重算？|[Pivot 对照](docs/research/bootstrap.md#原生常驻执行与按需重算) · [账本](docs/evidence/pivot/index.json)|同值换源后按新依据响应撤回。稀疏场景减少节点求值，未证实整体提速。|
@@ -135,6 +136,12 @@ powershell.exe -NoProfile -File .\tools\core.ps1 -Rebuild -Check
 ```
 
 `-Rebuild` 从源码重建两个程序。`ccl.exe rebuild` 只重建和核对控制流布局。早期 [Forge 与 Cell 复现方法](docs/research/bootstrap.md#早期原生入口复现)保留作对照。
+
+## 外部研发协作
+
+可选的 [Google Antigravity CLI](https://antigravity.google/docs/cli/reference/) 只用于研发。先在独立空目录核实 `agy login --status` 和交互 `/config` 的 Google AI Pro、Use AI Credits 关闭。新机或切换账号由操作者核实后在仓库执行 `./tools/gemini-review.ps1 -ConfirmPro`，只在本地记账号摘要。订阅变动需重新核实。登录请账户所有者完成。
+
+在 PowerShell 7.4+ 执行 `./tools/gemini-review.ps1` 查实时模型和[剩余额度](https://antigravity.google/docs/plans/)。按任务选一项含推理档的 Gemini ID，再执行 `./tools/gemini-review.ps1 -Model $id -Brief $packet -Task $uniqueName`。只传已审阅的公开或脱敏短文本，不传密钥和私有日志。工具在临时目录使用[严格权限及拒绝规则](https://antigravity.google/docs/permissions/)，只收文本，不自动执行回复。它没有提供操作系统级隔离。前后额度、选择、[返回模型与结果](https://antigravity.google/docs/cli/headless/)留在未跟踪的 `target/peer/<任务>/review.json`。共享额度快照不能归因为逐次账单。不要因限额切换到付费渠道。
 
 ## 本地检索与检查
 

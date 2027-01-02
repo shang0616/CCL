@@ -1,0 +1,58 @@
+# Fixed-point sensor stream. No access to keys until after each prediction.
+fn vector(mut d: Array<I64>, count: I64) -> Bool:
+    var buf = 0..1608
+    let width = nextline(mut buf)
+    if width<1 or decode(buf,width,mut d)!=count:
+        return false
+    var i = 0
+    while i<count:
+        if d[i]<0 or d[i]>30:
+            return false
+        i = i+1
+    return true
+
+fn associate(mut m: Array<I64>, d: Array<I64>):
+    for i in 0..12:
+        for j in 0..12:
+            let k = i*12+j
+            let entry = m[k]+(d[i]-15)*(d[12+j]-15)
+            set(mut m,k,entry)
+
+fn contrast(m: Array<I64>, d: Array<I64>) -> I64:
+    var score = 0
+    for i in 0..12:
+        for j in 0..12:
+            score = score+(d[i]-15)*m[i*12+j]*(d[12+j]-d[24+j])
+    return score
+
+fn serve() -> Bool:
+    var m = 0..144
+    var d = 0..36
+    for k in 0..144:
+        set(mut m,k,0)
+    for t in 0..24:
+        if not vector(mut d,24):
+            return false
+        associate(mut m,d)
+    var good = 0
+    for i in 0..48:
+        if not vector(mut d,36):
+            return false
+        let score = contrast(m,d)
+        var pick = 0
+        if score<0:
+            pick = 1
+        digits(1)
+        field(score)
+        field(pick)
+        field(good+1)
+        field(i+2)
+        print(10)
+        var flush = 0..0
+        let sent = nextline(mut flush)
+        if not vector(mut d,1) or d[0]>1:
+            return false
+        if pick==d[0]:
+            good = good+1
+    var end = 0..1608
+    return nextline(mut end)<0

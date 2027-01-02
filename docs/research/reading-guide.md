@@ -7,6 +7,7 @@
 |目标、规范何时取代旧要求|[需求矩阵](../traceability/requirements.md)|[切换决定](../adr/0015-machine-native.md)与[旧版目录](../history/README.md)|
 |能否换一种程序表示|[五条架构路线](machine-native.md#真正不同的执行假说)|[同一干预的对照](machine-native.md#同一次局部干预怎样检验五条路线)与 [M0 勘误](../evidence/m0/review.json)|
 |初知最少需要哪些先验，如何比较认知架构|[初始能力与竞争假说](knowledge.md#最少需要给初知什么) · [路线](../planning/m0.md#投入如何调整)|[先验来源账](knowledge.md#最小可成长基础的来源账)|
+|无标签配对与直觉是否可靠|[背景干预](knowledge.md#配对究竟学到了什么) · [E 的取舍](machine-native.md#连续感知先检验什么)|[交叉意见](../evidence/prism/review.json) · [账本](../evidence/prism/index.json) · [复算](../../tools/prism_audit.py)|
 |如何学选测量方法，两个任务怎样共享和撤回结果|[Duet](knowledge.md#同一份回执能支持几个目标) · [操作](../../duet/使用说明.txt)|[证据](../evidence/duet/index.json) · [离线复核](../../tools/duet_audit.py)|
 |缺口何时触发新计算，重启后怎样核对回执|[Fetch](bootstrap.md#由计算缺口触发下一次取证) · [操作](../../fetch/使用说明.txt)|[证据](../evidence/fetch/index.json) · [离线核对](../../tools/fetch_audit.py)|
 |持续输入、条件分支和撤回是否需要每步重算|[Pivot](bootstrap.md#原生常驻执行与按需重算) · [操作](../../pivot/使用说明.txt)|[证据](../evidence/pivot/index.json) · [离线核对](../../tools/pivot_audit.py)|
